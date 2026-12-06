@@ -17,7 +17,7 @@ const GAMES={                                            // start = level used f
 const PUZ_PIECES=[4,6,9,16,25,36,49], MEM_PAIRS=[3,4,6,8,10,12], MEM_COLS=[3,4,4,4,5,6];
 const MEM_EMO=['🐱','🐶','🐟','🐦','🐰','🦋','🐢','🦊','🐼','🦄','🐸','🐝'];
 const puzLevelOf=pieces=>PUZ_PIECES.reduce((b,p,i)=>Math.abs(p-pieces)<Math.abs(PUZ_PIECES[b]-pieces)?i:b,0)+1;
-function newProfile(){return{levels:{},recent:{},settings:{challenge:'auto',hints:null}}}
+function newProfile(){return{levels:{},recent:{},settings:{challenge:'auto',hints:null},comp:null,prog:{tried:[],ms:[],last:0}}}
 function levelOf(p,game,age){const L=p.levels[game];return L||GAMES[game].start[normAge(age)||'9-10']}
 // record(): score 0..1 for the level that was actually played. `played` lets a child who chose a different level still be judged fairly.
 function record(p,game,score,helped,age,played){
@@ -39,7 +39,8 @@ function hintsOn(p,age){return p.settings.hints==null?hintsDefault(age):!!p.sett
 function cleanProfile(x){const p=newProfile();if(!x||typeof x!=='object')return p;
  for(const g in GAMES){const L=Math.round(+(x.levels||{})[g]);if(L>=1&&L<=GAMES[g].max)p.levels[g]=L;
   const r=(x.recent||{})[g];if(Array.isArray(r))p.recent[g]=r.slice(-5).map(o=>({s:Math.max(0,Math.min(1,+o.s||0)),h:!!o.h}))}
- const s=x.settings||{};if(s.challenge==='keep')p.settings.challenge='keep';if(typeof s.hints==='boolean')p.settings.hints=s.hints;return p}
+ const s=x.settings||{};if(s.challenge==='keep')p.settings.challenge='keep';if(typeof s.hints==='boolean')p.settings.hints=s.hints;
+ if(typeof cleanComp==='function'){p.comp=cleanComp(x.comp);p.prog=cleanProg(x.prog)}return p}
 // ---- matching game: picture bank grows by tier; options grow by level
 const MATCHPOOL=[
  ['cat','🐱','قطة','Cat',1],['dog','🐶','كلب','Dog',1],['fish','🐟','سمكة','Fish',1],['bird','🐦','طائر','Bird',1],['rabbit','🐰','أرنب','Rabbit',1],['duck','🦆','بطة','Duck',1],

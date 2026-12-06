@@ -37,7 +37,7 @@ async def main():
             await open_art(pg,'9-10','en','wash'); check(await pg.locator('#app .grid .card').count()==5,'handwashing still has five steps'); check('20' in await ev(pg,"document.querySelector('#app').innerText"),'20 seconds shown')
             check(not [e for e in errs if 'Content Security' in e or 'Refused' in e],tag+f' no policy errors {errs}'); check(not errs,tag+f' errors {errs}')
             # a missing video hides itself instead of leaving a broken player
-            await pg.route('**/video/skin-ar.mp4',lambda r:r.abort()); await open_art(pg,'9-10','ar','skin'); await pg.wait_for_timeout(500); check(await ev(pg,"document.querySelector('.lvid').style.display")=='none',tag+' a missing video disappears'); await pg.unroute('**/video/skin-ar.mp4')
+            await pg.route('**/video/skin-ar.mp4',lambda r:r.abort()); await open_art(pg,'9-10','ar','skin'); await pg.wait_for_timeout(500); check('غير متاح' in await ev(pg,"document.querySelector('.lvid').innerText") and await pg.locator('.lvid video').count()==0,tag+' a missing video is replaced by a friendly message, not a broken player'); await pg.unroute('**/video/skin-ar.mp4')
             # listen button: absent without an audio file, appears by itself when the file exists
             await open_art(pg,'9-10','ar','skin'); await pg.wait_for_timeout(500); check(await pg.locator('button:has-text("🔊")').count()==0,tag+' no listen button without audio')
             subprocess.run(['ffmpeg','-v','error','-y','-f','lavfi','-i','sine=frequency=440:duration=3','-q:a','9','audio/skin-ar.mp3'],check=True)
