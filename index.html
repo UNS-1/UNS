@@ -241,7 +241,7 @@ button.locked{opacity:.65;border-style:dashed;cursor:not-allowed}
 button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:16px}
 </style>
 <link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="personalize.css"></head><body>
+<link rel="stylesheet" href="personalize.css"><link rel="stylesheet" href="soft.css"></head><body>
 <header><b style="font-family:'Baloo 2'">✨ UNS</b><nav id="top"></nav><span id="th" role="group" aria-label="Theme"></span><span><button onclick="L()" id="lg"></button> <button onclick="RM()" id="rm" aria-pressed="false"></button></span></header>
 <main id="app" aria-live="polite"></main>
 <footer id="ft"></footer>
@@ -396,7 +396,7 @@ function nav(){const v=ST.view;if(v==='landing'||v==='onb')return'';const b=(vw,
 function setTh(k){ST.theme=k;R()}
 function renderTh(){{const ad=ST.view==='nurse'||ST.view==='care'||ST.view==='landing',e=document.documentElement;if(ad)e.removeAttribute('data-age');else e.setAttribute('data-age',ageNow())}thSave(ST.theme);thRender(ST.theme,ST.view==='nurse'||ST.view==='care',k=>t('th_'+k),'setTh')}
 ST.theme=thLoad(ST.theme);
-function R(){renderTh();document.documentElement.lang=ST.lang;document.documentElement.dir=ST.lang==='ar'?'rtl':'ltr';$('#lg').textContent=t('lang');$('#rm').textContent=t('rm');$('#rm').setAttribute('aria-pressed',ST.rm);$('#top').innerHTML=nav();$('#ft').textContent=t('about')+' · v2026-11-28-z';
+function R(){renderTh();document.documentElement.lang=ST.lang;document.documentElement.dir=ST.lang==='ar'?'rtl':'ltr';$('#lg').textContent=t('lang');$('#rm').textContent=t('rm');$('#rm').setAttribute('aria-pressed',ST.rm);$('#top').innerHTML=nav();$('#ft').textContent=t('about')+' · v2026-12-06-soft';
 $('#app').innerHTML=compBubble()+V[ST.view]()+skillStrip()+taskBar();dtSync();if(ST.view==='star')spInit();revShow();if(ST.view==='draw')initCanvas();if(ST.view==='acad'&&ST.lb)libProbe();if(ST.view==='health'&&ST.step===1)initBody()}
 const back=(to='home')=>`<p><button onclick="go('${to}')">← ${t('back')}</button></p>`;
 const V={
