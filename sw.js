@@ -1,0 +1,21 @@
+/* UNS service worker: network-first, so a new upload always shows up right away when online;
+   the cached copy is used only when the device is offline. Only same-origin GET files are cached
+   (never Supabase or any other site, never account data). Bump V to clear old caches. */
+const V = 'uns-v1';
+const CORE = ['./', 'index.html', 'app.html', 'theme.css', 'theme.js', 'soft.css', 'personalize.css', 'personalize.js',
+  'catalog.js', 'companion.js', 'bodymap.js', 'supabase.js', 'config.js', 'pwa.js', 'fonts/fonts.css', 'manifest.webmanifest', 'icons/icon-192.png'];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(V).then(c => Promise.allSettled(CORE.map(u => c.add(u)))).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const r = e.request, u = new URL(r.url);
+  if (r.method !== 'GET' || u.origin !== location.origin) return;
+  e.respondWith(
+    fetch(r.mode === 'navigate' ? r : new Request(r, { cache: 'no-cache' }))
+      .then(res => { if (res && res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); } return res; })
+      .catch(() => caches.match(r).then(m => m || caches.match('index.html')))
+  );
+});

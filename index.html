@@ -2,9 +2,17 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>UNS — A Little World of Care</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://gfbmkaelbdekoqsoetyr.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://gfbmkaelbdekoqsoetyr.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="UNS — a bilingual, child-centered digital companion (prototype, fictional data).">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%9F%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e4d9f6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أُنس">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{--bg:#FFF8EF;--tx:#66546F;--lav:#DCCEF4;--pink:#F4DCE8;--blue:#DCEFFA;--mint:#DCEFE5;--peach:#F8E1D4;--card:#fff;--ac:#8d73b8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -243,6 +251,32 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:16px}
 .grid.home8 .nav{min-height:104px;padding:10px 2px;font-size:13px;line-height:1.25;gap:2px;word-break:break-word}
 .grid.home8 .nav .big{font-size:34px}.grid.home8 .nav small{font-size:12px;font-weight:700}
 @media (min-width:701px){.grid.home8 .nav{min-height:136px;font-size:17px}.grid.home8 .nav .big{font-size:46px}}
+
+.lp{display:grid;gap:14px}
+.lp .lp-scene{position:relative;overflow:hidden;border-radius:28px;padding:62px 10px 0;text-align:center;background:linear-gradient(180deg,#bfe3ff 0%,#e3f3ff 34%,#fff2d6 52%,#cfeccb 53%);box-shadow:0 8px 24px #0002}
+.lp .lp-sky{position:absolute;inset:0 0 auto 0;height:60px;pointer-events:none}
+.lp .lp-sun{position:absolute;top:6px;inset-inline-end:16px;font-size:42px}
+.lp .lp-cl{position:absolute;font-size:34px;opacity:.9}.lp .lp-cl.a{top:10px;inset-inline-start:14px}.lp .lp-cl.b{top:30px;inset-inline-start:42%;font-size:26px;opacity:.8}
+.lp .lp-hills{position:absolute;inset:auto 0 0 0;width:100%;height:66%;pointer-events:none}
+.lp .lp-ttl,.lp .lp-say,.lp .lp-pals,.lp .lp-go,.lp .lp-fence{position:relative;z-index:1}
+.lp .lp-ttl h1{margin:.1em 0;color:#3d3358}.lp .lp-ttl p{margin:.1em 0 8px;color:#4f4568}
+.lp .lp-say{display:inline-block;margin:4px auto 6px;padding:6px 16px;border-radius:999px;background:#fff;box-shadow:0 2px 8px #0002;font-weight:700;color:#3d3358}
+.lp .lp-pals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px 4px;margin:4px 0 10px}
+.lp .lp-pal{display:flex;flex-direction:column;align-items:center;gap:0;min-height:0;padding:2px 0 4px;border:0;background:transparent;box-shadow:none;border-radius:18px;font-size:12px;line-height:1.2;color:#34502f;font-weight:700}
+.lp .lp-pal svg{width:100%;max-width:62px;height:auto;filter:drop-shadow(0 3px 2px #0003)}
+.lp .lp-pal small{font-size:12px;opacity:1}
+.lp .lp-pal.on{background:#ffffffcc;box-shadow:0 0 0 3px var(--ac,#8d73b8)}
+.lp .lp-go{width:calc(100% - 8px);max-width:430px;min-height:66px;font-size:23px;margin:4px 0 8px}
+.lp .lp-fence{height:30px;margin:0 -10px;background:linear-gradient(#e7c79a,#e7c79a) 0 7px/100% 5px no-repeat,linear-gradient(#e7c79a,#e7c79a) 0 19px/100% 5px no-repeat,repeating-linear-gradient(90deg,#f6e3c4 0 11px,transparent 11px 25px)}
+.lp .lp-flw{position:absolute;bottom:26px;font-size:22px;z-index:2;pointer-events:none}.lp .lp-flw.f1{inset-inline-start:10px}.lp .lp-flw.f2{inset-inline-start:46%}.lp .lp-flw.f3{inset-inline-end:12px}
+.lp .lp-cap{margin:2px 4px 0;font-weight:700;opacity:.8}
+.lp .lp-adults{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lp .lp-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:112px;padding:10px 4px;border:0;border-radius:24px;line-height:1.25;font-size:15px}
+.lp .lp-tile span{font-size:34px}.lp .lp-tile small{font-size:12px;font-weight:600;opacity:.85}
+.lp .lp-feat{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.lp .lp-feat span{padding:8px 14px;border-radius:999px;background:var(--card,#fff);box-shadow:0 2px 8px #0001;font-weight:700}
+@media (prefers-reduced-motion:no-preference){.lp .lp-pal svg{animation:lpbob 2.6s ease-in-out var(--d,0s) infinite}.lp .lp-pal.on svg{animation:lphop .9s ease-in-out infinite}.lp .lp-cl.a{animation:lpdrift 9s ease-in-out infinite}.lp .lp-cl.b{animation:lpdrift 12s ease-in-out 1s infinite reverse}.lp .lp-sun{animation:lpspin 24s linear infinite}.lp .lp-go{animation:lppulse 2.6s ease-in-out infinite}}
+.rm .lp .lp-pal svg,.rm .lp .lp-cl,.rm .lp .lp-sun,.rm .lp .lp-go{animation:none!important}
+@keyframes lpbob{50%{transform:translateY(-6px)}}@keyframes lphop{40%{transform:translateY(-14px) scale(1.08)}}@keyframes lpdrift{50%{transform:translateX(22px)}}@keyframes lpspin{to{transform:rotate(360deg)}}@keyframes lppulse{50%{transform:scale(1.03)}}
 </style>
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="personalize.css"><link rel="stylesheet" href="soft.css"></head><body>
@@ -250,6 +284,7 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:16px}
 <main id="app" aria-live="polite"></main>
 <footer id="ft"></footer>
 <script src="theme.js"></script>
+<script src="pwa.js"></script>
 <script src="catalog.js"></script>
 <script src="personalize.js"></script>
 <script src="companion.js"></script>
@@ -324,6 +359,9 @@ function markTried(id){D.tried.add(id);const pr=PS.p.prog;if(pr.tried.includes(i
  if(m&&compAllows(compTalk(),'milestone')){pr.ms.push(m);compEvent('milestone_'+m,{},ST.view)}psSave()}
 function compCharRow(){const c=compOf(),i=ST.lang==='ar'?0:1;return`<div class="chips">${COMP_TYPES.map(k=>`<button class="${c.t===k?'on':''}" aria-pressed="${c.t===k}" aria-label="${COMP_TYPE_LABEL[k][i]}" style="padding:4px;min-height:0" onclick="setComp('t','${k}')">${compSvg(k,{c:c.t===k?c.c:COMP_DEF[k],mood:'happy',label:''},56)}</button>`).join('')}</div>`}
 function compPicker(){const c=compOf(),i=ST.lang==='ar'?0:1;return`<h3>${t('cp_char')}</h3>${compCharRow()}<h3>${t('cp_name')}</h3><input type="text" id="cpn" maxlength="14" value="${esc(c.n)}" placeholder="${esc(compNameOf({t:c.t},ST.lang))}" aria-label="${t('cp_name')}" oninput="setCompName(this.value)"><h3>${t('cp_color')}</h3><div class="chips">${COMP_COLORS.map(k=>`<button aria-label="${k}" aria-pressed="${c.c===k}" style="background:${k};width:44px;min-height:44px;padding:0${c.c===k?';outline:4px solid var(--ring,var(--ac));outline-offset:2px':''}" onclick="setComp('c','${k}')"></button>`).join('')}<label style="display:inline-flex;align-items:center;gap:6px">🎨 <input type="color" value="${c.c}" aria-label="${t('cust')}" oninput="setComp('c',this.value,1)" style="width:56px;height:44px;padding:0;margin:0"></label></div><h3>${t('cp_acc')}</h3><div class="chips">${COMP_ACCS.map(k=>chip(c.a===k,`setComp('a','${k}')`,COMP_ACC_LABEL[k][i])).join('')}</div>`}
+const pwaRow=x=>{const P=window.PWA||{};return P.standalone?'':P.ev?`<p style="text-align:center;margin:0"><button class="pri" onclick="PWA.install()">📲 ${x('ثبّت أُنس على جهازك','Install UNS on your device')}</button></p>`:P.ios?`<p style="text-align:center;margin:0"><small>📲 ${x('لتثبيت أُنس: اضغط «مشاركة» ثم «إضافة إلى الشاشة الرئيسية».','To install UNS: tap “Share”, then “Add to Home Screen”.')}</small></p>`:''};
+function lpPick(k){ST.lpf=ST.lpf===k?null:k;R()}
+function lpGo(){if(ST.lpf&&!PS.link)setComp('t',ST.lpf,true);ST.step=0;go('onb')}
 function setComp(k,v,quiet){const c=Object.assign({},compOf());if(k==='t'&&c.c===COMP_DEF[c.t])c.c=COMP_DEF[v];c[k]=v;PS.p.comp=cleanComp(c);psSave();if(quiet)compPrev();else R()}
 function setCompName(v){const c=Object.assign({},compOf());c.n=v;PS.p.comp=cleanComp(c);psSave();compPrev()}
 function compPrev(){const e=document.getElementById('cpprev');if(e)e.innerHTML=compAv(ST.view==='onb'?120:140,'happy')+`<p><b>${esc(compCName())}</b></p>`}
@@ -404,7 +442,17 @@ function R(){renderTh();document.documentElement.lang=ST.lang;document.documentE
 $('#app').innerHTML=compBubble()+V[ST.view]()+skillStrip()+taskBar();dtSync();if(ST.view==='star')spInit();revShow();if(ST.view==='draw')initCanvas();if(ST.view==='acad'&&ST.lb)libProbe();if(ST.view==='health'&&ST.step===1)initBody()}
 const back=(to='home')=>`<p><button onclick="go('${to}')">← ${t('back')}</button></p>`;
 const V={
-landing:()=>`<section class="hero"><div class="uns" aria-hidden="true">🌟</div><h1>${t('wel')}</h1><p>${t('sub')}</p><p><button class="pri" onclick="ST.step=0;go('onb')">${t('enter')}</button> <button onclick="go('nurse')">🩺 ${t('n_n')}</button> <button onclick="go('care')">👪 ${t('n_c')}</button></p><p><i>${t('tag')}</i></p></section><div class="card c4 hero"><h2>🔐 ${t('acct')}</h2><p>${t('acctn')}</p><button class="pri" onclick="location.href='app.html'">${t('acct')}</button></div><br><div class="grid"><div class="card c0"><span class="big">🎨</span><b>${t('b1')}</b></div><div class="card c1"><span class="big">📖</span><b>${t('b2')}</b></div><div class="card c2"><span class="big">💌</span><b>${t('b3')}</b></div></div><p class="demo">${t('tryn')} ${t('demo')}</p>`,
+landing:()=>{const x=(p,q)=>ST.lang==='ar'?p:q,i=ST.lang==='ar'?0:1,ACC=['crown','scarf','bow','hat','glasses','none','bow','none','hat','glasses'],sel=ST.lpf,nm=sel?COMP_NAMES[sel][i]:'',
+pals=COMP_TYPES.map((k,j)=>`<button class="lp-pal${sel===k?' on':''}" style="--d:${(j%5)*.4}s${j%2?';margin-top:12px':''}" aria-pressed="${sel===k}" aria-label="${COMP_TYPE_LABEL[k][i]}: ${COMP_NAMES[k][i]}" onclick="lpPick('${k}')">${compSvg(k,{c:COMP_DEF[k],a:ACC[j],mood:sel===k?'wave':'happy',label:''},60)}<small>${COMP_NAMES[k][i]}</small></button>`).join('');
+return`<div class="lp"><section class="lp-scene" aria-labelledby="lpT"><div class="lp-sky" aria-hidden="true"><span class="lp-sun">☀️</span><span class="lp-cl a">☁️</span><span class="lp-cl b">☁️</span></div>
+<svg class="lp-hills" viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 Q90 14 190 56 T400 44 V240 H0Z" fill="#bfe8b8"/><path d="M0 120 Q110 66 230 108 T400 96 V240 H0Z" fill="#9fd69f"/></svg>
+<div class="lp-ttl"><h1 id="lpT">${t('wel')}</h1><p>${t('sub')}</p></div>
+<p class="lp-say" role="status">${sel?x(`أنا ${nm}! تعال نلعب معًا ✨`,`I’m ${nm}! Let’s play together ✨`):x('اختر رفيقك 👇','Pick your friend 👇')}</p>
+<div class="lp-pals" role="group" aria-label="${x('الرفاق','Friends')}">${pals}</div>
+<button class="pri lp-go" onclick="lpGo()">🚀 ${t('enter')}${sel?' '+x('مع','with')+' '+nm:''}</button>
+<span class="lp-flw f1" aria-hidden="true">🌼</span><span class="lp-flw f2" aria-hidden="true">🌷</span><span class="lp-flw f3" aria-hidden="true">🌸</span><div class="lp-fence" aria-hidden="true"></div></section>
+<p class="lp-cap">${x('للكبار','For grown-ups')}</p><div class="lp-adults"><button class="lp-tile c1" onclick="go('nurse')"><span aria-hidden="true">🩺</span><b>${t('n_n')}</b><small>${x('للممرضين','For nurses')}</small></button><button class="lp-tile c2" onclick="go('care')"><span aria-hidden="true">👪</span><b>${t('n_c')}</b><small>${x('للأهل','For parents')}</small></button><button class="lp-tile c3" onclick="location.href='app.html'"><span aria-hidden="true">🔐</span><b>${x('حسابي','My account')}</b><small>${x('ممرض / ولي أمر','Nurse / parent')}</small></button></div>
+${pwaRow(x)}<div class="lp-feat"><span>🎨 ${t('b1')}</span><span>📖 ${t('b2')}</span><span>💌 ${t('b3')}</span></div><p class="demo">${t('tryn')} ${t('demo')}</p></div>`},
 onb:()=>{const sec=(h,c)=>`<section style="margin:0 0 22px"><h2>${h}</h2>${c}</section>`;
 return`<div class="card c4">`
 +sec(t('nick'),`<input type="text" id="nk" maxlength="20" value="${esc(ST.nick)}" aria-label="${t('nick')}" oninput="ST.nick=this.value"><p class="demo">${t('consent')}</p>`)
@@ -836,9 +884,9 @@ function nurseTabs(){const p=ptCur();return`<h1>🩺 ${t('nd')}</h1><p class="de
 const cpBtn=c=>`<button class="cp" data-c="${c}" onclick="copyTxt(this.dataset.c,this)" aria-label="${t('copy')} ${c}">📋 ${t('copy')}</button>`;
 function copyTxt(x,b){const ok=()=>{if(!b)return;const o=b.innerHTML;b.innerHTML='✅ '+t('copied');setTimeout(()=>{if(b.isConnected)b.innerHTML=o},1600)},fb=()=>{const a=document.createElement('textarea');a.value=x;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{if(document.execCommand('copy'))ok()}catch(e){}a.remove()};if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(x).then(ok,fb);else fb()}
 async function pasteTo(id,b){const el=document.getElementById(id);let v='';try{v=await navigator.clipboard.readText()}catch(e){}v=String(v||'').replace(/\s+/g,'');const o=b.innerHTML;if(v){el.value=v.slice(0,el.maxLength>0?el.maxLength:40);el.dispatchEvent(new Event('input',{bubbles:true}));b.innerHTML='✅ '+t('pasted')}else{el.focus();b.innerHTML='👆 '+t('pasteh')}setTimeout(()=>{if(b.isConnected)b.innerHTML=o},3200)}
-function nurseGate(){return`<h1>🩺 ${t('nd')}</h1><p class="card c3">${t('ngate')}</p><input type="text" id="ncode" dir="ltr" maxlength="8" autocomplete="off" placeholder="N____" aria-label="${t('ncode')}"> <button class="cp" type="button" onclick="pasteTo('ncode',this)">📋 ${t('paste')}</button><p><button class="pri" onclick="nurseIn()">${t('fcgo')}</button> <button onclick="go('home')">${t('home')}</button></p>${ST.nerr?`<p><b>${t('cbad')}</b></p>`:''}<p class="demo">${t('ndemo')}: <b dir="ltr">${D.ncode}</b> ${cpBtn(D.ncode)} <button class="cp" onclick="$('#ncode').value=D.ncode;nurseIn()">▶ ${t('usec')}</button></p>`}
+function nurseGate(){return`<h1>🩺 ${t('nd')}</h1><p class="card c3">${t('ngate')}</p><input type="text" id="ncode" dir="ltr" maxlength="8" autocomplete="off" placeholder="N____" aria-label="${t('ncode')}"> <button class="cp" type="button" onclick="pasteTo('ncode',this)">📋 ${t('paste')}</button><p><button class="pri" onclick="nurseIn()">${t('fcgo')}</button> <button onclick="go('home')">${t('home')}</button></p><p><button onclick="location.href='app.html'">🔐 ${ST.lang==='ar'?'حساب ممرض حقيقي: دخول / إنشاء حساب':'Real nurse account: sign in / sign up'}</button></p>${ST.nerr?`<p><b>${t('cbad')}</b></p>`:''}<p class="demo">${t('ndemo')}: <b dir="ltr">${D.ncode}</b> ${cpBtn(D.ncode)} <button class="cp" onclick="$('#ncode').value=D.ncode;nurseIn()">▶ ${t('usec')}</button></p>`}
 function nurseIn(){const v=$('#ncode').value.toUpperCase().trim();if(v===D.ncode){ST.nok=1;ST.nerr=0}else ST.nerr=1;R()}
-function careGate(){return`<h1>👪 ${t('care')}</h1><p class="card c3">${t('cgate')}</p><input type="text" id="fcode" dir="ltr" maxlength="12" autocomplete="off" placeholder="XXXXX-XXXXX" aria-label="${t('fcode')}"> <button class="cp" type="button" onclick="pasteTo('fcode',this)">📋 ${t('paste')}</button><p><button class="pri" onclick="redeem()">${t('fcgo')}</button> <button onclick="go('home')">${t('home')}</button></p>${ST.cerr?`<p><b>${ST.catt>=5?t('clock'):t('cbad')}</b></p>`:''}<p class="demo">${t('cdemo')}</p>`}
+function careGate(){return`<h1>👪 ${t('care')}</h1><p class="card c3">${t('cgate')}</p><input type="text" id="fcode" dir="ltr" maxlength="12" autocomplete="off" placeholder="XXXXX-XXXXX" aria-label="${t('fcode')}"> <button class="cp" type="button" onclick="pasteTo('fcode',this)">📋 ${t('paste')}</button><p><button class="pri" onclick="redeem()">${t('fcgo')}</button> <button onclick="go('home')">${t('home')}</button></p><p><button onclick="location.href='app.html'">🔐 ${ST.lang==='ar'?'حساب ولي أمر حقيقي: دخول / إنشاء حساب':'Real caregiver account: sign in / sign up'}</button></p>${ST.cerr?`<p><b>${ST.catt>=5?t('clock'):t('cbad')}</b></p>`:''}<p class="demo">${t('cdemo')}</p>`}
 function redeem(){if(ST.catt>=5){ST.cerr=1;return R()}const v=$('#fcode').value.toUpperCase().replace(/[^A-Z0-9]/g,''),c=D.pts.find(x=>!x.used&&x.code.replace('-','')===v);if(c){c.used=1;ST.cpt=c.id;ST.cok=1;ST.cerr=0;ST.catt=0}else{ST.cerr=1;ST.catt=(ST.catt||0)+1}R()}
 function startPz(){const[c,r]=PZ[G.pc.n],n=c*r;let o;do{o=[...Array(n).keys()].sort(()=>Math.random()-.5)}while(o.every((v,k)=>v===k));const hd=hintsOn(PS.p,ageNow());G.pz={p:G.pc.p,c,r,o,s:null,help:hd,hd,prev:false,swaps:0,min:permMinSwaps(o),res:null};go('pzplay')}
 function pzTap(k){const z=G.pz;if(z.s==null)z.s=k;else{if(z.s!==k){[z.o[z.s],z.o[k]]=[z.o[k],z.o[z.s]];z.swaps++;if(!z.res&&z.o.every((v,q)=>v===q)){z.res=record(PS.p,'puzzle',z.min===0?1:z.min/Math.max(z.swaps,z.min),z.prev||(z.help&&!z.hd),ageNow(),puzLevelOf(z.c*z.r));psSave();compEvent('done',{x:t('pz'),res:z.res},'pzplay')}}z.s=null}R();setTimeout(()=>{const b=document.querySelectorAll('#pzb button')[k];b&&b.focus()},0)}
