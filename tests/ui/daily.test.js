@@ -42,7 +42,7 @@ const { load, tick, assert, pass } = require('./load');
   w.go('star'); assert.strictEqual(w.eval('ST.view'), 'star');
   assert(!w.eval('dtUnlocked()'));
   w.spGo(); assert.strictEqual(w.eval('G.sp.st'), 'ready', 'the full run still needs the unlock');
-  d.querySelector('.sp-hero .sp-go').click(); assert(w.eval('G.sp.st==="play" && G.sp.practice'));
+  d.querySelector('.sp-launch .sp-go').click(); assert(w.eval('G.sp.st==="play" && G.sp.practice'));
   w.spStop(); w.eval('G.sp=null'); w.go('happy');
   w.location.hash = '#star'; await tick(); assert.strictEqual(w.eval('ST.view'), 'star', 'the direct link opens the lobby');
   pass('training is available before the complete trip unlocks');
@@ -59,7 +59,7 @@ const { load, tick, assert, pass } = require('./load');
   w.dtMark(ids[3], 1); w.dtMark(ids[4], 1); w.go('home');
   assert.strictEqual(d.querySelector('#dtp').textContent, '100%'); assert(d.querySelector('#dt .card.c4'), 'celebration + play button');
   w.go('happy'); assert(d.querySelector('#app .star-tile') && !d.querySelector('#app button.locked'));
-  w.go('star'); assert.strictEqual(w.eval('ST.view'), 'star'); assert(d.querySelector('.sp-hero .sp-go'), 'lobby start button');
+  w.go('star'); assert.strictEqual(w.eval('ST.view'), 'star'); assert(d.querySelector('.sp-launch .sp-go'), 'lobby start button');
   pass('finishing all 5 tasks unlocks Star Rocket');
 
   // --- Star Rocket logic (canvas drawing is mocked; the rules are tested directly)
@@ -80,9 +80,10 @@ const { load, tick, assert, pass } = require('./load');
   // spawn never blocks all three lanes
   for (let i = 0; i < 3000; i++) { ev("G.sp.items=[];spSpawn(G.sp)"); assert(ev("new Set(G.sp.items.filter(x=>x.k==='a').map(x=>x.l)).size")<3, 'a free lane always exists'); }
   pass('Star Rocket rules: stars/gems/combo, asteroids only slow (never lose stars), shield, turbo, magnet, lanes, pause, always a free lane');
-  // At each stop, collecting stars introduces a friend and hearts finish the encounter.
+  // At each Expert stop, stars introduce a friend and hearts finish the encounter.
+  ev("G.sp.difficulty=3");
   for (let stop=0;stop<5;stop++){
-    ev("(()=>{const g=G.sp;g.got=SP_NEED-1;g.x=SP_LX[g.lane];g.next=99;g.items=[{k:'s',l:g.lane,x:g.x,y:SP_PY}];spStep(g,.016)})()");
+    ev("(()=>{const g=G.sp;g.got=spNeeded(g)-1;g.x=SP_LX[g.lane];g.next=99;g.items=[{k:'s',l:g.lane,x:g.x,y:SP_PY}];spStep(g,.016)})()");
     assert.strictEqual(ev('G.sp.p'),stop);
     assert(ev('G.sp.boss'), 'a friend appears at each destination');
     ev("(()=>{const g=G.sp;g.boss.got=g.boss.hp-1;g.items=[{k:'l',l:g.lane,x:g.x,y:SP_PY}];spStep(g,.016)})()");
@@ -90,7 +91,7 @@ const { load, tick, assert, pass } = require('./load');
   }
   assert.strictEqual(ev('G.sp.st'), 'done');
   assert.strictEqual(ev('G.sp.stk'), 5, 'a completed trip awards five destination stickers');
-  while(w.eval('revq().length'))w.revClose(); assert(d.querySelector('#sp-complete'), 'completed trip celebrates');
+  w.R(); assert(d.querySelector('#sp-complete'), 'completed trip celebrates');
   d.querySelector('#app .sp-go').click(); assert.strictEqual(ev('G.sp.p'), 0); assert.strictEqual(ev('G.sp.st'), 'play');
   pass('five destinations, friendly encounters, completion sticker and replay');
 

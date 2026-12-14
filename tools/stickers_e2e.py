@@ -21,7 +21,9 @@ with sync_playwright() as p:
     expect(page.locator('[data-sticker="c1"]')).to_have_class('stk is-owned')
     expect(page.locator('[data-sticker="c1"] .stk-qty')).to_have_text('×٢')
     expect(page.locator('[data-sticker="e8"]')).to_have_class('stk is-owned')
-    expect(page.locator('.stk-e')).to_have_count(45)
+    expect(page.locator('[data-sticker]')).to_have_count(45)
+    expect(page.locator('.stk-e')).to_have_count(40)
+    expect(page.locator('.stk-mystery')).to_have_count(5)
     for route in ('mem','match','puzzle','album','draw','story','star'):
         page.evaluate('route=>go(route)',route)
         expect(page.locator('.game-back')).to_be_visible()

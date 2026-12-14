@@ -50,6 +50,19 @@ canvas:focus-visible{outline:3px solid var(--ring,var(--ac));outline-offset:2px}
 button.locked{opacity:.65;border-style:dashed;cursor:not-allowed}
 /* Star Rocket */
 .sp-room{--sp-ink:#fff6ff;--sp-muted:#e2d8ef;--sp-line:#baa2de4d;--sp-gold:#ffe4a1;max-width:970px;margin:auto;color:var(--sp-ink)}
+.sp-difficulty{padding:11px;margin-block-start:10px;border:1px solid #d6bde8;border-radius:17px;background:#fcf7ff;color:#3c2758}
+.sp-room .sp-difficulty h2{font-size:17px;margin-block-end:7px}
+.sp-levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.sp-room .sp-levels button{min-width:0;padding-inline:3px}
+.sp-levels button span{color:#266959}
+.sp-room .sp-difficulty p{margin-block-start:7px;color:#5f4976;font-size:13px}
+.sp-launch{margin-block-start:8px;padding:8px 10px 12px;border:1px solid #d6bde8;border-radius:14px;background:#fcf7ff;color:#3c2758}
+.sp-launch .sp-hero-actions{margin:0}
+.sp-room .sp-launch p{margin-block-start:6px;font-size:13px}
+.sp-expert-prizes{color:#422b61;padding:6px 0;display:grid;justify-items:center;gap:7px}
+.sp-prize-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,550px);gap:5px}
+.sp-prize-strip figure{margin:0;min-width:0;font-size:11px;overflow-wrap:anywhere}
+.sp-prize-strip img{width:100%;height:auto}
 .sp-room :is(h1,h2,p){margin:0;color:inherit}.sp-room button{min-height:44px}
 .sp-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-block-end:10px;flex-wrap:wrap}
 .sp-room button.sp-soft{border:1px solid #cbbadf;background:#fffbff;color:#422958;border-radius:13px;padding:6px 13px;font-size:14px}
@@ -134,6 +147,7 @@ button.locked{opacity:.65;border-style:dashed;cursor:not-allowed}
 .stk.off .stk-e{opacity:.55;filter:saturate(.55)}
 .stk small{display:block;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
 .stk .stk-qty{font-weight:700;color:#573782}
+.stk-mystery{display:grid;place-items:center;margin:auto;width:min(100%,105px);aspect-ratio:1;color:#8963ab;font-size:35px}
 .stk .stk-pending{color:#655472;font-size:10px}
 #stkp{padding:8px 10px;margin-block-start:10px;border:1px solid #e4d6ed;border-radius:12px;background:#fffbff;font-size:13px}
 #stkp p{margin:5px 0}
@@ -430,6 +444,299 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:16px}
 @media (prefers-reduced-motion:no-preference){.lp .lp-pal svg{animation:lpbob 2.6s ease-in-out var(--d,0s) infinite}.lp .lp-pal.on svg{animation:lphop .9s ease-in-out infinite}.lp .lp-cl.a{animation:lpdrift 9s ease-in-out infinite}.lp .lp-cl.b{animation:lpdrift 12s ease-in-out 1s infinite reverse}.lp .lp-sun{animation:lpspin 24s linear infinite}.lp .lp-go{animation:lppulse 2.6s ease-in-out infinite}}
 .rm .lp .lp-pal svg,.rm .lp .lp-cl,.rm .lp .lp-sun,.rm .lp .lp-go{animation:none!important}
 @keyframes lpbob{50%{transform:translateY(-6px)}}@keyframes lphop{40%{transform:translateY(-14px) scale(1.08)}}@keyframes lpdrift{50%{transform:translateX(22px)}}@keyframes lpspin{to{transform:rotate(360deg)}}@keyframes lppulse{50%{transform:scale(1.03)}}
+/* Illustrated story library and reader */
+.sty-library,.sty-reader{--story-ink:#35274b;--story-muted:#614f73;--story-edge:#ddd0ef;--story-violet:#68499b;color:var(--story-ink)}
+.sty-library{margin-top:14px}
+.sty-library-head{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 16px;
+ padding:clamp(14px,3vw,26px);border:1px solid var(--story-edge);border-radius:25px;
+ background:radial-gradient(ellipse at top left,#fbeef1,transparent 60%),linear-gradient(125deg,#f3e9fc,#e9dcf9);
+ box-shadow:0 8px 24px #41246612
+}
+.sty-library-title h1{font-size:clamp(27px,5vw,42px);line-height:1.15;margin:0}
+.sty-library-title p{margin:6px 0 0;color:var(--story-muted);font-size:clamp(15px,2.2vw,18px);line-height:1.45}
+.sty-library-head .sty-library-back{border-radius:100px;border-color:var(--story-edge);padding:4px 12px;min-height:44px;font-size:15px}
+.sty-age-select{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding-block-start:10px;border-block-start:1px solid #d6c5ea}
+.sty-age-select .sty-age-label{font-size:15px;font-weight:700;margin-inline-end:4px}
+.sty-age-select button{border-radius:100px;border-color:var(--story-edge);background:#fff;color:var(--story-ink);min-height:44px;padding:6px 14px}
+.sty-age-select button[aria-pressed=true]{background:var(--story-violet);color:#fff;border-color:var(--story-violet)}
+.sty-library .sty-shelf{margin-block:18px 23px}
+.sty-shelf h2{margin:0;font-size:clamp(22px,3.5vw,29px);line-height:1.25}
+.sty-shelf p{margin:4px 0 11px;color:var(--story-muted);font-size:16px}
+.sty-library .sty-covs{
+ grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,30px);
+ align-items:stretch;margin:11px 0 0;padding:4px 6px 12px;position:relative
+}
+.sty-library .sty-covs::after{
+ content:'';position:absolute;inset-inline:0;inset-block-end:0;height:7px;border-radius:8px;
+ background:linear-gradient(#e2cced,#c8b0d7);box-shadow:0 5px 8px #60477616;pointer-events:none
+}
+.sty-library .sty-cov{
+ --book-paper:#f9efff;--book-binding:#ae8ec7;--book-rule:#e3cdef;
+ display:flex;position:relative;align-items:stretch;gap:0;min-width:0;min-height:0;
+ padding:0 0 5px 0;padding-inline-end:7px;text-align:start;color:var(--story-ink);overflow:visible;
+ border:0;border-radius:7px 17px 17px 7px;opacity:1;background:transparent!important;box-shadow:none
+}
+.sty-shelf[data-band="9-10"] .sty-cov{--book-paper:#faf2e2;--book-binding:#bc9867;--book-rule:#e8d5b1}
+.sty-shelf[data-band="11-12"] .sty-cov{--book-paper:#eaf3f4;--book-binding:#83a7ab;--book-rule:#c7dfe3}
+.sty-library .sty-cov::before{
+ content:'';position:absolute;inset-block:5px 0;inset-inline:3px 0;z-index:0;
+ border:1px solid #c5afbb;border-radius:6px 13px 13px 6px;
+ background:repeating-linear-gradient(to bottom,#fff7e8 0 2px,#e7d6ca 2px 3px);
+ box-shadow:2px 4px 6px #53354d2a
+}
+.sty-library .sty-cov:hover{transform:translateY(-4px);box-shadow:none}
+.sty-library .sty-cov:focus-visible{outline-offset:3px}
+.sty-book-cover{
+ position:relative;z-index:1;display:flex;flex-direction:column;flex:1;min-width:0;
+ border:1px solid var(--book-binding);border-radius:14px;overflow:hidden;
+ background:linear-gradient(140deg,#fff9 0%,transparent 65%),var(--book-paper);
+ box-shadow:0 4px 0 color-mix(in srgb,var(--book-binding) 80%,#4c3844);text-align:start
+}
+.sty-library .sty-cov{perspective:1000px;--hinge:left center;--open-angle:-138deg}
+[dir=rtl] .sty-library .sty-cov{--hinge:right center;--open-angle:138deg}
+.sty-flyleaf{
+ display:none;position:absolute;inset:0 0 5px;inset-inline-end:7px;z-index:0;
+ border:1px solid #dcc4a4;border-radius:13px;
+ background:linear-gradient(100deg,#e8d5bf,#fffaf0 18%,#fffdf7 82%,#e9d2b3)
+}
+.sty-flyleaf::after{
+ content:'';position:absolute;inset:12% 11%;border:1px solid #e4cba9;border-radius:8px
+}
+.sty-book-hinge{display:flex;position:relative;z-index:1;min-width:0;flex:1;transform-style:preserve-3d}
+.sty-cover-lining{
+ display:none;position:absolute;inset:0;backface-visibility:hidden;transform:rotateY(180deg);
+ border:1px solid var(--book-binding);border-radius:14px;
+ background:linear-gradient(135deg,#fff8,transparent 70%),var(--book-paper);box-shadow:0 2px 6px #53354d29
+}
+.sty-library:has(.sty-opening){overflow-x:clip;overflow-clip-margin:6px}
+.sty-library .sty-cov.sty-opening{z-index:2;transform:none}
+.sty-opening .sty-flyleaf,.sty-opening .sty-cover-lining{display:block}
+.sty-opening .sty-book-cover{backface-visibility:hidden}
+.sty-opening .sty-book-hinge{
+ transform-origin:var(--hinge);animation:uns-book-open 510ms cubic-bezier(.42,0,.58,1) both
+}
+@keyframes uns-book-open{to{transform:rotateY(var(--open-angle))}}
+.sty-book-cover::after{
+ content:'';position:absolute;inset-block:0;inset-inline-start:0;width:9px;pointer-events:none;
+ border-inline-end:1px solid #49325545;background:var(--book-binding);box-shadow:2px 0 4px #4c315128
+}
+.sty-library .sty-cov.sug .sty-book-cover{outline:2px solid var(--story-violet);outline-offset:-2px}
+.sty-book-title{
+ display:flex;align-items:center;min-height:3.8em;color:var(--story-ink);
+ padding:9px 11px;padding-inline-start:16px;line-height:1.25
+}
+.sty-library .sty-book-title b{font-size:clamp(15px,2.25vw,21px);text-align:start;overflow-wrap:anywhere}
+.sty-library .sty-cov-media{
+ position:relative;display:block;margin-inline-start:9px;inline-size:auto;
+ aspect-ratio:3/2;overflow:hidden;border-block:1px solid var(--book-rule);background:#e9dcf6
+}
+.sty-cov-media img{display:block;inline-size:100%;block-size:100%;object-fit:cover}
+.sty-library .sty-sug{position:absolute;inset-block-start:5px;inset-inline-start:6px;background:#644791;color:#fff;font-size:11px;margin:0}
+.sty-card-copy{display:flex;flex-direction:column;flex:1;gap:6px;min-width:0;padding:9px 11px 10px;padding-inline-start:16px}
+.sty-card-copy .sty-summary{color:var(--story-muted);font-size:clamp(12px,1.6vw,15px);font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.sty-card-copy .sty-read{display:flex;align-items:center;gap:6px;margin-top:auto;font-size:13px;font-weight:700;color:var(--story-violet);line-height:1.3}
+.sty-card-copy .sty-bd{font-size:15px}
+.sty-reader{max-inline-size:46rem;margin-inline:auto;--star-size:38px;--star-peek:3px;--shelter-depth:18px}
+.sty-reader.sty-a1112{--star-size:34px;--star-peek:1px;--shelter-depth:16px}
+.sty-reader .sty-reader-head{
+ display:flex;align-items:center;justify-content:space-between;gap:8px 14px;
+ margin-block:10px 9px;flex-wrap:wrap
+}
+.sty-reader .sty-read-top{display:flex;align-items:center;gap:6px;margin:0}
+.sty-reader .sty-read-top button,.sty-reader .sty-page-back{
+ border-radius:14px;border:1px solid var(--story-edge);color:var(--story-ink);
+ min-height:44px;min-width:44px;padding:5px 10px;font-size:14px
+}
+.sty-reader .sty-read-top .mm-aud{padding:5px}
+.sty-reader .sty-t{font-size:clamp(21px,4vw,33px);line-height:1.2;margin:0}
+.sty-reader .sty-t:focus-visible,.sty-reader .sty-scene-clue:focus-visible{outline:2px solid var(--story-violet);outline-offset:-2px;border-radius:7px}
+.sty-reader .sty-book-frame{
+ position:relative;isolation:isolate;min-width:0;padding:8px 8px 11px;
+ border:1px solid #aa8fba;border-radius:20px;background:linear-gradient(155deg,#d4bfdf,#bda2cf);
+ box-shadow:0 3px 0 #9784aa,0 12px 24px #4d375024
+}
+.sty-reader .sty-reading-layout{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:stretch;
+ position:relative;overflow:hidden;min-width:0;
+ border:1px solid #e3cdb1;border-radius:11px 11px 14px 14px;
+ box-shadow:0 3px 0 #fff7e7,0 4px 0 #caad94,0 6px 0 #fbedd8
+}
+.sty-reader .sty-reading-layout::before{
+ content:"";position:absolute;inset-block:0;left:50%;width:17px;
+ transform:translateX(-50%);pointer-events:none;z-index:1;
+ background:linear-gradient(90deg,transparent,#b0896630 48%,#8c67412e 50%,#dec0a22c 57%,transparent)
+}
+.sty-reader .sty-stage{
+ position:relative;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;
+ block-size:auto;min-block-size:0;margin:0;padding:clamp(12px,2vw,21px) 7px;border:0;border-radius:0;
+ background:linear-gradient(135deg,#fffdf4,#fbefdb);box-shadow:none
+}
+.sty-reader .sty-picture{border:1px solid #decdb5;border-radius:12px;overflow:hidden}
+.sty-reader .sty-picture{
+ position:relative;inline-size:100%;aspect-ratio:508/336;
+ --star-left:clamp(20px,var(--star-x),calc(100% - 20px));
+ --star-top:clamp(20px,var(--star-y),calc(100% - 20px))
+}
+.sty-reader .sty-page-layer{
+ position:absolute;inset:8px 8px 11px;z-index:4;perspective:1300px;pointer-events:none;overflow:hidden;border-radius:11px;
+ --page-hinge:left center;--page-angle:-106deg
+}
+[dir=rtl] .sty-reader .sty-page-layer,.sty-reader .sty-page-layer.sty-reverse{
+ --page-hinge:right center;--page-angle:106deg
+}
+[dir=rtl] .sty-reader .sty-page-layer.sty-reverse{--page-hinge:left center;--page-angle:-106deg}
+.sty-reader .sty-page-leaf{
+ position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;pointer-events:none;
+ transform-origin:var(--page-hinge);background:#fff6e7
+}
+.sty-reader .sty-page-leaf::after{
+ content:'';position:absolute;inset:0;
+ background:linear-gradient(90deg,#61403730,transparent 18%,transparent 77%,#fff3ccaa);
+ opacity:0
+}
+.sty-reader .sty-page-leaf .sty-page-art{display:block;inline-size:100%;block-size:100%;object-fit:cover}
+.sty-reader .sty-turning .sty-page-leaf{animation:uns-page-turn 450ms cubic-bezier(.42,0,.58,1) both}
+.sty-reader .sty-turning .sty-page-leaf::after{animation:uns-page-shadow 450ms ease both}
+@keyframes uns-page-turn{to{transform:rotateY(var(--page-angle))}}
+@keyframes uns-page-shadow{60%,100%{opacity:1}}
+.sty-reader .sty-branch .sty-picture{aspect-ratio:9/4}
+.sty-reader .sty-read-art{display:block;inline-size:100%;block-size:100%;object-fit:cover}
+.sty-reader .sty-read-art[hidden]{display:none}
+.sty-reader .sty-act{
+ position:absolute;left:calc(var(--star-left) - 24px);
+ top:calc(var(--star-top) - 24px);
+ display:grid;place-items:center;width:48px;height:48px;min-height:48px;min-width:48px;
+ padding:0!important;border:0!important;border-radius:50%;background:transparent!important;filter:none;z-index:1
+}
+.sty-reader .sty-act .sty-ai{
+ inline-size:var(--star-size);block-size:var(--star-size);opacity:.94;animation:none;
+ filter:drop-shadow(0 1px 1px #64452165)
+}
+.sty-reader .sty-act .sty-ai svg{inline-size:100%;block-size:100%;translate:var(--peek-x,0px) var(--peek-y,0px)}
+.sty-reader .sty-star-shelter{
+ display:block;position:absolute;inset:0;inline-size:100%;block-size:100%;
+ object-fit:cover;pointer-events:none;z-index:2;
+ --hide-x:calc(var(--star-left) + var(--shelter-x,0px));
+ --hide-y:calc(var(--star-top) + var(--shelter-y,0px));
+ --hide-width:31px;--hide-height:21px;
+ --shelter-mask:radial-gradient(ellipse var(--hide-width) var(--hide-height) at var(--hide-x) var(--hide-y),#000 92%,transparent 100%);
+ -webkit-mask-image:var(--shelter-mask);mask-image:var(--shelter-mask)
+}
+.sty-reader .sty-star-shelter[hidden]{display:none}
+.sty-reader .sty-picture[data-peek="n"]{--peek-y:calc(0px - var(--star-peek));--shelter-y:var(--shelter-depth)}
+.sty-reader .sty-picture[data-peek="s"]{--peek-y:var(--star-peek);--shelter-y:calc(0px - var(--shelter-depth))}
+.sty-reader .sty-picture[data-peek="e"]{--peek-x:var(--star-peek);--shelter-x:calc(0px - var(--shelter-depth))}
+.sty-reader .sty-picture[data-peek="w"]{--peek-x:calc(0px - var(--star-peek));--shelter-x:var(--shelter-depth)}
+.sty-reader .sty-picture:is([data-peek="e"],[data-peek="w"]) .sty-star-shelter{--hide-width:21px;--hide-height:31px}
+.sty-reader .sty-act:hover .sty-ai,.sty-reader .sty-act:focus-visible .sty-ai{opacity:1}
+.sty-reader .sty-act:focus-visible{outline:3px solid var(--story-violet);outline-offset:1px;background:#fff5d3!important}
+.sty-reader .sty-act.pop{
+ pointer-events:none;opacity:1;z-index:3;animation:uns-story-star-hide 820ms steps(1,end) forwards
+}
+.sty-reader .sty-act.pop .sty-ai{
+ opacity:1;animation:uns-story-star-flight 820ms ease-out both;
+ filter:drop-shadow(0 0 7px #ffdc68) drop-shadow(0 0 12px #f7bd30)
+}
+.sty-reader .sty-pf{display:none}
+.sty-reader .sty-act.pop .sty-pf{
+ display:block;top:14px;left:16px;font-size:18px;color:#fff4bf;text-shadow:0 0 4px #6b3e25;
+ animation:uns-story-star-spark 720ms ease-out both;--spark-x:-17px;--spark-y:-27px
+}
+.sty-reader .sty-pf:nth-of-type(2){--spark-x:18px;--spark-y:-24px;animation-delay:50ms}
+.sty-reader .sty-pf:nth-of-type(3){--spark-x:1px;--spark-y:-38px;animation-delay:95ms}
+.sty-reader .sty-scene-clue{
+ position:static;inset:auto;transform:none;max-width:none;white-space:normal;overflow:visible;
+ margin:5px 0 0;padding:5px 7px;color:#644d41;background:transparent;border:0;border-radius:8px;
+ font-size:14px;font-weight:600;text-align:center
+}
+.sty-reader .sty-scene-clue.sty-rx{transform:none;border:0;background:#fff1c5;color:#624328;animation:none}
+@keyframes uns-story-star-flight{
+ 0%{transform:translate(0,0) scale(1);opacity:1}
+ 35%{transform:translate(7px,-15px) rotate(9deg) scale(1.18);opacity:1}
+ 100%{transform:translate(-9px,-30px) rotate(-10deg) scale(.76);opacity:0}
+}
+@keyframes uns-story-star-hide{to{visibility:hidden}}
+@keyframes uns-story-star-spark{
+ from{opacity:1;transform:translate(0,0) scale(.6)}
+ to{opacity:0;transform:translate(var(--spark-x),var(--spark-y)) scale(1)}
+}
+.rm .sty-reader .sty-act.pop{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.sty-reader .sty-act.pop{visibility:hidden}}
+.sty-reader .sty-prose{
+ display:flex;flex-direction:column;min-width:0;padding:clamp(12px,2vw,20px);gap:8px;
+ background:linear-gradient(135deg,#fffaf0,#fffdf7)
+}
+.sty-reader .sty-turn-nav{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ min-height:44px;margin-top:auto;padding-block-start:8px;border-block-start:1px solid #edddc8
+}
+.sty-reader .sty-turn-nav .sty-page-number{font-size:14px;color:#684c39;margin-inline-start:auto;white-space:nowrap}
+.sty-reader .sty-turn-nav .sty-page-back{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#fff9ee;border-color:#e5cfb2
+}
+.sty-reader .sty-turn-nav .sty-page-back:hover{background:#f5e8d6}
+.sty-reading-tools{display:flex;flex-wrap:wrap;gap:6px}
+.sty-reading-tools:empty{display:none}
+.sty-reader .sty-actions{border-top:1px solid #edddc8;padding-block-start:10px}
+.sty-reader .sty-text{margin:0;padding:0;border:0;box-shadow:none;background:none;line-height:1.55;font-size:clamp(18px,2.1vw,20px)}
+.sty-reader.sty-a78 .sty-text{font-size:clamp(20px,2.2vw,22px)}
+.sty-reader .sty-hear{align-self:flex-start;color:var(--story-violet);background:#f3eafa;border-color:#e8d9f4;border-radius:100px;min-height:44px;padding:6px 12px;font-size:15px}
+.sty-reader .sty-choice-title{font-size:17px;margin:0 0 7px}
+.sty-reader .sty-chs{display:grid;grid-template-columns:1fr;gap:6px;margin:0}
+.sty-reader.sty-a78 .sty-chs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sty-reader .sty-ch{
+ display:flex;flex-direction:row;justify-content:flex-start;gap:8px;text-align:start;
+ border:1px solid var(--story-edge);color:var(--story-ink);min-height:54px;
+ border-radius:14px;padding:5px 8px;background:#faf6fe!important
+}
+.sty-reader .sty-ch .ic{width:36px;height:36px;font-size:21px;flex:none}
+.sty-reader .sty-ch .mm-l{font-size:16px;text-align:start;overflow-wrap:anywhere}
+.sty-reader.sty-a78 .sty-ch{flex-direction:column;justify-content:center;min-height:68px}
+.sty-reader.sty-a78 .sty-ch .mm-l{text-align:center}
+.sty-reader .sty-reflect{background:#e7f3ec;color:#314d43;padding:12px 15px;border-radius:16px}
+.sty-ending-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin-block:13px 8px}
+.sty-ending-head .sty-end,.sty-ending-head .sty-bd2{margin:0}
+.sty-ending-head .sty-bd2{font-size:14px;color:var(--story-muted)}
+.sty-lesson{display:flex;align-items:center;gap:12px;border:1px solid #ead7a0;border-radius:19px;background:#fff5d9;color:#423454;padding:12px 14px}
+.sty-lesson-icon{display:grid;place-items:center;border-radius:50%;background:#f5e3ae;inline-size:44px;block-size:44px;flex:none}
+.sty-lesson h4{margin:0;font-size:17px;line-height:1.3}
+.sty-lesson p{margin:3px 0 0;font-weight:600;line-height:1.5}
+@media(max-width:650px){
+ body:has(.sty-reader)>header{position:static}
+ .sty-reader{inline-size:calc(100% - 8px)}
+ .sty-reader .sty-reader-head{scroll-margin-top:10px}
+ .sty-library-head{border-radius:20px;gap:9px;padding:12px}
+ .sty-age-select{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:5px}
+ .sty-age-select button{min-width:0;padding:6px 3px;font-size:15px}
+ .sty-library .sty-covs{gap:10px;padding-inline:2px}
+ .sty-reader .sty-book-frame{padding:5px 5px 8px;border-radius:15px}
+ .sty-reader .sty-reading-layout{grid-template-columns:1fr}
+ .sty-reader .sty-reading-layout::before{
+  left:0;inset-inline-start:0;inset-block:0;width:6px;transform:none;
+  background:linear-gradient(to right,#b0896633,transparent)
+ }
+ [dir=rtl] .sty-reader .sty-reading-layout::before{left:auto;background:linear-gradient(to left,#b0896633,transparent)}
+ .sty-reader .sty-stage{padding:9px 4px 0;background:#fffaf0}
+ .sty-reader .sty-prose{background:linear-gradient(#fffaf0,#fffdf7);padding:7px 10px 10px}
+ .sty-reader .sty-page-layer{inset:5px 5px 8px}
+ .sty-reader .sty-reader-head{gap:5px 8px}
+ .sty-reader .sty-read-top button{padding-inline:7px}
+ .sty-reader .sty-ch .mm-l{font-size:16px}
+}
+@media(max-width:550px){
+ .sty-library .sty-covs{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 7px}
+ .sty-library .sty-cov{grid-column:span 2}
+ .sty-library .sty-cov:last-child:nth-child(odd){grid-column:2/span 2}
+ .sty-book-title,.sty-card-copy{padding-inline-end:8px}
+ .sty-book-title{min-height:3.55em;padding-block:7px}
+}
+@media(max-width:359px){
+ .sty-library-title h1{font-size:23px}
+ .sty-library-head .sty-library-back{padding-inline:8px}
+ .sty-age-select .sty-age-label{display:none}
+ .sty-age-select{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 /* Picture jigsaw */
 .pz-room{--pz-ink:#263a35;--pz-muted:#4c665e;--pz-line:#c7dfd7;--pz-pale:#f0faf6;--pz-accent:#246153;color:var(--pz-ink);max-width:850px;margin-inline:auto}
 .pz-room h1,.pz-room h2,.pz-room h3,.pz-room p{margin:0;color:inherit}
@@ -602,6 +909,52 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:16px}
 .rm .mem-turn{transition:none}
 .rm .mem-finish :is(.pz-celebration-star,.pz-burst,.pz-party-shape){animation:none}
 @media(prefers-reduced-motion:reduce){.mem-turn{transition:none}.mem-progress::-webkit-progress-value{transition:none}}
+/* Free drawing studio */
+.ds-room{--ds-ink:#34234e;--ds-muted:#5f4d74;--ds-line:#dbc9e9;max-width:950px;margin:auto;color:var(--ds-ink)}
+.ds-room :is(h1,h2,p){margin:0;color:inherit}
+.ds-room button{min-height:44px}
+.ds-room :is(button,input,canvas):focus-visible{outline:3px solid #6a4595;outline-offset:2px}
+.ds-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(86px,.55fr);align-items:center;gap:7px;padding:clamp(10px,2.7vw,23px);background:radial-gradient(ellipse at 82% 10%,#fff0ad,transparent 45%),linear-gradient(120deg,#ffe7f3,#eae2ff 58%,#d7f5f0);border:1px solid #d9c6eb;border-radius:22px;overflow:hidden}
+.ds-hero h1{font-size:clamp(28px,5.5vw,47px);line-height:1.14}
+.ds-room .ds-hero p{font-size:14px;color:var(--ds-muted);margin-block-start:5px;line-height:1.45}
+.ds-hero img{max-width:100%;width:min(100%,200px);height:auto;justify-self:center;filter:drop-shadow(0 4px 5px #83619452)}
+.ds-layout{margin-block-start:10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.58fr);gap:10px;align-items:start}
+.ds-sheet,.ds-panel{background:#fffaff;border:1px solid var(--ds-line);border-radius:16px;padding:9px;min-width:0}
+.ds-sheet{background:#f3e8fc}
+.ds-paper{position:relative;margin:0;background:#fff;border-radius:11px;padding:3px}
+.ds-room #cv{display:block;width:100%;max-width:none;height:auto;aspect-ratio:3/2;touch-action:none;cursor:crosshair;border:1px solid #d4bce6;border-radius:9px;box-shadow:none}
+.ds-cursor{display:none;position:absolute;pointer-events:none;border:2px solid #6b368b;border-radius:50%;width:15px;height:15px;transform:translate(-50%,-50%);background:#fffd}
+.ds-paper:focus-within .ds-cursor[data-show]{display:block}
+.ds-panel,.ds-palette{display:grid;gap:9px}
+.ds-panel h2{font-size:16px}
+.ds-tools,.ds-tones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.ds-room button.ds-pick{min-width:0;padding:4px 2px;border:1px solid #dccbe9;border-radius:9px;background:#fff;color:var(--ds-ink);font-size:12px;line-height:1.15;overflow-wrap:anywhere}
+.ds-room button.ds-pick[aria-pressed=true]{background:#eee1fb;border-color:#855fac;box-shadow:inset 0 0 0 1px #855fac}
+.ds-tool-icon{display:block;font-size:20px;line-height:1;margin-block-end:3px}
+.ds-color-head{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.ds-color-head label{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ds-muted)}
+.ds-color-head input{width:44px;height:44px;padding:3px;border:1px solid var(--ds-line);border-radius:8px;background:#fff}
+.ds-tones button.ds-pick{min-height:44px}
+.ds-swatches{display:grid;grid-template-columns:repeat(6,minmax(36px,1fr));gap:4px}
+.ds-room button.ds-swatch{position:relative;display:grid;place-items:center;background:#fff;border:1px solid #cdb9df;border-radius:9px;padding:2px;min-width:0}
+.ds-swatch i{display:block;width:23px;height:23px;background:var(--ds-swatch);border:1px solid #49315b40;border-radius:7px}
+.ds-room button.ds-swatch[aria-pressed=true]{border-color:#74469b;box-shadow:inset 0 0 0 2px #74469b}
+.ds-room button.ds-swatch[aria-pressed=true]::after{content:'✓';position:absolute;inset-inline-end:1px;bottom:1px;width:16px;height:16px;line-height:16px;background:#462b69;color:#fff;border-radius:50%;font-size:11px}
+.ds-size,.ds-idea,.ds-actions{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px}
+.ds-size input{flex:1;min-width:90px;max-width:100%;height:44px;accent-color:#74469b}
+.ds-actions{margin-block-start:6px}
+.ds-room button.ds-action{background:#fff;border:1px solid var(--ds-line);border-radius:9px;color:var(--ds-ink);font-size:13px;padding:6px 10px}
+.ds-room button.ds-primary{background:#67438d;color:#fff;border:1px solid #54367b}
+.ds-actions button:disabled{opacity:.55}
+.ds-room .ds-idea{color:var(--ds-muted);font-size:13px;margin-block-start:7px}
+@media(max-width:690px){
+ body:has(.ds-room)>header{position:static}
+ .ds-layout{grid-template-columns:minmax(0,1fr);gap:7px}
+ .ds-sheet,.ds-panel{padding:7px}
+ .ds-tools{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .ds-color-head{gap:0 6px}
+ .ds-hero img{max-height:96px;object-fit:contain}
+}
 /* Coloring album and tap-to-fill studio */
 .paint-room{--paint-ink:#392c51;--paint-muted:#695776;--paint-line:#e5d9ed;--paint-accent:#644486;max-width:870px;margin-inline:auto;color:var(--paint-ink)}
 .paint-room h1,.paint-room h2,.paint-room p,.paint-room figure{margin:0;color:inherit}
@@ -780,20 +1133,20 @@ function linkV(){const i=ST.lang==='ar'?0:1;if(!SBC)return`<p><small>${t('lk_loc
  const m={synced:'lk_synced',noconsent:'lk_noconsent',error:'lk_error',ageerr:'lk_ageerr'}[PS.status];return h+(m?`<p class="card c2" role="status"><small>${t(m)}</small></p>`:'')}
 const now=()=>new Date().toLocaleString(ST.lang==='ar'?'ar-JO':'en-GB');
 const D={reports:[{id:1,k:'feel',v:['scared'],w:['nurse'],txt:'',ts:'DEMO',demo:1,rev:0},{id:2,k:'sym',a:['stomach'],pain:4,q:'cramp',s:[],h:['nurse'],ts:'DEMO',demo:1,rev:0}],wishes:[{id:3,m:'wm2',ts:'DEMO',demo:1}],notes:[],art:[],stories:0};
-let nid=10,hist=[];D.tried=new Set();D.reports[1].bm=packMarks('9-10',{front:[[zoneCenter('9-10','front','stomach')],[[470,560],[500,540],[530,560],[500,585],[470,560]]]});
+let nid=10;D.tried=new Set();D.reports[1].bm=packMarks('9-10',{front:[[zoneCenter('9-10','front','stomach')],[[470,560],[500,540],[530,560],[500,585],[470,560]]]});
 function petKey(){return'uns_pets_'+((ST.nick||'demo').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]/g,'').slice(0,20)||'demo')}
 function loadPets(){D.pk=petKey();D.pets=[];try{const x=JSON.parse(localStorage.getItem(petKey())||localStorage.getItem('uns_pets')||'[]');if(Array.isArray(x))D.pets=x.filter(p=>p&&PT.some(q=>q[0]===p.type)&&Array.isArray(p.m)).slice(0,6).map(p=>{const cl={};for(const s in CLO){if(p.cl&&CLO[s].some(q=>q[0]===p.cl[s]))cl[s]=p.cl[s]}return{type:p.type,name:String(p.name||'').slice(0,14),m:[0,1,2,3].map(j=>Math.max(0,Math.min(4,Math.round(+p.m[j])||0))),cl,bg:PBG.some(q=>q[0]===p.bg)?p.bg:'garden',c:Math.max(0,Math.min(2,Math.round(+p.c)||0)),b:Math.max(0,Math.min(999,Math.round(+p.b)||0))}})}catch(e){}}
 loadPets();
 D.fam=[];D.pid=1;D.done=[];D.ncode='N7K4Q';D.nname='Demo Nurse';D.codes=[];D.msgs=[{ar:'نحبك يا ليلى! 💜',en:'We love you, Lily! 💜',demo:1}];D.cons={f:0,h:0,p:0};
 const t=k=>{const o=(AGEI[ST.ab]||{})[ST.lang];return(o&&o[k])||T[ST.lang][k]||k},$=s=>document.querySelector(s);
 const tg=(arr,v)=>{const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1)};
-function enter(v){if(ST.view==='match'&&v!=='match')mmStop();if(v==='skills')v='home';if(v==='color'&&!paintInfo())v='album';if(v!=='acad')libStopAu();insVisit(v);if(v!=='star')spStop();if(v==='star'&&!G.sp)G.sp=spNew();if(v==='star'&&G.sp.st==='play')G.sp.pause=1;ST.view=v;if(ST.cb){if(ST.cb.keep)ST.cb.keep=0;else ST.cb=null}if(PS.k!==psKey()&&!PS.link)psLoad();if(v==='wish'){ST.wmsg=0;ST.wtxt=''}if(v==='people'){ST.pAdd=0;ST.pSel=0;ST.pDel=0;ST.pn='';ST.pr='';ST.pmsg=0;ST.pi=0}if(['pets','adopt','petcare'].includes(v)&&D.pk!==petKey())loadPets();if(v==='feel')mmReset();if(v==='health'){ST.step=0;ST.a=[];ST.pain=null;ST.q=null;ST.s=[];ST.h=[];ST.bm=newBm()}if(v==='acad'){ST.qz=null;ST.top=null;ST.qs=null}if(v==='mem')newMem();if(v==='story'){ST.sid='';ST.sn='s';ST.syp=[];ST.sugg=''}if(v==='match')newMatch();if(v==='puzzle')pzInitSetup();if(v==='draw')ST.sz=AGEP[ageNow()].brush;if(v==='settings')PS.confirm=0;if(v==='care'){plInit();ST.ct='sum';ST.sklf='';ST.sklw=0}if(v==='acad')ST.lb=null;if(v==='companion')ST.cs.sample=null;{const id=actOfView();if(id)markTried(id)}if(v==='home')compHomeInit();R();scrollTo(0,0);if(v==='match'&&window.matchMedia?.('(max-width:650px)')?.matches)$('#bb-title')?.scrollIntoView({block:'start'});if(v==='color'&&window.matchMedia?.('(max-width:690px)')?.matches)$('#paint-title')?.scrollIntoView({block:'start'})}
+function enter(v){if(ST.view==='draw'&&v!=='draw')drawFinish();if((ST.view==='story'||ST.view==='match')&&v!==ST.view)mmStop();if(v==='skills')v='home';if(v==='color'&&!paintInfo())v='album';if(v!=='acad')libStopAu();insVisit(v);if(v!=='star')spStop();if(v==='star'&&!G.sp)G.sp=spNew();if(v==='star'&&G.sp.st==='play')G.sp.pause=1;ST.view=v;if(ST.cb){if(ST.cb.keep)ST.cb.keep=0;else ST.cb=null}if(PS.k!==psKey()&&!PS.link)psLoad();if(v==='wish'){ST.wmsg=0;ST.wtxt=''}if(v==='people'){ST.pAdd=0;ST.pSel=0;ST.pDel=0;ST.pn='';ST.pr='';ST.pmsg=0;ST.pi=0}if(['pets','adopt','petcare'].includes(v)&&D.pk!==petKey())loadPets();if(v==='feel')mmReset();if(v==='health'){ST.step=0;ST.a=[];ST.pain=null;ST.q=null;ST.s=[];ST.h=[];ST.bm=newBm()}if(v==='acad'){ST.qz=null;ST.top=null;ST.qs=null}if(v==='mem')newMem();if(v==='story'){ST.sid='';ST.sn='s';ST.syp=[];ST.sugg='';ST.styAge=''}if(v==='match')newMatch();if(v==='puzzle')pzInitSetup();if(v==='settings')PS.confirm=0;if(v==='care'){plInit();ST.ct='sum';ST.sklf='';ST.sklw=0}if(v==='acad')ST.lb=null;if(v==='companion')ST.cs.sample=null;{const id=actOfView();if(id)markTried(id)}if(v==='home')compHomeInit();R();scrollTo(0,0);if(v==='match'&&window.matchMedia?.('(max-width:650px)')?.matches)$('#bb-title')?.scrollIntoView({block:'start'});if(v==='color'&&window.matchMedia?.('(max-width:690px)')?.matches)$('#paint-title')?.scrollIntoView({block:'start'})}
 const NEEDS={color:()=>!!paintInfo(),petcare:()=>D.pets[ST.pi],pzplay:()=>G.pz,acad:()=>ST.cok,video:()=>!!acVid(ST.vid)},PARENT={color:'album',petcare:'pets',pzplay:'puzzle',acad:'home',video:'daily'};
 function routeOf(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}if(!h||h==='careMain'||!V[h])return'landing';return NEEDS[h]&&!NEEDS[h]()?PARENT[h]:h}
 let hsup=0;
 function go(v){if(v==='skills')v='home';enter(v);if(location.hash!=='#'+v){hsup=1;location.hash=v}}
 addEventListener('hashchange',()=>{if(hsup){hsup=0;return}enter(routeOf())});
-function L(){libStopAu();ST.lang=ST.lang==='ar'?'en':'ar';R()}
+function L(){libStopAu();if(ST.view==='story')mmStop();ST.lang=ST.lang==='ar'?'en':'ar';R()}
 function RM(){ST.rm=!ST.rm;document.body.classList.toggle('rm',ST.rm);R()}
 const chip=(on,fn,txt,cls='')=>`<button class="${on?'on':''} ${cls}" aria-pressed="${on}" onclick="${fn}">${txt}</button>`;
 const PF_COL=['#d6f2cf','#e8f2c2','#fcefb4','#fddcaf','#fbc4ae','#f4aeb0'];
@@ -877,7 +1230,7 @@ puzzle:()=>pzSetup(),
 pzplay:()=>pzPlay(),
 mem:()=>memView(),
 match:()=>bubView(),
-draw:()=>`<h2>${t('draw')}</h2><p class="card c4">💡 ${t('dr_idea')}: <b id="dp">${drawPrompt()}</b> <button onclick="newPrompt()">${t('dr_new')}</button></p><canvas id="cv" width="520" height="360" aria-label="${t('draw')}" tabindex="0"></canvas><p><small>${t('kbd')}</small></p><div class="chips"><span class="pal" style="display:contents">${palette()}</span><label>${t('size')} <input type="range" min="2" max="24" value="${ST.sz}" oninput="ST.sz=+this.value"></label></div><div class="chips"><button onclick="undo()">↩ ${t('undo')}</button><button onclick="clr()">${t('clr')}</button><button class="pri" onclick="saveArt()">${t('save')}</button></div>`,
+draw:()=>drawView(),
 wish:()=>{const mine=D.wishes.filter(w=>!w.demo).slice().reverse();return back()+`<h2>🌸 ${t('wish')}</h2><p class="card c3">${t('wnote')}</p>${ST.wmsg===1?`<p class="card c2" role="status">${t('wsent')}</p>`:''}${ST.wmsg===2?`<p class="card c4" role="status">${t('w_empty')}</p>`:''}<div class="card c0"><label for="wt"><h3>✍️ ${t('w_own')}</h3></label><textarea id="wt" rows="3" maxlength="200" placeholder="${t('w_ph')}" oninput="ST.wtxt=this.value;wcount()">${esc(ST.wtxt||'')}</textarea><p><small id="wc">${(ST.wtxt||'').length}/200</small></p><p><button class="pri" onclick="addOwnWish()">${t('w_send')}</button></p><p><small>${t('w_priv')}</small></p></div><p>${t('w_or')}</p><div class="chips">${[1,2,3,4,5].map(i=>`<button onclick="addWish('wm${i}')">🌼 ${t('wm'+i)}</button>`).join('')}</div>${mine.length?`<div class="card c1"><h3>${t('w_mine')}</h3>${mine.map(w=>`<p>🌼 ${wishText(w)}<br><small>${w.rev?'✅ '+t('w_seen'):'⏳ '+t('w_wait')}</small>${w.reply?`<br><b>💬 ${t('wr'+w.reply)}</b> <small>— ${t('wr_from')}</small>`:''}</p>`).join('')}</div>`:''}`},
 jour:()=>{const it=[...D.art.map((a,i)=>`<div class="card"><img src="${a}" width="200" alt="drawing"><br><button onclick="D.art.splice(${i},1);R()">${t('del')}</button></div>`),...styJourney(),...D.done.map(k=>`<div class="card c1">📖 ${AC[k][ST.lang==='ar'?2:3]}</div>`),...D.wishes.filter(w=>!w.demo).map(w=>`<div class="card c0">🌼 ${wishText(w)}</div>`)];
 return `<h1 class="journey-heading">${t('jour')}</h1>`+stkAlbum()+(it.length?`<div class="grid">${it.join('')}</div>`:'')},
@@ -1043,79 +1396,117 @@ function mmView(){
   +`<div class="mm-act"><button class="pri" onclick="mmReset();R()">${t('mm_again')}</button><button onclick="go('home')">🏠 ${t('home')}</button></div>`}
  return`<div class="${cl}">${top}<div class="mm-stage"><div class="mm-mirror">${mmMirror()}</div><div class="mm-panel">${b}</div></div></div>`}
 
-/* ===== قصص تفاعلية (قسم «قصة تفاعلية» داخل «مكاني السعيد») =====
-   6 قصص: اثنتان لكل فئة عمرية (تُقترح حسب العمر لكن كلها مفتوحة). لا خيار «خاطئ»: كل مسار ينتهي نهاية مقبولة، وبلا درجات.
-   كل صفحة: مشهد متحرك + شخصية تُلمس + نص قصير + خيارات بأيقونات. الصوت اختياري (يشاركه مفتاح الصوت مع «مرآتي»). */
+/* Story paths use the same choice, ending and journey format as the rest of UNS. */
+function unsStory(id, age, icon, feelings, title, summary, nodes, endings, reflect) {
+ const storyNodes={};
+ for(const [key, text, choices, thought] of nodes){
+  storyNodes[key]={a:text,ch:choices,th:thought};
+ }
+ for(const [key, icon, title, text, lesson] of endings){
+  storyNodes[key]={a:text,e:{id:key,ic:icon,t:title,lesson}};
+ }
+ return {id,ages:[age],ic:icon,fe:feelings,t:title,summary,reflect,n:storyNodes};
+}
+
 const STX=[
-{id:'cloud',ic:'☁️',ages:['7-8'],fe:['sad','lonely'],t:['الغيمة الحزينة','The Sad Little Cloud'],n:{
- s:{a:['وجد أُنس غيمة صغيرة تبكي.','Uns found a little cloud that was crying.'],act:'☁️',rx:['هيء… هيء…','Sniff… sniff…'],bg:'rain',dec:['🌥️','🌈'],fx:'rain',ch:[['يسألها لماذا','Ask why','a','💬'],['يعانقها','Give it a hug','b','🤗']]},
- a:{a:['قالت الغيمة: أنا وحيدة. أصدقائي بعيدون.','The cloud said, “I feel lonely. My friends are far away.”'],act:'☁️',rx:['أصدقائي بعيدون','My friends are far'],bg:'rain',dec:['🌥️','🦋'],fx:'rain',ch:[['يدعوها للعب','Invite it to play','e1','🎈'],['يجلس معها بهدوء','Sit quietly with it','e2','🌙']]},
- b:{m:{n:3,t:['المس الغيمة 3 مرات لتدفئتها','Touch the cloud 3 times to warm it']},a:['ارتاحت الغيمة قليلًا، لكنها بقيت حزينة.','The cloud felt a little warmer, but it was still sad.'],act:'☁️',rx:['شكرًا على الحضن','Thank you for the hug'],bg:'day',dec:['🌤️','🌷'],fx:'hearts',ch:[['يجلسان بهدوء','Sit quietly together','e2','🌙'],['يبحثان عن أصدقائها','Look for its friends','e3','🔭']]},
- e1:{a:['لعبا معًا وضحكت الغيمة! وغدًا قد تفتقد أصدقاءها، وهذا مقبول أيضًا.','They played and the cloud laughed! Tomorrow it may miss its friends again, and that is okay too.'],act:'🌈',rx:['وااو!','Wheee!'],bg:'rainbow',dec:['🎈','🎈','🦋'],fx:'stars',e:{id:'e1',ic:'🌈',t:['اللعب معًا','Playing together']}},
- e2:{a:['جلس أُنس والغيمة معًا بهدوء. قالت الغيمة: لا بأس أن أحزن أحيانًا. وشعرت بهدوء أكثر.','Uns and the cloud sat quietly together. The cloud said, “It is okay to be sad sometimes.” It felt a little calmer.'],act:'☁️',rx:['لا بأس…','It is okay…'],bg:'night',dec:['🌙','⭐'],fx:'stars',e:{id:'e2',ic:'🌙',t:['الجلوس بهدوء','Sitting quietly']}},
- e3:{a:['بحثا طويلًا ولم يجدا الأصدقاء اليوم، لكنهما وعدا بالمحاولة مرة أخرى. وسعدت الغيمة بوجود أُنس.','They looked for a long time and did not find the friends that day, but they promised to try again. The cloud was glad to have Uns.'],act:'🔭',rx:['سنحاول غدًا','We will try tomorrow'],bg:'sea',dec:['🌅','🐦'],fx:'stars',e:{id:'e3',ic:'🔭',t:['البحث عن الأصدقاء','Looking for friends']}}}},
-{id:'lantern',cv:'lantern:3',ic:'🏮',ages:['7-8'],fe:['worried','sad','lonely'],t:['الفانوس الصغير','The Little Lantern'],n:{
- s:{art:'lantern:0',a:['في الليل كان فانوس صغير لا يضيء، وكان يشعر بالخجل.','At night a little lantern would not glow, and it felt shy.'],act:'🏮',rx:['أنا لا أضيء…','I do not glow…'],bg:'night',dec:['🌙','⭐','⭐'],fx:'stars',ch:[['يغنّي له','Sing to it','a','🎵'],['يسأله ماذا يشعر','Ask how it feels','b','🤔']]},
- a:{art:'lantern:t',m:{n:3,t:['المس الفانوس 3 مرات ليدفأ','Touch the lantern 3 times to warm it']},a:['غنّى أُنس بصوت هادئ. ارتجف الفانوس وابتسم. هل يريد أن يجرّب الإضاءة؟','Uns sang softly. The lantern shivered and smiled. Does it want to try glowing?'],act:'🏮',rx:['همم… ربما','Hmm… maybe'],bg:'night',dec:['🎵','⭐'],fx:'stars',ch:[['نعم، يجرّب','Yes, try','e1','😊'],['ليس الآن','Not now','e2','🌙']]},
- b:{art:'lantern:0',a:['قال الفانوس: أخاف ألا أكون مثل بقية الفوانيس.','The lantern said, “I am scared I am not like the other lanterns.”'],act:'🏮',rx:['أخاف…','I am scared…'],bg:'night',dec:['🌙'],fx:'stars',ch:[['لكل فانوس ضوؤه','Every lantern has its own light','e1','💛'],['أحبك كما أنت','I like you just as you are','e3','🤗']]},
- e1:{art:'lantern:3',a:['أضاء الفانوس نورًا صغيرًا، ثم نورًا آخر. كان ضوؤه له وحده.','The lantern glowed a tiny glow, then another. The light was only his.'],act:'✨',rx:['أنا أضيء!','I glow!'],bg:'rainbow',dec:['🏮','🏮','⭐'],fx:'stars',e:{id:'e1',ic:'✨',t:['ضوء صغير','A tiny light']}},
- e2:{art:'lantern:z',a:['لم يضئ الفانوس الليلة. جلس أُنس معه تحت النجوم، وكان هذا جميلًا أيضًا.','The lantern did not glow tonight. Uns sat with it under the stars, and that was lovely too.'],act:'🌙',rx:['شكرًا لأنك معي','Thank you for staying'],bg:'night',dec:['⭐','⭐','🌙'],fx:'stars',e:{id:'e2',ic:'🌙',t:['البقاء معًا','Staying together']}},
- e3:{art:'lantern:h',a:['ضحك الفانوس. لم يحتج أن يضيء ليكون محبوبًا.','The lantern laughed. It did not need to glow to be loved.'],act:'💛',rx:['💛','💛'],bg:'rainbow',dec:['🏮','🌷'],fx:'hearts',e:{id:'e3',ic:'💛',t:['المحبة كما أنت','Loved as you are']}}}},
-{id:'forest',ic:'🌳',ages:['9-10'],fe:['scared','worried','confused'],t:['الغابة الهامسة','The Whispering Forest'],n:{
- s:{th:['قلبه يخفق لأنه خائف قليلًا ومتشوّق قليلًا، وهذا طبيعي.','His heart is racing because he is a little scared and a little curious, which is natural.'],a:['في الغابة سمع أُنس همسات غريبة بين الأشجار. وكان قلبه يخفق بسرعة. ماذا يفعل؟','In the forest Uns heard strange whispers between the trees, and his heart beat fast. What should he do?'],act:'🌳',rx:['ششش… اسمع','Shhh… listen'],bg:'forest',dec:['🍃','🦉','🍄'],fx:'leaves',ch:[['يتبع الهمسات','Follow the whispers','a','👣'],['يسأل صديقه الثعلب','Ask his friend the fox','b','🦊'],['يتنفّس بهدوء ويفكّر','Breathe slowly and think','c','🌬️']]},
- a:{a:['وصل إلى كهف صغير يخرج منه الهمس. شعر بالفضول والخوف معًا.','He reached a small cave where the whispering came from. He felt curious and scared at the same time.'],act:'🕳️',rx:['من هناك؟','Who is there?'],bg:'cave',dec:['🦇','🪨'],fx:'bubbles',ch:[['يدخل بحذر','Step in carefully','e1','🔦'],['ينادي من الخارج','Call from outside','e2','📣']]},
- b:{a:['قال الثعلب: أنا أيضًا أخاف أحيانًا. هل نذهب معًا؟','The fox said, “I get scared sometimes too. Shall we go together?”'],act:'🦊',rx:['أنا معك','I am with you'],bg:'forest',dec:['🍂','🌲'],fx:'leaves',ch:[['يذهبان إلى الكهف','Go to the cave together','e3','🕳️'],['يعودان ليخبرا الجدة','Go back and tell Grandma','e4','🏠']]},
- c:{m:{n:2,t:['المس الأغنية مرتين لتسمعها','Touch the song twice to hear it']},a:['بعد النفس الهادئ بدا الهمس كأنه أغنية بعيدة.','After the slow breath, the whispers sounded like a faraway song.'],act:'🎶',rx:['لا لا لا…','La la la…'],bg:'forest',dec:['🍃','🌿'],fx:'bubbles',ch:[['يتبع الأغنية','Follow the song','e1','🎶'],['يعود ليخبر الجدة','Go back and tell Grandma','e4','🏠']]},
- e1:{a:['وجد جدولًا صغيرًا يغنّي مع الريح. كان الخوف والفضول معًا، وهذا طبيعي.','He found a little stream singing with the wind. Fear and curiosity were there together, and that is natural.'],act:'🌊',rx:['خرير…','Splash…'],bg:'sea',dec:['🪨','🐸'],fx:'bubbles',e:{id:'e1',ic:'🌊',t:['أغنية الجدول','The stream’s song']}},
- e2:{a:['أجابه صدى صوته! ضحك أُنس. أحيانًا نسأل من بعيد قبل أن نقترب.','His own echo answered! Uns laughed. Sometimes we ask from far away before we come closer.'],act:'📣',rx:['أُنس… أُنس…','Uns… Uns…'],bg:'cave',dec:['🔊','🦇'],fx:'stars',e:{id:'e2',ic:'📣',t:['الصدى','The echo']}},
- e3:{a:['مع الثعلب صار كل شيء أخف. بعض الأمور أسهل حين لا نكون وحدنا.','With the fox everything felt lighter. Some things are easier when we are not alone.'],act:'🦊',rx:['معًا!','Together!'],bg:'forest',dec:['🌲','🍄','⭐'],fx:'hearts',e:{id:'e3',ic:'🦊',t:['صديق معي','A friend beside me']}},
- e4:{a:['عاد وأخبر جدّته، فجاءت وسمعتا الأغنية معًا. وطلب المساعدة شجاعة أيضًا.','He went back and told Grandma, and they listened to the song together. Asking for help is brave too.'],act:'👵',rx:['أنا هنا يا حبيبي','I am here, dear'],bg:'day',dec:['🏠','🌷'],fx:'hearts',e:{id:'e4',ic:'🏠',t:['طلب المساعدة','Asking for help']}}}},
-{id:'colors',ic:'🎨',ages:['9-10'],fe:['angry','excited','confused','happy','calm'],t:['مدينة الألوان','The City of Colors'],n:{
- s:{a:['مدينة الألوان رمادية! كل لون فيها هو شعور، وهي تنتظر من يلوّنها. من أين يبدأ أُنس؟','The City of Colors is gray! Every color is a feeling, and the city is waiting to be painted. Where should Uns begin?'],act:'🎨',rx:['اختر لونًا!','Pick a color!'],bg:'rain',dec:['🏢','🏠','🏛️'],fx:'bubbles',ch:[['الأزرق الهادئ','Calm blue','e1','💙'],['الأحمر القوي','Strong red','r','❤️'],['الأصفر المشرق','Bright yellow','e3','💛']]},
- r:{a:['الأحمر قوي جدًا! كاد يحرق الورود. ماذا يفعل أُنس؟','The red is very strong! It almost burned the flowers. What should Uns do?'],act:'🔥',rx:['حار!','Hot!'],bg:'storm',dec:['🌹','🌷'],fx:'stars',ch:[['يمزجه بالأزرق','Mix it with blue','e2','🟣'],['يستعمله قليلًا قليلًا','Use just a little at a time','e4','🖌️']]},
- e1:{a:['الأزرق جعل المدينة هادئة. لكن الأطفال قالوا: نريد ألوانًا أخرى معه. لكل لون مكانه.','Blue made the city calm. But the children said, “We want other colors too.” Every color has its place.'],act:'💙',rx:['هدوء…','Calm…'],bg:'sea',dec:['🌊','🐳'],fx:'bubbles',e:{id:'e1',ic:'💙',t:['الأزرق','Blue']}},
- e2:{a:['صنع المزج بنفسجيًا جميلًا. بعض المشاعر تتمازج، وهذا طبيعي.','Mixing made a lovely purple. Some feelings blend together, and that is natural.'],act:'🟣',rx:['بنفسجي!','Purple!'],bg:'color',dec:['🦋','🌸'],fx:'stars',e:{id:'e2',ic:'🟣',t:['البنفسجي','Purple']}},
- e3:{a:['الأصفر أضاء المدينة وضحك الجميع. وفي الليل احتاجوا إلى لون هادئ أيضًا.','Yellow lit up the city and everyone laughed. At night they needed a calm color too.'],act:'💛',rx:['ههه!','Haha!'],bg:'day',dec:['☀️','🌻'],fx:'stars',e:{id:'e3',ic:'💛',t:['الأصفر','Yellow']}},
- e4:{a:['بقليل من الأحمر ظهر قلب كبير على السور. حتى المشاعر القوية تلوّن بلطف.','With a little red a big heart appeared on the wall. Even strong feelings can paint gently.'],act:'❤️',rx:['قلب!','A heart!'],bg:'color',dec:['🌹','💗'],fx:'hearts',e:{id:'e4',ic:'❤️',t:['القلب الأحمر','The red heart']}}}},
-{id:'lighthouse',ic:'🏮',ages:['11-12'],fe:['worried','scared','angry'],t:['المنارة في العاصفة','The Lighthouse in the Storm'],n:{
- s:{th:['يفكّر: عليّ أن أتصرف، لكن لا بأس أن أشعر بالتوتر.','He thinks: I have to act, but it is okay to feel tense.'],a:['في ليلة عاصفة انطفأ نور المنارة التي يعتني بها أُنس. شعر بالتوتر، ولم يكن في المنارة غيره. ماذا يفعل؟','On a stormy night the light of the lighthouse Uns looks after went out. He felt tense, and no one else was there. What should he do?'],act:'🗼',rx:['البحر هائج الليلة','The sea is wild tonight'],bg:'storm',dec:['⛈️','🌊'],fx:'rain',ch:[['يحاول إصلاح المصباح بنفسه','Try to fix the lamp himself','a','🔧'],['يرسل نداءً عبر الراديو','Send a call on the radio','r','📻'],['يجلس ليهدأ أولًا','Sit down and calm himself first','c','🌬️']]},
- a:{a:['المصباح معقّد. بعد نصف ساعة لم ينجح، وبدأ الإحباط يكبر.','The lamp is complicated. After half an hour it still did not work, and frustration started to grow.'],act:'🔧',rx:['لا يزال لا يعمل','Still not working'],bg:'storm',dec:['⚙️','🔩'],fx:'rain',ch:[['يحاول مرة أخيرة','Try one last time','e1','🔧'],['يتوقف ويطلب المساعدة','Stop and ask for help','r','📻']]},
- r:{a:['جاء صوت من الراديو: بحّار قريب يسمعه. «ما الذي تحتاجه بالضبط؟»','A voice came over the radio: a sailor nearby could hear him. “What exactly do you need?”'],act:'📻',rx:['هل تسمعني؟','Can you hear me?'],bg:'night',dec:['⛵','🌊'],fx:'stars',ch:[['يشرح الوضع بصراحة','Explain the situation honestly','e2','🗣️'],['يقول إن كل شيء بخير رغم قلقه','Say everything is fine, even though he is worried','e3','🙂']]},
- c:{a:['بعد دقائق من التنفس لم تتغير العاصفة، لكن أفكار أُنس صارت أوضح. ماذا الآن؟','After a few minutes of breathing the storm had not changed, but Uns’s thoughts were clearer. What now?'],act:'🌬️',rx:['شهيق… زفير…','In… out…'],bg:'night',dec:['🌙','🌊'],fx:'bubbles',ch:[['يفحص المصباح','Check the lamp','a','🔦'],['يتصل بالراديو','Call on the radio','r','📻']]},
- e1:{a:['نجح أُنس في المحاولة الأخيرة، متعبًا لكنه فخور. أحيانًا يكفي الإصرار، وأحيانًا نحتاج غيرنا.','Uns succeeded on the last try, tired but proud. Sometimes persistence is enough, and sometimes we need other people.'],act:'🏮',rx:['عاد النور!','The light is back!'],bg:'rainbow',dec:['⭐','🌊'],fx:'stars',e:{id:'e1',ic:'🏮',t:['الإصرار','Persistence']}},
- e2:{a:['شرح أُنس الوضع بصراحة، فأرشده البحّار خطوة خطوة حتى عاد النور. المساعدة تبدأ حين نقول ما نحتاجه.','Uns explained honestly, and the sailor guided him step by step until the light came back. Help starts when we say what we need.'],act:'📻',rx:['خطوة خطوة','Step by step'],bg:'rainbow',dec:['⛵','⭐'],fx:'hearts',e:{id:'e2',ic:'📻',t:['قول ما أحتاجه','Saying what I need']}},
- e3:{a:['قال أُنس إن كل شيء بخير، فبقي الحديث قصيرًا وبقي القلق في داخله. لا بأس، وفي المرة القادمة يمكنه أن يقول الحقيقة.','Uns said everything was fine, so the talk stayed short and the worry stayed inside. That is okay, and next time he can tell the truth.'],act:'🌊',rx:['…','…'],bg:'night',dec:['🌙','⛵'],fx:'bubbles',e:{id:'e3',ic:'🌊',t:['القلق الصامت','Quiet worry']}}}},
-{id:'bottle',cv:'bottle:h',ic:'🍾',ages:['11-12'],fe:['lonely','confused','sad'],t:['رسالة في زجاجة','Message in a Bottle'],n:{
- s:{art:'bottle:f',th:['يفكّر: ماذا لو لم أجد الكلمات؟ لكنه يريد أن يساعد.','He thinks: what if I cannot find the words? But he wants to help.'],a:['وجد أُنس على الشاطئ زجاجة فيها رسالة: «هل يسمعني أحد؟ أشعر أن لا أحد يفهمني.» ماذا يفعل؟','On the beach Uns found a bottle with a note: “Can anyone hear me? I feel like no one understands me.” What should he do?'],act:'🍾',rx:['رسالة من بعيد','A note from far away'],bg:'sea',dec:['🐚','🌊','🌅'],fx:'bubbles',ch:[['يكتب ردًا فورًا','Write back right away','a','✍️'],['يفكّر أولًا','Think first','b','💭'],['يعرض الرسالة على شخص كبير','Show the note to a grown-up','e3','👩‍🏫']]},
- a:{art:'bottle:f',a:['كتب أُنس ردًا طويلًا يحاول فيه حلّ كل شيء. ثم تساءل: هل يريد الغريب حلولًا أم من يسمعه؟','Uns wrote a long reply trying to solve everything. Then he wondered: does the stranger want solutions, or someone who listens?'],act:'✍️',rx:['كلمات كثيرة…','So many words…'],bg:'day',dec:['📜','🕊️'],fx:'leaves',ch:[['يغيّر الرد ليسمع أكثر','Change the reply to listen more','e1','👂'],['يرسله كما هو','Send it as it is','e2','⛵']]},
- b:{art:'bottle:f',a:['جلس أُنس يتذكر كيف يشعر حين لا يفهمه أحد. وفجأة عرف ما سيكتبه.','Uns sat remembering how it feels when no one understands. Suddenly he knew what to write.'],act:'💭',rx:['أعرف الآن','I know now'],bg:'night',dec:['🌙','⭐'],fx:'stars',ch:[['يشارك شيئًا من مشاعره','Share a little of his own feelings','e1','💙'],['يسأل: كيف أكون صديقك؟','Ask: how can I be your friend?','e4','🤝']]},
- e1:{art:'bottle:h',a:['جاء الرد بعد أيام: «شكرًا لأنك استمعت.» الاستماع هدية.','A reply came days later: “Thank you for listening.” Listening is a gift.'],act:'👂',rx:['شكرًا','Thank you'],bg:'rainbow',dec:['🕊️','⭐'],fx:'hearts',e:{id:'e1',ic:'👂',t:['الاستماع','Listening']}},
- e2:{art:'bottle:f',a:['وصل الرد المليء بالنصائح، وجاء جواب قصير: «شكرًا.» ويمكن لأُنس أن يكتب رسالة ثانية يقول فيها ما يشعر به هو.','The reply full of advice arrived, and a short answer came back: “Thanks.” Uns can write a second note about how he feels himself.'],act:'⛵',rx:['شكرًا','Thanks'],bg:'sea',dec:['🌊','🌅'],fx:'bubbles',e:{id:'e2',ic:'⛵',t:['رسالة أخرى','Another note']}},
- e3:{art:'bottle:f',a:['ساعده الكبير ليجد الكلمات المناسبة. الاستعانة بالكبار قوة، لا ضعف.','The grown-up helped him find the right words. Asking grown-ups for help is strength, not weakness.'],act:'👩‍🏫',rx:['سنكتب معًا','We will write together'],bg:'day',dec:['📜','🌷'],fx:'hearts',e:{id:'e3',ic:'👩‍🏫',t:['مساعدة من كبير','Help from a grown-up']}},
- e4:{art:'bottle:h',a:['جاء الرد: «سؤالك وحده يكفيني.» وبدأت صداقة صغيرة عبر البحر.','The reply came: “Just your asking is enough for me.” A small friendship began across the sea.'],act:'🤝',rx:['صديقان','Friends'],bg:'rainbow',dec:['⛵','🐚'],fx:'hearts',e:{id:'e4',ic:'🤝',t:['صداقة عبر البحر','A friendship across the sea']}}}},
-{id:'moon',ic:'🌙',ages:['7-8'],fe:['tired','worried'],t:['القمر والنوم','The Moon and Sleep'],n:{
- s:{a:['الليل هادئ، لكن أُنس لا يستطيع النوم. عيناه مفتوحتان.','The night is quiet, but Uns cannot sleep. His eyes are wide open.'],act:'🌙',rx:['تعال نحاول','Let us try'],bg:'night',dec:['⭐','⭐','☁️'],fx:'stars',ch:[['يعدّ النجوم','Count the stars','a','⭐'],['يحضن دبدوبه','Hug his teddy','b','🧸']]},
- a:{m:{n:3,t:['المس القمر 3 مرات ليعدّ معك','Touch the moon 3 times to count with it']},a:['واحد… اثنان… ثلاثة… صارت النجوم تلمع ببطء. هل يكمل العد؟','One… two… three… the stars twinkle slowly. Should he keep counting?'],act:'🌙',rx:['واحد… اثنان…','One… two…'],bg:'night',dec:['⭐','⭐','⭐'],fx:'stars',ch:[['يكمل العد','Keep counting','e1','😴'],['يأخذ نفسًا بطيئًا','Take a slow breath','e2','🌬️']]},
- b:{a:['الدبدوب دافئ وناعم. سأل القمر: هل أغنّي لك؟','The teddy is warm and soft. The moon asked, “Shall I sing to you?”'],act:'🧸',rx:['دافئ وناعم','Warm and soft'],bg:'night',dec:['🌙','☁️'],fx:'hearts',ch:[['نعم، من فضلك','Yes please','e3','🎵'],['يبقى في الهدوء','Stay in the quiet','e2','🌬️']]},
- e1:{a:['عدّ أُنس حتى العشرة، وصارت عيناه ثقيلتين، ثم نام.','Uns counted to ten, his eyes grew heavy, and he fell asleep.'],act:'😴',rx:['زززز','Zzzz'],bg:'night',dec:['⭐','🌙'],fx:'stars',e:{id:'e1',ic:'😴',t:['عدّ النجوم','Counting stars']}},
- e2:{a:['تنفّس ببطء: شهيق… زفير… وصار جسمه أخف. وإن لم ينم بعد، فلا بأس أن يرتاح.','He breathed slowly: in… out… and his body felt lighter. If sleep has not come yet, it is okay to just rest.'],act:'🌬️',rx:['شهيق… زفير…','In… out…'],bg:'night',dec:['☁️','⭐'],fx:'bubbles',e:{id:'e2',ic:'🌬️',t:['نفس بطيء','A slow breath']}},
- e3:{a:['غنّى القمر أغنية خافتة، ونام أُنس وهو يبتسم.','The moon sang a soft song, and Uns fell asleep smiling.'],act:'🎵',rx:['لا لا لا…','La la la…'],bg:'night',dec:['🌙','🧸'],fx:'hearts',e:{id:'e3',ic:'🎵',t:['أغنية القمر','The moon’s song']}}}},
-{id:'toys',ic:'🧸',ages:['9-10'],fe:['scared','worried'],t:['مستشفى الدمى','The Toy Hospital'],n:{
- s:{th:['بوبو خائف لأن الأشياء الجديدة غير معروفة له.','Bobo is scared because new things are unknown to him.'],a:['مرّ أُنس بمستشفى الدمى فوجد دبدوبًا جديدًا اسمه بوبو يرتجف. قال بوبو: لا أعرف ماذا سيحدث هنا!','Uns visited the Toy Hospital and found a new teddy named Bobo, trembling. Bobo said, “I do not know what will happen here!”'],act:'🧸',rx:['لا أعرف…','I do not know…'],bg:'day',dec:['🏥','🩹','🎈'],fx:'bubbles',ch:[['يخبره أن يسأل عن كل شيء','Tell him he can ask about anything','a','❓'],['يمسك يده ويمشي معه','Hold his paw and walk with him','b','🤝'],['يريه المكان شيئًا فشيئًا','Show him around bit by bit','c','🚪']]},
- a:{a:['سأل بوبو: لماذا هذه الغرفة؟ وأجابته الممرضة الدمية بلطف. عرف أن لكل شيء سببًا.','Bobo asked, “Why is this room here?” The doll nurse answered kindly. He learned that everything has a reason.'],act:'🧑‍⚕️',rx:['اسأل ما تريد','Ask anything'],bg:'day',dec:['🏥','💛'],fx:'stars',ch:[['يسأل سؤالًا آخر','Ask another question','e1','❓'],['يشكر الممرضة','Thank the nurse','e3','💛']]},
- b:{a:['مشى بوبو مع أُنس وقال: يدي ترتجف، لكنني أمشي. ماذا يفعلان الآن؟','Bobo walked with Uns and said, “My paw is shaking, but I am walking.” What now?'],act:'🤝',rx:['خطوة خطوة','Step by step'],bg:'day',dec:['🐢','🌷'],fx:'leaves',ch:[['يتوقفان ليرتاحا','Stop and rest','e2','🪑'],['يكملان ببطء','Keep going slowly','e3','🐢']]},
- c:{a:['فتح أُنس باب غرفة واحدة فقط. نظر بوبو من بعيد، ثم دخل خطوة.','Uns opened the door of just one room. Bobo looked from far away, then stepped in.'],act:'🚪',rx:['غرفة واحدة فقط','Just one room'],bg:'day',dec:['🏥','🎈'],fx:'bubbles',ch:[['ينتظران حتى يستعد','Wait until he is ready','e2','⏳'],['يريان الغرفة التالية','See the next room','e1','🚪']]},
- e1:{a:['عرف بوبو أماكن كثيرة، وصار الخوف أصغر. بقي بعضه، وهذا مقبول.','Bobo got to know many places, and the fear got smaller. A little stayed, and that is okay.'],act:'🗺️',rx:['أعرف أكثر','I know more'],bg:'rainbow',dec:['🏥','⭐'],fx:'stars',e:{id:'e1',ic:'🗺️',t:['معرفة المكان','Knowing the place']}},
- e2:{a:['أخذ بوبو وقته ولم يستعجله أحد. الراحة جزء من الشجاعة.','Bobo took his time and no one rushed him. Resting is part of being brave.'],act:'🪑',rx:['خذ وقتك','Take your time'],bg:'day',dec:['🌷','☁️'],fx:'leaves',e:{id:'e2',ic:'🪑',t:['أخذ وقته','Taking his time']}},
- e3:{a:['ابتسم بوبو. كان يحتاج من يمشي معه خطوة خطوة.','Bobo smiled. He needed someone to walk with him step by step.'],act:'🤝',rx:['شكرًا يا أُنس','Thank you, Uns'],bg:'rainbow',dec:['🧸','💛'],fx:'hearts',e:{id:'e3',ic:'🤝',t:['من يمشي معي','Someone beside me']}}}},
-{id:'friend',ic:'💬',ages:['11-12'],fe:['worried','confused','lonely'],t:['ماذا أقول لصديقي؟','What Do I Tell My Friend?'],n:{
- s:{th:['يريد أن يكون صادقًا، لكنه لا يعرف كم يقول.','He wants to be honest, but he does not know how much to say.'],a:['عاد أُنس إلى المدرسة بعد غياب. سأله صديقه سامر: أين كنت؟ شعر أُنس بالارتباك. ماذا يفعل؟','Uns came back to school after being away. His friend Samer asked, “Where were you?” Uns felt flustered. What should he do?'],act:'💬',rx:['أين كنت؟','Where were you?'],bg:'day',dec:['🏫','🎒','📚'],fx:'leaves',ch:[['يشرح كل شيء','Explain everything','a','🗣️'],['يقول القليل الذي يريده','Say only a little','b','🤏'],['يقول: أفضّل أن أخبرك لاحقًا','Say: I would rather tell you later','c','⏳']]},
- a:{a:['تكلّم أُنس طويلًا. استمع سامر، لكن أُنس شعر بعدها أنه قال أكثر مما أراد.','Uns talked for a long time. Samer listened, but afterwards Uns felt he had said more than he meant to.'],act:'🗣️',rx:['قلتُ الكثير','I said a lot'],bg:'rain',dec:['🫧','🎒'],fx:'bubbles',ch:[['يخبر سامر كيف شعر','Tell Samer how it felt','e1','💬'],['يطلب أن يبقى الأمر بينهما','Ask him to keep it between them','e2','🤐']]},
- b:{a:['قال أُنس: كنت متعبًا وكان عليّ أن أرتاح. هزّ سامر رأسه وسأل: وهل أنت بخير الآن؟','Uns said, “I was tired and needed to rest.” Samer nodded and asked, “Are you okay now?”'],act:'💬',rx:['هل أنت بخير الآن؟','Are you okay now?'],bg:'day',dec:['🍃','🎒'],fx:'leaves',ch:[['يجيب بصدق','Answer honestly','e1','💙'],['يغيّر الموضوع بلطف','Gently change the subject','e3','🎈']]},
- c:{a:['قال سامر: حسنًا، متى تحب. جلسا معًا دون أن يتكلما كثيرًا.','Samer said, “Okay, whenever you like.” They sat together without saying much.'],act:'⏳',rx:['متى تحب','Whenever you like'],bg:'night',dec:['🌙','🍃'],fx:'stars',ch:[['يشكره','Thank him','e3','🎈'],['يقرر أن يخبره الآن','Decide to tell him now','e1','💬']]},
- e1:{a:['استمع سامر وقال: شكرًا لأنك أخبرتني. ازدادت ثقتهما. ولكل شخص أن يقرر كم يقول.','Samer listened and said, “Thank you for telling me.” Their trust grew. Everyone gets to decide how much to say.'],act:'💙',rx:['شكرًا','Thank you'],bg:'rainbow',dec:['🏫','⭐'],fx:'hearts',e:{id:'e1',ic:'💙',t:['قول ما أريد','Saying what I want']}},
- e2:{a:['وعد سامر أن يحفظ السر. أحيانًا نشارك ونضع حدودنا معًا.','Samer promised to keep it private. Sometimes we share and set our limits together.'],act:'🤐',rx:['سرّك عندي','Your secret is safe'],bg:'night',dec:['🌙','⭐'],fx:'stars',e:{id:'e2',ic:'🤐',t:['وضع حدود','Setting limits']}},
- e3:{a:['بقي بعض الكلام لنفسه، ولم يكن ذلك خطأً. وبقيت صداقتهما دافئة.','He kept some words to himself, and that was not wrong. Their friendship stayed warm.'],act:'🎈',rx:['🎈','🎈'],bg:'color',dec:['🎈','🎈'],fx:'hearts',e:{id:'e3',ic:'🎈',t:['بعض الكلام لي','Some words are mine']}}}}];
+ unsStory("nour-star","7-8","⭐",["pain","sad","worried"],
+  ["نجمة نور الصغيرة","Noor’s Little Star"],["بقي للنجمة ضلع واحد. كيف ستخبر نور الممرضة بأن بطنها يؤلمها؟","Noor’s star is missing a point. How will she tell her nurse that her tummy hurts?"],[
+   ["s",["بقي للنجمة ضلع واحد! وضعت نور قلمها وقالت لأُنس: «بطني يؤلمني». جاءت الممرضة وجلست بجانبها. كيف ستخبرها نور؟","Only one point left on the star! But Noor put down her pencil. “My tummy hurts,” she told Uns. A nurse sat beside her. How will Noor tell her?"],[["تتحدث","Say it","talk","💬"],["تشير إلى بطنها","Point","point","👆"]]],
+   ["talk",["قالت نور بصوت خافت: «بطني يؤلمني». قرّبت الممرضة كرسيّها وقالت: «سمعتكِ يا نور. هل تريدين أن تجلس أمّك بجانبك؟»","“My tummy hurts,” Noor said in a small voice. The nurse brought her chair closer. “I heard you. Would you like Mum beside you?”"],[["تطلب بقاء أمها","Mum stays","mum","🤝"],["تتحدث مع الممرضة","Talk to the nurse","nurse","💬"]]],
+   ["point",["وضعت نور إصبعها على بطنها. سألت الممرضة: «هل يؤلمك هنا؟» أومأت نور. أخرجت الممرضة ورقة عليها رسم للجسم.","Noor put her finger on her tummy. “Here?” asked the nurse. Noor nodded. The nurse had a picture of a body, too."],[["تشير على الرسم","Show a picture","picture","🖼️"],["تتحدث مع الممرضة","Talk to the nurse","nurse","💬"]]]
+  ],[
+   ["mum","🤝",["أمي بجانبي","Mum beside me"],["جلست أمّ نور بجانبها، وأمسكت يدها وهي تتحدث مع الممرضة.","Mum sat with Noor while she talked to the nurse. She had someone to listen."],["أستطيع أن أطلب من شخص أحبّه أن يجلس بجانبي وأنا أتحدث عن الألم.","I can ask someone I love to sit with me while I talk about pain."]],
+   ["nurse","💬",["الممرضة سمعتني","My nurse heard me"],["استمعت الممرضة إلى نور وسألتها: «ما الذي قد يساعدك الآن؟» أخذت نور وقتها قبل أن تجيب.","The nurse listened to Noor and asked what might help right now. Noor took her time answering."],["يمكنني أن أبدأ بكلمتين: «بطني يؤلمني».","A few words like “My tummy hurts” are enough to start."]],
+   ["picture","🖼️",["رسم يوضّح الألم","A picture can tell"],["نظرت نور إلى الورقة وأشارت: «هنا، قرب سرّتي». قالت الممرضة: «الآن فهمتُ أين يؤلمك».","Noor looked at the picture and pointed again. “Here, near my belly button.” “Now I know where it hurts,” said the nurse."],["عندما يصعب الكلام، أستطيع أن أشير إلى موضع الألم بيدي أو على رسم.","When talking is hard, I can show where it hurts by pointing to my body or a picture."]]
+  ]),
+ unsStory("sami-pillow","7-8","🧸",["tired","calm","scared"],
+  ["وسادة سامي","Sami’s Pillow"],["في كتاب أبيه قطة نائمة! هل يختار سامي حكاية أم بعض الهدوء؟","There’s a sleeping cat in Dad’s book! Does Sami want a story or a little quiet?"],[
+   ["s",["تثاءب سامي. قال أبوه: «هل تعرف من نام قبلنا؟ القطة التي في الكتاب!» ابتسم سامي، ووسادته الناعمة في حضنه.","Sami yawned. “Guess who fell asleep before us?” said Dad. “The cat in the book!” Sami smiled, his soft pillow in his lap."],[["يمسك الوسادة","Hold the pillow","soft","🧸"],["يفتح الكتاب","Open the book","book","📖"]]],
+   ["soft",["غاص خدّ سامي في الوسادة كأنها غيمة صغيرة. أشار إلى أبيه ليقترب، وترك له مكانًا بجانبه.","Sami’s cheek sank into his pillow like a little cloud. He waved Dad over and made room for him."],[["يجلسان بهدوء","Sit quietly","quiet","🌙"],["يتحدث مع أبيه","Talk with Dad","voice","💬"]]],
+   ["book",["فتح أبوه الكتاب. كانت القطة ملتفّة مثل كعكة صغيرة فوق وسادة! ضحك سامي. هل يستمع إلى صفحة أم يرتاح؟","Dad opened the book. The cat was curled up like a bun on a cushion! Sami giggled. He could hear one page or rest after that little laugh."],[["يستمع إلى صفحة","Hear one page","page","📖"],["يجلسان بهدوء","Sit quietly","quiet","🌙"]]]
+  ],[
+   ["quiet","🌙",["بعض الهدوء","A little quiet"],["جلس سامي وأبوه بهدوء. أخذ سامي وقتًا ليرتاح.","They sat quietly together. There was time to rest."],["يمكنني قضاء وقت جميل مع شخص أحبّه، حتى إن جلسنا في صمت.","Sitting quietly with someone can be a lovely way to spend time together."]],
+   ["voice","💬",["أبي قريب","Dad is close"],["قال أبوه: «أنا هنا». ابتسم سامي وهو يمسك وسادته.","“I’m here,” said Dad. Sami smiled and held his pillow."],["عندما أحتاج إلى من يطمئنني، أستطيع أن أطلب من شخص أحبّه أن يقترب.","When I need comfort, I can ask someone I love to come closer."]],
+   ["page","📖",["صفحة واحدة","One page"],["قرأ أبوه صفحة واحدة. قبل أن يغلق الكتاب، وضع سامي الشريط عند صورة القطة. قال: «حتى نجدها غدًا».","Dad read one page. Before he closed the book, Sami tucked the ribbon beside the picture of the cat. “So we know where to find her tomorrow.”"],["أستطيع الاستمتاع بصفحة واحدة وإكمال الحكاية في يوم آخر.","I can enjoy one page and finish the story another day."]]
+  ]),
+ unsStory("maya-window","7-8","📖",["lonely","sad","happy"],
+  ["حكاية عند النافذة","A Story by the Window"],["عصفور عند النافذة، وحكاية على الأريكة. بماذا تبدأ مايا؟","A bird at the window and a story on the sofa. Where will Maya begin?"],[
+   ["s",["طرق عصفور على النافذة بمنقاره. ضحكت مايا وقالت لخالتها: «ربما يريد سماع القصة معنا!» حملت خالتها الكتاب وسألت: «هل نقترب من النافذة أم نبدأ الحكاية هنا؟»","A bird tapped the window with its beak. Maya laughed. “Maybe it wants to hear the story!” Her aunt picked up the book. “Shall we go to the window or start here?”"],[["تنظران من النافذة","Look outside","window","🪟"],["تقرآن معًا","Read together","book","📖"]]],
+   ["window",["أمال العصفور رأسه كأنه يسأل: «هل تريانني؟» اقتربت مايا من النافذة، ووقفت خالتها بجانبها.","The bird tilted its head as if to ask, “Can you see me?” Maya moved closer to the window, and her aunt stood beside her."],[["تشير إلى العصفور","Point to the bird","bird","🐦"],["تجلسان معًا","Sit together","together","🤝"]]],
+   ["book",["في الصفحة الأولى غيمة تشبه قاربًا. قلبت الخالة الصفحة وسألت: «هل تريدين اختيار صورة أم أقرأ لكِ؟»","The first page had a cloud shaped like a boat. Her aunt turned the page. “Would you like to pick a picture, or shall I read to you?”"],[["تختار صورة","Pick a picture","picture","🖼️"],["تستمع إلى الحكاية","Hear the story","together","🤝"]]]
+  ],[
+   ["bird","🐦",["انظري إلى العصفور!","Look at the bird"],["رأت مايا وخالتها العصفور يطير، وبقيتا معًا عند النافذة.","They watched the bird fly away and stayed beside each other."],["عندما أرى شيئًا يفرحني، أستطيع مشاركته مع من يجلس بجانبي.","When I notice something that makes me smile, I can share it with someone nearby."]],
+   ["together","🤝",["وقت معًا","Time together"],["جلست الخالة بجانب مايا. وعندما شعرت مايا بالتعب، اتفقتا على أن ترتاحا قليلًا.","Maya’s aunt sat with her. When Maya got tired, they agreed to take a little break."],["قد تكفيني لحظات قليلة مع شخص أحبّه.","A little time with someone I love can be enough."]],
+   ["picture","🖼️",["صورة مايا","Maya’s picture"],["اختارت مايا صورة فيها بحر، وتخيّلت مع خالتها صوت الموج.","Maya picked a picture of the sea, and they imagined the sound of the waves."],["أستطيع اختيار صورة وتخيّل حكاية من عندي.","I can choose a picture and imagine a story of my own."]]
+  ]),
+ unsStory("yazan-card","9-10","💬",["worried","scared","confused"],
+  ["بطاقة أسئلة يزن","Yazan’s Question Card"],["أمام يزن باب جديد، وفي جيبه بطاقة فارغة. ما أول سؤال سيطرحه؟","A new door, a blank card, and one question to ask. What will Yazan choose?"],[
+   ["s",["على باب الغرفة رسم لشمس. يعرف يزن أن موعده في الداخل، لكنه لا يعرف ما سيحدث أولًا. أخرج بطاقة من جيبه ورسم عليها علامة استفهام كبيرة. كيف يبدأ؟","There was a sun on the door. Yazan knew his appointment was inside, but didn’t know what would happen first. He pulled out a card and drew a big question mark. How could he start?"],[["يكتب سؤالًا","Write a question","write","✏️"],["يسأل الممرضة","Ask the nurse","ask","💬"],["يطلب مساعدة جدته","Ask Grandma to help","help","🤝"]],["يزن متشوّق لمعرفة ما سيحدث، ويشعر بالتوتر أيضًا. يمكن أن يجتمع الشعوران.","Yazan feels curious and nervous about the new room. He can feel both at once."]],
+   ["write",["كتب يزن: «من يستطيع البقاء معي؟» كبرت الكلمة الأخيرة حتى وصلت إلى طرف البطاقة. كيف سيوصل سؤاله؟","Yazan wrote, “Who can stay with me?” The last word was so big it reached the edge of the card. Now how would he get his question across?"],[["يعطي البطاقة للممرضة","Hand it to the nurse","written","📝"],["يطلب مساعدة جدته","Ask Grandma to help","together","🤝"]]],
+   ["ask",["رأت الممرضة البطاقة وقالت: «لنبدأ من البداية. ما أكثر شيء تريد معرفته؟» كانت لدى يزن ثلاثة أسئلة، فاختار أن يبدأ بواحد.","The nurse saw the card. “Let’s start at the beginning. What would you most like to know?” He had three questions, so he thought about the first one."],[["يسأل عن الخطوة الأولى","Ask about the first step","steps","👣"],["يسأل وجدّته بجانبه","Ask with Grandma there","together","🤝"]]],
+   ["help",["قالت جدته: «أستطيع قراءة سؤالك أو الجلوس بجانبك وأنت تسأل. ماذا تفضّل؟»","Grandma said, “I can read your question or stay beside you while you ask. Which would you prefer?”"],[["يطلب منها قراءة البطاقة","Read the card","written","📝"],["يطلب منها البقاء معه","Stay with him","together","🤝"]]]
+  ],[
+   ["written","📝",["وصل السؤال","The question got through"],["قرأت الممرضة السؤال، وشرحت ليزن مَن يستطيع البقاء معه. احتفظ بالبطاقة ليكتب عليها أي سؤال آخر.","The nurse read his question and explained who could stay. Yazan kept the card for any other questions."],["إذا صعب عليّ الكلام، أستطيع أن أكتب سؤالي.","If words don’t come quickly, I can write down my question."]],
+   ["steps","👣",["خطوة بخطوة","Step by step"],["شرحت الممرضة ليزن الخطوة الأولى. سألها: «هل تخبرينني قبل أن نبدأ الخطوة التالية؟» فوافقت.","The nurse explained the first step. Yazan asked, “Could you tell me before the next one?” She agreed."],["أستطيع أن أسأل عن الخطوة التالية قبل أن تبدأ.","I can ask what will happen next before it starts."]],
+   ["together","🤝",["شخص أثق به","Asking with someone he trusts"],["سأل يزن وجدته جالسة بجانبه. بقي لديه سؤال آخر فاحتفظ به إلى أن يصبح مستعدًا.","He asked with Grandma nearby. He still had another question and could save it for when he felt ready."],["عندما أشعر بالتوتر، أستطيع أن أطلب من شخص أثق به الجلوس معي وأنا أسأل.","When I feel nervous, someone I trust can sit with me while I ask."]]
+  ],["لو كنت مكان يزن، فما أول سؤال تودّ طرحه؟","What would your first question be if you were Yazan?"]),
+ unsStory("leila-colors","9-10","🎨",["angry","tired","excited","confused"],
+  ["ألوان ليلى","Leila’s Colors"],["انسكب لون على لوحة ليلى. هل تحوّل البقعة إلى غيمة أم تستريح قليلًا؟","A color spills onto Leila’s painting. Will she make a cloud or take a break?"],[
+   ["s",["كانت ليلى ترسم شمسًا. سقطت نقطة بنفسجية قربها، فاتّسعت وصارت بقعة كبيرة. انزعجت ليلى مما حدث وشعرت بتعب في يدها. ماذا تختار أن تفعل؟","Leila was painting a sun. Plop! A purple drop landed beside it and spread into a big blotch. Leila was upset about her plan, and her hand felt tired. What does she want to do now?"],[["تطلب استراحة","Ask for a break","rest","⏸️"],["تغيّر فكرة اللوحة","Change the picture","change","🎨"],["تخبر أخاها بما تشعر به","Tell her brother how she feels","talk","💬"]],["كانت ليلى تستمتع بالرسم قبل قليل، والآن تشعر بالانزعاج. قد يتغيّر شعورها.","She was enjoying herself a moment ago and feels upset now. Feelings can change."]],
+   ["rest",["قالت ليلى: «أريد أن أرتاح قليلًا». سألها أخوها إن كانت تريد أن يترك الألوان في مكانها.","“I want to rest a little,” said Leila. Her brother asked whether she wanted him to leave the paints out."],[["يترك الألوان لوقت آخر","Save them for later","later","🖼️"],["يرتّبان الألوان معًا","Put them away together","team","🤝"]]],
+   ["change",["أدارت ليلى الورقة قليلًا، فبدت البقعة من هذه الجهة كأنها غيمة! بقيت الفرشاة في يدها وهي تقرّر أن ترسم غيمة أو تؤجّل اللوحة.","Leila turned the paper a little. From this angle, the blotch looked like a cloud! She held her brush and decided whether to change the painting or finish another day."],[["ترسم غيمة","Paint a cloud","cloud","☁️"],["تؤجّل الرسم","Paint another time","later","🖼️"]]],
+   ["talk",["قالت ليلى لأخيها: «أنا منزعجة. تخيّلت اللوحة بشكل مختلف». وضع فرشاته وسألها: «هل تريدين أن أستمع إليكِ أم أساعدكِ في الترتيب؟»","“I’m really upset,” Leila told her brother. “I pictured it differently.” He put down his brush. “Would you like me to listen, or help you tidy up?”"],[["يرتّبان الألوان معًا","Put them away together","team","🤝"],["تطلب وقتًا لنفسها","Ask for time to herself","later","🖼️"]]]
+  ],[
+   ["later","🖼️",["وقت آخر للرسم","Another time to paint"],["تركت ليلى اللوحة لوقت آخر. كانت تعرف أنها تستطيع العودة إليها عندما ترغب.","She left the painting for another time. She knew she could return to it when she felt ready."],["أستطيع الاستمتاع بالرسم والتوقّف عندما أتعب، ثم العودة إليه في وقت آخر.","I can enjoy painting and stop when I’m tired. I can return to it another time."]],
+   ["team","🤝",["تقاسما العمل","Sharing the work"],["اتفقا على تقسيم العمل. أشارت ليلى إلى الألوان، ووضعها أخوها في العلبة.","They shared the work. Leila pointed to the colors, and her brother put them back in the box."],["عندما أقول ما أستطيع فعله، يصبح تقسيم العمل أسهل.","When I say what I can manage, we can share the work."]],
+   ["cloud","☁️",["الغيمة البنفسجية","The purple cloud"],["حوّلت ليلى البقعة إلى غيمة. وبعد قليل قرّرت أن تستريح وتترك اللوحة كما هي.","Leila turned the patch into a cloud. Then she chose to rest, with the painting still unfinished."],["عندما تتغيّر الخطة، أستطيع تجربة فكرة أخرى إن أردت.","When a plan changes, I can try another idea if I want to."]]
+  ],["كيف تقول لشخص إنك استمتعت بالنشاط وتحتاج إلى الراحة الآن؟","How might you say you enjoyed something and need a rest now?"]),
+ unsStory("rana-letter","9-10","✉️",["lonely","sad","happy","excited"],
+  ["رسالة رنا","Rana’s Letter"],["اشتاقت رنا إلى هبة. ماذا تستطيع أن ترسل إليها وهي متعبة؟","Rana misses Hiba. What can she send when she’s tired?"],[
+   ["s",["حرّك الهواء الستارة. تذكّرت رنا الطائرة الورقية التي كانت تلعب بها مع هبة فاشتاقت إليها. لم يكن لديها طاقة لمكالمة طويلة. وضعت جدتها ظرفًا فارغًا أمامها. ماذا تضع فيه؟","A breeze moved the curtain. Rana remembered flying a kite with Hiba and missed her. Today, she felt too tired for a long call. Grandma set an empty envelope in front of her. What could go inside?"],[["ترسم شيئًا تحبّانه","Draw something they love","draw","🎨"],["تُملي رسالة قصيرة","Dictate a short note","note","✉️"],["تؤجّل الرسالة","Save it for later","wait","🕓"]],["تشتاق رنا إلى هبة وتحتاج إلى الراحة في الوقت نفسه. قد تكفي رسالة قصيرة.","Rana misses her friend and also needs to rest. A small hello can be enough."]],
+   ["draw",["رسمت رنا طائرة ورقية، وفي ذيلها عقدة مائلة مثل عقدة طائرتهما القديمة. ضحكت وهي تتخيّل هبة تتذكّرها.","Rana drew a kite with a crooked bow in its tail, just like their old kite. She laughed as she imagined Hiba remembering it."],[["ترسل الرسم","Send the drawing","art","🪁"],["تؤجّل الرسالة","Save it for later","later","🕓"]]],
+   ["note",["قرأت الجدة الجملة قبل طيّ الورقة: «اشتقت إليكِ يا هبة». سألت رنا: «هل يكفي سطر واحد؟» ابتسمت الجدة وقالت: «نعم، إن أحببتِ».","Grandma read the line before folding the paper. “I miss you, Hiba.” Rana asked, “Even if it’s just that one line?” “If that’s what you’d like,” Grandma smiled."],[["ترسل تحية","Send the hello","hello","💌"],["تضيف رسمًا","Add a drawing","art","🪁"]]],
+   ["wait",["وضعت رنا الظرف على الطاولة. تستطيع أن ترسل كلمة واحدة أو تترك الرسالة لوقت آخر.","Rana put the envelope on the table. She could still send a tiny hello or leave it for later."],[["ترسل تحية","Send the hello","hello","💌"],["تؤجّل الرسالة","Save it for later","later","🕓"]]]
+  ],[
+   ["art","🪁",["ذكرى صغيرة","A little memory"],["أعطت رنا الرسم لجدتها لترسله. فرحت لأنها شاركت هبة ذكرى تحبّها.","Rana sent the drawing with Grandma. She was glad to share a memory she loved."],["يستطيع رسم صغير أن يقول: «تذكّرتكِ».","A little drawing can say “I thought of you.”"]],
+   ["hello","💌",["تحية في سطر واحد","A one-line hello"],["أرسلت رنا سطرًا واحدًا، وبقي لديها وقت لترتاح. يمكنها أن تتحدث مع هبة أكثر في يوم آخر.","Rana sent one line. She had time left to rest and could say more another day."],["عندما أشعر بالتعب، يكفي سطر واحد لأرسل تحيّتي.","When I have little energy, one line can carry my hello."]],
+   ["later","🕓",["حين تصبح مستعدة","When she is ready"],["وضعت رنا الظرف في الدرج. هبة ما زالت صديقتها، ويمكن للرسالة أن تنتظر.","Rana saved the envelope in her drawer. Hiba was still her friend, and the letter could wait."],["أستطيع أن أرتاح اليوم وأتواصل مع صديقتي عندما أكون مستعدّة.","I can rest today and reach out to my friend when I’m ready."]]
+  ],["ما الكلمة أو الهدية الصغيرة التي قد ترسلها إلى صديق اشتقت إليه؟","What small gift or message might you send a friend you miss?"]),
+ unsStory("salma-space","11-12","🌿",["worried","lonely","confused"],
+  ["ما أختار أن أشاركه","What I Choose to Share"],["سألت جود أمام الجميع عن غياب سلمى. ما الذي تختار سلمى أن تقوله؟","Joud asks Salma about her absence in front of everyone. How much will Salma share?"],[
+   ["s",["كانت سلمى تضحك على نكتة جود عندما سمعتها تسأل: «أين كنتِ كل هذا الوقت؟» التفت الجميع إليها فجأة. تريد سلمى التحدث إلى جود، لكنها تودّ أن تختار المكان وما تقوله بنفسها.","Salma was laughing at Joud’s joke when the question came. “Where were you all that time?” Suddenly everyone turned to her. Salma wanted to talk to Joud, on her own terms."],[["تقترح الحديث على انفراد","Suggest talking in private","private","🤝"],["تكتفي بجملة قصيرة","Share one sentence","short","💬"],["تؤجّل الحديث","Talk another time","pause","🕓"]],["يمكن أن ترغب سلمى في دعم صديقاتها وأن تحتفظ ببعض التفاصيل لنفسها.","Salma can want her friends’ support and still want privacy."]],
+   ["private",["أشارت سلمى إلى المقعد تحت الشجرة. سارت جود معها وسألت: «هل تريدين أن أستمع إليكِ أم نتحدث عن شيء آخر؟» أخذت سلمى وقتها قبل الإجابة.","Salma pointed to the bench under the tree. Joud walked with her. “Would you like me to listen, or should we talk about something else?” Salma took a moment before answering."],[["تقول ما ترغب في مشاركته","Share what feels right","listen","👂"],["تغيّر الموضوع","Change the subject","later","🌿"]]],
+   ["short",["قالت سلمى: «احتجت إلى الراحة فترةً». سألت إحدى الصديقات: «ماذا حدث بالضبط؟» تردّدت سلمى قليلًا. كيف تردّ على السؤال؟","“I needed some time to rest,” Salma said. “But what exactly happened?” another friend asked. Salma hesitated. There was more than one way she could respond."],[["توضّح ما تودّ إبقاءه خاصًا","Say what stays private","boundary","🔒"],["تقترح الحديث لاحقًا","Talk later","later","🌿"]]],
+   ["pause",["قالت سلمى: «ربما أتحدث عن ذلك في وقت آخر». بعد قليل، سألتها جود إن كانت تريد الجلوس معها.","“Maybe I’ll talk another time,” said Salma. A little later, Joud asked if Salma wanted her company."],[["تجلس معها","Sit with her","later","🌿"],["تتحدث على انفراد","Talk in private","listen","👂"]]]
+  ],[
+   ["listen","👂",["فرصة لأتحدّث","Space to talk"],["اختارت سلمى ما تودّ قوله، وطلبت من جود أن تستمع إليها قبل أن تنصحها. أنصتت جود.","Salma chose what to share and asked Joud to listen before giving advice. Joud listened."],["أستطيع أن أطلب من صديقتي أن تستمع إليّ قبل أن تقدّم لي نصيحة.","I can ask my friend to listen first, before giving advice."]],
+   ["boundary","🔒",["حدودي بكلماتي","My boundaries, in my words"],["قالت سلمى: «أفضّل الاحتفاظ بالتفاصيل لنفسي». احترمت صديقاتها طلبها وبقين معها.","“I’d rather keep the details to myself,” said Salma. Her friends respected her request and stayed with her."],["أستطيع أن أقول ببساطة: «أفضّل الاحتفاظ بالتفاصيل لنفسي».","“I’d rather keep the details to myself” is a complete and respectful answer."]],
+   ["later","🌿",["لكل حديث وقته","There’s time to talk"],["جلستا معًا وتحدّثتا عن شيء آخر. عرفت سلمى أنها تستطيع العودة إلى الموضوع عندما ترغب.","They sat together and talked about something else. Salma knew she could return to the subject whenever she wanted."],["أستطيع أن أقول «ليس الآن» وأبقى قريبة من صديقاتي.","I can say “not now” and stay close to my friends."]]
+  ],["ماذا تقول لصديق عندما تريد دعمه وتفضّل الاحتفاظ ببعض التفاصيل؟","What could you say when you want a friend’s support and also want to keep some details private?"]),
+ unsStory("jad-poster","11-12","🪐",["tired","angry","excited","happy"],
+  ["ملصق من الفضاء","A Poster and a Change of Plan"],["مشروع كبير وطاقة قليلة. كيف يصنع جاد ووعد ملصقهما؟","A big space plan and a little energy. How will Jad and Waad make their poster?"],[
+   ["s",["وضعت وعد على الطاولة ثمانية كواكب وخمس نجوم وقمرًا كبيرًا. ضحك جاد: «سنحتاج إلى طاولة بحجم النظام الشمسي!» كان متحمسًا رغم شعوره بالتعب. كيف يغيّران الخطة؟","Waad covered the table with eight planets, five stars and a big moon. “We’ll need a table the size of the solar system!” Jad laughed. He was excited, but low on energy today. How could they change their plan?"],[["يقسّمان الأدوار","Share the roles","roles","🤝"],["يختاران خطة أصغر","Make the plan smaller","smaller","✂️"],["يتّفقان على استراحة","Agree on a break","rest","⏸️"]],["جاد متحمّس للمشروع ويحتاج إلى توفير طاقته. يمكن أن يشعر بالأمرين معًا.","Jad cares about the project and needs to save energy. Both are possible."]],
+   ["roles",["قال جاد: «سأختار الألوان، وأنتِ ترتّبين الكواكب». وضعت وعد زحل مقلوبًا فضحكا. ثم سألته: «هل نختار العنوان معًا؟»","“I’ll choose the colors, and you arrange the planets,” said Jad. Waad tried putting Saturn upside down, and they laughed. “And shall we choose the title together?” she asked."],[["يختاران العنوان معًا","Choose the title together","shared","✨"],["يؤجّلان اختيار العنوان","Choose the title later","later","🕓"]]],
+   ["smaller",["أصبح على الورقة قمر وكوكب، وبينهما نجوم صغيرة. قال جاد: «إنها تشبه بطاقة بريدية من الفضاء!» تأمّلت وعد الملصق الصغير وفكّرت أن هذا الحجم قد يكفي.","The page held a moon, one planet and a space full of stars. “It looks like a postcard from space!” Jad said. Waad looked at the small poster. Maybe that size was enough."],[["يحتفظان بالنسخة الصغيرة","Keep the small version","simple","🌙"],["يضيفان إليها يومًا آخر","Add to it another day","later","🕓"]]],
+   ["rest",["اتفقا على إشارة لطلب الاستراحة. بعد أن استراحا سألته وعد: «هل تودّ العودة إلى المشروع أم نكمل في يوم آخر؟»","They agreed on a signal for a break. Afterwards, Waad asked if he wanted to return to the project or continue another day."],[["يختاران شيئًا واحدًا الآن","Choose one thing now","shared","✨"],["يكملان في يوم آخر","Continue another day","later","🕓"]]]
+  ],[
+   ["shared","✨",["قرار مشترك","A shared decision"],["اختارا تفصيلًا واحدًا معًا، وساهم كلّ منهما بالطريقة التي تناسبه.","They chose one detail together, and each contributed in a way that worked for them."],["أستطيع أن أشارك بطريقتي، حتى إن لم أستطع إنجاز العمل كله.","I can still contribute even when I can’t do every part of the work."]],
+   ["simple","🌙",["النسخة الصغيرة","The small version"],["علّقا الملصق الصغير وأعجبهما كما هو. ويمكنهما إضافة تفاصيل في وقت آخر إن أرادا.","They put up the smaller poster. They liked it as it was, and adding more was still an option."],["قد تكفينا خطة أصغر عندما تكون طاقتنا قليلة.","A smaller plan can be the right fit for us today."]],
+   ["later","🕓",["نكمل عندما نكون مستعدّين","We’ll finish in our own time"],["حفظا الأوراق والأفكار ليوم آخر. أصبح لديهما وقت للراحة، ويمكنهما العودة إلى الملصق لاحقًا.","They saved their paper and ideas for another day. The project could wait, and there was time to rest."],["يمكننا الاتفاق على استراحة والعودة إلى المشروع عندما نكون مستعدّين.","When we agree to take a break, we can return to the project when we’re ready."]]
+  ],["ما الذي تستطيع تغييره في خطة مشتركة عندما تشعر بالتعب؟","What could you change in a shared plan when you have less energy?"]),
+ unsStory("dana-voice","11-12","🗣️",["worried","scared","angry","confused"],
+  ["حان دوري للكلام","A Turn to Speak"],["الجميع يتحدّث عن الموعد. كيف تطلب دانا دورها في الحديث؟","Everyone is talking about the appointment. How will Dana get a turn?"],[
+   ["s",["سمعت دانا عبارة «الموعد القادم» أكثر من مرة. وبينما كان الجميع يرتّب الموعد، فكّرت في سؤال واحد: «إن تعبت، كيف أطلب استراحة؟» أخذت نفسًا وفكّرت في الطريقة الأسهل لطرح سؤالها.","Dana kept hearing “the next appointment.” Everyone was arranging the time, and she had one question: how could she ask for a break if she got tired? She took a breath and thought about how to ask."],[["تطلب دورًا في الحديث","Ask for a turn to speak","speak","🗣️"],["تكتب السؤال","Write the question","write","📝"],["تطلب مساعدة شخص تثق به","Ask someone she trusts to help","support","🤝"]],["لدانا رأي مهم، وتستطيع التعبير عنه وحدها أو طلب المساعدة.","Dana has something important to say. She can say it herself or ask for support."]],
+   ["speak",["همّت دانا بالكلام، فسكت الجميع لحظة. قالت: «قبل أن تكملوا، لديّ سؤال». أدارت الممرضة كرسيها نحو دانا لتستمع إليها.","Dana started to speak just as the room fell quiet. She took her chance. “Before you go on, I have a question.” The nurse turned her chair toward Dana."],[["يتّفقون على إشارة للاستراحة","Agree on a break signal","signal","✋"],["تطلب شرح الخطة بكلمات أبسط","Explain the plan more simply","clear","💬"]]],
+   ["write",["كتبت دانا: «كيف أطلب استراحة؟» ثم دفعت الورقة نحو الممرضة. قرأتها الممرضة وسألتها: «هل نتحدث عن ذلك هنا أم على انفراد؟»","Dana wrote, “How do I ask for a break?” and slid the note to the nurse. The nurse read it. “We can talk here or off to the side. What would you prefer?”"],[["تتحدث مع الممرضة","Talk with the nurse","signal","✋"],["تطلب من شخص أن ينضمّ إليها","Ask someone to join her","ally","🤝"]]],
+   ["support",["طلبت دانا من خالتها أن تبقى قريبة. سألتها خالتها: «هل أبدأ الكلام، أم أجلس بجانبك فقط؟»","Dana asked her aunt to stay close. Her aunt said, “Shall I start, or would you rather I just sit with you?”"],[["تطلب منها أن تبدأ الكلام","Help her get started","ally","🤝"],["تطلب منها أن تستمع معها","Listen to the explanation together","clear","💬"]]]
+  ],[
+   ["signal","✋",["إشارة متّفق عليها","A signal they agreed on"],["اتفقوا على أن ترفع دانا يدها أو تقول: «أريد استراحة». قالت الممرضة إنها ستستمع إليها وتبحث معها عما يمكن فعله.","They agreed that Dana could raise her hand or say, “I need a break.” The nurse said she would listen and talk through what they could do."],["أستطيع الاتفاق مسبقًا على كلمة أو إشارة لطلب استراحة.","I can agree on a word or signal in advance to ask for a break."]],
+   ["clear","💬",["شرح بكلمات أبسط","An explanation in simpler words"],["شرح الفريق الخطة لدانا بكلمات أسهل، وسألها عمّا تودّ أن يعرفوه عنها.","The team explained the plan in words that made more sense to Dana and asked what she wanted them to know."],["إذا كان الشرح سريعًا أو صعبًا، أستطيع أن أطلب إعادته بكلمات أبسط.","If an explanation is fast or confusing, I can ask to hear it again in simpler words."]],
+   ["ally","🤝",["شخص بجانبي","Someone beside me"],["بدأت خالتها بطرح السؤال، ثم أكملت دانا بكلماتها. أعطاها الفريق وقتًا لتتحدّث بهدوء.","Her aunt started the question, and Dana finished in her own words. The team gave her time to speak at her own pace."],["يمكن لشخص أثق به أن يساعدني على البدء، ثم أكمل بكلماتي.","Someone I trust can help me get started, and I can finish in my own words."]]
+  ],["ما العبارة التي تساعدك على أخذ دورك إذا كان الناس يتحدّثون بسرعة؟","What could you say to get a turn when everyone is talking quickly?"])
+];
+const STY_LEGACY=[{"id":"cloud","t":["الغيمة الحزينة","The Sad Little Cloud"],"endings":[{"id":"e1","ic":"🌈","t":["اللعب معًا","Playing together"]},{"id":"e2","ic":"🌙","t":["الجلوس بهدوء","Sitting quietly"]},{"id":"e3","ic":"🔭","t":["البحث عن الأصدقاء","Looking for friends"]}]},{"id":"lantern","t":["الفانوس الصغير","The Little Lantern"],"endings":[{"id":"e1","ic":"✨","t":["ضوء صغير","A tiny light"]},{"id":"e2","ic":"🌙","t":["البقاء معًا","Staying together"]},{"id":"e3","ic":"💛","t":["المحبة كما أنت","Loved as you are"]}]},{"id":"forest","t":["الغابة الهامسة","The Whispering Forest"],"endings":[{"id":"e1","ic":"🌊","t":["أغنية الجدول","The stream’s song"]},{"id":"e2","ic":"📣","t":["الصدى","The echo"]},{"id":"e3","ic":"🦊","t":["صديق معي","A friend beside me"]},{"id":"e4","ic":"🏠","t":["طلب المساعدة","Asking for help"]}]},{"id":"colors","t":["مدينة الألوان","The City of Colors"],"endings":[{"id":"e1","ic":"💙","t":["الأزرق","Blue"]},{"id":"e2","ic":"🟣","t":["البنفسجي","Purple"]},{"id":"e3","ic":"💛","t":["الأصفر","Yellow"]},{"id":"e4","ic":"❤️","t":["القلب الأحمر","The red heart"]}]},{"id":"lighthouse","t":["المنارة في العاصفة","The Lighthouse in the Storm"],"endings":[{"id":"e1","ic":"🏮","t":["الإصرار","Persistence"]},{"id":"e2","ic":"📻","t":["قول ما أحتاجه","Saying what I need"]},{"id":"e3","ic":"🌊","t":["القلق الصامت","Quiet worry"]}]},{"id":"bottle","t":["رسالة في زجاجة","Message in a Bottle"],"endings":[{"id":"e1","ic":"👂","t":["الاستماع","Listening"]},{"id":"e2","ic":"⛵","t":["رسالة أخرى","Another note"]},{"id":"e3","ic":"👩‍🏫","t":["مساعدة من كبير","Help from a grown-up"]},{"id":"e4","ic":"🤝","t":["صداقة عبر البحر","A friendship across the sea"]}]},{"id":"moon","t":["القمر والنوم","The Moon and Sleep"],"endings":[{"id":"e1","ic":"😴","t":["عدّ النجوم","Counting stars"]},{"id":"e2","ic":"🌬️","t":["نفس بطيء","A slow breath"]},{"id":"e3","ic":"🎵","t":["أغنية القمر","The moon’s song"]}]},{"id":"toys","t":["مستشفى الدمى","The Toy Hospital"],"endings":[{"id":"e1","ic":"🗺️","t":["معرفة المكان","Knowing the place"]},{"id":"e2","ic":"🪑","t":["أخذ وقته","Taking his time"]},{"id":"e3","ic":"🤝","t":["من يمشي معي","Someone beside me"]}]},{"id":"friend","t":["ماذا أقول لصديقي؟","What Do I Tell My Friend?"],"endings":[{"id":"e1","ic":"💙","t":["قول ما أريد","Saying what I want"]},{"id":"e2","ic":"🤐","t":["وضع حدود","Setting limits"]},{"id":"e3","ic":"🎈","t":["بعض الكلام لي","Some words are mine"]}]}];
 Object.assign(T.ar,{sty_pick:'اختر مغامرتك',sty_more:'قصص أخرى',sty_end:'النهاية',sty_again:'🔁 طريق آخر',sty_list:'📚 كل القصص',sty_prev:'↩ السابق',sty_found:'النهايات المكتشفة',sty_for:'⭐ مناسبة لك',sty_tap:'المس الشخصية!',sty_th:'ماذا يفكّر؟',sty_feel:'💛 لشعورك'});
 Object.assign(T.en,{sty_pick:'Choose your adventure',sty_more:'More stories',sty_end:'The end',sty_again:'🔁 Another path',sty_list:'📚 All stories',sty_prev:'↩ Back',sty_found:'Endings found',sty_for:'⭐ Picked for you',sty_tap:'Touch the character!',sty_th:'What is he thinking?',sty_feel:'💛 For how you feel'});
 
@@ -1141,54 +1532,279 @@ function styBg(k){
   cave:`<path d="M0 240V90Q0 20 200 20T400 90V240Z" fill="#cdbfe0"/><path d="M56 240V132Q56 70 200 70T344 132V240Z" fill="#a898c8"/><ellipse cx="90" cy="226" rx="34" ry="14" fill="#8f80b4"/><ellipse cx="320" cy="228" rx="40" ry="16" fill="#8f80b4"/>`,
   rainbow:rb+cloud(60,190,1.1)+cloud(340,196,1.2)+hill('#cdeab9',216)}[k]||'';
  return`<svg class="sty-bg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><linearGradient id="stysg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect width="400" height="240" fill="url(#stysg)"/>${L}</svg>`}
-function styArt(k){
- const [nm,ar]=(k||'').split(':');
- if(nm==='lantern'){
-  const lv=ar==='t'?Math.min(ST.syt||0,3):(ar==='3'||ar==='h')?3:ar==='z'?1:0,body=['#e8cfc6','#f4c9a0','#fbbb74','#ffb15c'][lv],gl=[0,.25,.5,.85][lv],K='#6b3f2e';
-  const eyes=ar==='z'?`<path d="M44 68q5 5 10 0M66 68q5 5 10 0" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`:lv===0?`<path d="M44 70q5-4 10 0M66 70q5-4 10 0" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`:lv===3?`<path d="M43 70q6-9 12 0M65 70q6-9 12 0" fill="none" stroke="${K}" stroke-width="3.2" stroke-linecap="round"/>`:`<ellipse cx="49" cy="68" rx="4" ry="5" fill="${K}"/><ellipse cx="71" cy="68" rx="4" ry="5" fill="${K}"/><circle cx="50.5" cy="66" r="1.5" fill="#fff"/><circle cx="72.5" cy="66" r="1.5" fill="#fff"/>`;
-  const mouth=lv===0?`<path d="M54 84q6 3 12 0" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`:lv===3?`<path d="M52 82q8 10 16 0z" fill="#fff" stroke="${K}" stroke-width="2.6" stroke-linejoin="round"/>`:`<path d="M53 83q7 6 14 0" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`;
-  const rays=lv===3?[0,45,90,135,180,225,270,315].map(a=>`<line class="mm-tw" x1="60" y1="${74-54}" x2="60" y2="${74-64}" stroke="#ffd34d" stroke-width="4" stroke-linecap="round" transform="rotate(${a} 60 74)"/>`).join(''):'';
-  return`<svg viewBox="-6 -8 132 160" aria-hidden="true" focusable="false"><circle cx="60" cy="74" r="64" fill="#fff0a8" opacity="${(gl*.6).toFixed(2)}"/><circle cx="60" cy="74" r="48" fill="#ffe27a" opacity="${gl}"/>${rays}<path d="M60 4v14" stroke="#8a6b4f" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="4" r="4" fill="none" stroke="#8a6b4f" stroke-width="3"/><rect x="36" y="16" width="48" height="13" rx="6" fill="#b4764f" stroke="#8f4f3a" stroke-width="2"/><ellipse cx="60" cy="74" rx="40" ry="46" fill="${body}" stroke="#8f4f3a" stroke-width="3"/><path d="M60 28Q36 74 60 120M60 28Q84 74 60 120M60 28V120" stroke="#8f4f3a" stroke-opacity=".3" stroke-width="2" fill="none"/><rect x="36" y="118" width="48" height="13" rx="6" fill="#b4764f" stroke="#8f4f3a" stroke-width="2"/><path d="M60 131v14" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="147" r="4" fill="#e55a4a"/><ellipse cx="41" cy="80" rx="6" ry="4" fill="#ff9db0" opacity=".6"/><ellipse cx="79" cy="80" rx="6" ry="4" fill="#ff9db0" opacity=".6"/>${eyes}${mouth}${ar==='h'?`<text class="mm-heart" x="94" y="30" font-size="22">💛</text>`:''}</svg>`}
- if(nm==='bottle'){const h=ar==='h';
-  return`<svg viewBox="0 0 140 150" aria-hidden="true" focusable="false"><ellipse class="sty-rip" cx="70" cy="132" rx="54" ry="9" fill="#9bd7ea" opacity=".6"/><ellipse class="sty-rip sty-rip2" cx="70" cy="132" rx="34" ry="5" fill="#cdeef7" opacity=".8"/><g class="sty-bob" transform="rotate(-16 70 80)"><rect x="46" y="48" width="48" height="76" rx="22" fill="#d6f1f8" fill-opacity=".85" stroke="#4f9bb7" stroke-width="3"/><rect x="58" y="20" width="24" height="34" rx="6" fill="#d6f1f8" fill-opacity=".85" stroke="#4f9bb7" stroke-width="3"/><rect x="56" y="9" width="28" height="15" rx="5" fill="#d9a066" stroke="#9a6a38" stroke-width="3"/><rect x="58" y="62" width="24" height="46" rx="4" fill="#fff6dc" stroke="#c9a96b" stroke-width="2"/><path d="M62 72h16M62 80h16M62 88h11" stroke="#c9a96b" stroke-width="2" stroke-linecap="round"/><path d="M58 108h24" stroke="#e5566d" stroke-width="3.5"/><path d="M53 60q-4 22 0 42" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>${h?`<path d="M70 102c-8-6-10-12-5-15 3-2 5 0 5 2 0-2 2-4 5-2 5 3 3 9-5 15z" fill="#ff7b9c"/>`:''}</g><circle class="mm-tw" cx="24" cy="34" r="3" fill="#fff"/><circle class="mm-tw" cx="118" cy="48" r="2.5" fill="#fff"/>${h?`<text class="mm-heart" x="100" y="40" font-size="20">💗</text>`:''}</svg>`}
- return''}
-const STY_BG={day:'linear-gradient(#d9ecff,#fff6e0)',night:'linear-gradient(#c9c5f1,#f0e8fb)',forest:'linear-gradient(#d6f0d0,#f6fae8)',sea:'linear-gradient(#c8ecf5,#fff3e0)',rain:'linear-gradient(#c3d0ea,#e6e0f6)',color:'linear-gradient(#fde1ef,#e1f0ff)',cave:'linear-gradient(#e6dcee,#f7efe8)',storm:'linear-gradient(#cdd6ea,#eadff0)',rainbow:'linear-gradient(#fde1ef,#fff6d6 55%,#d9f0ff)'};
-const STY_POS=[[6,8,40],[58,12,30],[10,56,34],[72,50,36]],STY_FX={rain:'💧',stars:'✨',hearts:'💗',leaves:'🍃',bubbles:'🫧'};
 const styFind=id=>STX.find(x=>x.id===id),styEnds=s=>Object.values(s.n).filter(n=>n.e),styFound=id=>{D.sty=D.sty||{};return D.sty[id]=D.sty[id]||[]};
 const styI=()=>ST.lang==='ar'?0:1;
-function styTop(){window.scrollTo&&window.scrollTo(0,0)}
-function styStart(id){ST.sid=id;ST.sn='s';ST.syp=[];ST.syx=0;ST.syt=0;ST.syth=0;mmStop();R();styTop();if(ST.maud)setTimeout(styHear,60)}
-function styGo(to){const s=styFind(ST.sid),n=s&&s.n[to];if(!n)return;ST.syp.push(ST.sn);ST.sn=to;ST.syx=0;ST.syt=0;ST.syth=0;if(n.e){const f=styFound(ST.sid);if(!f.includes(n.e.id))f.push(n.e.id);D.sdone=1;compEvent('story_end',{},'story')}mmStop();styBlip(n.e?784:523);R();styTop();if(ST.maud)setTimeout(styHear,60)}
-function styPrev(){if(ST.syp.length){ST.sn=ST.syp.pop();ST.syx=0;mmStop();R()}else styList()}
+function styTop(){
+ const reader=$('.sty-reader-head');
+ if(reader&&window.matchMedia?.('(max-width:650px)')?.matches)reader.scrollIntoView?.({block:'start'});
+ else window.scrollTo(0,0);
+}
+function styStart(id){if(!styFind(id))return;ST.sid=id;ST.sn='s';ST.syp=[];ST.sySeen=new Set();ST.syHide=styNextHide(id);ST.syth=0;mmStop();R();styTop();styFocus('#sty-reader-title');styPreloadNext();if(ST.maud)styHear()}
+function styGo(to){const s=styFind(ST.sid),n=s&&s.n[to];if(!n)return;const leaving=$('.sty-reading-layout');ST.syp.push(ST.sn);ST.sn=to;ST.syth=0;if(n.e){const f=styFound(ST.sid);if(!f.includes(n.e.id))f.push(n.e.id);D.sdone=1;compEvent('story_end',{},'story')}mmStop();styBlip(n.e?784:523);R();styTurnPage(leaving);styTop();styFocus('#sty-reader-title');styPreloadNext();if(ST.maud)styHear()}
+function styPrev(){if(!ST.syp.length)return styList();const leaving=$('.sty-reading-layout');ST.sn=ST.syp.pop();ST.syth=0;mmStop();R();styTurnPage(leaving,true);styTop();styFocus('#sty-reader-title');styPreloadNext();if(ST.maud)styHear()}
 function styTh(){ST.syth=!ST.syth;mmR()}
-function stySkipM(){ST.syt=99;mmR()}
 function styFor(){const age=ageNow();for(const x of [...(ST.f||[])].reverse()){const c=STX.filter(s=>s.fe.includes(x)),m=c.find(s=>s.ages.includes(age))||c[0];if(m)return m.id}return''}
-function styJourney(){const l=STX.filter(s=>styFound(s.id).length);return l.length?l.map(s=>`<div class="card c1">📖 ${s.t[styI()]}: ${styEnds(s).filter(n=>styFound(s.id).includes(n.e.id)).map(n=>n.e.ic).join(' ')}</div>`):(D.sdone?[`<div class="card c1">☁️ ${t('sty')}</div>`]:[])}
-function styList(){ST.sid='';ST.sn='s';ST.syp=[];mmStop();R();styTop()}
-function styTap(){ST.syx=1;ST.syt=(ST.syt||0)+1;styBlip(587+(ST.syt%4)*80);const n=styFind(ST.sid).n[ST.sn];mmR();if(ST.maud&&n.rx)mmSay(n.rx[styI()])}
+function styJourney(){
+ const history=[...STX.map(s=>({id:s.id,t:s.t,endings:styEnds(s).map(n=>n.e)})),...STY_LEGACY];
+ const played=history.filter(s=>styFound(s.id).length);
+ return played.length?played.map(s=>`<div class="card c1">📖 ${s.t[styI()]}: ${s.endings.filter(e=>styFound(s.id).includes(e.id)).map(e=>e.ic).join(' ')}</div>`):(D.sdone?[`<div class="card c1">☁️ ${t('sty')}</div>`]:[]);
+}
+function styList(){const id=ST.sid;ST.sid='';ST.sn='s';ST.syp=[];mmStop();R();styTop();styFocus('[data-mk="sc:'+id+'"]')}
+function styTap(button,event){
+ if(ST.sySeen.has(ST.sn))return;
+ ST.sySeen.add(ST.sn);
+ const clue=$('.sty-scene-clue');
+ const ui=STY_UI[ST.lang];
+ if(document.activeElement===button){
+  if(!event.detail)clue.focus({preventScroll:true});
+  else button.blur();
+ }
+ button.disabled=true;
+ button.setAttribute('aria-hidden','true');
+ button.classList.add('pop');
+ clue.textContent=ui.starFound;
+ clue.classList.add('sty-rx');
+ if(ST.maud){styBlip(740);mmSay(ui.starFound)}
+}
 function styBlip(f){if(!ST.maud)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=ST._ac||(ST._ac=new C()),o=c.createOscillator(),g=c.createGain(),t0=c.currentTime;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.08,t0+.03);g.gain.exponentialRampToValueAtTime(.0001,t0+.35);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+.4)}catch(e){}}
-function styHear(){const s=styFind(ST.sid);if(!s)return;const n=s.n[ST.sn],i=styI();mmSay([n.a[i],...(n.ch||[]).map(c=>c[i])].join('. '))}
-function styAudT(){ST.maud=!ST.maud;ST.maudSet=1;if(ST.maud)styHear();else mmStop();R()}
-function styScene(n,s){
- const i=styI(),dec=(n.art?[]:(n.dec||[])).slice(0,4).map((e,k)=>`<span class="sty-d" style="left:${STY_POS[k][0]}%;top:${STY_POS[k][1]}%;font-size:${STY_POS[k][2]}px;animation-delay:${k*.6}s" aria-hidden="true">${e}</span>`).join('');
- const fx=n.fx?[...Array(8).keys()].map(k=>`<i style="left:${(k*13+7)%92}%;animation-delay:${(k*.47).toFixed(2)}s">${STY_FX[n.fx]}</i>`).join(''):'';
- const burst=ST.syx?['💗','✨','💗','✨','💗','✨'].map((e,k)=>`<i class="sty-pf" style="--dx:${[-60,-36,0,36,60,18][k]}px;--dy:${[-40,-70,-86,-70,-40,-100][k]}px;animation-delay:${k*.05}s">${e}</i>`).join(''):'';
- return`<div class="sty-stage" style="background:${(STY_SKY[n.bg||'day']||STY_SKY.day)[0]}">${styBg(n.bg||'day')}<div class="sty-fx" aria-hidden="true">${fx}</div>${dec}<span class="sty-hero" aria-hidden="true">🌟</span><span class="sty-me" aria-hidden="true">${ST.av||''}</span><div class="sty-actw"><button class="sty-act${ST.syx?' pop':''}" data-mk="sty:act" onclick="styTap()" aria-label="${n.rx?n.rx[i]:s.t[i]}"><span class="sty-ai${n.art?' sty-art':''}" aria-hidden="true">${n.art?styArt(n.art):(n.act||s.ic)}</span></button>${ST.syx?`<span aria-hidden="true">${burst}</span>`:n.e?'':`<span class="sty-hint" aria-hidden="true">👆</span>`}</div>${ST.syx&&n.rx?`<div class="sty-rx" role="status">${n.rx[i]}</div>`:''}</div>`}
+function styHear(){const s=styFind(ST.sid);if(!s)return;const n=s.n[ST.sn],i=styI();const follow=n.e?[n.e.lesson[i],...(s.reflect?[s.reflect[i]]:[])]:n.ch.map(c=>c[i]);mmSay([n.a[i],...follow].join('. '))}
+function styAudT(){ST.maud=!ST.maud;ST.maudSet=1;if(ST.maud)styHear();else mmStop();mmR()}
+const STY_AGES=['7-8','9-10','11-12'];
+const STY_UI={
+ ar:{title:'مكتبة أُنس',intro:'اختر كتابًا من الرف، ثم قرّر كيف تستمر حكايته.',age:'العمر',all:'الكل',lesson:'عِبرة الحكاية',page:'صفحة',previous:'الصفحة السابقة',groups:['من ٧ إلى ٨ سنوات','من ٩ إلى ١٠ سنوات','من ١١ إلى ١٢ سنة'],digits:['٧–٨','٩–١٠','١١–١٢'],desc:['حكايات قصيرة وخيارات مصوّرة.','مواقف من يومك وأكثر من طريقة للتصرّف.','قصص عن الخصوصية واتخاذ القرار والتعبير عن احتياجاتك.'],read:'افتح القصة',scene:'مشهد',hear:'استمع للمشهد',choices:'ماذا تختار للشخصية؟',audio:'القراءة التلقائية',starHint:'ابحث عن الجزء الظاهر من نجمة أُنس واضغط عليه.',starLabel:'أضِئ نجمة أُنس في الصورة',starFound:'وجدت نجمة أُنس!'},
+ en:{title:'Uns’s Story Library',intro:'Pick a book from the shelf and choose what happens next.',age:'Age',all:'All ages',lesson:'Takeaway',page:'Page',previous:'Previous page',groups:['Ages 7–8','Ages 9–10','Ages 11–12'],digits:['7–8','9–10','11–12'],desc:['Short stories and choices with pictures.','Everyday situations with different ways to respond.','Stories about privacy, decisions and speaking up.'],read:'Open story',scene:'Scene',hear:'Listen to this scene',choices:'What should the character do?',audio:'Automatic narration',starHint:'Find and tap the part of Uns’s star peeking out.',starLabel:'Make Uns’s star shine',starFound:'You found Uns’s star!'}
+};
+function styDefaultAge(){return styFind(ST.sugg)?.ages[0]||(STY_AGES.includes(ageNow())?ageNow():'9-10')}
+function styAgeSelect(age){if(age!=='all'&&!STY_AGES.includes(age))return;ST.styAge=age;mmR()}
+function styFocus(selector){const el=$(selector);if(el)el.focus({preventScroll:true})}
+function styCover(s,attrs=''){return `<img src="story-art/${s.id}.webp" width="508" height="336" alt="" ${attrs}>`}
+function stySceneArt(story,key){
+ const opening=story.id==='nour-star'||story.id==='jad-poster'?'opening':'';
+ const frame=key==='s'?opening:key;
+ return 'story-art/'+story.id+(frame?'/'+frame:'')+'.webp';
+}
+function styPreloadNext(){
+ const story=styFind(ST.sid),choices=story.n[ST.sn].ch||[];
+ for(const choice of choices){
+  const image=new Image();
+  image.fetchPriority='low';
+  image.src=stySceneArt(story,choice[2]);
+ }
+}
+function styMotion(){
+ return !ST.rm&&!window.matchMedia?.('(prefers-reduced-motion:reduce)')?.matches;
+}
+function styOpenFromShelf(button,id){
+ if($('.sty-cov.sty-opening'))return;
+ if(!styMotion())return styStart(id);
+ button.classList.add('sty-opening');
+ const animation=button.querySelector('.sty-book-hinge').getAnimations?.()[0];
+ if(!animation)return styStart(id);
+ const open=()=>{if(button.isConnected&&ST.view==='story'&&!ST.sid)styStart(id)};
+ animation.finished.then(open,open);
+}
+function styTurnPage(leaving,reverse=false){
+ const book=$('.sty-book-frame'),incoming=book?.querySelector('.sty-read-art');
+ if(!incoming||!leaving||!styMotion())return;
+ const layer=document.createElement('div');
+ layer.className=reverse?'sty-page-layer sty-reverse':'sty-page-layer';
+ layer.setAttribute('aria-hidden','true');
+ layer.inert=true;
+ leaving.classList.add('sty-page-leaf');
+ leaving.querySelector('.sty-read-art')?.classList.replace('sty-read-art','sty-page-art');
+ leaving.querySelectorAll('[data-mk]').forEach(el=>el.removeAttribute('data-mk'));
+ layer.append(leaving);
+ book.append(layer);
+ const turn=()=>{
+  if(!layer.isConnected)return;
+  layer.classList.add('sty-turning');
+  const animation=leaving.getAnimations?.()[0];
+  if(animation)animation.finished.then(()=>layer.remove(),()=>layer.remove());
+  else layer.remove();
+ };
+ if(incoming.complete)turn();
+ else Promise.race([incoming.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,220))]).then(turn);
+}
+function styPicker(){
+ const ui=STY_UI[ST.lang],i=styI(),first=styDefaultAge(),age=ST.styAge||first,spot=styFind(ST.sugg);
+ const tabs=[...STY_AGES,'all'].map((group,k)=>
+  `<button type="button" data-mk="stage:${group}" aria-pressed="${group===age}" onclick="styAgeSelect('${group}')">${group==='all'?ui.all:`<bdi dir="ltr">${ui.digits[k]}</bdi>`}</button>`
+ ).join('');
+ const card=(story,first)=>{
+  const endings=styEnds(story).filter(n=>styFound(story.id).includes(n.e.id));
+  return `<button type="button" class="sty-cov${story===spot?' sug':''}" aria-label="${story.t[i]}" aria-describedby="sty-summary-${story.id}" data-mk="sc:${story.id}" onclick="styOpenFromShelf(this,'${story.id}')">
+   <span class="sty-flyleaf" aria-hidden="true"></span><span class="sty-book-hinge"><span class="sty-book-cover">
+    <span class="sty-book-title"><b>${story.t[i]}</b></span>
+    <span class="sty-cov-media">${styCover(story,first?'fetchpriority="high"':'loading="lazy"')}${story===spot?`<span class="sty-sug">${t('sty_feel')}</span>`:''}</span>
+    <span class="sty-card-copy"><span class="sty-summary" id="sty-summary-${story.id}">${story.summary[i]}</span>
+     <span class="sty-read" aria-hidden="true">${ui.read} <span>${i?'→':'←'}</span></span>
+     ${endings.length?`<span class="sty-bd" role="img" aria-label="${t('sty_found')}: ${endings.length}">${endings.map(n=>`<span class="on" aria-hidden="true">${n.e.ic}</span>`).join('')}</span>`:''}
+    </span>
+   </span><span class="sty-cover-lining" aria-hidden="true"></span></span>
+  </button>`;
+ };
+ const groups=age==='all'?[first,...STY_AGES.filter(group=>group!==first)]:[age];
+ const shelves=groups.map((group,k)=>{
+  const idx=STY_AGES.indexOf(group),items=STX.filter(story=>story.ages.includes(group));
+  if(spot&&items.includes(spot))items.unshift(...items.splice(items.indexOf(spot),1));
+  return `<section class="sty-shelf" data-band="${group}" aria-labelledby="sty-age-${group}"><div class="sty-shelf-heading">
+    <h2 id="sty-age-${group}">${ui.groups[idx]}</h2><p>${ui.desc[idx]}</p></div>
+   <div class="sty-covs${k?' sty-more':''}">${items.map((story,index)=>card(story,k===0&&index===0)).join('')}</div></section>`;
+ }).join('');
+ return `<div class="sty sty-library">
+  <div class="sty-library-head">
+    <div class="sty-library-title"><h1 tabindex="-1" id="sty-library-title">${ui.title}</h1><p>${ui.intro}</p></div>
+    <div class="sty-age-select" role="group" aria-label="${ui.age}"><span class="sty-age-label">${ui.age}</span>${tabs}</div>
+  </div>
+  ${shelves}</div>`;
+}
+/* Each scene has three hiding places, defined as artwork percentages and the direction the star peeks out. */
+const STY_STAR_SPOTS={
+ 'nour-star':{
+  s:[[81,57.6,'n'],[55,46,'n'],[47,86,'n']],
+  talk:[[90,30,'s'],[15,36,'s'],[67,89,'n']],
+  point:[[24,91,'n'],[89,40,'s'],[19,35,'s']],
+  mum:[[80,63,'n'],[51,84,'n'],[20,32,'n']],
+  nurse:[[93,38,'w'],[16,35,'s'],[52,89,'n']],
+  picture:[[49,43,'n'],[12,40,'s'],[94,34,'s']],
+ },
+ 'sami-pillow':{
+  s:[[48.5,49.6,'n'],[12,38,'s'],[65,74,'n']],
+  soft:[[37,60,'n'],[13,35,'s'],[58,76,'n']],
+  book:[[47,54,'n'],[14,36,'s'],[80,87,'n']],
+  quiet:[[17,65,'n'],[42,82,'n'],[91,35,'s']],
+  voice:[[35,60,'n'],[11,40,'s'],[84,80,'n']],
+  page:[[70,63,'n'],[15,36,'s'],[36,89,'n']],
+ },
+ 'maya-window':{
+  s:[[23,17,'s'],[48,63,'n'],[16,46,'n']],
+  window:[[17,20,'s'],[29,67,'n'],[86,27,'s']],
+  book:[[31,78,'w'],[58,65,'n'],[92,38,'s']],
+  bird:[[27,19,'s'],[17,65,'n'],[89,39,'e']],
+  together:[[82,14,'s'],[22,62,'n'],[50,73,'n']],
+  picture:[[66,69,'n'],[30,78,'n'],[83,20,'s']],
+ },
+ 'yazan-card':{
+  s:[[78.5,57,'n'],[36,55,'n'],[12,32,'e']],
+  write:[[83,70,'n'],[54,80,'n'],[22,65,'n']],
+  ask:[[38,66,'n'],[90,17,'s'],[22,62,'n']],
+  help:[[46,53,'n'],[19,60,'n'],[92,43,'w']],
+  written:[[91,73,'n'],[54,56,'n'],[17,63,'n']],
+  steps:[[57,52,'n'],[79,59,'n'],[16,60,'n']],
+  together:[[7,81,'e'],[62,21,'s'],[49,80,'n']],
+ },
+ 'leila-colors':{
+  s:[[49,67.5,'n'],[27,62,'s'],[91,66,'e']],
+  rest:[[15,63,'n'],[59,72,'n'],[88,33,'s']],
+  change:[[55,71,'n'],[14,61,'n'],[83,77,'w']],
+  talk:[[76,81,'w'],[14,67,'n'],[56,74,'n']],
+  later:[[33,43,'n'],[86,33,'s'],[86,84,'n']],
+  team:[[52,76,'n'],[16,79,'n'],[88,47,'w']],
+  cloud:[[63,76,'n'],[18,65,'n'],[91,83,'w']],
+ },
+ 'rana-letter':{
+  s:[[88,75.5,'n'],[39,59,'n'],[13,31,'e']],
+  draw:[[12,64,'n'],[90,72,'n'],[49,81,'n']],
+  note:[[89,71,'n'],[65,83,'n'],[11,64,'n']],
+  wait:[[55,81,'n'],[14,66,'n'],[88,72,'n']],
+  art:[[55,45,'n'],[90,72,'n'],[52,84,'n']],
+  hello:[[48,70,'n'],[87,73,'n'],[10,64,'n']],
+  later:[[87,63,'w'],[54,81,'n'],[8,68,'e']],
+ },
+ 'salma-space':{
+  s:[[51,14.5,'s'],[82,76,'n'],[91,27,'w']],
+  private:[[80,40,'s'],[85,64,'n'],[92,18,'s']],
+  short:[[72,20,'s'],[48,47,'w'],[16,31,'e']],
+  pause:[[53,63,'n'],[22,19,'s'],[86,65,'w']],
+  listen:[[86,7,'s'],[83,58,'n'],[15,12,'s']],
+  boundary:[[83,19,'s'],[57,70,'n'],[17,13,'s']],
+  later:[[83,14,'s'],[83,78,'n'],[37,72,'w']],
+ },
+ 'jad-poster':{
+  s:[[61,63,'n'],[16,81,'n'],[89,78,'n']],
+  roles:[[13,69,'e'],[42,70,'n'],[87,79,'n']],
+  smaller:[[44,72,'n'],[65,76,'n'],[88,84,'n']],
+  rest:[[72,78,'e'],[33,75,'n'],[89,77,'n']],
+  shared:[[50,75,'n'],[29,81,'w'],[87,81,'n']],
+  simple:[[48,14,'n'],[64,46,'e'],[14,69,'e']],
+  later:[[61,65,'n'],[40,61,'n'],[15,83,'n']],
+ },
+ 'dana-voice':{
+  s:[[52,85,'n'],[87,69,'e'],[15,17,'s']],
+  speak:[[9,30,'e'],[84,64,'n'],[47,82,'n']],
+  write:[[39,59,'n'],[91,61,'w'],[14,29,'s']],
+  support:[[10,20,'s'],[85,68,'n'],[43,85,'n']],
+  signal:[[82,63,'n'],[20,23,'s'],[90,89,'n']],
+  clear:[[56,42,'n'],[72,73,'e'],[11,38,'e']],
+  ally:[[24,84,'n'],[86,69,'n'],[15,22,'s']],
+ },
+};
+const styLastHide=new Map();
+function styNextHide(id){
+ const key='uns_story_hide_'+id,count=STY_STAR_SPOTS[id].s.length;
+ const previous=styLastHide.get(id)??-1;
+ let next=(previous+1)%count;
+ try{
+  const saved=Number.parseInt(localStorage.getItem(key),10);
+  const candidate=Number.isInteger(saved)&&saved>=0&&saved<count?(saved+1)%count:next;
+  localStorage.setItem(key,String(candidate));
+  next=candidate;
+ }catch(e){}
+ styLastHide.set(id,next);
+ return next;
+}
+function styScene(s){
+ const ui=STY_UI[ST.lang],found=ST.sySeen.has(ST.sn);
+ const [x,y,edge]=STY_STAR_SPOTS[s.id][ST.sn][ST.syHide??0];
+ const star=found?'':`<button class="sty-act" type="button"
+   data-mk="sty:act" onclick="styTap(this,event)" aria-label="${ui.starLabel}">
+   <span class="sty-ai" aria-hidden="true">${compSvg('star',{c:'#ffdc78',mood:'happy'},38)}</span>
+   <i class="sty-pf" aria-hidden="true">✦</i><i class="sty-pf" aria-hidden="true">✦</i><i class="sty-pf" aria-hidden="true">✧</i>
+  </button>`;
+ return `<div class="sty-stage${ST.sn==='s'?'':' sty-branch'}">
+  <div class="sty-picture" data-peek="${edge}" style="--star-x:${x}%;--star-y:${y}%">
+   <img class="sty-read-art" src="${stySceneArt(s,ST.sn)}" alt="" fetchpriority="high" onerror="this.hidden=true">${star}
+   ${found?'':`<img class="sty-star-shelter" src="${stySceneArt(s,ST.sn)}" alt="" aria-hidden="true" onerror="this.hidden=true">`}
+  </div>
+  <p class="sty-scene-clue${found?' sty-rx':''}" role="status" tabindex="-1">${found?ui.starFound:ui.starHint}</p>
+ </div>`;
+}
 function styView(){
- const i=styI(),age=ageNow(),cl='sty sty-a'+age.replace('-',''),aud=mmCan()?`<button class="mm-aud${ST.maud?' on':''}" aria-pressed="${!!ST.maud}" aria-label="${t('mm_audon')}" onclick="styAudT()"><span aria-hidden="true">${ST.maud?'🔊':'🔇'}</span></button>`:'';
  const s=styFind(ST.sid);
- if(!s){const card=(x,sug)=>{const f=styFound(x.id),all=styEnds(x);return`<button class="sty-cov${sug?' sug':''}" data-mk="sc:${x.id}" onclick="styStart('${x.id}')">${sug?`<small class="sty-sug">${t('sty_feel')}</small>`:''}<span class="ic sty-cvart" style="background:linear-gradient(${(STY_SKY[x.n.s.bg]||STY_SKY.day).join(',')})" aria-hidden="true">${x.cv?styArt(x.cv):x.ic}</span><b>${x.t[i]}</b><small class="sty-age">${x.ages[0].replace('-','–')}</small><span class="sty-bd" aria-label="${t('sty_found')} ${f.length}/${all.length}">${all.map(n=>`<span class="${f.includes(n.e.id)?'on':''}" aria-hidden="true">${f.includes(n.e.id)?n.e.ic:'❔'}</span>`).join('')}</span></button>`};
-  const sg=ST.sugg&&styFind(ST.sugg),mine=STX.filter(x=>x.ages.includes(age)&&x!==sg),rest=STX.filter(x=>!x.ages.includes(age)&&x!==sg);
-  return `<div class="${cl}"><div class="mm-top"><h2 style="margin:0">📚 ${t('gm4')}</h2>${aud}</div><p class="mm-hint">${t('sty_pick')} · ${t('sty_for')}</p><div class="sty-covs">${sg?card(sg,1):''}${mine.map(x=>card(x)).join('')}</div><h3>${t('sty_more')}</h3><div class="sty-covs sty-more">${rest.map(x=>card(x)).join('')}</div></div>`}
- const n=s.n[ST.sn],f=styFound(s.id),all=styEnds(s);
- const trail=`<span class="sty-prog" aria-hidden="true">${[...ST.syp,ST.sn].map(()=>'<i></i>').join('')}</span>`;
- const top=`<div class="mm-top"><button onclick="styPrev()">${t('sty_prev')}</button><button onclick="styList()">${t('sty_list')}</button>${aud}</div>`;
- const text=`<div class="sty-text sty-in" role="status" aria-live="polite"><button class="mm-hear" aria-label="${t('mm_hear')}" onclick="styHear()"><span aria-hidden="true">🔊</span></button> ${n.a[i]}</div>${n.th?`<button class="sty-thb" aria-pressed="${!!ST.syth}" onclick="styTh()">💭 ${t('sty_th')}</button>${ST.syth?`<div class="sty-th" role="status">💭 ${n.th[i]}</div>`:''}`:''}`;
- let body;
- if(n.e)body=`<h3 class="sty-end">✨ ${t('sty_end')}: ${n.e.t[i]}</h3><p class="sty-bd2">${t('sty_found')}: ${f.length}/${all.length} <span class="sty-bd">${all.map(x=>`<span class="${f.includes(x.e.id)?'on':''}" aria-hidden="true">${f.includes(x.e.id)?x.e.ic:'❔'}</span>`).join('')}</span></p><p><b>${t('send2')}</b></p>${STORY_REFLECT[age]?`<p class="card c1">💭 ${STORY_REFLECT[age][i]}</p>`:''}<div class="mm-act"><button class="pri" onclick="styStart('${s.id}')">${t('sty_again')}</button><button onclick="styList()">${t('sty_list')}</button></div>`;
- else if(n.m&&(ST.syt||0)<n.m.n)body=`<div class="sty-m" role="status"><span aria-hidden="true">${[...Array(n.m.n).keys()].map(k=>k<(ST.syt||0)?'💗':'🤍').join(' ')}</span> <b>${n.m.t[i]}</b> <button onclick="stySkipM()">${t('mm_skip')}</button></div>`;
- else body=`<div class="sty-chs">${n.ch.map((c,k)=>`<button class="sty-ch" data-mk="sch:${k}" onclick="styGo('${c[2]}')"><span class="ic" aria-hidden="true">${c[3]}</span><span class="mm-l">${c[i]}</span></button>`).join('')}</div>`;
- return`<div class="${cl}">${top}<h2 class="sty-t">${s.ic} ${s.t[i]} ${trail}</h2>${styScene(n,s)}${text}${body}</div>`}
+ if(!s)return styPicker();
+ const i=styI(),ui=STY_UI[ST.lang],age=s.ages[0],n=s.n[ST.sn],f=styFound(s.id),all=styEnds(s);
+ const aud=mmCan()?`<button type="button" class="mm-aud${ST.maud?' on':''}" data-mk="sty:audio" aria-pressed="${!!ST.maud}" aria-label="${ui.audio}" onclick="styAudT()"><span aria-hidden="true">${ST.maud?'🔊':'🔇'}</span></button>`:'';
+ const count=new Intl.NumberFormat(i?'en':'ar',{numberingSystem:i?'latn':'arab'}).format(ST.syp.length+1);
+ const top=`<div class="sty-reader-head">
+  <h2 id="sty-reader-title" class="sty-t" tabindex="-1">${s.t[i]}</h2>
+  <nav class="sty-read-top" aria-label="${ui.title}"><button type="button" onclick="styList()">${t('sty_list')}</button>${aud}</nav>
+ </div>`;
+ const turnNav=`<nav class="sty-turn-nav" aria-label="${ui.page} ${count}">
+  ${ST.syp.length?`<button type="button" class="sty-page-back" onclick="styPrev()"><span aria-hidden="true">${i?'←':'→'}</span> ${ui.previous}</button>`:''}
+  <span class="sty-page-number">${ui.page} ${count}</span>
+ </nav>`;
+ let actions;
+ if(n.e)actions=`<div class="sty-ending-head"><h3 class="sty-end">${t('sty_end')}: ${n.e.t[i]}</h3><span class="sty-bd2">${t('sty_found')}: <bdi>${f.length}/${all.length}</bdi></span></div>
+  <aside class="sty-lesson" aria-label="${ui.lesson}"><span class="sty-lesson-icon" aria-hidden="true">💡</span><div><h4>${ui.lesson}</h4><p>${n.e.lesson[i]}</p></div></aside>
+  ${s.reflect?`<p class="sty-reflect">💭 ${s.reflect[i]}</p>`:''}
+  <div class="mm-act"><button type="button" class="pri" onclick="styStart('${s.id}')">${t('sty_again')}</button></div>`;
+ else actions=`<h3 class="sty-choice-title">${ui.choices}</h3><div class="sty-chs">${n.ch.map((c,k)=>`<button type="button" class="sty-ch" data-mk="sch:${k}" onclick="styGo('${c[2]}')"><span class="ic" aria-hidden="true">${c[3]}</span><span class="mm-l">${c[i]}</span></button>`).join('')}</div>`;
+ return `<article class="sty sty-reader sty-a${age.replace('-','')}" aria-labelledby="sty-reader-title">${top}
+  <div class="sty-book-frame"><div class="sty-reading-layout">
+   ${styScene(s)}
+   <div class="sty-prose">
+    <p class="sty-text">${n.a[i]}</p>
+    <div class="sty-reading-tools">
+     ${mmCan()?`<button type="button" class="sty-hear" onclick="styHear()">🔊 ${ui.hear}</button>`:''}
+     ${n.th?`<button type="button" class="sty-hear sty-thb" data-mk="sty:thought" aria-pressed="${!!ST.syth}" onclick="styTh()">💭 ${t('sty_th')}</button>`:''}
+    </div>
+    ${ST.syth&&n.th?`<p class="sty-th" role="status">${n.th[i]}</p>`:''}
+    <div class="sty-actions">${actions}</div>
+    ${turnNav}
+   </div>
+  </div></div>
+ </article>`;
+}
 
 /* ===== «مهارات طفلي»: كانت «مهاراتي» في عالم الطفل، وصارت تبويبًا في منطقة الأهل (الأهل يخصّصون ما يناسب طفلهم) ===== */
 const SKL_EX=['health','feelings','wishes'];                       // أقسام خاصة: لا تُقترح ولا تُدفع كمهمة
@@ -1736,9 +2352,7 @@ function pzPointerEnd(event,cancel=false){
  const slot=pzPointerSlot(event,drag);
  if(slot!==null)pzPlace(slot,drag.id);
 }
-const PAL=['#e56a6a','#f48a8a','#f4a6c8','#e58fb5','#b9a3e8','#8d73b8','#6f55b0','#8fc4ee','#6fb4dc','#2a77a6','#7fd6c2','#7fc29b','#5fae78','#3f7a4b','#d8e88a','#f5d76e','#f7b44a','#f0a98a','#e58c4a','#c97b6a','#8c6a50','#66546F','#3b4a5c','#cfd6df','#1f1f1f'];
-function palette(){const ol=c=>ST.col===c?';outline:4px solid var(--ring,var(--ac));outline-offset:2px':'';return PAL.map(c=>`<button aria-label="${c}" aria-pressed="${ST.col===c}" style="background:${c};width:44px;min-height:44px;padding:0${ol(c)}" onclick="pickCol(this,'${c}')"></button>`).join('')+`<button aria-label="${t('eraser')}" aria-pressed="${ST.col==='#ffffff'}" style="background:#fff;width:44px;min-height:44px;padding:0${ol('#ffffff')}" onclick="pickCol(this,'#ffffff')">🧽</button><label style="display:inline-flex;align-items:center;gap:6px">🎨 <input type="color" value="${/^#[0-9a-f]{6}$/i.test(ST.col)?ST.col:'#8d73b8'}" aria-label="${t('cust')}" oninput="pickCol(null,this.value)" style="width:56px;height:44px;padding:0;margin:0"></label>`}
-function pickCol(b,c){ST.col=c;document.querySelectorAll('.pal button').forEach(x=>{const on=x===b;x.style.outline=on?'4px solid var(--ring,var(--ac))':'';x.style.outlineOffset=on?'2px':'';x.setAttribute('aria-pressed',on)})}
+
 function addWish(k){D.wishes.push({id:nid++,m:k,ts:now()});ST.wmsg=1;compEvent('wish',{},'wish');R()}
 function savePets(){try{localStorage.setItem(petKey(),JSON.stringify(D.pets))}catch(e){}}
 /* ===== حيواناتي الأليفة (إعادة بناء): حيوانات SVG بتعابير وحركات، طعام مناسب لكل حيوان، لمس الحيوان، مستوى صداقة، تبنٍّ بألوان ===== 
@@ -2534,18 +3148,236 @@ function pLove(id,i){const p=D.fam.find(x=>x.id===id);if(!p)return;const j=p.lov
 function pRemove(id){D.fam=D.fam.filter(p=>p.id!==id);ST.pSel=0;ST.pDel=0;R()}
 function pIdea(){const n=D.fam.length,k=ST.pi||0,p=n?D.fam[k%n]:null,a=p&&p.loves.length?p.loves:[1,2,3,4,5],x=a[Math.floor(k/(n||1))%a.length];return t('p_try')+' '+t('tt'+x)+(p?' — '+t('p_with')+' '+pName(p):'')}
 function addMsg(){const v=$('#cm').value.trim();if(v){D.msgs.push({m:v});R()}}
-let cv,cx,dr=false;
-function initCanvas(){cv=$('#cv');cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,520,360);hist=[cx.getImageData(0,0,520,360)];cx.lineCap='round';cx.lineJoin='round';
-const p=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*520/r.width,(e.clientY-r.top)*360/r.height]};
-cv.onpointerdown=e=>{dr=true;cx.strokeStyle=ST.col;cx.lineWidth=ST.sz;cx.beginPath();const[x,y]=p(e);cx.moveTo(x,y);cx.lineTo(x+.1,y);cx.stroke()};
-cv.onpointermove=e=>{if(!dr)return;const[x,y]=p(e);cx.lineTo(x,y);cx.stroke()};
-cv.onpointerup=cv.onpointerleave=()=>{if(dr){dr=false;hist.push(cx.getImageData(0,0,520,360))}}
-let kx=260,ky=180,pen=false;cv.onkeydown=e=>{const m={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];
- if(e.key===' '||e.key==='Enter'){e.preventDefault();pen=!pen;cx.strokeStyle=ST.col;cx.lineWidth=ST.sz;cx.beginPath();cx.moveTo(kx,ky);if(!pen)hist.push(cx.getImageData(0,0,520,360));return}
- if(!m)return;e.preventDefault();kx=Math.max(0,Math.min(520,kx+m[0]));ky=Math.max(0,Math.min(360,ky+m[1]));if(pen){cx.strokeStyle=ST.col;cx.lineWidth=ST.sz;cx.lineTo(kx,ky);cx.stroke()}else{cx.beginPath();cx.moveTo(kx,ky)}}}
-function undo(){if(hist.length>1){hist.pop();cx.putImageData(hist[hist.length-1],0,0)}}
-function clr(){cx.fillStyle='#fff';cx.fillRect(0,0,520,360);hist.push(cx.getImageData(0,0,520,360))}
-function saveArt(){D.art.push(cv.toDataURL());compEvent('create',{},'jour',1);go('jour')}
+const DRAW_W=780,DRAW_H=520;
+const DRAW_HUES=[0,20,38,55,78,115,155,181,205,233,269,316];
+const DRAW_COLORS=[['أحمر','Red'],['برتقالي','Orange'],['ذهبي','Gold'],['أصفر','Yellow'],['ليموني','Lime'],['أخضر','Green'],['نعناعي','Mint'],['تركوازي','Turquoise'],['سماوي','Sky blue'],['أزرق','Blue'],['بنفسجي','Purple'],['وردي','Pink']];
+const DRAW_TOOLS={
+ pencil:{name:['قلم رصاص','Colored pencil'],icon:'✎',hue:-5,sat:66,light:45},
+ marker:{name:['قلم عريض','Marker'],icon:'▰',hue:4,sat:86,light:55},
+ water:{name:['مائية','Watercolor'],icon:'◈',hue:9,sat:70,light:66},
+ crayon:{name:['شمعية','Crayon'],icon:'▨',hue:1,sat:78,light:56},
+ neon:{name:['نيون','Neon'],icon:'ϟ',hue:-12,sat:98,light:54},
+ stamp:{name:['ختم نجمة','Star stamp'],icon:'✦',hue:12,sat:88,light:61},
+ eraser:{name:['ممحاة','Eraser'],icon:'◇'},
+};
+const DRAW_TONES=[
+ [['زاهية','Bright'],0,0],[['ناعمة','Soft'],-17,13],[['فاتحة','Light'],-1,22],
+ [['غامقة','Deep'],4,-16],[['ترابية','Earthy'],-38,-8],[['مضيئة','Vivid'],13,6],
+];
+const DRAW_TEXT={
+ ar:{title:'مرسم أُنس',intro:'اختر الفرشاة، وجرّب ألوانها على ورقتك.',tools:'أدوات الرسم',colors:'ألوان الفرشاة',custom:'لون خاص',redo:'أعد الخطوة',clear:'ورقة جديدة',idea:'فكرة للرسم',erase:'مرّر الممحاة فوق الجزء الذي تريد مسحه.',keyboard:'حرّك المؤشر بالأسهم. اضغط المسافة أو إدخال لبدء الرسم أو إيقافه.'},
+ en:{title:'Uns’s Art Studio',intro:'Choose a brush and try its colors on your paper.',tools:'Drawing tools',colors:'Brush colors',custom:'Custom color',redo:'Redo',clear:'New sheet',idea:'Drawing idea',erase:'Move the eraser over the marks you want to erase.',keyboard:'Move with the arrows. Press Space or Enter to start or stop drawing.'}
+};
+const drawUi=()=>DRAW_TEXT[ST.lang];
+const drawLang=()=>ST.lang==='ar'?0:1;
+function drawState(){
+ const profile=PS.link||psKey();
+ if(G.studio?.profile!==profile)G.studio={profile,tool:'marker',settings:{},history:[],position:0,size:AGEP[ageNow()].brush};
+ return G.studio;
+}
+const drawChoice=tool=>drawState().settings[tool]||(drawState().settings[tool]={tone:0,color:null,custom:'#785db2'});
+function drawColor(tool,tone,index){
+ const {hue,sat,light}=DRAW_TOOLS[tool],[,s,l]=DRAW_TONES[tone];
+ return `hsl(${(DRAW_HUES[index]+hue+360)%360} ${Math.min(100,sat+s)}% ${Math.min(94,Math.max(23,light+l))}%)`;
+}
+function drawPalette(){
+ const state=drawState(),{tool}=state,ui=drawUi(),choice=drawChoice(tool);
+ if(tool==='eraser')return `<p>${ui.erase}</p>`;
+ const i=drawLang(),selected=choice.color||drawColor(tool,choice.tone,0);
+ return `<div class="ds-color-head"><h2 id="ds-color-title">${ui.colors}</h2><label>${ui.custom}<input type="color" value="${choice.custom}" onchange="drawCustom(this.value)"></label></div>
+   <div class="ds-tones" role="group" aria-labelledby="ds-color-title">${DRAW_TONES.map(([labels],index)=>`<button type="button" class="ds-pick" data-ds-tone="${index}" aria-pressed="${index===choice.tone}" onclick="drawTone(${index})">${labels[i]}</button>`).join('')}</div>
+   <div class="ds-swatches" role="group" aria-labelledby="ds-color-title">${DRAW_HUES.map((_,index)=>{
+    const color=drawColor(tool,choice.tone,index);
+    return `<button type="button" class="ds-swatch" data-ds-color="${index}" aria-label="${DRAW_COLORS[index][i]} · ${DRAW_TONES[choice.tone][0][i]}" aria-pressed="${color===selected}" style="--ds-swatch:${color}" onclick="drawSwatch(${index})"><i aria-hidden="true"></i></button>`;
+   }).join('')}</div>`;
+}
+function drawView(){
+ const state=drawState(),ui=drawUi(),i=drawLang();
+ const tools=Object.entries(DRAW_TOOLS).map(([id,tool])=>`<button type="button" class="ds-pick" data-ds-tool="${id}" aria-pressed="${state.tool===id}" onclick="drawTool('${id}')"><span class="ds-tool-icon" aria-hidden="true">${tool.icon}</span>${tool.name[i]}</button>`).join('');
+ return `<section class="ds-room" aria-labelledby="ds-title"><div class="ds-hero"><div><h1 id="ds-title">${ui.title}</h1><p>${ui.intro}</p></div><img src="draw-art/studio.webp" width="320" height="220" alt=""></div>
+ <div class="ds-layout">
+  <div class="ds-sheet">
+   <figure class="ds-paper"><canvas id="cv" width="${DRAW_W}" height="${DRAW_H}" tabindex="0" aria-label="${ui.title}" aria-describedby="ds-keyboard"></canvas><span class="ds-cursor" aria-hidden="true"></span></figure>
+   <p class="sr" id="ds-keyboard">${ui.keyboard}</p>
+   <div class="ds-actions"><button type="button" class="ds-action" id="ds-undo" onclick="undo()">${t('undo')}</button><button type="button" class="ds-action" id="ds-redo" onclick="drawRedo()">${ui.redo}</button><button type="button" class="ds-action" id="ds-clear" onclick="clr()">${ui.clear}</button><button type="button" class="ds-action ds-primary" id="ds-save" onclick="saveArt()">${t('save')}</button></div>
+   <div class="ds-idea"><button type="button" class="ds-action" onclick="newPrompt()">${ui.idea}</button><span role="status" id="dp">${drawPrompt()}</span></div>
+  </div>
+  <div class="ds-panel">
+   <h2 id="ds-tools-title">${ui.tools}</h2><div class="ds-tools" role="group" aria-labelledby="ds-tools-title">${tools}</div>
+   <label class="ds-size">${t('size')} <input type="range" min="3" max="52" value="${state.size}" oninput="drawState().size=Number(this.value)"></label>
+   <div class="ds-palette" id="ds-palette">${drawPalette()}</div>
+  </div>
+ </div></section>`;
+}
+function drawTool(id){
+ drawFinish();
+ const state=drawState();
+ state.tool=id;
+ document.querySelectorAll('[data-ds-tool]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.dsTool===id));
+ $('#ds-palette').innerHTML=drawPalette();
+}
+function drawTone(tone){
+ const choice=drawChoice(drawState().tool);
+ choice.tone=tone;
+ choice.color=null;
+ $('#ds-palette').innerHTML=drawPalette();
+ $(`[data-ds-tone="${tone}"]`)?.focus({preventScroll:true});
+}
+function drawSwatch(index){
+ const {tool}=drawState(),choice=drawChoice(tool);
+ choice.color=drawColor(tool,choice.tone,index);
+ document.querySelectorAll('[data-ds-color]').forEach(button=>button.setAttribute('aria-pressed',Number(button.dataset.dsColor)===index));
+}
+function drawCustom(color){
+ if(!/^#[0-9a-f]{6}$/i.test(color))return;
+ const choice=drawChoice(drawState().tool);
+ choice.color=choice.custom=color;
+ document.querySelectorAll('[data-ds-color]').forEach(button=>button.setAttribute('aria-pressed','false'));
+}
+function drawLayer(){
+ const canvas=document.createElement('canvas');
+ canvas.width=DRAW_W;canvas.height=DRAW_H;
+ return canvas;
+}
+function drawRender(){
+ const state=drawState(),canvas=$('#cv');
+ if(!canvas||!state.paper)return;
+ const ctx=canvas.getContext('2d');
+ ctx.drawImage(state.paper,0,0);
+ if(state.stroke){
+  ctx.save();
+  ctx.globalAlpha=state.stroke.tool==='water'?.34:1;
+  ctx.drawImage(state.layer,0,0);
+  ctx.restore();
+ }
+ $('#ds-undo').disabled=state.position===0;
+ $('#ds-redo').disabled=state.position===state.history.length-1;
+ $('#ds-clear').disabled=!state.history[state.position]?.ink;
+ $('#ds-save').disabled=!state.history[state.position]?.ink;
+}
+function drawSnapshot(ink){
+ const state=drawState();
+ state.history.splice(state.position+1);
+ state.history.push({pixels:state.paper.getContext('2d').getImageData(0,0,DRAW_W,DRAW_H),ink});
+ if(state.history.length>14)state.history.shift();
+ state.position=state.history.length-1;
+}
+function drawMark(ctx,stroke,x,y,fromX,fromY){
+ const {tool,size,color}=stroke;
+ ctx.save();
+ ctx.strokeStyle=ctx.fillStyle=color;
+ ctx.lineCap=ctx.lineJoin='round';
+ ctx.lineWidth=size;
+ if(tool==='stamp'){
+  ctx.beginPath();
+  for(let k=0;k<10;k++){
+   const angle=k*Math.PI/5-Math.PI/2,r=(k%2?.46:1)*size*.68;
+   ctx.lineTo(x+Math.cos(angle)*r,y+Math.sin(angle)*r);
+  }
+  ctx.closePath();ctx.fill();
+ }else if(tool==='crayon'){
+  for(let k=0;k<15;k++){
+   const angle=Math.random()*2*Math.PI,r=Math.sqrt(Math.random())*size*.64;
+   ctx.globalAlpha=.15+Math.random()*.6;
+   ctx.fillRect(x+Math.cos(angle)*r,y+Math.sin(angle)*r,2+size*.07,1+size*.08);
+  }
+ }else{
+  if(tool==='pencil'){ctx.lineWidth=Math.max(1.6,size*.39);ctx.globalAlpha=.83}
+  if(tool==='neon'){ctx.shadowColor=color;ctx.shadowBlur=size*.85;ctx.lineWidth=size*.64}
+  if(tool==='water')ctx.lineWidth=size*1.38;
+  if(tool==='eraser'){ctx.strokeStyle='#fff';ctx.lineWidth=size*1.7}
+  ctx.beginPath();ctx.moveTo(fromX,fromY);ctx.lineTo(x===fromX&&y===fromY?x+.1:x,y);ctx.stroke();
+ }
+ ctx.restore();
+}
+function drawStart(x,y,pointer){
+ const state=drawState(),{tool,size}=state,choice=drawChoice(tool);
+ state.layer.getContext('2d').clearRect(0,0,DRAW_W,DRAW_H);
+ state.stroke={tool,size,color:tool==='eraser'?'#fff':choice.color||drawColor(tool,choice.tone,0),pointer,x,y};
+ drawMark(state.layer.getContext('2d'),state.stroke,x,y,x,y);
+ drawRender();
+}
+function drawMove(x,y){
+ const {stroke,layer}=drawState();
+ if(!stroke)return;
+ const space=stroke.tool==='stamp'?Math.max(14,stroke.size*1.17):stroke.tool==='crayon'?3:0;
+ const distance=Math.hypot(x-stroke.x,y-stroke.y);
+ if(space&&distance<space)return;
+ const steps=space?Math.max(1,Math.min(175,Math.floor(distance/space))):1;
+ const ctx=layer.getContext('2d'),fromX=stroke.x,fromY=stroke.y;
+ for(let i=1;i<=steps;i++){
+  const x2=fromX+(x-fromX)*i/steps,y2=fromY+(y-fromY)*i/steps;
+  drawMark(ctx,stroke,x2,y2,stroke.x,stroke.y);
+  stroke.x=x2;stroke.y=y2;
+ }
+ drawRender();
+}
+function drawFinish(){
+ const state=G.studio,stroke=state?.stroke;
+ if(!stroke)return;
+ const ctx=state.paper.getContext('2d'),hadInk=state.history[state.position]?.ink;
+ ctx.save();ctx.globalAlpha=stroke.tool==='water'?.34:1;ctx.drawImage(state.layer,0,0);ctx.restore();
+ state.stroke=null;
+ drawSnapshot(Boolean(hadInk||stroke.tool!=='eraser'));
+ drawRender();
+}
+function initCanvas(){
+ const canvas=$('#cv'),state=drawState();
+ if(!state.paper){
+  state.paper=drawLayer();state.layer=drawLayer();
+  const ctx=state.paper.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,DRAW_W,DRAW_H);
+  drawSnapshot(false);
+ }
+ const point=e=>{
+  const r=canvas.getBoundingClientRect();
+  return [Math.max(0,Math.min(DRAW_W,(e.clientX-r.left)*DRAW_W/r.width)),Math.max(0,Math.min(DRAW_H,(e.clientY-r.top)*DRAW_H/r.height))];
+ };
+ canvas.onpointerdown=e=>{
+  if(e.button!==0||typeof state.stroke?.pointer==='number')return;
+  drawFinish();drawStart(...point(e),e.pointerId);
+  canvas.setPointerCapture?.(e.pointerId);
+ };
+ canvas.onpointermove=e=>{if(state.stroke?.pointer===e.pointerId)drawMove(...point(e))};
+ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(state.stroke?.pointer===e.pointerId)drawFinish()};
+ let kx=DRAW_W/2,ky=DRAW_H/2;
+ canvas.onblur=()=>{if(state.stroke?.pointer==='keyboard')drawFinish();$('.ds-cursor')?.removeAttribute('data-show')};
+ canvas.onkeydown=e=>{
+  if(e.key===' '||e.key==='Enter'){
+   e.preventDefault();
+   if(e.repeat)return;
+   if(state.stroke?.pointer==='keyboard')drawFinish();
+   else if(!state.stroke)drawStart(kx,ky,'keyboard');
+   return;
+  }
+  const step={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];
+  if(!step)return;
+  e.preventDefault();kx=Math.max(0,Math.min(DRAW_W,kx+step[0]));ky=Math.max(0,Math.min(DRAW_H,ky+step[1]));
+  const cursor=$('.ds-cursor');cursor.style.left=`${kx/DRAW_W*100}%`;cursor.style.top=`${ky/DRAW_H*100}%`;cursor.setAttribute('data-show','');
+  if(state.stroke?.pointer==='keyboard')drawMove(kx,ky);
+ };
+ drawRender();
+}
+function drawHistory(step){
+ drawFinish();
+ const state=drawState(),index=state.position+step;
+ if(!state.history[index])return;
+ state.position=index;
+ state.paper.getContext('2d').putImageData(state.history[index].pixels,0,0);
+ drawRender();
+}
+function undo(){drawHistory(-1)}
+function drawRedo(){drawHistory(1)}
+function clr(){
+ drawFinish();
+ const ctx=drawState().paper.getContext('2d');
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,DRAW_W,DRAW_H);drawSnapshot(false);drawRender();
+}
+function saveArt(){
+ drawFinish();
+ const state=drawState();
+ D.art.push(state.paper.toDataURL('image/png'));
+ compEvent('create',{},'jour',1);go('jour');
+}
 
 /* ===== Daily tasks (5 from My Skills), 24h auto-renew, locked Star Sky game ===== */
 const DT_MS=864e5,DT_N=5;let dtShow=0,dtTimer=null,starTimer=null;
@@ -2675,18 +3507,67 @@ function acParent(){acEnsure();const i=ST.lang==='ar'?0:1,x=(a,b)=>i?b:a,A=D.ac,
 function taskBar(){const id=ST.tk;if(!id||(acX(id)?acHere():CH_IDS.includes(id)?chOfView():actOfView())!==id)return'';dtEnsure();if(!D.dt.ids.includes(id))return'';const dn=D.dt.d.includes(id);return`<div class="card c2" style="margin-top:14px">📋 ${dn?'✅ '+t('dt_done'):`<button class="pri" onclick="dtMark('${id}',1);ST.tk=null;go('daily')">${t('dt_ok')}</button>`} <button onclick="ST.tk=null;go('home')">${t('home')}</button></div>`}
 /* Star Rocket: an action game with no game-over, no scores shown as grades. A bump only slows the rocket down. */
 const SP_P=[['🌙','القمر','the Moon'],['🔴','المريخ','Mars'],['🪐','زحل','Saturn'],['🌈','سديم قوس قزح','the Rainbow Nebula'],['🏰','قلعة النجوم','the Star Castle']],
- SP_NEED=25,SP_W=360,SP_H=540,SP_LX=[.2,.5,.8].map(x=>x*SP_W),SP_PY=SP_H-100,SP_BG=[['#1b2a5c','#4a5fa8'],['#4a1f2e','#c45a4a'],['#2a2350','#8a6bc4'],['#1d3a5c','#5ac8c4'],['#3a2260','#e07ab8']];
+ SP_W=360,SP_H=540,SP_LX=[.2,.5,.8].map(x=>x*SP_W),SP_PY=SP_H-100,SP_BG=[['#1b2a5c','#4a5fa8'],['#4a1f2e','#c45a4a'],['#2a2350','#8a6bc4'],['#1d3a5c','#5ac8c4'],['#3a2260','#e07ab8']];
 const SP_WORLDS=['moon','mars','saturn','nebula','castle'];
 const SP_FRIENDS=['octo','crab','puffy','boo','dino'];
 const SP_UI={
- ar:{title:'رحلة أُنس بين النجوم',intro:'حلّق مع أُنس، واجمع النجوم، والتقِ بأصدقاء الفضاء في خمس محطّات.',start:'ابدأ الرحلة',practice:'جرّب الطيران',tasks:'تحديات اليوم',map:'خريطة الرحلة',calm:'طيران هادئ',controls:'المس المسار الذي تريد الانتقال إليه أو استخدم السهمين.',locked:'أكمل تحديات اليوم لفتح المحطّات الخمس.',practiceTitle:'تدريب الطيران',practiceDone:'أحسنت الطيران مع أُنس!',done:'وصل أُنس إلى قلعة النجوم!',hearts:'قلوب الصديق',stars:'نجوم المحطّة',paused:'الرحلة متوقفة مؤقتًا',restart:'حلّق مجددًا'},
- en:{title:'Uns Among the Stars',intro:'Fly with Uns, collect stars, and meet space friends at five destinations.',start:'Start the trip',practice:'Try flying',tasks:'Today’s challenges',map:'Flight map',calm:'Gentle flight',controls:'Tap the lane you want to move to, or use the arrow buttons.',locked:'Finish today’s challenges to unlock all five destinations.',practiceTitle:'Flight practice',practiceDone:'Well flown with Uns!',done:'Uns reached the Star Castle!',hearts:'Hearts for your friend',stars:'Stars for this stop',paused:'Flight paused',restart:'Fly again'}
+ ar:{title:'رحلة أُنس بين النجوم',intro:'حلّق مع أُنس، واجمع النجوم، والتقِ بأصدقاء الفضاء في خمس محطّات.',start:'ابدأ الرحلة',practice:'جرّب الطيران',tasks:'تحديات اليوم',map:'خريطة الرحلة',calm:'طيران هادئ',controls:'المس المسار الذي تريد الانتقال إليه أو استخدم السهمين.',locked:'أكمل تحديات اليوم لفتح المحطّات الخمس.',practiceTitle:'تدريب الطيران',practiceDone:'أحسنت الطيران مع أُنس!',done:'وصل أُنس إلى قلعة النجوم!',hearts:'قلوب الصديق',stars:'نجوم المحطّة',paused:'الرحلة متوقفة مؤقتًا',restart:'حلّق مجددًا',levels:'اختر درجة الصعوبة',expertPrize:'ملصقات رحلة النجوم الخاصة تُفتح معًا بعد إكمال محطّات المحترف الخمس.',prizes:'فتحتَ ملصقات رحلة النجوم الخمسة!',nextLevel:'جرّب المستوى التالي'},
+ en:{title:'Uns Among the Stars',intro:'Fly with Uns, collect stars, and meet space friends at five destinations.',start:'Start the trip',practice:'Try flying',tasks:'Today’s challenges',map:'Flight map',calm:'Gentle flight',controls:'Tap the lane you want to move to, or use the arrow buttons.',locked:'Finish today’s challenges to unlock all five destinations.',practiceTitle:'Flight practice',practiceDone:'Well flown with Uns!',done:'Uns reached the Star Castle!',hearts:'Hearts for your friend',stars:'Stars for this stop',paused:'Flight paused',restart:'Fly again',levels:'Choose a difficulty',expertPrize:'Unlock the special star journey stickers together after all five Expert destinations.',prizes:'You unlocked all five star journey stickers!',nextLevel:'Try the next difficulty'}
 };
 const spUi=()=>SP_UI[ST.lang];
+const SP_LEVELS=[
+ {id:'easy',name:['سهل','Easy'], speed:172,step:16,stars:15,more:2,hearts:4,hMore:1,rocks:.20,double:.12,gap:.88},
+ {id:'medium',name:['متوسط','Medium'],speed:211,step:20,stars:20,more:3,hearts:5,hMore:1,rocks:.33,double:.23,gap:.77},
+ {id:'hard',name:['صعب','Hard'],speed:252,step:24,stars:26,more:4,hearts:7,hMore:2,rocks:.45,double:.38,gap:.69},
+ {id:'pro',name:['محترف','Expert'],speed:295,step:29,stars:33,more:5,hearts:9,hMore:2,rocks:.59,double:.53,gap:.60},
+];
+const spLevel=g=>SP_LEVELS[g.difficulty]||SP_LEVELS[0];
+const spLevelName=level=>level.name[ST.lang==='ar'?0:1];
+const spClearKey=()=>'uns_star_levels_'+psKey().slice(7);
+function spCleared(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(spClearKey()));
+  if(Array.isArray(saved))return saved.filter(id=>SP_LEVELS.some(level=>level.id===id));
+ }catch(e){}
+ return [];
+}
+function spRemember(g){
+ const completed=new Set(spCleared());
+ completed.add(spLevel(g).id);
+ try{localStorage.setItem(spClearKey(),JSON.stringify([...completed]))}catch(e){}
+}
+function spSelect(i){
+ if(!SP_LEVELS[i]||G.sp?.st==='play')return;
+ G.sp.chosen=i;
+ R();
+ $(`[data-sp-level="${i}"]`)?.focus({preventScroll:true});
+}
+function spDifficulty(g){
+ const ui=spUi(),done=spCleared();
+ return `<section class="sp-difficulty" aria-labelledby="sp-level-title">
+  <h2 id="sp-level-title">${ui.levels}</h2>
+  <div class="sp-levels" role="group" aria-labelledby="sp-level-title">${SP_LEVELS.map((level,i)=>`<button type="button" class="sp-soft" data-sp-level="${i}" aria-pressed="${g.chosen===i}" onclick="spSelect(${i})">${spLevelName(level)}${done.includes(level.id)?'<span aria-hidden="true"> ✓</span>':''}</button>`).join('')}</div>
+  <p>${ui.expertPrize}</p>
+ </section>`;
+}
+function spExpertPrizes(g){
+ if(!g.expertPrizes)return '';
+ const ui=spUi();
+ return `<div class="sp-expert-prizes"><b>${ui.prizes}</b><div class="sp-prize-strip">${SP_STICKERS.map(id=>{
+  const sticker=SK.find(item=>item[0]===id);
+  return `<figure>${stickerImage(id)}<figcaption>${stickerName(sticker)}</figcaption></figure>`;
+ }).join('')}</div><button type="button" class="stk-action" onclick="spSeeStickers()">${stickerUi().show}</button></div>`;
+}
+function spSeeStickers(){
+ go('jour');
+ $('#stk-title')?.focus({preventScroll:true});
+ $('#stk')?.scrollIntoView?.({block:'start'});
+}
+
 const spNum=n=>n.toLocaleString(ST.lang==='ar'?'ar-JO':'en');
 const spCount=(n,total)=>`${spNum(n)} ${ST.lang==='ar'?'من':'of'} ${spNum(total)}`;
 const spWorldName=g=>SP_P[Math.min(g.p,4)][ST.lang==='ar'?1:2];
-const spNeeded=g=>g.practice?12:SP_NEED;
+const spNeeded=g=>g.practice?12:spLevel(g).stars+g.p*spLevel(g).more;
 const spArtPath=(kind,id)=>`star-art/${kind}-${id}.webp`;
 function spMap(g){
  const completed=g.practice?0:g.p;
@@ -2701,13 +3582,13 @@ function spView(){
  const g=G.sp||(G.sp=spNew()),ui=spUi(),active=g.st==='play',done=g.st==='done',locked=!dtUnlocked();
  const [progress,target,goal]=spProgress(g);
  const options=`<div class="sp-top-options"><button type="button" class="sp-soft" id="sp-calm" aria-pressed="${Boolean(g.calm)}" onclick="spCalm()">${ui.calm}</button><button type="button" class="sp-soft" id="sp-sound" aria-pressed="${Boolean(g.sound)}" onclick="spSnd()">${t('sp_snd')}</button></div>`;
- const start=`<button type="button" class="sp-go" onclick="spGo(${locked})">${done?ui.restart:locked?ui.practice:ui.start}</button>`;
+ const start=`<button type="button" class="sp-go" onclick="spGo(${locked})">${locked?ui.practice:done&&g.chosen!==g.difficulty?ui.nextLevel:done?ui.restart:ui.start}</button>`;
  return `<section class="sp-room" aria-labelledby="sp-title">
   <div class="sp-top">${options}</div>
   ${active?`<div class="sp-flight">
    <div class="sp-pilot" id="sp-flight">
     <div class="sp-dashboard" dir="${ST.lang==='ar'?'rtl':'ltr'}">
-      <div class="sp-dash-row"><h2 class="sr" id="sp-title">${ui.title}</h2><strong id="sp-world">${g.practice?ui.practiceTitle:spWorldName(g)}</strong><span id="sp-count">${goal} ${spCount(progress,target)}</span></div>
+      <div class="sp-dash-row"><h2 class="sr" id="sp-title">${ui.title}</h2><strong id="sp-world">${g.practice?ui.practiceTitle:spWorldName(g)+' · '+spLevelName(spLevel(g))}</strong><span id="sp-count">${goal} ${spCount(progress,target)}</span></div>
       <progress id="sp-progress" value="${progress}" max="${target}" aria-label="${goal}"></progress>
       <p class="sp-dash-message" id="spm" role="status">${g.msg||ui.controls}</p>
     </div>
@@ -2722,19 +3603,20 @@ function spView(){
    <div class="sp-hero">
      <img class="sp-hero-world" src="${spArtPath('world',done&&!g.practice?'castle':'moon')}" alt="">
      <div><h1 id="sp-title">${ui.title}</h1><p>${ui.intro}</p>
-       ${done?'':`<div class="sp-hero-actions">${start}${locked?`<button type="button" class="sp-soft" onclick="go('daily')">${ui.tasks}</button>`:''}</div>${locked?`<p>${ui.locked}</p>`:''}`}
      </div>
      <img class="sp-hero-ship" src="${spArtPath('sprite','rocket')}" alt="" width="240" height="240">
    </div>
-   ${done?`<aside class="sp-done pz-celebration pz-animate">${unsCelebrationArt(g.finishedAt)}<h2 id="sp-complete" tabindex="-1">${g.practice?ui.practiceDone:ui.done}</h2><div class="sp-done-actions">${start}${locked?`<button type="button" class="sp-soft" onclick="go('daily')">${ui.tasks}</button>`:''}</div></aside>`:''}
+   ${spDifficulty(g)}
+   ${done?'':`<div class="sp-launch"><div class="sp-hero-actions">${start}${locked?`<button type="button" class="sp-soft" onclick="go('daily')">${ui.tasks}</button>`:''}</div>${locked?`<p>${ui.locked}</p>`:''}</div>`}
+   ${done?`<aside class="sp-done pz-celebration pz-animate">${unsCelebrationArt(g.finishedAt)}<h2 id="sp-complete" tabindex="-1">${g.practice?ui.practiceDone:ui.done}</h2>${spExpertPrizes(g)}<div class="sp-done-actions">${start}${locked?`<button type="button" class="sp-soft" onclick="go('daily')">${ui.tasks}</button>`:''}</div></aside>`:''}
    ${spMap(g)}`}
  </section>`;
 }
 function spNew(){const bg=[];for(let i=0;i<40;i++)bg.push({x:Math.random()*SP_W,y:Math.random()*SP_H,z:.3+Math.random()*.7});
- return{st:'ready',lane:1,x:SP_LX[1],t:0,p:0,got:0,tot:0,combo:0,items:[],parts:[],shield:0,magnet:0,boost:0,slow:0,shake:0,next:.5,msg:'',pause:0,sound:0,bg,flash:0,boss:null,stk:0,practice:false,calm:false,finishedAt:null}}
-function spSpeed(g){return(230+g.p*28)*(g.boost>0?1.7:1)*(g.slow>0?.6:1)*(g.calm?.63:spReduced()?.75:1)}
-function spSpawn(g){const L=[0,1,2],free=L.slice();
- if(g.boost<=0&&Math.random()<.4){const n=Math.random()<.35?2:1;for(let k=0;k<n;k++){const i=Math.floor(Math.random()*free.length),l=free.splice(i,1)[0];g.items.push({k:'a',l,x:SP_LX[l],y:-30})}}
+ return{st:'ready',lane:1,x:SP_LX[1],t:0,p:0,got:0,tot:0,combo:0,items:[],parts:[],shield:0,magnet:0,boost:0,slow:0,shake:0,next:.5,msg:'',pause:0,sound:0,bg,flash:0,boss:null,stk:0,practice:false,calm:false,finishedAt:null,difficulty:0,chosen:0,completed:[],expertPrizes:false}}
+function spSpeed(g){const level=spLevel(g);return(level.speed+g.p*level.step)*(g.boost>0?1.7:1)*(g.slow>0?.6:1)*(g.calm?.63:spReduced()?.75:1)}
+function spSpawn(g){const L=[0,1,2],free=L.slice(),level=spLevel(g);
+ if(g.boost<=0&&Math.random()<level.rocks){const n=Math.random()<level.double?2:1;for(let k=0;k<n;k++){const i=Math.floor(Math.random()*free.length),l=free.splice(i,1)[0];g.items.push({k:'a',l,x:SP_LX[l],y:-30})}}
  if(!free.length)return;const l=free[Math.floor(Math.random()*free.length)],r=Math.random();
  if(g.boost<=0&&r<.07)g.items.push({k:['m','h','b'][Math.floor(Math.random()*3)],l,x:SP_LX[l],y:-30});
  else if(r<.17)g.items.push({k:'g',l,x:SP_LX[l],y:-30});
@@ -2744,7 +3626,7 @@ function spGain(g,n){g.got=Math.min(spNeeded(g),g.got+n);g.tot+=n;if(g.got>=spNe
 function spStep(g,dt){g.t+=dt;const v=spSpeed(g);
  ['boost','slow','magnet','shake','flash'].forEach(k=>{if(g[k]>0)g[k]=Math.max(0,g[k]-dt)});
  g.x+=(SP_LX[g.lane]-g.x)*Math.min(1,dt*13);
- if(g.boss)spBossTick(g,dt);g.next-=dt;if(g.next<=0){if(g.boss){spHeart(g);g.next=.65}else{spSpawn(g);g.next=Math.max(.38,.75-g.p*.06)*(g.boost>0?.5:1)}}
+ if(g.boss)spBossTick(g,dt);g.next-=dt;if(g.next<=0){if(g.boss){spHeart(g);g.next=.65}else{spSpawn(g);g.next=Math.max(.38,spLevel(g).gap-g.p*.05)*(g.boost>0?.5:1)}}
  for(const it of g.items){it.y+=v*dt;
   if(g.magnet>0&&(it.k==='s'||it.k==='g'||it.k==='l')&&Math.abs(it.y-SP_PY)<170){it.x+=(g.x-it.x)*Math.min(1,dt*7)}}
  const items=g.items,keep=[];
@@ -2790,25 +3672,34 @@ function stkGive(rar,src,show=true){const own=stkLoad(),c=SK.filter(x=>x[4]===ra
  stkAdd(st,src,show);
  const p=progLoad();if(rar==='r'){p.rare++;progSave();if(p.rare%2===0)stkGive('e','r2')}else if(rar==='e'){p.epic++;progSave();if(p.epic%2===0)stkGive('l','e2')}return st}
 function stkTask(){const p=progLoad();p.tasks++;progSave();if(p.tasks%25===0)stkGive('r','t25')}
-function spBossStart(g){const b=SP_B[Math.min(g.p,4)];g.boss={k:Math.min(g.p,4),hp:6+2*g.p,got:0,lane:1,bx:SP_W/2,t:0,laugh:0,th:1.2,tele:null};g.items=[];g.next=.5;g.flash=.3;
+function spBossStart(g){const b=SP_B[Math.min(g.p,4)];g.boss={k:Math.min(g.p,4),hp:g.practice?4:spLevel(g).hearts+g.p*spLevel(g).hMore,got:0,lane:1,bx:SP_W/2,t:0,laugh:0,th:1.2,tele:null};g.items=[];g.next=.5;g.flash=.3;
  g.msg=t('sp_boss').replace('{b}',b[ST.lang==='ar'?1:2])}
 function spBossWin(g){
  const stage=g.boss.k,b=SP_B[stage];
+ if(!g.practice)g.completed.push(stage);
  g.boss=null;g.p++;g.got=0;g.boost=1.5;g.flash=.5;g.items=[];
  spBurst(g,SP_W/2,120,'#ff7ab8',40);
- const finished=g.practice||g.p>=SP_P.length;
- stkAwardStage(stage,g.practice,finished);
- g.stk=(g.stk||0)+1;
- if(finished){g.st='done';g.finishedAt=performance.now();g.msg=t('sp_end')}
- else g.msg=t('sp_bw').replace('{b}',b[ST.lang==='ar'?1:2]).replace('{p}',SP_P[g.p][ST.lang==='ar'?1:2]);
+ if(g.practice||g.p>=SP_P.length){
+  g.st='done';g.finishedAt=performance.now();g.msg=t('sp_end');
+  if(!g.practice){
+   spRemember(g);
+   g.expertPrizes=spLevel(g).id==='pro'&&SP_STICKERS.every((_,i)=>g.completed.includes(i));
+   if(g.expertPrizes){
+    for(const id of SP_STICKERS)stkAdd(SK.find(sticker=>sticker[0]===id),'expert',false);
+    g.stk=SP_STICKERS.length;
+   }
+   stkGive('c','trip',false);
+   g.chosen=Math.min(g.difficulty+1,SP_LEVELS.length-1);
+  }
+ }else g.msg=t('sp_bw').replace('{b}',b[ST.lang==='ar'?1:2]).replace('{p}',SP_P[g.p][ST.lang==='ar'?1:2]);
 }
 function spHeart(g){const bl=g.boss.tele?g.boss.tele.l:[],fr=[0,1,2].filter(l=>!bl.includes(l)),l=fr[Math.floor(Math.random()*fr.length)];g.items.push({k:'l',l,x:SP_LX[l],y:-30})}
 function spBossTick(g,dt){const b=g.boss;b.t+=dt;b.laugh=Math.max(0,b.laugh-dt);b.bx+=(SP_LX[b.lane]-b.bx)*Math.min(1,dt*4);b.th-=dt;
  if(b.th<=0&&!b.tele){b.lane=Math.floor(Math.random()*3);b.tele={t:.7,l:[b.lane]};if(Math.random()<.3){const o=[0,1,2].filter(x=>x!==b.lane);b.tele.l.push(o[Math.floor(Math.random()*2)])}}
  if(b.tele){b.tele.t-=dt;if(b.tele.t<=0){for(const l of b.tele.l)g.items.push({k:'j',l,x:SP_LX[l],y:130});b.tele=null;b.th=1.5-Math.min(.5,g.p*.1)}}}
 const STICKER_UI={
- ar:{album:'ألبوم ملصقاتي',back:'العودة إلى ألعابي',journey:'رحلتي',navigation:'التنقّل بين الألعاب والرحلة',collection:'من مجموعتك',stageGroup:'ملصقات رحلة النجوم',next:'إلى المحطّة التالية',finish:'أكمل الاحتفال',show:'شاهد ملصقاتك',new:'ملصق جديد لك!',already:'ملصقك في الألبوم!',saved:'محفوظ في «رحلتي»',pending:'بانتظارك',bonus:'ملصق إضافي لإنهاء الرحلة',unlock:'أكمل محطّة لجمع ملصقها. ستجد كل ما جمعته هنا.',fly:'العودة إلى رحلة النجوم',practice:'ملصق تدريب الطيران'},
- en:{album:'My sticker album',back:'Back to my games',journey:'My Journey',navigation:'Games and journey navigation',collection:'collected',stageGroup:'Star journey stickers',next:'Next destination',finish:'Continue celebrating',show:'See my stickers',new:'A new sticker for you!',already:'Your sticker is in the album!',saved:'Saved in My Journey',pending:'Still to collect',bonus:'Bonus for finishing the trip',unlock:'Finish a destination to collect its sticker. Find everything you collect here.',fly:'Back to the star journey',practice:'Flight practice sticker'}
+ ar:{album:'ألبوم ملصقاتي',back:'العودة إلى ألعابي',journey:'رحلتي',navigation:'التنقّل بين الألعاب والرحلة',collection:'من مجموعتك',stageGroup:'ملصقات رحلة النجوم',hidden:'ملصق مخفي',next:'إلى المحطّة التالية',finish:'أكمل الاحتفال',show:'شاهد ملصقاتك',new:'ملصق جديد لك!',already:'ملصقك في الألبوم!',saved:'محفوظ في «رحلتي»',pending:'بانتظارك',bonus:'ملصق إضافي لإنهاء الرحلة',unlock:'أكمل محطّات المحترف الخمس لفتح ملصقات رحلة النجوم الخاصة معًا.',fly:'العودة إلى رحلة النجوم',practice:'ملصق تدريب الطيران'},
+ en:{album:'My sticker album',back:'Back to my games',journey:'My Journey',navigation:'Games and journey navigation',collection:'collected',stageGroup:'Star journey stickers',hidden:'Hidden sticker',next:'Next destination',finish:'Continue celebrating',show:'See my stickers',new:'A new sticker for you!',already:'Your sticker is in the album!',saved:'Saved in My Journey',pending:'Still to collect',bonus:'Bonus for finishing the trip',unlock:'Complete all five Expert destinations to unlock the special Star Journey stickers together.',fly:'Back to the star journey',practice:'Flight practice sticker'}
 };
 const stickerUi=()=>STICKER_UI[ST.lang];
 const stickerNum=n=>n.toLocaleString(ST.lang==='ar'?'ar-JO':'en');
@@ -2827,12 +3718,6 @@ function stkAdd(st,src,show=true){
  const reward={id,nw:!old,n:own[id],r:st[4],src};
  if(show)revq().push(reward);
  return reward;
-}
-function stkAwardStage(stage,practice,finished){
- const st=SK.find(s=>s[0]===SP_STICKERS[stage]);
- const reward=stkAdd(st,practice?'practice':'stage');
- reward.finished=finished;
- if(finished&&!practice)reward.bonus=stkGive('c','trip',false)[0];
 }
 function revCard(r){
  const s=SK.find(x=>x[0]===r.id),ui=stickerUi(),many=revq().length>1;
@@ -2888,12 +3773,13 @@ function stkAlbum(){
   const stickers=SK.filter(s=>s[4]===rar);
   const entries=stickers.map(s=>{
    const id=s[0],n=own[id]||0;
+   if(rar==='space'&&!n)return `<li class="stk off" data-sticker="${id}"><span class="stk-mystery" aria-hidden="true">✦</span><small>${ui.hidden}</small><small class="stk-pending">${ui.pending}</small></li>`;
    return `<li class="stk${n?' is-owned':' off'}" data-sticker="${id}">${stickerImage(id,'stk-e',rar!=='space')}<small>${stickerName(s)}${n>1?` <b class="stk-qty">×${stickerNum(n)}</b>`:''}</small>${n?'':`<small class="stk-pending">${ui.pending}</small>`}</li>`;
   }).join('');
   return `<section class="stk-group" data-rarity="${rar}" aria-labelledby="stk-group-${rar}"><div class="stk-group-head"><h3 id="stk-group-${rar}">${label}</h3><span>${stickerNum(stickers.filter(s=>own[s[0]]).length)} ${ST.lang==='ar'?'من':'of'} ${stickerNum(stickers.length)}</span></div><ul class="stk-grid">${entries}</ul></section>`;
  }).join('');
  return `<section class="stk-album" id="stk" aria-labelledby="stk-title">
-  <div class="stk-hero"><div><h2 id="stk-title" tabindex="-1">${ui.album}</h2><p>${ui.unlock}</p><strong class="stk-meter"><span id="stkn">${stickerNum(count)}</span> ${ST.lang==='ar'?'من':'of'} ${stickerNum(SK.length)} ${ui.collection}</strong></div>${stickerImage('sp5','stk-hero-art')}</div>
+  <div class="stk-hero"><div><h2 id="stk-title" tabindex="-1">${ui.album}</h2><p>${ui.unlock}</p><strong class="stk-meter"><span id="stkn">${stickerNum(count)}</span> ${ST.lang==='ar'?'من':'of'} ${stickerNum(SK.length)} ${ui.collection}</strong></div>${stickerImage('l2','stk-hero-art')}</div>
   ${groups}
   <details id="stkp"><summary>${ST.lang==='ar'?'كيف أجمع ملصقات إضافية؟':'How do I get bonus stickers?'}</summary>
    <p>${t('pg_t1')} · ${stickerNum(p.tasks%25)} / ${stickerNum(25)}</p><p>${t('pg_t2')} · ${stickerNum(p.rare%2)} / ${stickerNum(2)}</p><p>${t('pg_t3')} · ${stickerNum(p.epic%2)} / ${stickerNum(2)}</p>
@@ -3051,7 +3937,8 @@ function spGo(training=false){
  if(!training&&!dtUnlocked())return;
  const previous=G.sp;
  G.sp=spNew();
- Object.assign(G.sp,{sound:previous?.sound||0,calm:previous?.calm||0,practice:Boolean(training),st:'play',msg:t('sp_go')});
+ const chosen=previous?.chosen||0;
+ Object.assign(G.sp,{sound:previous?.sound||0,calm:previous?.calm||0,practice:Boolean(training),difficulty:training?0:chosen,chosen,st:'play',msg:t('sp_go')});
  for(const id of SP_WORLDS)spImage('world',id);
  for(const id of ['rocket',...SP_FRIENDS])spImage('sprite',id);
  R();

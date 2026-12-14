@@ -1,13 +1,27 @@
 /* UNS service worker: network-first, so a new upload always shows up right away when online;
    the cached copy is used only when the device is offline. Only same-origin GET files are cached
    (never Supabase or any other site, never account data). Bump V to clear old caches. */
-const V = 'uns-match-puzzle-v28';
+const V = 'uns-match-puzzle-v29';
 const CORE = ['./', 'index.html', 'app.html', 'theme.css', 'theme.js', 'soft.css', 'personalize.css', 'personalize.js',
-  'catalog.js', 'companion.js', 'bodymap.js', 'supabase.js', 'config.js', 'pwa.js', 'fonts/fonts.css', 'manifest.webmanifest', 'icons/icon-192.png'];
+  'catalog.js', 'companion.js', 'bodymap.js', 'supabase.js', 'config.js', 'pwa.js', 'fonts/fonts.css', 'manifest.webmanifest', 'icons/icon-192.png', 'draw-art/studio.webp',
+  'story-art/nour-star.webp', 'story-art/sami-pillow.webp', 'story-art/maya-window.webp', 'story-art/yazan-card.webp', 'story-art/leila-colors.webp', 'story-art/rana-letter.webp', 'story-art/salma-space.webp', 'story-art/jad-poster.webp', 'story-art/dana-voice.webp'];
 const PUZZLE_ART = ['orchard', 'lighthouse', 'rain', 'balloon', 'library', 'camp', 'bakery', 'coral', 'snow', 'train',
   'racetrack', 'flower-cart', 'construction', 'city-bus', 'color-bakery', 'marina', 'rocket', 'sunflowers', 'ice-cream', 'sky-balloons']
   .flatMap(id => [`puzzle-art/${id}.webp`, `puzzle-art/${id}-thumb.webp`]);
 const MATCH_ART = ['street','garden','studio','beach','station','greenhouse','trail','picnic'].map(id => `match-art/${id}.webp`);
+const STORY_SCENES = {
+  'nour-star': ["opening", "talk", "point", "mum", "nurse", "picture"],
+  'sami-pillow': ["soft", "book", "quiet", "voice", "page"],
+  'maya-window': ["window", "book", "bird", "together", "picture"],
+  'yazan-card': ["write", "ask", "help", "written", "steps", "together"],
+  'leila-colors': ["rest", "change", "talk", "later", "team", "cloud"],
+  'rana-letter': ["draw", "note", "wait", "art", "hello", "later"],
+  'salma-space': ["private", "short", "pause", "listen", "boundary", "later"],
+  'jad-poster': ["opening", "roles", "smaller", "rest", "shared", "simple", "later"],
+  'dana-voice': ["speak", "write", "support", "signal", "clear", "ally"],
+};
+const STORY_ART = Object.entries(STORY_SCENES).flatMap(([story, scenes]) =>
+  scenes.map(scene => `story-art/${story}/${scene}.webp`));
 const STICKER_ART = [['c',16],['r',12],['e',8],['l',4],['sp',5]]
   .flatMap(([prefix,count]) => Array.from({length:count},(_,i) => `sticker-art/${prefix}${i+1}.webp`));
 const STAR_ART = [...['moon','mars','saturn','nebula','castle'].map(id => `star-art/world-${id}.webp`),
@@ -20,7 +34,7 @@ const COLOR_ART = ['race-car', 'city-bus', 'steam-train', 'bicycle', 'sailboat',
   'camera']
   .flatMap(id => [`color-art/${id}.webp`, `color-art/${id}-regions.png`]);
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(V).then(c => Promise.allSettled([...CORE, ...PUZZLE_ART, ...MATCH_ART, ...STAR_ART, ...STICKER_ART, ...MEMORY_ART, ...COLOR_ART].map(u => c.add(u)))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(V).then(c => Promise.allSettled([...CORE, ...STORY_ART, ...PUZZLE_ART, ...MATCH_ART, ...STAR_ART, ...STICKER_ART, ...MEMORY_ART, ...COLOR_ART].map(u => c.add(u)))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
