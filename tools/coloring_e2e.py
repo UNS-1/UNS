@@ -11,7 +11,7 @@ if os.environ.get('PW_CHROME'):
 def ready(page):
     canvas=page.locator('#paint-canvas')
     expect(canvas).to_have_attribute('aria-busy','false')
-    assert canvas.evaluate('canvas=>canvas.paint.centers.filter(Boolean).length>=4')
+    assert canvas.evaluate('canvas=>canvas.paint.centers.filter(Boolean).length>=12')
     return canvas
 
 
@@ -42,6 +42,7 @@ with sync_playwright() as p:
         assert page.evaluate('document.documentElement.scrollWidth===innerWidth')
         page.locator('[data-paint-cover="race-car"]').click()
         canvas=ready(page)
+        expect(page.locator('#paint-finish')).to_be_disabled()
         original=primary_region(canvas)
         prior=pixel(canvas,original)
         page.locator('[data-paint-color="6"]').click()
@@ -54,6 +55,23 @@ with sync_playwright() as p:
         filled=pixel(canvas,original)
         assert filled != prior and filled[2]>filled[0],(prior,filled)
         expect(page.locator('#paint-save')).to_be_enabled()
+        swatches=page.locator('[data-paint-color]')
+        available=set()
+        for tone in page.locator('[data-paint-tone]').all():
+            tone.click()
+            expect(tone).to_have_attribute('aria-pressed','true')
+            expect(swatches).to_have_count(12)
+            available.update(swatches.evaluate_all('buttons=>buttons.map(b=>b.dataset.paintColor)'))
+        assert len(available)==48
+        assert pixel(canvas,original)==filled
+        page.locator('.paint-custom input').fill('#282c43')
+        if width==390:
+            canvas.tap(position=position)
+        else:
+            canvas.click(position=position)
+        assert max(pixel(canvas,original)[:3])<=67
+        page.locator('#paint-undo').click()
+        assert pixel(canvas,original)==filled
         page.locator('#paint-undo').click()
         assert pixel(canvas,original)==prior
         expect(page.locator('#paint-save')).to_be_disabled()
@@ -65,7 +83,13 @@ with sync_playwright() as p:
         page.locator('[data-paint-cover="race-car"]').click()
         ready(page)
         expect(page.locator('#paint-save')).to_be_enabled()
-        page.locator('#paint-save').click()
+        page.locator('#paint-finish').click()
+        expect(page.locator('#paint-complete')).to_be_visible()
+        expect(page.locator('#paint-save')).to_be_hidden()
+        expect(page.locator('.paint-party .pz-celebration-star svg')).to_be_visible()
+        expect(page.locator('.paint-party .pz-celebration-star')).to_have_css('animation-name','pz-cheer-hop')
+        expect(page.locator('.paint-party .pz-burst')).to_have_count(3)
+        page.locator('#paint-celebration-save').click()
         assert page.evaluate('ST.view==="jour" && D.art.length===1')
         page.evaluate("go('puzzle')")
         page.locator('#pz-drawing').select_option(index=1)
@@ -73,7 +97,7 @@ with sync_playwright() as p:
         page.locator('.pz-primary').click()
         expect(page.locator('.pz-piece').first).to_be_visible()
         assert not errors,errors
-        print(width,'palette, region fill, undo, keyboard, and saving to my drawings passed')
+        print(width,'palette, region fill, undo, keyboard, manual celebration, and saving to my drawings passed')
 
     page=browser.new_page(viewport={'width':390,'height':850})
     page.goto(url)
@@ -87,6 +111,16 @@ with sync_playwright() as p:
         canvas.evaluate("""(canvas,[x,y])=>paintRegion(canvas,canvas.paint.labels[y*400+x])""",part)
         assert pixel(canvas,part)!=original,id
         page.locator('.paint-header .paint-secondary').click()
+    page.locator('[data-paint-cover="race-car"]').click()
+    canvas=ready(page)
+    page.emulate_media(reduced_motion='reduce')
+    canvas.evaluate('canvas=>canvas.paint.centers.forEach((point,id)=>{if(point)paintRegion(canvas,id)})')
+    expect(page.locator('#paint-complete')).to_be_visible()
+    expect(page.locator('.paint-party .pz-celebration-star')).to_have_css('animation-name','none')
+    page.locator('#paint-undo').click()
+    expect(page.locator('#paint-complete')).to_have_count(0)
+    expect(page.locator('#paint-finish')).to_be_enabled()
+    print('Filling every region automatically celebrates, and undo returns to editing.')
     page.evaluate("go('match')")
     expect(page.locator('.bb-ask .mm-hear')).to_have_count(0)
     expect(page.locator('.bb-spot-focus')).to_be_visible()

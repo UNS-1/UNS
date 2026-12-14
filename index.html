@@ -482,6 +482,16 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:16px}
 .paint-tools{display:grid;gap:9px;background:#fbf6ff}
 .paint-tools h2{font-size:18px}
 .paint-room .paint-instruction{font-size:15px;color:var(--paint-muted)}
+.paint-tones,.paint-custom,.paint-party-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.paint-room .paint-tones button{flex:1 1 58px;min-width:44px;padding-inline:6px}
+.paint-tones button[aria-pressed=true]{background:#f1e6ff;border-color:#926bb4}
+.paint-custom{font-size:14px;color:#59456d;justify-content:flex-start;gap:10px;min-height:44px}
+.paint-custom input[type=color]{width:48px;height:44px;padding:3px;background:#fff;border:1px solid var(--paint-line);border-radius:10px}
+.paint-custom input[type=color]:focus-visible{outline:3px solid #644486;outline-offset:2px}
+.paint-party:empty{display:none}
+.paint-party{margin-block-start:9px}
+.paint-party-actions{justify-content:center}
+.paint-party .paint-party-title{font-size:clamp(19px,3vw,25px);font-weight:800;color:var(--paint-ink)}
 .paint-swatches{display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));gap:6px}
 .paint-room button.paint-swatch{position:relative;display:grid;place-items:center;padding:3px;border-radius:11px;border:1px solid #aca0ba;background:#fff;color:#322641}
 .paint-room button.paint-swatch[aria-pressed=true]{border-color:#674588;box-shadow:inset 0 0 0 2px #674588}
@@ -1191,8 +1201,8 @@ function pzViewBox(z,id){
 function pzPieceSvg(z,id){
  return `<svg viewBox="${pzViewBox(z,id)}" aria-hidden="true"><use href="#pz-piece-${id}"/></svg>`;
 }
-function pzCelebration(ui,z){
- const elapsed=Math.max(0,Math.round(performance.now()-(z.finishedAt??performance.now())));
+function unsCelebrationArt(finishedAt){
+ const elapsed=Math.max(0,Math.round(performance.now()-finishedAt));
  const rays=Array.from({length:8},(_,i)=>`<i style="--ray-turn:${i*45}deg"></i>`).join('');
  const bursts=[
   [24,32,'#9462ba',0],
@@ -1203,12 +1213,15 @@ function pzCelebration(ui,z){
   ['✦',12,62,-15,'#408d80'],['✧',29,66,10,'#bc7337'],['♥',66,18,15,'#c05c83'],
   ['◆',65,78,-18,'#8460ad'],['✦',87,47,15,'#ad7031'],['✧',34,10,-12,'#8663b0'],
  ];
- return `<aside class="pz-celebration" aria-labelledby="pz-status">
-  <div class="pz-celebration-scene" aria-hidden="true">
+ return `<div class="pz-celebration-scene" aria-hidden="true">
    ${bursts.map(([x,y,color,delay])=>`<span class="pz-burst" style="inset-inline-start:${x}%;top:${y}%;--burst-color:${color};--burst-delay:${delay}ms">${rays}</span>`).join('')}
    ${confetti.map(([shape,x,y,tilt,color])=>`<span class="pz-party-shape" style="--shape-x:${x}%;--shape-y:${y}%;--tilt:${tilt}deg;--shape-color:${color}">${shape}</span>`).join('')}
    <div class="pz-celebration-star" style="--pz-hop-delay:-${elapsed}ms">${compSvg('star',{mood:'celebrate'},108)}</div>
-  </div>
+  </div>`;
+}
+function pzCelebration(ui,z){
+ return `<aside class="pz-celebration" aria-labelledby="pz-status">
+  ${unsCelebrationArt(z.finishedAt)}
   <h2 class="pz-done" id="pz-status" role="status">${ui.done}</h2>
   <button type="button" class="pz-primary" onclick="startPz()">${ui.again}</button>
   ${adaptNote(z.res)}
@@ -1614,20 +1627,31 @@ const PAINT_ART=[
  ['rocket','رحلة إلى الفضاء','Space voyage'],['balloon','المنطاد','Hot-air balloon'],['castle','القلعة','Castle'],['kite','الطائرة الورقية','Kite'],['lighthouse','المنارة','Lighthouse'],
  ['backpack','حقيبة المدرسة','School backpack'],['rain-boots','أغراض المطر','Rain gear'],['pencils','أقلام التلوين','Colored pencils'],['guitar','الغيتار','Guitar'],['camera','آلة التصوير','Camera'],
 ];
+const PAINT_TONES=[['زاهية','Bright'],['فاتحة','Light'],['غامقة','Deep'],['طبيعية','Earthy']];
+const PAINT_TONE_SIZE=12;
 const PAINT_COLORS=[
- ['#ef6066','أحمر','Red'],['#ee9850','برتقالي','Orange'],['#f7cf51','أصفر','Yellow'],['#88bb58','أخضر فاتح','Light green'],
+ ['#ef6066','أحمر','Red'],['#ee9850','برتقالي','Orange'],['#f7cf51','أصفر','Yellow'],['#88bb58','أخضر تفّاحي','Apple green'],
  ['#329977','أخضر','Green'],['#57bbdf','أزرق سماوي','Sky blue'],['#517ac9','أزرق','Blue'],['#956bc9','بنفسجي','Purple'],
- ['#eb8fbd','زهري','Pink'],['#ac744e','بنّي','Brown'],['#454659','رمادي داكن','Dark gray'],['#ffffff','أبيض','White'],
+ ['#eb8fbd','زهري','Pink'],['#ee6b9d','زهري زاهٍ','Bright pink'],['#2cb3b2','تركوازي','Turquoise'],['#eb7b72','مرجاني','Coral'],
+ ['#ffc9ce','وردي فاتح','Light rose'],['#ffe0b9','مشمشي فاتح','Light apricot'],['#fff1a0','ليموني فاتح','Light lemon'],['#e2f3ab','أخضر ليموني','Lime green'],
+ ['#c3eed5','نعناعي','Mint'],['#bde9f6','أزرق جليدي','Ice blue'],['#c9d9fd','أزرق ناعم','Soft blue'],['#decef5','ليلكي','Lilac'],
+ ['#f3cff3','زهري بنفسجي','Orchid'],['#e5eceb','رمادي فاتح','Light gray'],['#ead8c7','بيج فاتح','Light beige'],['#ffffff','أبيض','White'],
+ ['#b93653','أحمر توتي','Berry red'],['#af523a','برتقالي محروق','Burnt orange'],['#ad7d23','ذهبي غامق','Deep gold'],['#476d35','أخضر غابي','Forest green'],
+ ['#246a59','أخضر زمردي','Emerald green'],['#167b8b','أزرق بترولي','Petrol blue'],['#244e89','أزرق داكن','Navy blue'],['#674581','بنفسجي غامق','Deep purple'],
+ ['#a44873','وردي غامق','Deep pink'],['#80475b','عنّابي','Burgundy'],['#654738','بنّي داكن','Dark brown'],['#303846','رمادي فحمي','Charcoal'],
+ ['#fff7dd','كريمي','Cream'],['#eccca4','رملي','Sand'],['#e8a981','خوخي','Peach'],['#b08064','كاكاوي','Cocoa'],
+ ['#abbd8d','أخضر مريمي','Sage green'],['#707941','زيتوني','Olive'],['#9cb6c8','أزرق ضبابي','Misty blue'],['#819299','رمادي مزرق','Blue gray'],
+ ['#cfadbc','وردي غباري','Dusty pink'],['#9c92af','بنفسجي رمادي','Muted lavender'],['#bd6858','طوبي','Brick'],['#5a514b','بنّي حجري','Stone brown'],
 ];
 const PAINT_TEXT={
- ar:{title:'ألبوم التلوين',back:'مكاني السعيد',all:'كل الرسومات',gallery:'الرسومات',groups:'مجموعات الرسومات',photos:'الرسومات',palette:'اختر لونًا',tip:'اضغط على الجزء الذي تريد تلوينه.',undo:'تراجع',save:'احفظ الصورة',retry:'إعادة المحاولة',loading:'جارٍ تجهيز الرسمة…',error:'تعذّر تحميل الرسمة.',kbd:'استخدم الأسهم للتنقّل بين الأجزاء، ثم اضغط مفتاح الإدخال للتلوين.',part:'الجزء'},
- en:{title:'Coloring album',back:'My Happy Space',all:'All pictures',gallery:'Pictures',groups:'Coloring themes',photos:'Pictures',palette:'Choose a color',tip:'Tap the part you want to color.',undo:'Undo',save:'Save picture',retry:'Try again',loading:'Getting your picture ready…',error:'Your picture could not load.',kbd:'Use the arrow keys to move between parts, then press Enter to color.',part:'Part'},
+ ar:{title:'ألبوم التلوين',back:'مكاني السعيد',all:'كل الرسومات',gallery:'الرسومات',groups:'مجموعات الرسومات',photos:'الرسومات',palette:'اختر لونًا',tip:'اضغط على الجزء الذي تريد تلوينه.',undo:'تراجع',save:'احفظ الصورة',finish:'أنهيت التلوين',done:'اكتملت لوحتك!',custom:'لون مخصّص',tones:'درجات الألوان',retry:'إعادة المحاولة',loading:'جارٍ تجهيز الرسمة…',error:'تعذّر تحميل الرسمة.',kbd:'استخدم الأسهم للتنقّل بين الأجزاء، ثم اضغط مفتاح الإدخال للتلوين.',part:'الجزء'},
+ en:{title:'Coloring album',back:'My Happy Space',all:'All pictures',gallery:'Pictures',groups:'Coloring themes',photos:'Pictures',palette:'Choose a color',tip:'Tap the part you want to color.',undo:'Undo',save:'Save picture',finish:'I’m finished',done:'Your picture is complete!',custom:'Custom color',tones:'Color groups',retry:'Try again',loading:'Getting your picture ready…',error:'Your picture could not load.',kbd:'Use the arrow keys to move between parts, then press Enter to color.',part:'Part'},
 };
 const paintUi=()=>PAINT_TEXT[ST.lang];
 const paintName=(_,ar,en)=>ST.lang==='ar'?ar:en;
 const paintArtSrc=id=>`color-art/${id}.webp`;
 const paintInfo=()=>PAINT_ART.find(([id])=>id===G.paintId);
-const paintState=()=>G.paintState||(G.paintState={group:-1,color:0,drawings:new Map(),assets:null});
+const paintState=()=>G.paintState||(G.paintState={group:-1,tone:0,color:PAINT_COLORS[0][0],custom:'#6e51a4',drawings:new Map(),assets:null});
 function paintDrawing(id){
  const drawings=paintState().drawings;
  if(!drawings.has(id))drawings.set(id,{fills:new Map(),changes:[]});
@@ -1663,19 +1687,37 @@ function paintBack(){
  go('album');
  $(`[data-paint-cover="${G.paintId}"]`)?.focus({preventScroll:true});
 }
+function paintSwatches(){
+ const state=paintState(),first=state.tone*PAINT_TONE_SIZE;
+ return PAINT_COLORS.slice(first,first+PAINT_TONE_SIZE).map(([hex,ar,en],i)=>{
+  const index=first+i;
+  return `<button type="button" class="paint-swatch" data-paint-color="${index}" aria-label="${paintName('',ar,en)}" aria-pressed="${state.color===hex}" style="--swatch:${hex}" onclick="paintSelect(${index})"><i aria-hidden="true"></i></button>`;
+ }).join('');
+}
+function paintCelebration(drawing){
+ const ui=paintUi();
+ return `<aside class="pz-celebration" aria-labelledby="paint-complete">
+  ${unsCelebrationArt(drawing.finishedAt)}
+  <h2 id="paint-complete" class="paint-party-title" tabindex="-1" role="status">${ui.done}</h2>
+  <div class="paint-party-actions"><button type="button" class="paint-save" id="paint-celebration-save" onclick="saveCol()">${ui.save}</button></div>
+ </aside>`;
+}
 function paintView(){
  const art=paintInfo(),ui=paintUi(),state=paintState(),drawing=paintDrawing(art[0]),name=paintName(...art);
- const colors=PAINT_COLORS.map(([hex,ar,en],i)=>`<button type="button" class="paint-swatch" data-paint-color="${i}" aria-label="${paintName('',ar,en)}" aria-pressed="${state.color===i}" style="--swatch:${hex}" onclick="paintSelect(${i})"><i aria-hidden="true"></i></button>`).join('');
+ const tones=PAINT_TONES.map(([ar,en],i)=>`<button type="button" class="paint-secondary" data-paint-tone="${i}" aria-controls="paint-swatches" aria-pressed="${state.tone===i}" onclick="paintTone(${i})">${paintName('',ar,en)}</button>`).join('');
  return `<section class="paint-room" aria-labelledby="paint-title">
   <div class="paint-header"><h1 id="paint-title">${name}</h1><button type="button" class="paint-secondary" onclick="paintBack()">${ui.photos}</button></div>
   <div class="paint-workspace">
    <figure class="paint-paper"><canvas id="paint-canvas" width="${PAINT_SIZE}" height="${PAINT_SIZE}" tabindex="0" aria-busy="true" aria-label="${name}" aria-describedby="paint-keyboard" onclick="paintTap(event)" onkeydown="paintKey(event)" onblur="paintHideCursor()"></canvas><span class="paint-cursor" aria-hidden="true"></span></figure>
    <div class="paint-tools"><h2 id="paint-palette">${ui.palette}</h2><p class="paint-instruction">${ui.tip}</p>
-    <div class="paint-swatches" role="group" aria-labelledby="paint-palette">${colors}</div>
-    <div class="paint-actions"><button type="button" class="paint-secondary" id="paint-undo" onclick="paintUndo()" ${drawing.changes.length?'':'disabled'}>${ui.undo}</button><button type="button" class="paint-save" id="paint-save" onclick="saveCol()" disabled>${ui.save}</button><button type="button" class="paint-secondary" id="paint-retry" onclick="paintRetry()" hidden>${ui.retry}</button></div>
+    <div class="paint-tones" role="group" aria-label="${ui.tones}">${tones}</div>
+    <div id="paint-swatches" class="paint-swatches" role="group" aria-labelledby="paint-palette">${paintSwatches()}</div>
+    <label class="paint-custom">${ui.custom}<input type="color" value="${state.custom}" onchange="paintCustom(this.value)"></label>
+    <div class="paint-actions"><button type="button" class="paint-secondary" id="paint-undo" onclick="paintUndo()" ${drawing.changes.length?'':'disabled'}>${ui.undo}</button><button type="button" class="paint-secondary" id="paint-save" onclick="saveCol()" disabled${drawing.finishedAt?' hidden':''}>${ui.save}</button><button type="button" class="paint-save" id="paint-finish" onclick="paintFinish()" disabled>${ui.finish}</button><button type="button" class="paint-secondary" id="paint-retry" onclick="paintRetry()" hidden>${ui.retry}</button></div>
     <p class="paint-message" id="paint-message" role="status">${ui.loading}</p><p class="sr" id="paint-keyboard">${ui.kbd}</p>
    </div>
   </div>
+  <div class="paint-party" id="paint-party">${drawing.finishedAt?paintCelebration(drawing):''}</div>
  </section>`;
 }
 function paintImage(src){
@@ -1707,7 +1749,7 @@ async function paintLoad(id){
   const x=i%PAINT_SIZE,y=Math.floor(i/PAINT_SIZE),d=(x-xs[id]/counts[id])**2+(y-ys[id]/counts[id])**2;
   if(d<distances[id]){distances[id]=d;centers[id]=[x,y]}
  }
- return {id,labels,centers,paper,output:ctx.createImageData(PAINT_SIZE,PAINT_SIZE)};
+ return {id,labels,centers,regionCount:centers.filter(Boolean).length,paper,output:ctx.createImageData(PAINT_SIZE,PAINT_SIZE)};
 }
 function paintMount(){
  const canvas=$('#paint-canvas'),id=G.paintId,state=paintState();
@@ -1727,17 +1769,30 @@ function paintMount(){
  });
 }
 function paintRetry(){paintState().assets=null;R()}
+function paintTone(tone){
+ paintState().tone=tone;
+ document.querySelectorAll('[data-paint-tone]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.paintTone)===tone));
+ $('#paint-swatches').innerHTML=paintSwatches();
+}
 function paintSelect(index){
- paintState().color=index;
- document.querySelectorAll('[data-paint-color]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.paintColor)===index));
+ paintColor(PAINT_COLORS[index][0]);
+}
+function paintCustom(value){
+ if(!/^#[0-9a-f]{6}$/i.test(value))return;
+ paintState().custom=value.toLowerCase();
+ paintColor(paintState().custom);
+}
+function paintColor(hex){
+ paintState().color=hex;
+ document.querySelectorAll('[data-paint-color]').forEach(b=>b.setAttribute('aria-pressed',PAINT_COLORS[Number(b.dataset.paintColor)][0]===hex));
 }
 function paintRender(canvas=$('#paint-canvas')){
  const assets=canvas?.paint;
  if(!assets)return;
  const drawing=paintDrawing(assets.id),{labels,paper,output}=assets;
  const colors=[];
- for(const [id,index] of drawing.fills){
-  const value=parseInt(PAINT_COLORS[index][0].slice(1),16);
+ for(const [id,hex] of drawing.fills){
+  const value=parseInt(hex.slice(1),16);
   colors[id]=[value>>16,(value>>8)&255,value&255];
  }
  output.data.set(paper.data);
@@ -1751,16 +1806,23 @@ function paintRender(canvas=$('#paint-canvas')){
  }
  canvas.getContext('2d').putImageData(output,0,0);
  $('#paint-save').disabled=!drawing.fills.size;
+ $('#paint-save').hidden=Boolean(drawing.finishedAt);
+ $('#paint-finish').disabled=!drawing.fills.size||Boolean(drawing.finishedAt);
  $('#paint-undo').disabled=!drawing.changes.length;
+ const party=$('#paint-party');
+ if(!drawing.finishedAt&&party.firstElementChild)party.replaceChildren();
 }
 function paintRegion(canvas,id){
  if(!canvas.paint?.centers[id])return;
  const drawing=paintDrawing(canvas.paint.id),before=drawing.fills.get(id);
- const color=paintState().color,next=PAINT_COLORS[color][0]==='#ffffff'?undefined:color;
+ const color=paintState().color,next=color==='#ffffff'?undefined:color;
  if(before===next)return;
  drawing.changes.push([id,before]);
  if(next===undefined)drawing.fills.delete(id);else drawing.fills.set(id,next);
+ const wasFinished=Boolean(drawing.finishedAt);
+ drawing.finishedAt=null;
  paintRender(canvas);
+ if(!wasFinished&&drawing.fills.size===canvas.paint.regionCount)paintFinish();
 }
 function paintTap(event){
  const canvas=event.currentTarget,assets=canvas.paint;
@@ -1781,7 +1843,9 @@ function paintKey(event){
  const last=assets.centers.length-1,current=canvas.paintPart||1;
  if(event.key==='Enter'||event.key===' '){paintRegion(canvas,current);return}
  const step=event.key==='ArrowLeft'||event.key==='ArrowUp'?-1:1;
- const id=event.key==='Home'?1:event.key==='End'?last:Math.max(1,Math.min(last,current+step));
+ let id=event.key==='Home'?1:event.key==='End'?last:Math.max(1,Math.min(last,current+step));
+ while(id>0&&id<=last&&!assets.centers[id])id+=step;
+ if(!assets.centers[id])return;
  canvas.paintPart=id;
  const [x,y]=assets.centers[id],cursor=$('.paint-cursor'),c=canvas.getBoundingClientRect(),p=canvas.parentElement.getBoundingClientRect();
  cursor.style.left=(c.left-p.left+x*c.width/PAINT_SIZE)+'px';
@@ -1796,7 +1860,21 @@ function paintUndo(){
  if(!change)return;
  const [id,before]=change;
  if(before===undefined)drawing.fills.delete(id);else drawing.fills.set(id,before);
+ drawing.finishedAt=null;
  paintRender(canvas);
+}
+function paintFinish(){
+ const canvas=$('#paint-canvas');
+ if(!canvas?.paint)return;
+ const drawing=paintDrawing(canvas.paint.id);
+ if(!drawing.fills.size||drawing.finishedAt)return;
+ drawing.finishedAt=performance.now();
+ const party=$('#paint-party');
+ party.innerHTML=paintCelebration(drawing);
+ party.firstElementChild.classList.add('pz-animate');
+ paintRender(canvas);
+ $('#paint-complete').focus({preventScroll:true});
+ party.scrollIntoView?.({block:'nearest'});
 }
 function saveCol(){
  const canvas=$('#paint-canvas');
