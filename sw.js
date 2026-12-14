@@ -1,7 +1,7 @@
 /* UNS service worker: network-first, so a new upload always shows up right away when online;
    the cached copy is used only when the device is offline. Only same-origin GET files are cached
    (never Supabase or any other site, never account data). Bump V to clear old caches. */
-const V = 'uns-match-puzzle-v22';
+const V = 'uns-match-puzzle-v23';
 const CORE = ['./', 'index.html', 'app.html', 'theme.css', 'theme.js', 'soft.css', 'personalize.css', 'personalize.js',
   'catalog.js', 'companion.js', 'bodymap.js', 'supabase.js', 'config.js', 'pwa.js', 'fonts/fonts.css', 'manifest.webmanifest', 'icons/icon-192.png'];
 const PUZZLE_ART = ['orchard', 'lighthouse', 'rain', 'balloon', 'library', 'camp', 'bakery', 'coral', 'snow', 'train',

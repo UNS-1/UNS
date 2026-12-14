@@ -459,15 +459,19 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:16px}
 /* Coloring album and tap-to-fill studio */
 .paint-room{--paint-ink:#392c51;--paint-muted:#695776;--paint-line:#e5d9ed;--paint-accent:#644486;max-width:870px;margin-inline:auto;color:var(--paint-ink)}
 .paint-room h1,.paint-room h2,.paint-room p,.paint-room figure{margin:0;color:inherit}
-.paint-header,.paint-actions,.paint-filters{display:flex;align-items:center;flex-wrap:wrap;gap:7px 10px}
+.paint-header,.paint-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px 10px}
 .paint-header{justify-content:space-between;margin:5px 0 12px}
 .paint-header h1{font-size:clamp(25px,4.5vw,39px);line-height:1.14}
 .paint-room button{min-width:44px;min-height:44px}
 .paint-room button:focus-visible,.paint-paper canvas:focus-visible{outline:3px solid #644486;outline-offset:2px}
 .paint-room button.paint-secondary,.paint-filters button{background:#fff;color:var(--paint-ink);border:1px solid var(--paint-line);border-radius:11px;padding:5px 10px;font-size:14px}
 .paint-room button.paint-save{background:var(--paint-accent);color:#fff;border:1px solid #55366f;border-radius:11px;padding:5px 16px;font-size:15px;font-weight:800}
-.paint-filters{margin-block-end:12px}
-.paint-filters button[aria-pressed=true]{color:#462b62;background:#f1e6ff;border-color:#926bb4;box-shadow:inset 0 0 0 1px #926bb4}
+.paint-room #paint-age-title{font-size:15px;font-weight:700;margin-block-end:7px}
+.paint-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-block-end:13px}
+.paint-room .paint-filters button{min-width:0;display:grid;place-content:center;gap:3px;min-height:62px;padding:6px 3px;line-height:1.25;text-align:center}
+.paint-filters b{font-size:clamp(13px,2.3vw,17px)}
+.paint-filters span{font-size:clamp(11px,1.8vw,13px);color:var(--paint-muted)}
+.paint-filters button[aria-pressed=true]{color:var(--paint-ink);background:hsl(var(--paint-hue) 67% 91%);border-color:hsl(var(--paint-hue) 32% 46%);box-shadow:inset 0 0 0 1px hsl(var(--paint-hue) 32% 46%)}
 .paint-gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
 .paint-room button.paint-cover{display:grid;justify-items:stretch;align-content:start;gap:6px;padding:5px;min-width:0;border:1px solid #ddd0e8;border-radius:14px;background:hsl(var(--paint-hue) 80% 96%);color:var(--paint-ink);font-weight:800;font-size:14px;line-height:1.35}
 .paint-cover img{display:block;width:100%;height:auto;aspect-ratio:1;background:#fff;border-radius:9px}
@@ -1618,7 +1622,12 @@ function initBody(){const sv=document.getElementById('bmsvg');if(!sv)return;cons
 function bmMini(bm){return`<div class="chips" style="margin:6px 0">${['front','back'].filter(v=>bm[v].length).map(v=>`<figure style="margin:0;text-align:center">${bodySvg(bm.fig,v,bm[v],{w:110,label:t('bm_fig')+' — '+t('bm_'+v)})}<figcaption><small>${t('bm_'+v)} (${bm[v].length})</small></figcaption></figure>`).join('')}</div>`}
 const PAINT_SIZE=400;
 const PAINT_GROUPS=[
- ['عجلات وقوارب','Wheels and boats',210],['الحديقة','Garden',135],['حلويات وفواكه','Treats and fruit',10],['خيال ومغامرات','Imagination',270],['أغراضي المفضّلة','Favorite things',42],
+ {age:['٧–٨ سنوات','Ages 7–8'], description:['رسومات بسيطة','Simple pictures'], hue:145,
+  ids:['sailboat','balloon','backpack','ice-cream','kite','rain-boots','sunflower','cactus','cupcake']},
+ {age:['٩–١٠ سنوات','Ages 9–10'], description:['تفاصيل متوسطة','More detail'], hue:210,
+  ids:['rocket','lighthouse','camera','guitar','watering-can','pencils','city-bus','race-car']},
+ {age:['١١–١٢ سنة','Ages 11–12'], description:['تفاصيل كثيرة','Fine details'], hue:277,
+  ids:['tea','croissant','roses','castle','steam-train','fruits','butterfly','bicycle']},
 ];
 const PAINT_ART=[
  ['race-car','سيارة السباق','Race car'],['city-bus','حافلة المدينة','City bus'],['steam-train','القطار البخاري','Steam train'],['bicycle','الدراجة','Bicycle'],['sailboat','القارب الشراعي','Sailboat'],
@@ -1644,43 +1653,45 @@ const PAINT_COLORS=[
  ['#cfadbc','وردي غباري','Dusty pink'],['#9c92af','بنفسجي رمادي','Muted lavender'],['#bd6858','طوبي','Brick'],['#5a514b','بنّي حجري','Stone brown'],
 ];
 const PAINT_TEXT={
- ar:{title:'ألبوم التلوين',back:'مكاني السعيد',all:'كل الرسومات',gallery:'الرسومات',groups:'مجموعات الرسومات',photos:'الرسومات',palette:'اختر لونًا',tip:'اضغط على الجزء الذي تريد تلوينه.',undo:'تراجع',save:'احفظ الصورة',finish:'أنهيت التلوين',done:'اكتملت لوحتك!',custom:'لون مخصّص',tones:'درجات الألوان',retry:'إعادة المحاولة',loading:'جارٍ تجهيز الرسمة…',error:'تعذّر تحميل الرسمة.',kbd:'استخدم الأسهم للتنقّل بين الأجزاء، ثم اضغط مفتاح الإدخال للتلوين.',part:'الجزء'},
- en:{title:'Coloring album',back:'My Happy Space',all:'All pictures',gallery:'Pictures',groups:'Coloring themes',photos:'Pictures',palette:'Choose a color',tip:'Tap the part you want to color.',undo:'Undo',save:'Save picture',finish:'I’m finished',done:'Your picture is complete!',custom:'Custom color',tones:'Color groups',retry:'Try again',loading:'Getting your picture ready…',error:'Your picture could not load.',kbd:'Use the arrow keys to move between parts, then press Enter to color.',part:'Part'},
+ ar:{title:'ألبوم التلوين',back:'مكاني السعيد',gallery:'الرسومات',groups:'اختر فئتك العمرية',photos:'الرسومات',palette:'اختر لونًا',tip:'اضغط على الجزء الذي تريد تلوينه.',undo:'تراجع',save:'احفظ الصورة',finish:'أنهيت التلوين',done:'اكتملت لوحتك!',custom:'لون مخصّص',tones:'درجات الألوان',retry:'إعادة المحاولة',loading:'جارٍ تجهيز الرسمة…',error:'تعذّر تحميل الرسمة.',kbd:'استخدم الأسهم للتنقّل بين الأجزاء، ثم اضغط مفتاح الإدخال للتلوين.',part:'الجزء'},
+ en:{title:'Coloring album',back:'My Happy Space',gallery:'Pictures',groups:'Choose your age group',photos:'Pictures',palette:'Choose a color',tip:'Tap the part you want to color.',undo:'Undo',save:'Save picture',finish:'I’m finished',done:'Your picture is complete!',custom:'Custom color',tones:'Color groups',retry:'Try again',loading:'Getting your picture ready…',error:'Your picture could not load.',kbd:'Use the arrow keys to move between parts, then press Enter to color.',part:'Part'},
 };
 const paintUi=()=>PAINT_TEXT[ST.lang];
 const paintName=(_,ar,en)=>ST.lang==='ar'?ar:en;
 const paintArtSrc=id=>`color-art/${id}.webp`;
 const paintInfo=()=>PAINT_ART.find(([id])=>id===G.paintId);
-const paintState=()=>G.paintState||(G.paintState={group:-1,tone:0,color:PAINT_COLORS[0][0],custom:'#6e51a4',drawings:new Map(),assets:null});
+const paintState=()=>G.paintState||(G.paintState={group:0,tone:0,color:PAINT_COLORS[0][0],custom:'#6e51a4',drawings:new Map(),assets:null});
 function paintDrawing(id){
  const drawings=paintState().drawings;
  if(!drawings.has(id))drawings.set(id,{fills:new Map(),changes:[]});
  return drawings.get(id);
 }
 function paintAlbum(){
- const ui=paintUi(),active=paintState().group;
- const filters=[ui.all,...PAINT_GROUPS.map(([ar,en])=>paintName('',ar,en))]
-  .map((name,i)=>`<button type="button" data-paint-filter="${i-1}" aria-pressed="${i-1===active}" onclick="paintFilter(${i-1})">${name}</button>`).join('');
- const covers=PAINT_ART.map(([id,ar,en],i)=>{
-  const group=Math.floor(i/5),name=paintName(id,ar,en);
-  if(active!==-1&&active!==group)return '';
-  return `<button type="button" class="paint-cover" data-paint-cover="${id}" style="--paint-hue:${PAINT_GROUPS[group][2]}" onclick="paintOpen(${i})"><img src="${paintArtSrc(id)}" width="400" height="400" alt="" loading="lazy" decoding="async"><span>${name}</span></button>`;
+ const ui=paintUi(),active=paintState().group,level=PAINT_GROUPS[active];
+ const filters=PAINT_GROUPS.map(({age,description,hue},i)=>`
+  <button type="button" data-paint-filter="${i}" aria-pressed="${i===active}" aria-controls="paint-gallery" style="--paint-hue:${hue}" onclick="paintFilter(${i})">
+   <b>${paintName('',...age)}</b><span>${paintName('',...description)}</span>
+  </button>`).join('');
+ const covers=level.ids.map(id=>{
+  const art=PAINT_ART.find(([key])=>key===id);
+  return `<button type="button" class="paint-cover" data-paint-cover="${id}" style="--paint-hue:${level.hue}" onclick="paintOpen('${id}')"><img src="${paintArtSrc(id)}" width="400" height="400" alt="" loading="lazy" decoding="async"><span>${paintName(...art)}</span></button>`;
  }).join('');
  return `<section class="paint-room" aria-labelledby="paint-title">
   <div class="paint-header"><h1 id="paint-title">${ui.title}</h1><button type="button" class="paint-secondary" onclick="go('happy')">${ui.back}</button></div>
-  <div class="paint-filters" role="group" aria-label="${ui.groups}">${filters}</div>
-  <div class="paint-gallery" aria-label="${ui.gallery}">${covers}</div>
+  <h2 id="paint-age-title">${ui.groups}</h2>
+  <div class="paint-filters" role="group" aria-labelledby="paint-age-title">${filters}</div>
+  <div class="paint-gallery" id="paint-gallery" aria-label="${ui.gallery} — ${paintName('',...level.age)}">${covers}</div>
  </section>`;
 }
 function paintFilter(group){
+ if(!PAINT_GROUPS[group])return;
  paintState().group=group;
  R();
  $(`[data-paint-filter="${group}"]`)?.focus({preventScroll:true});
 }
-function paintOpen(index){
- const art=PAINT_ART[index];
- if(!art)return;
- G.paintId=art[0];
+function paintOpen(id){
+ if(!PAINT_ART.some(([key])=>key===id))return;
+ G.paintId=id;
  go('color');
 }
 function paintBack(){

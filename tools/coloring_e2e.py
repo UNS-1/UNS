@@ -1,5 +1,6 @@
 """Exercise the illustrated coloring album in Chromium."""
 import os
+from statistics import median
 from playwright.sync_api import sync_playwright, expect
 
 url=os.environ.get('UNS_URL','http://localhost:3005/#album')
@@ -11,7 +12,7 @@ if os.environ.get('PW_CHROME'):
 def ready(page):
     canvas=page.locator('#paint-canvas')
     expect(canvas).to_have_attribute('aria-busy','false')
-    assert canvas.evaluate('canvas=>canvas.paint.centers.filter(Boolean).length>=12')
+    assert canvas.evaluate('canvas=>canvas.paint.regionCount>=4')
     return canvas
 
 
@@ -35,10 +36,13 @@ with sync_playwright() as p:
         errors=[]
         page.on('pageerror',lambda error:errors.append(str(error)))
         page.goto(url)
-        expect(page.locator('.paint-cover')).to_have_count(25)
+        expect(page.locator('.paint-cover')).to_have_count(9)
+        expect(page.locator('.paint-cover').first).to_have_attribute('data-paint-cover','sailboat')
+        expect(page.locator('[data-paint-filter="0"]')).to_have_attribute('aria-pressed','true')
         page.locator('[data-paint-filter="1"]').click()
-        expect(page.locator('.paint-cover')).to_have_count(5)
-        page.locator('[data-paint-filter="-1"]').click()
+        expect(page.locator('.paint-cover')).to_have_count(8)
+        expect(page.locator('[data-paint-filter="1"]')).to_be_focused()
+        expect(page.locator('[data-paint-filter="1"]')).to_have_attribute('aria-pressed','true')
         assert page.evaluate('document.documentElement.scrollWidth===innerWidth')
         page.locator('[data-paint-cover="race-car"]').click()
         canvas=ready(page)
@@ -80,6 +84,8 @@ with sync_playwright() as p:
         canvas.press('Enter')
         expect(page.locator('#paint-save')).to_be_enabled()
         page.locator('.paint-header .paint-secondary').click()
+        expect(page.locator('[data-paint-filter="1"]')).to_have_attribute('aria-pressed','true')
+        expect(page.locator('[data-paint-cover="race-car"]')).to_be_focused()
         page.locator('[data-paint-cover="race-car"]').click()
         ready(page)
         expect(page.locator('#paint-save')).to_be_enabled()
@@ -101,16 +107,29 @@ with sync_playwright() as p:
 
     page=browser.new_page(viewport={'width':390,'height':850})
     page.goto(url)
-    ids=page.locator('.paint-cover').evaluate_all('buttons=>buttons.map(b=>b.dataset.paintCover)')
-    assert len(set(ids))==25
-    for id in ids:
-        page.locator(f'[data-paint-cover="{id}"]').click()
-        canvas=ready(page)
-        part=primary_region(canvas)
-        original=pixel(canvas,part)
-        canvas.evaluate("""(canvas,[x,y])=>paintRegion(canvas,canvas.paint.labels[y*400+x])""",part)
-        assert pixel(canvas,part)!=original,id
-        page.locator('.paint-header .paint-secondary').click()
+    tested=set()
+    region_medians=[]
+    for level,count in enumerate((9,8,8)):
+        page.locator(f'[data-paint-filter="{level}"]').click()
+        expect(page.locator('.paint-cover')).to_have_count(count)
+        ids=page.locator('.paint-cover').evaluate_all('buttons=>buttons.map(b=>b.dataset.paintCover)')
+        sizes=[]
+        for id in ids:
+            assert id not in tested,id
+            tested.add(id)
+            page.locator(f'[data-paint-cover="{id}"]').click()
+            canvas=ready(page)
+            sizes.append(canvas.evaluate('canvas=>canvas.paint.regionCount'))
+            part=primary_region(canvas)
+            original=pixel(canvas,part)
+            canvas.evaluate("""(canvas,[x,y])=>paintRegion(canvas,canvas.paint.labels[y*400+x])""",part)
+            assert pixel(canvas,part)!=original,id
+            page.locator('.paint-header .paint-secondary').click()
+        region_medians.append(median(sizes))
+    assert len(tested)==25
+    assert region_medians[0]<region_medians[1]<region_medians[2],region_medians
+    print('Three age tiers have progressively more colorable regions:',region_medians)
+    page.locator('[data-paint-filter="1"]').click()
     page.locator('[data-paint-cover="race-car"]').click()
     canvas=ready(page)
     page.emulate_media(reduced_motion='reduce')
