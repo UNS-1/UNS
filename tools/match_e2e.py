@@ -1,4 +1,4 @@
-"""Exercise Magic Bubbles in Chromium. Override UNS_URL and PW_CHROME as needed."""
+"""Exercise Uns’s Magnifying Glass in Chromium. Override UNS_URL and PW_CHROME as needed."""
 import os
 from playwright.sync_api import sync_playwright, expect
 
@@ -16,13 +16,20 @@ def correct_indices(page):
 
 
 def play_stage(page, level):
-    option_count = [3, 4, 5, 8][level - 1]
+    option_count = [3, 4, 5, 6][level - 1]
     expect(page.locator('.bub')).to_have_count(option_count)
-    expect(page.locator('.bb-hero img')).to_have_attribute('src', [
-        'match-art/bay.webp', 'match-art/reef.webp', 'match-art/current.webp', 'match-art/treasure.webp'
-    ][level - 1])
-    page.locator('.bb-hero img').evaluate('img => img.decode()')
-    for turn in range(5 if level == 4 else 6):
+    scene = page.locator('.bb-scene image')
+    source = ['match-art/street.webp', 'match-art/garden.webp', 'match-art/studio.webp', 'match-art/beach.webp'][level - 1]
+    expect(scene).to_have_attribute('href', source)
+    scene.evaluate("node=>{const img=new Image();img.src=node.getAttribute('href');return img.decode()}")
+    assert {crop.get_attribute('href') for crop in page.locator('.bub .bb-crop image').all()} == {source}
+    assert len({crop.get_attribute('viewBox') for crop in page.locator('.bub .bb-crop').all()}) == option_count
+    if level == 1:
+        expect(page.locator('.bb-scene .bb-spot')).to_have_count(2)
+    if level == 3:
+        expect(page.locator('#bb-question .bb-crop image')).to_have_attribute('href', source)
+        assert float(page.locator('#bb-question .bb-crop').get_attribute('viewBox').split()[2]) < 90
+    for turn in range(3 if level == 4 else 6):
         correct = correct_indices(page)
         assert len(correct) == (3 if level == 4 else 1)
         if not turn:
@@ -34,6 +41,7 @@ def play_stage(page, level):
             button = page.locator(f'[data-mk="b:{i}"]')
             button.press('Enter') if level == 1 else button.click()
             expect(page.locator('.bb-matched')).to_have_count(count)
+            expect(page.locator('.bb-scene .bb-spot-found')).to_have_count(count)
             expect(page.locator('#bb-next')).to_have_count(int(count == len(correct)))
         expect(page.locator('.bb-cel')).to_be_visible()
         page.locator('#bb-next').click()
@@ -58,7 +66,7 @@ with sync_playwright() as p:
             expect(page.locator(f'.bb-stop[data-stage="{level}"]')).to_have_attribute('aria-current', 'step')
         if width > 1000:
             page.locator('#lg').click()
-            expect(page.get_by_role('heading', name='Magic Bubbles')).to_be_visible()
+            expect(page.get_by_role('heading', name='Uns’s Magnifying Glass')).to_be_visible()
         page.locator('.bb-stop[data-stage="1"]').click()
         for level in (1, 2, 3, 4):
             assert page.evaluate('innerWidth === document.documentElement.scrollWidth')
@@ -73,12 +81,12 @@ with sync_playwright() as p:
         assert page.evaluate('D.sea.length === 4')
         assert not errors, errors
         page.close()
-        print(width, 'all four stages, keyboard, treasure rewards, reload and layout passed')
+        print(width, 'four illustrated stages, scene crops, keyboard, album rewards and reload passed')
 
     page = browser.new_page(viewport={'width': 390, 'height': 810}, reduced_motion='no-preference')
     page.goto(url)
     page.locator('.bb-stop[data-stage="3"]').click()
-    expect(page.locator('.bb-shadow')).to_be_visible()
+    expect(page.locator('.bb-q .bb-crop')).to_be_visible()
     expect(page.locator('.bb-ask .mm-hear')).to_be_visible()
     expect(page.locator('.bbody').first).to_have_css('animation-name', 'bbfloat')
     page.locator('#rm').click()

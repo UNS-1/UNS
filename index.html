@@ -184,80 +184,81 @@ button.locked{opacity:.65;border-style:dashed;cursor:not-allowed}
 @media (min-width:520px){.hl .faces svg{width:64px;height:64px}}
 .hl-bm{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}.hl-bm-fig{text-align:center}.hl-bm-tools .chips button{min-height:46px;padding:6px 14px}.hl-bm-tools .chips{margin:4px 0}
 @media (min-width:760px){.hl-bm{grid-template-columns:minmax(0,340px) minmax(0,1fr);grid-template-areas:"fig tools" "fig rest";gap:14px 24px}.hl-bm-fig{grid-area:fig}.hl-bm-tools{grid-area:tools}.hl-bm-rest{grid-area:rest;align-self:start}}
-/* Magic Bubbles */
-.bb{--bb-ink:#15364c;--bb-soft:#3b586a;--bb-line:#bfdbe5;--bb-accent:#155c78;--bb-paper:#f4fbfd;max-width:820px;margin-inline:auto;color:var(--bb-ink)}
-.bb h1,.bb h2,.bb h3,.bb p{margin:0;color:inherit}
+/* Uns's Magnifying Glass */
+.bb{--bb-ink:#21394f;--bb-soft:#435e72;--bb-line:#c7dbe5;--bb-accent:#225e78;max-width:850px;margin-inline:auto;color:var(--bb-ink)}
+.bb h1,.bb h2,.bb h3,.bb p,.bb figure{margin:0;color:inherit}
 .bb button{min-width:44px;min-height:44px}
-.bb button:focus-visible{outline:3px solid #075e83;outline-offset:3px}
+.bb button:focus-visible{outline:3px solid #075e82;outline-offset:2px}
 .bb-head,.bb-toolbar,.bb-result-actions,.bb-journey-head{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap}
-.bb-head{margin:4px 0 12px}
+.bb-head{margin:4px 0 11px}
 .bb-head h1{font-size:clamp(24px,4vw,37px);line-height:1.12}
-.bb button.bb-outline{background:#fdfefe;color:var(--bb-ink);border:1px solid var(--bb-line);border-radius:11px;padding:5px 10px;font-size:14px}
-.bb button.bb-action{background:var(--bb-accent);color:#fff;border:1px solid #104a61;border-radius:12px;padding:7px 16px;font-weight:800}
-.bb-journey{display:grid;gap:8px;margin-block-end:12px}
+.bb button.bb-outline{background:#fff;color:var(--bb-ink);border:1px solid var(--bb-line);border-radius:11px;padding:5px 11px;font-size:14px}
+.bb button.bb-action{background:var(--bb-accent);color:#fff;border:1px solid #17465e;border-radius:12px;padding:7px 16px;font-weight:800}
+.bb-journey{display:grid;gap:7px;margin-block-end:10px}
 .bb-journey-head h2{font-size:16px}
 .bb-journey-head span{font-size:13px;color:var(--bb-soft)}
 .bb-route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-.bb button.bb-stop{display:flex;align-items:center;gap:6px;min-width:0;padding:6px 7px;text-align:start;border:1px solid var(--bb-line);border-radius:12px;background:#fff;color:var(--bb-ink);font-size:14px;line-height:1.25}
-.bb button.bb-stop[aria-current=step]{background:#d9f0f7;border-color:#27728c;box-shadow:inset 0 0 0 1px #27728c}
-.bb-stop-mark{display:grid;place-items:center;flex:none;width:25px;height:25px;border-radius:50%;background:#e8f3f7;color:#175771;font-weight:800}
-.bb-stop[data-finished] .bb-stop-mark{background:#d8f5e6;color:#146641}
-.bb-hero{position:relative;isolation:isolate;display:flex;align-items:end;min-height:150px;padding:13px;border-radius:18px;overflow:hidden;background:#195979;margin-block-end:10px}
-.bb-hero img,.bb-hero::after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.bb-hero img{object-fit:cover;object-position:center 55%}
-.bb-hero::after{content:"";background:linear-gradient(0deg,#123650eb,transparent 84%)}
-.bb-hero h2{font-size:clamp(21px,3.8vw,31px);color:white;text-shadow:0 1px 3px #153549}
-.bb-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.55fr);gap:10px;align-items:stretch}
-.bb-ask,.bb-stage,.bb-finish,.bb-aquarium{border:1px solid var(--bb-line);border-radius:16px;background:#fff;padding:12px;min-width:0}
-.bb-ask{display:grid;justify-items:center;align-content:center;gap:8px;text-align:center}
-.bb-q{display:grid;justify-items:center;gap:5px;font-weight:700;font-size:16px}
-.bb-pic{display:grid;place-items:center;min-width:86px;min-height:78px;border-radius:20px;background:#e1f2f7;font-size:54px;line-height:1}
-.bb-pic.bb-shadow>span{filter:brightness(0) saturate(0);opacity:.74}
-.bb-wd{font-size:clamp(21px,4vw,33px);line-height:1.25}
-.bb-ask .mm-hear{min-height:44px;padding:5px 10px}
-.bb-stage{display:grid;gap:8px;background:linear-gradient(145deg,#ebf9fc,#f8fcfe)}
+.bb button.bb-stop{display:flex;align-items:center;gap:6px;min-width:0;padding:6px 8px;text-align:start;border:1px solid var(--bb-line);border-radius:12px;background:#fff;color:var(--bb-ink);font-size:14px;line-height:1.25}
+.bb button.bb-stop[aria-current=step]{background:#deeff6;border-color:#2c748f;box-shadow:inset 0 0 0 1px #2c748f}
+.bb-stop-mark{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#e9f4f8;color:#1e5a72;font-weight:800}
+.bb-stop[data-finished] .bb-stop-mark{background:#daf2e8;color:#166444}
+.bb-layout{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:10px;align-items:start}
+.bb-hero,.bb-stage,.bb-finish,.bb-aquarium{border:1px solid var(--bb-line);border-radius:17px;background:#fff;padding:9px;min-width:0}
+.bb-hero{display:grid;gap:6px;background:#fcfbf5}
+.bb-hero h2{font-size:20px;padding-inline:3px}
+.bb-scene{display:block;width:100%;height:auto;aspect-ratio:3/2;border-radius:11px;overflow:hidden;background:#e9f4f5}
+.bb-spot{fill:none;stroke:#fff7d4;stroke-width:3px;vector-effect:non-scaling-stroke}
+.bb-spot-shadow{stroke:#58462f;stroke-width:5px;stroke-opacity:.82}
+.bb-spot-found{stroke:#ffffdb}
+.bb-ask{display:flex;justify-content:space-between;align-items:center;gap:7px;min-width:0;border-bottom:1px solid #dce9ed;padding-block-end:7px}
+.bb-q{display:flex;align-items:center;gap:7px;min-width:0;font-weight:700;font-size:15px;line-height:1.45}
+.bb-q-text{display:grid;gap:2px}
+.bb-wd{font-size:clamp(18px,3vw,24px);line-height:1.2}
+.bb-ask .bb-outline{flex:none}
+.bb-stage{display:grid;gap:8px;background:linear-gradient(145deg,#eef8fb,#fffefa)}
 .bb-toolbar{font-size:14px;font-weight:700}
-.bb-toolbar progress{flex:1;min-width:65px;height:8px;accent-color:#277a97}
-.bb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
-.bb-grid[data-wide]{grid-template-columns:repeat(4,minmax(0,1fr))}
-.bub,.bb-matched{position:relative;display:grid;place-items:center;min-width:0;min-height:76px;padding:4px;border:1px solid #9dcddb;border-radius:15px;background:linear-gradient(150deg,#fff,#e5f4f9);color:var(--bb-ink)}
-.bb .bub:hover:not(:disabled){background:#f5fbfe;border-color:#237894}
-.bb .bub:disabled{opacity:.65}
-.bbody{display:grid;place-items:center;font-size:43px;line-height:1;animation:bbfloat 3.1s ease-in-out infinite}
-.bub.wob .bbody{animation:bbwob .35s}
-.bb-matched{background:#e5f7f0;border-color:#70ae96}
+.bb-toolbar progress{flex:1;min-width:60px;height:8px;accent-color:#327a97}
+.bb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:stretch}
+.bb-grid[data-cols="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bb button.bub,.bb-matched{position:relative;display:grid;place-items:center;min-width:0;min-height:72px;padding:4px;border:1px solid #abcfdc;border-radius:19px;background:linear-gradient(145deg,#fff,#e6f3f7);color:var(--bb-ink)}
+.bb button.bub:hover:not(:disabled){background:#e3f4fb;border-color:#2a7995}
+.bb button.bub:disabled{opacity:.67}
+.bb .bbody{width:100%;aspect-ratio:1;max-width:90px;border-radius:40%;border:2px solid white;overflow:hidden;filter:drop-shadow(0 1px 3px #42647835);animation:bbfloat 3.1s ease-in-out infinite}
+.bb .bub.wob .bbody{animation:bbwob .35s}
+.bb-crop{display:block;width:100%;height:100%;background:#edf6f7;overflow:hidden}
+.bb-q .bb-crop{width:52px;height:52px;border-radius:9px;flex:none}
+.bb-matched{background:#e3f6eb;border-color:#77b39a}
 .bb-matched .bbody{animation:none}
-.bb-tick{position:absolute;inset-inline-end:5px;top:4px;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#1a7452;color:#fff;font-size:14px}
+.bb-tick{position:absolute;inset-inline-end:3px;top:3px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1a7452;color:#fff;font-size:14px}
 .bubx{position:absolute;inset:0;pointer-events:none;z-index:1}
-.bubx i{position:absolute;left:50%;top:50%;color:#b47010;font-style:normal;font-size:21px;animation:bbpop .65s ease-out forwards}
+.bubx i{position:absolute;left:50%;top:50%;color:#a76b08;text-shadow:0 1px 2px #fff;font-style:normal;font-size:19px;animation:bbpop .65s ease-out forwards}
 .bb-feedback{min-height:1.5em;font-size:14px}
-.bb-try{color:#784723!important}.bb-cel{color:#176247!important}
+.bb-try{color:#774721!important}.bb-cel{color:#176247!important}
 .bb-stage .bb-next{justify-self:start}
-.bb-finish{display:grid;gap:9px}
+.bb-finish,.bb-aquarium{display:grid;gap:9px}
 .bb-finish h2,.bb-aquarium h2{font-size:20px}
-.bb-reveal{display:flex;align-items:center;gap:10px;background:#e4f6ef;border-radius:12px;padding:7px 10px}
-.bb-big2{font-size:40px;line-height:1.2;animation:bbfloat 2.8s ease-in-out infinite}
+.bb-reveal{display:flex;align-items:center;gap:8px;background:#e4f6ef;border-radius:12px;padding:7px 10px}
+.bb-reveal .bb-crop{width:54px;height:54px;border-radius:10px;flex:none}
 .bb-result-actions{justify-content:flex-start}
-.bb-aquarium{display:grid;gap:8px;margin-block-start:10px}
-.bb-aq{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
-.bb-fish{display:grid;place-items:center;min-height:41px;border-radius:10px;background:#e6f4f9;font-size:23px}
-.bb-fish.off{color:#507180;font-size:16px;background:#f0f7fa}
-@keyframes bbfloat{50%{transform:translateY(-4px)}}
+.bb-aquarium{margin-block-start:10px}
+.bb-aq{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.bb-fish{display:grid;place-items:center;min-width:0;min-height:39px;border-radius:9px;overflow:hidden;background:#e7f4f9}
+.bb-fish.off{color:#567587;font-size:16px;background:#eff7fa}
+@keyframes bbfloat{50%{transform:translateY(-3px)}}
 @keyframes bbwob{25%,75%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
-@keyframes bbpop{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.1);opacity:0}}
-@media(max-width:620px){
+@keyframes bbpop{from{transform:translate(-50%,-50%) scale(.45);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.1);opacity:0}}
+@media(max-width:650px){
  body:has(.bb)>header{position:static}
- .bb-head{margin-block-end:8px}.bb-journey{margin-block-end:8px}.bb-route{gap:4px}
- .bb button.bb-stop{flex-direction:column;justify-content:center;text-align:center;gap:3px;font-size:12px;min-height:58px;padding:4px 2px}
- .bb-stop-mark{width:21px;height:21px}
- .bb-layout{grid-template-columns:minmax(0,1fr);gap:7px}
- .bb-hero{min-height:104px;margin-block-end:7px;padding:8px 10px}
- .bb-ask{grid-template-columns:1fr auto;justify-items:start;text-align:start;padding:7px 8px;column-gap:5px}
- .bb-q{display:flex;align-items:center;gap:8px;justify-items:start;font-size:14px}
- .bb-pic{min-width:53px;min-height:48px;font-size:33px;border-radius:10px}
- .bb-stage{padding:8px}.bb-grid{gap:5px}
- .bub,.bb-matched{min-height:62px}.bbody{font-size:35px}
- .bb-grid[data-wide] .bbody{font-size:29px}
+ .bb-head{margin-block-end:7px}.bb-journey{margin-block-end:7px}.bb-route{gap:4px}
+ .bb button.bb-stop{flex-direction:column;justify-content:center;text-align:center;gap:3px;font-size:12px;min-height:56px;padding:4px 2px}
+ .bb-stop-mark{width:20px;height:20px}
+ .bb-layout{grid-template-columns:minmax(0,1fr);gap:6px}
+ .bb-hero,.bb-stage{padding:6px}
+ .bb-hero h2{font-size:17px}
+ .bb-ask{gap:4px}.bb-q{font-size:13px;gap:5px}.bb-q .bb-crop{width:41px;height:41px}
+ .bb-grid{gap:5px}
+ .bb button.bub,.bb-matched{min-height:59px;padding:3px;border-radius:14px}
+ .bb .bbody{max-width:72px}
  .bb-aq{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){.bb *{animation:none!important;transition:none!important}.bb .bubx{display:none}}
@@ -584,7 +585,7 @@ loadPets();
 D.fam=[];D.pid=1;D.done=[];D.ncode='N7K4Q';D.nname='Demo Nurse';D.codes=[];D.msgs=[{ar:'نحبك يا ليلى! 💜',en:'We love you, Lily! 💜',demo:1}];D.cons={f:0,h:0,p:0};
 const t=k=>{const o=(AGEI[ST.ab]||{})[ST.lang];return(o&&o[k])||T[ST.lang][k]||k},$=s=>document.querySelector(s);
 const tg=(arr,v)=>{const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1)};
-function enter(v){if(ST.view==='match'&&v!=='match')mmStop();if(v==='skills')v='home';if(v!=='acad')libStopAu();insVisit(v);if(v==='star'&&!dtUnlocked())v='happy';if(v!=='star')spStop();if(v==='star'&&!G.sp)G.sp=spNew();if(v==='star'&&G.sp.st==='play')G.sp.pause=1;ST.view=v;if(ST.cb){if(ST.cb.keep)ST.cb.keep=0;else ST.cb=null}if(PS.k!==psKey()&&!PS.link)psLoad();if(v==='wish'){ST.wmsg=0;ST.wtxt=''}if(v==='people'){ST.pAdd=0;ST.pSel=0;ST.pDel=0;ST.pn='';ST.pr='';ST.pmsg=0;ST.pi=0}if(['pets','adopt','petcare'].includes(v)&&D.pk!==petKey())loadPets();if(v==='feel')mmReset();if(v==='health'){ST.step=0;ST.a=[];ST.pain=null;ST.q=null;ST.s=[];ST.h=[];ST.bm=newBm()}if(v==='acad'){ST.qz=null;ST.top=null;ST.qs=null}if(v==='mem')newMem();if(v==='story'){ST.sid='';ST.sn='s';ST.syp=[];ST.sugg=''}if(v==='color')G.f={};if(v==='match')newMatch();if(v==='puzzle')pzInitSetup();if(v==='draw')ST.sz=AGEP[ageNow()].brush;if(v==='settings')PS.confirm=0;if(v==='care'){plInit();ST.ct='sum';ST.sklf='';ST.sklw=0}if(v==='acad')ST.lb=null;if(v==='companion')ST.cs.sample=null;{const id=actOfView();if(id)markTried(id)}if(v==='home')compHomeInit();R();scrollTo(0,0)}
+function enter(v){if(ST.view==='match'&&v!=='match')mmStop();if(v==='skills')v='home';if(v!=='acad')libStopAu();insVisit(v);if(v==='star'&&!dtUnlocked())v='happy';if(v!=='star')spStop();if(v==='star'&&!G.sp)G.sp=spNew();if(v==='star'&&G.sp.st==='play')G.sp.pause=1;ST.view=v;if(ST.cb){if(ST.cb.keep)ST.cb.keep=0;else ST.cb=null}if(PS.k!==psKey()&&!PS.link)psLoad();if(v==='wish'){ST.wmsg=0;ST.wtxt=''}if(v==='people'){ST.pAdd=0;ST.pSel=0;ST.pDel=0;ST.pn='';ST.pr='';ST.pmsg=0;ST.pi=0}if(['pets','adopt','petcare'].includes(v)&&D.pk!==petKey())loadPets();if(v==='feel')mmReset();if(v==='health'){ST.step=0;ST.a=[];ST.pain=null;ST.q=null;ST.s=[];ST.h=[];ST.bm=newBm()}if(v==='acad'){ST.qz=null;ST.top=null;ST.qs=null}if(v==='mem')newMem();if(v==='story'){ST.sid='';ST.sn='s';ST.syp=[];ST.sugg=''}if(v==='color')G.f={};if(v==='match')newMatch();if(v==='puzzle')pzInitSetup();if(v==='draw')ST.sz=AGEP[ageNow()].brush;if(v==='settings')PS.confirm=0;if(v==='care'){plInit();ST.ct='sum';ST.sklf='';ST.sklw=0}if(v==='acad')ST.lb=null;if(v==='companion')ST.cs.sample=null;{const id=actOfView();if(id)markTried(id)}if(v==='home')compHomeInit();R();scrollTo(0,0);if(v==='match'&&window.matchMedia?.('(max-width:650px)')?.matches)$('#bb-title')?.scrollIntoView({block:'start'})}
 const NEEDS={petcare:()=>D.pets[ST.pi],pzplay:()=>G.pz,star:()=>dtUnlocked(),acad:()=>ST.cok,video:()=>!!acVid(ST.vid)},PARENT={petcare:'pets',pzplay:'puzzle',star:'happy',acad:'home',video:'daily'};
 function routeOf(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}if(!h||h==='careMain'||!V[h])return'landing';return NEEDS[h]&&!NEEDS[h]()?PARENT[h]:h}
 let hsup=0;
@@ -1569,45 +1570,42 @@ function initBody(){const sv=document.getElementById('bmsvg');if(!sv)return;cons
   if(!m)return;e.preventDefault();kx=bmClamp(kx+m[0]);ky=bmClamp(ky+m[1]);cursor();if(pen&&cur&&cur.length<BM_MAX_POINTS&&bmTotal(B)<BM_MAX_TOTAL){cur.push([kx,ky]);bmLayer()}})}
 function bmMini(bm){return`<div class="chips" style="margin:6px 0">${['front','back'].filter(v=>bm[v].length).map(v=>`<figure style="margin:0;text-align:center">${bodySvg(bm.fig,v,bm[v],{w:110,label:t('bm_fig')+' — '+t('bm_'+v)})}<figcaption><small>${t('bm_'+v)} (${bm[v].length})</small></figcaption></figure>`).join('')}</div>`}
 function saveCol(){D.art.push('data:image/svg+xml;utf8,'+encodeURIComponent(document.getElementById('col').outerHTML));compEvent('create',{},'jour',1);go('jour')}
-/* Magic Bubbles shares the existing four-level matching profile and picture bank. */
-const BUB_CATS={animals:['cat','dog','fish','bird','rabbit','duck','turtle','butterfly','elephant','giraffe'],nature:['flower','sun','moon','tree'],learn:['book','telescope','microscope'],places:['house','tent','bridge']};
-const BUB_NB=[3,4,5,8],BUB_SEA=['🐠','🐡','🦀','🦑','🐙','🐬','🐳','🦈','🐢','🦞','🐟','🐚'];
+/* Objects are crops from the same illustration shown beside each round. */
 const BUB_STAGES=[
- {id:'bay',name:['شاطئ الفقاعات','Bubble Bay']},
- {id:'reef',name:['حديقة الشعاب','Coral Garden']},
- {id:'current',name:['وادي الظلال','Shadow Channel']},
- {id:'treasure',name:['كنز الأعماق','Deep Sea Treasure']},
+ {"id":"street","name":["شارع السيارات","City street"],"items":[{"name":["السيارة الحمراء","Red car"],"box":[111,181,192,119]},{"name":["الحافلة","Bus"],"box":[348,154,233,135]},{"name":["شاحنة التوصيل","Delivery truck"],"box":[622,154,192,150]},{"name":["الدراجة الهوائية","Bicycle"],"box":[64,309,214,154]},{"name":["الدراجة الصفراء","Yellow scooter"],"box":[332,337,177,134]},{"name":["السيارة البنفسجية","Purple van"],"box":[578,318,236,157]}]},
+ {"id":"garden","name":["حديقة الأزهار","Flower garden"],"items":[{"name":["الورد الأحمر","Red roses"],"box":[91,116,206,218]},{"name":["التوليب","Tulips"],"box":[330,116,225,213]},{"name":["الأقحوان الأبيض","White daisies"],"box":[592,142,222,197]},{"name":["دوّار الشمس","Sunflowers"],"box":[56,310,252,258]},{"name":["الخزامى","Lavender"],"box":[319,308,254,267]},{"name":["الكوبية الزرقاء","Blue hydrangeas"],"box":[582,319,248,262]}]},
+ {"id":"studio","name":["طاولة الرسم","Art desk"],"items":[{"name":["العدسة المكبّرة","Magnifying glass"],"box":[59,77,223,252],"detail":[146,116,76,76]},{"name":["علبة الألوان","Paintbox"],"box":[304,67,279,232],"detail":[387,172,76,76]},{"name":["دفتر الرسم","Sketchbook"],"box":[602,43,247,261],"detail":[614,77,74,74]},{"name":["المقصّ","Scissors"],"box":[59,319,225,226],"detail":[78,403,75,75]},{"name":["المسطرة","Ruler"],"box":[289,369,316,135],"detail":[448,405,72,72]},{"name":["المنبّه","Alarm clock"],"box":[622,316,202,238],"detail":[690,384,83,83]}]},
+ {"id":"beach","name":["أغراض الشاطئ","Beach finds"],"items":[{"name":["مظلّة الشاطئ","Beach umbrella"],"box":[49,13,260,200],"group":"shade"},{"name":["قبعة الشمس","Sun hat"],"box":[319,54,249,157],"group":"shade"},{"name":["النظّارة الشمسية","Sunglasses"],"box":[605,100,249,120],"group":"shade"},{"name":["القارب الشراعي","Sailboat"],"box":[72,216,202,179],"group":"water"},{"name":["عوامة السباحة","Swim ring"],"box":[311,216,232,188],"group":"water"},{"name":["المجداف","Paddle"],"box":[565,224,279,163],"group":"water"},{"name":["دلو الرمل","Sand bucket"],"box":[93,404,178,169],"group":"sand"},{"name":["مِجرفة الرمل","Sand shovel"],"box":[325,395,209,201],"group":"sand"},{"name":["قلعة الرمل","Sandcastle"],"box":[602,363,225,210],"group":"sand"}]}
 ];
+const BUB_NB=[3,4,5,6],BUB_PRIZES=BUB_STAGES.flatMap(stage=>stage.items.slice(0,3).map(item=>({stage,item})));
+const BUB_IMG_W=900,BUB_IMG_H=600;
 Object.assign(T.ar,{
- gm2:'فقاعات السحر',bb_map:'مسار الغوص',bb_back:'مكاني السعيد',bb_pic:'اختر الفقاعة التي تحمل الصورة نفسها.',bb_word:'اختر الصورة التي تطابق الكلمة.',bb_shadow:'أي صورة ترسم هذا الظلّ؟',bb_cat:'اختر ثلاث صور من هذه المجموعة.',
- bb_try:'جرّب فقاعة أخرى.',bb_more:'أحسنت! بقيت صور في المجموعة.',bb_right:'أحسنت! اكتملت المطابقة.',bb_done:'أكملت هذه المرحلة!',bb_chest:'افتح صندوق الكنز',bb_new:'انضمّ صديق جديد إلى حوضك!',bb_full:'امتلأ حوضك بجميع الأصدقاء!',bb_aq:'حوضي',bb_hear:'استمع',bb_next:'المطابقة التالية',bb_next_stage:'المرحلة التالية',bb_replay:'أعد المرحلة',bb_round:'المطابقة',bb_stages:'المراحل المكتملة',bb_of:'من',
- c_animals:'الحيوانات',c_nature:'الطبيعة',c_learn:'أدوات التعلّم',c_places:'الأماكن'
+ gm2:'عدسة أُنس',bb_map:'المراحل',bb_back:'مكاني السعيد',bb_pic:'أي فقاعة فيها الجزء المضيء من الصورة؟',bb_word:'اختر الغرض المطلوب من الصورة.',bb_detail:'انظر إلى التفصيل واختر الجزء الذي ينتمي إليه.',bb_group:'اختر الأجزاء الثلاثة التي تنتمي إلى هذه المجموعة.',
+ bb_try:'جرّب فقاعة أخرى.',bb_more:'بقيت أجزاء من المجموعة.',bb_right:'وجدت المطابقة!',bb_done:'أكملت هذه المرحلة!',bb_chest:'افتح صندوق الاكتشاف',bb_new:'أضفت صورة إلى ألبومك!',bb_full:'جمعت كل صور الألبوم!',bb_aq:'ألبوم الاكتشاف',bb_hear:'استمع',bb_next:'المطابقة التالية',bb_next_stage:'المرحلة التالية',bb_replay:'أعد المرحلة',bb_round:'المطابقة',bb_stages:'المراحل المكتملة',bb_of:'من',
+ c_shade:'أغراض تقي من الشمس',c_water:'أغراض للعب في الماء',c_sand:'أغراض للعب بالرمل'
 });
 Object.assign(T.en,{
- gm2:'Magic Bubbles',bb_map:'Dive map',bb_back:'My Happy Space',bb_pic:'Choose the bubble with the same picture.',bb_word:'Find the picture that matches the word.',bb_shadow:'Which picture makes this shadow?',bb_cat:'Choose three pictures from this group.',
- bb_try:'Try another bubble.',bb_more:'Keep looking for pictures in the group.',bb_right:'You found the match!',bb_done:'You finished this stage!',bb_chest:'Open the treasure chest',bb_new:'A new friend joined your aquarium!',bb_full:'You found every aquarium friend!',bb_aq:'My aquarium',bb_hear:'Listen',bb_next:'Next match',bb_next_stage:'Next stage',bb_replay:'Replay stage',bb_round:'Match',bb_stages:'Stages finished',bb_of:'of',
- c_animals:'Animals',c_nature:'Nature',c_learn:'Tools for learning',c_places:'Places'
+ gm2:'Uns’s Magnifying Glass',bb_map:'Stages',bb_back:'My Happy Space',bb_pic:'Which bubble shows the highlighted part?',bb_word:'Find the named object in this picture.',bb_detail:'Look closely and choose the part it belongs to.',bb_group:'Choose the three parts that belong in this group.',
+ bb_try:'Try another bubble.',bb_more:'Keep looking for the rest of the group.',bb_right:'You found the match!',bb_done:'You finished this stage!',bb_chest:'Open the discovery chest',bb_new:'You added a picture to your album!',bb_full:'You found every picture in the album!',bb_aq:'Discovery album',bb_hear:'Listen',bb_next:'Next match',bb_next_stage:'Next stage',bb_replay:'Replay stage',bb_round:'Match',bb_stages:'Stages finished',bb_of:'of',
+ c_shade:'Sun protection',c_water:'Playing in the water',c_sand:'Playing in the sand'
 });
 const bubNumber=n=>n.toLocaleString(ST.lang==='ar'?'ar-JO':'en');
+const bubName=item=>item.name[ST.lang==='ar'?0:1];
+const bubSource=stage=>`match-art/${stage.id}.webp`;
 function buildBubbles(level,rng=Math.random){
  const shuffle=list=>list.map(item=>[rng(),item]).sort((a,b)=>a[0]-b[0]).map(pair=>pair[1]);
- const pool=MATCHPOOL.filter(item=>item[4]<=level),top=pool.filter(item=>item[4]===level),rest=pool.filter(item=>item[4]<level);
- const count=BUB_NB[level-1],category=id=>Object.keys(BUB_CATS).find(key=>BUB_CATS[key].includes(id));
+ const {items}=BUB_STAGES[level-1],count=BUB_NB[level-1];
  if(level<4){
-  const featured=shuffle(top).slice(0,level===1?MATCH_ROUNDS:Math.ceil(MATCH_ROUNDS/2));
-  const items=[...new Set([...featured,...shuffle(rest),...shuffle(top)])].slice(0,MATCH_ROUNDS);
   return shuffle(items).map(item=>{
-   const same=shuffle(pool.filter(other=>other!==item&&category(other[0])===category(item[0])));
-   const other=shuffle(pool.filter(other=>other!==item&&category(other[0])!==category(item[0])));
-   const distractors=(level===3?[...same,...other]:[...other,...same]).slice(0,count-1);
-   return {kind:['pic','word','shadow'][level-1],tgt:[item],bub:shuffle([item,...distractors]),need:1};
+   const other=shuffle(items.filter(candidate=>candidate!==item)).slice(0,count-1);
+   return {kind:['pic','word','detail'][level-1],tgt:[item],bub:shuffle([item,...other]),need:1};
   });
  }
- const categories=Object.keys(BUB_CATS).filter(key=>pool.filter(item=>BUB_CATS[key].includes(item[0])).length>=3);
- return [...shuffle(categories),...shuffle(categories)].slice(0,5).map(key=>{
-  const targets=shuffle(pool.filter(item=>BUB_CATS[key].includes(item[0]))).slice(0,3);
-  const distractors=shuffle(pool.filter(item=>!BUB_CATS[key].includes(item[0]))).slice(0,count-3);
-  return {kind:'cat',cat:key,tgt:targets,bub:shuffle([...targets,...distractors]),need:3};
+ const groups=shuffle([...new Set(items.map(item=>item.group))]);
+ return groups.map(group=>{
+  const targets=items.filter(item=>item.group===group);
+  const distractors=shuffle(items.filter(item=>item.group!==group)).slice(0,count-targets.length);
+  return {kind:'group',group,tgt:targets,bub:shuffle([...targets,...distractors]),need:targets.length};
  });
 }
 function bubLoad(){
@@ -1617,7 +1615,7 @@ function bubLoad(){
  let saved;
  try{saved=JSON.parse(localStorage.getItem(key))}catch(e){}
  const clean=(values,min,max)=>Array.isArray(values)?[...new Set(values.filter(n=>Number.isInteger(n)&&n>=min&&n<=max))]:[];
- D.sea=clean(saved?.sea,0,BUB_SEA.length-1);
+ D.sea=clean(saved?.sea,0,BUB_PRIZES.length-1);
  D.bubStages=clean(saved?.stages,1,BUB_STAGES.length);
 }
 function bubSave(){
@@ -1641,7 +1639,7 @@ function popB(j){
  if(rd.tgt.includes(item)){
   G.pp.push(j);G.lp=j;G.wm=0;
   styBlip(660+G.pp.length*110);
-  if(ST.maud)mmSay(item[ST.lang==='ar'?2:3]);
+  if(ST.maud)mmSay(bubName(item));
   if(G.pp.length===rd.need){G.cl=1;if(!G.w)G.fc++}
   R();
   if(G.cl)$('#bb-next')?.focus({preventScroll:true});
@@ -1662,13 +1660,15 @@ function bubNext(){
   compEvent('done',{x:t('gm2'),res:G.rec},'match');
  }
  R();
- $(G.rec?'.bb-finish h2':'#bb-question')?.focus({preventScroll:true});
+ $(G.rec?'#bb-complete':'#bb-question')?.focus({preventScroll:true});
 }
 function bubChest(){
  if(!G.rec||G.chest)return;
- const remaining=BUB_SEA.map((_,i)=>i).filter(i=>!D.sea.includes(i));
+ const remaining=BUB_PRIZES.map((_,i)=>i).filter(i=>!D.sea.includes(i));
  if(!remaining.length)return;
- const i=remaining[Math.floor(Math.random()*remaining.length)];
+ const local=remaining.filter(i=>BUB_PRIZES[i].stage===BUB_STAGES[G.mlv-1]);
+ const pool=local.length?local:remaining;
+ const i=pool[Math.floor(Math.random()*pool.length)];
  D.sea.push(i);
  G.chest=i+1;
  bubSave();
@@ -1678,45 +1678,64 @@ function bubChest(){
 }
 function bubHear(){
  const rd=G.mr[G.r];
- if(!rd)return;
- mmSay(rd.kind==='cat'?t('c_'+rd.cat):rd.tgt[0][ST.lang==='ar'?2:3]);
+ if(rd)mmSay(rd.kind==='group'?t('c_'+rd.group):bubName(rd.tgt[0]));
+}
+function bubImage(stage){
+ return `<image href="${bubSource(stage)}" width="${BUB_IMG_W}" height="${BUB_IMG_H}"/>`;
+}
+function bubCrop(stage,item,detail=false){
+ const [x,y,w,h]=detail?item.detail:item.box;
+ const size=Math.min(detail?Math.min(w,h):Math.max(w,h),BUB_IMG_H);
+ const left=Math.max(0,Math.min(BUB_IMG_W-size,x+(w-size)/2));
+ const top=Math.max(0,Math.min(BUB_IMG_H-size,y+(h-size)/2));
+ return `<svg class="bb-crop" viewBox="${left} ${top} ${size} ${size}" role="presentation" aria-hidden="true">${bubImage(stage)}</svg>`;
+}
+function bubScene(stage,round){
+ const i=ST.lang==='ar'?0:1, found=round?G.pp.map(index=>round.bub[index]):[];
+ const marked=found.length?found:round?.kind==='pic'?round.tgt:[];
+ const marks=marked.map(item=>{
+  const [x,y,w,h]=item.box,area=`x="${x}" y="${y}" width="${w}" height="${h}" rx="12"`;
+  return `<rect class="bb-spot bb-spot-shadow" ${area}/><rect class="bb-spot${found.length?' bb-spot-found':''}" ${area}/>`;
+ }).join('');
+ return `<figure class="bb-hero"><h2 id="bb-stage-title" tabindex="-1">${stage.name[i]}</h2>
+ <svg class="bb-scene" viewBox="0 0 ${BUB_IMG_W} ${BUB_IMG_H}" role="img" aria-label="${stage.name[i]}">${bubImage(stage)}${marks}</svg></figure>`;
 }
 function bubFinish(){
- const aquarium=BUB_SEA.map((animal,i)=>D.sea.includes(i)?`<span class="bb-fish">${animal}</span>`:'<span class="bb-fish off" aria-hidden="true">○</span>').join('');
- const prize=G.chest?`<div class="bb-reveal" role="status" tabindex="-1"><span class="bb-big2" aria-hidden="true">${BUB_SEA[G.chest-1]}</span><b>${t('bb_new')}</b></div>`:
-  D.sea.length===BUB_SEA.length?`<p>${t('bb_full')}</p>`:`<button type="button" class="bb-action bb-chest" onclick="bubChest()">${t('bb_chest')}</button>`;
+ const aquarium=BUB_PRIZES.map(({stage,item},i)=>D.sea.includes(i)?`<span class="bb-fish" role="img" aria-label="${bubName(item)}">${bubCrop(stage,item)}</span>`:'<span class="bb-fish off" aria-hidden="true">○</span>').join('');
+ const found=G.chest?BUB_PRIZES[G.chest-1]:null;
+ const prize=found?`<div class="bb-reveal" role="status" tabindex="-1">${bubCrop(found.stage,found.item)}<b>${t('bb_new')}</b></div>`:
+  D.sea.length===BUB_PRIZES.length?`<p>${t('bb_full')}</p>`:`<button type="button" class="bb-action bb-chest" onclick="bubChest()">${t('bb_chest')}</button>`;
  const next=G.mlv<BUB_STAGES.length?`<button type="button" class="bb-action bb-next-stage" onclick="bubChooseStage(${G.mlv+1})">${t('bb_next_stage')}</button>`:'';
- return `<section class="bb-finish" aria-labelledby="bb-complete">
-   <h2 id="bb-complete" tabindex="-1">${t('bb_done')}</h2>
-   <div class="bb-result-actions">${prize}${next}<button type="button" class="bb-outline bb-replay" onclick="bubChooseStage(${G.mlv})">${t('bb_replay')}</button></div>
-   </section><section class="bb-aquarium" aria-labelledby="bb-aq-title"><h2 id="bb-aq-title">${t('bb_aq')} · ${bubNumber(D.sea.length)} ${t('bb_of')} ${bubNumber(BUB_SEA.length)}</h2><div class="bb-aq">${aquarium}</div></section>`;
+ return `<div>
+  <section class="bb-finish" aria-labelledby="bb-complete"><h2 id="bb-complete" tabindex="-1">${t('bb_done')}</h2><div class="bb-result-actions">${prize}${next}<button type="button" class="bb-outline bb-replay" onclick="bubChooseStage(${G.mlv})">${t('bb_replay')}</button></div></section>
+  <section class="bb-aquarium" aria-labelledby="bb-aq-title"><h2 id="bb-aq-title">${t('bb_aq')} · ${bubNumber(D.sea.length)} ${t('bb_of')} ${bubNumber(BUB_PRIZES.length)}</h2><div class="bb-aq">${aquarium}</div></section></div>`;
 }
-function bubPlay(rd){
- const i=ST.lang==='ar'?2:3, item=rd.tgt[0];
- const target=rd.kind==='pic'||rd.kind==='shadow'?`<span class="bb-pic${rd.kind==='shadow'?' bb-shadow':''}" aria-hidden="true"><span>${item[1]}</span></span>`:
-  `<b class="bb-wd">${rd.kind==='word'?item[i]:t('c_'+rd.cat)}</b>`;
- const count=rd.kind==='cat'?` · ${bubNumber(G.pp.length)} ${t('bb_of')} ${bubNumber(rd.need)}`:'';
- const label=rd.kind==='pic'||rd.kind==='shadow'?` aria-label="${t('bb_'+rd.kind)} ${item[i]}"`:'';
- const hear=mmCan()? `<button type="button" class="bb-outline mm-hear" onclick="bubHear()"><span aria-hidden="true">🔊</span> ${t('bb_hear')}</button>`:'';
- const choices=rd.bub.map((picture,j)=>{
-  const body=`<span class="bbody" aria-hidden="true" style="animation-delay:${j*.24}s">${picture[1]}</span>`;
+function bubPlay(stage,round){
+ const item=round.tgt[0],kind=round.kind;
+ const target=kind==='word'?`<b class="bb-wd">${bubName(item)}</b>`:kind==='group'?`<b class="bb-wd">${t('c_'+round.group)}</b>`:'';
+ const detail=kind==='detail'?bubCrop(stage,item,true):'';
+ const count=kind==='group'?` · ${bubNumber(G.pp.length)} ${t('bb_of')} ${bubNumber(round.need)}`:'';
+ const hint=kind==='pic'||kind==='detail'?` aria-label="${t('bb_'+kind)} ${bubName(item)}"`:'';
+ const hear=mmCan()?`<button type="button" class="bb-outline mm-hear" onclick="bubHear()">${t('bb_hear')}</button>`:'';
+ const choices=round.bub.map((object,j)=>{
+  const art=`<span class="bbody" aria-hidden="true" style="animation-delay:${j*.24}s">${bubCrop(stage,object)}</span>`;
   if(G.pp.includes(j)){
-   const sparks=j===G.lp?`<span class="bubx" aria-hidden="true">${[-29,-13,13,29].map((x,k)=>`<i style="--dx:${x}px;--dy:${-25-(k%2)*12}px">✦</i>`).join('')}</span>`:'';
-   return `<span class="bb-matched">${body}<span class="bb-tick" aria-hidden="true">✓</span>${sparks}</span>`;
+   const sparks=j===G.lp?`<span class="bubx" aria-hidden="true">${[-27,-12,12,27].map((x,k)=>`<i style="--dx:${x}px;--dy:${-24-(k%2)*12}px">✦</i>`).join('')}</span>`:'';
+   return `<span class="bb-matched" role="img" aria-label="${bubName(object)} ✓">${art}<span class="bb-tick" aria-hidden="true">✓</span>${sparks}</span>`;
   }
-  return `<button type="button" class="bub${G.wm&&G.wj===j?' wob':''}" data-mk="b:${j}" aria-label="${picture[i]}" onclick="popB(${j})" ${G.cl?'disabled':''}>${body}</button>`;
+  return `<button type="button" class="bub${G.wm&&G.wj===j?' wob':''}" data-mk="b:${j}" aria-label="${bubName(object)}" onclick="popB(${j})" ${G.cl?'disabled':''}>${art}</button>`;
  }).join('');
  const status=G.cl?'bb_right':G.wm?'bb_try':G.pp.length?'bb_more':'';
  const progress=`${t('bb_round')} ${bubNumber(G.r+1)} ${t('bb_of')} ${bubNumber(G.mr.length)}`;
- return `<div class="bb-layout">
-  <section class="bb-ask" aria-labelledby="bb-question"><div class="bb-q" id="bb-question" tabindex="-1"${label}>${target}<span>${t('bb_'+rd.kind)}${count}</span></div>${hear}</section>
-  <section class="bb-stage" aria-label="${progress}"><div class="bb-toolbar"><span>${progress}</span><progress aria-label="${t('bb_round')}" max="${G.mr.length}" value="${G.r+(G.cl?1:0)}"></progress></div>
-  <div class="bb-grid"${[4,8].includes(rd.bub.length)?' data-wide':''}>${choices}</div>
+ return `<section class="bb-stage" aria-label="${progress}">
+  <div class="bb-toolbar"><span>${progress}</span><progress aria-label="${t('bb_round')}" max="${G.mr.length}" value="${G.r+(G.cl?1:0)}"></progress></div>
+  <div class="bb-ask"><div class="bb-q" id="bb-question" tabindex="-1"${hint}>${detail}<span class="bb-q-text">${target}<span>${t('bb_'+kind)}${count}</span></span></div>${hear}</div>
+  <div class="bb-grid" data-cols="${round.bub.length===4?4:3}">${choices}</div>
   <p class="bb-feedback${G.cl?' bb-cel':G.wm?' bb-try':''}" role="status">${status?t(status):''}</p>
-  ${G.cl?`<button type="button" class="bb-action bb-next" id="bb-next" onclick="bubNext()">${t('bb_next')}</button>`:''}</section></div>`;
+  ${G.cl?`<button type="button" class="bb-action bb-next" id="bb-next" onclick="bubNext()">${t('bb_next')}</button>`:''}</section>`;
 }
 function bubView(){
- const stage=BUB_STAGES[G.mlv-1],i=ST.lang==='ar'?0:1;
+ const stage=BUB_STAGES[G.mlv-1],i=ST.lang==='ar'?0:1,round=G.mr[G.r];
  const route=BUB_STAGES.map((step,k)=>{
   const level=k+1,done=D.bubStages.includes(level);
   return `<button type="button" class="bb-stop" data-stage="${level}" ${G.mlv===level?'aria-current="step"':''} ${done?'data-finished':''} onclick="bubChooseStage(${level})"><span class="bb-stop-mark" aria-hidden="true">${done?'✓':bubNumber(level)}</span><span>${step.name[i]}</span></button>`;
@@ -1724,8 +1743,7 @@ function bubView(){
  return `<section class="bb" aria-labelledby="bb-title">
   <div class="bb-head"><h1 id="bb-title">${t('gm2')}</h1><button type="button" class="bb-outline" onclick="go('happy')">${t('bb_back')}</button></div>
   <nav class="bb-journey" aria-labelledby="bb-map"><div class="bb-journey-head"><h2 id="bb-map">${t('bb_map')}</h2><span>${t('bb_stages')} · ${bubNumber(D.bubStages.length)} ${t('bb_of')} ${bubNumber(BUB_STAGES.length)}</span></div><div class="bb-route">${route}</div></nav>
-  <div class="bb-hero"><img src="match-art/${stage.id}.webp" alt=""><h2 id="bb-stage-title" tabindex="-1">${stage.name[i]}</h2></div>
-  ${G.r===G.mr.length?bubFinish():bubPlay(G.mr[G.r])}
+  <div class="bb-layout">${bubScene(stage,round)}${round?bubPlay(stage,round):bubFinish()}</div>
  </section>`;
 }
 const REL=[['mom','👩'],['dad','👨'],['sis','👧'],['bro','👦'],['gma','👵'],['gpa','👴'],['rel','🧑'],['fr','🧒'],['nur','🧑‍⚕️'],['tch','🧑‍🏫'],['oth','💛']],RELIC=Object.fromEntries(REL);
