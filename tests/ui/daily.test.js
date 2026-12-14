@@ -90,7 +90,7 @@ const { load, tick, assert, pass } = require('./load');
     assert.strictEqual(ev('G.sp.p'),stop+1);
   }
   assert.strictEqual(ev('G.sp.st'), 'done');
-  assert.strictEqual(ev('G.sp.stk'), 5, 'a completed trip awards five destination stickers');
+  assert.strictEqual(ev('G.sp.stk'), 1, 'a completed Expert trip awards one special sticker');
   w.R(); assert(d.querySelector('#sp-complete'), 'completed trip celebrates');
   d.querySelector('#app .sp-go').click(); assert.strictEqual(ev('G.sp.p'), 0); assert.strictEqual(ev('G.sp.st'), 'play');
   pass('five destinations, friendly encounters, completion sticker and replay');

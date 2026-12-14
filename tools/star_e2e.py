@@ -68,25 +68,38 @@ with sync_playwright() as p:
             assert all(s0<s1 for (s0,_,_),(s1,_,_) in zip(speed_goal,speed_goal[1:]))
             assert all(g0<g1 for (_,g0,_),(_,g1,_) in zip(speed_goal,speed_goal[1:]))
             assert all(first<last for _,first,last in speed_goal)
-            for level in range(4):
+            assert page.evaluate("""()=>{
+              const novice=spNew(),expert=spNew();
+              expert.difficulty=3;novice.got=expert.got=10;
+              spBump(novice,spLevel(novice));spBump(expert,spLevel(expert));
+              return novice.got===10&&expert.got===7&&SP_LEVELS.every((item,i)=>!i||item.warning<SP_LEVELS[i-1].warning);
+            }""")
+            for journey,level in enumerate([0,1,2,3,3,3,3,3,3]):
+                before=max(0,min(5,journey-3))
+                after=max(0,min(5,journey-2))
                 levels.nth(level).click()
                 expect(levels.nth(level)).to_have_attribute('aria-pressed','true')
                 page.locator('.sp-done .sp-go').click()
                 assert page.evaluate('G.sp.difficulty')==level
                 for stage in range(5):
-                    if stage<4 or level<3:
-                        assert page.evaluate('SP_STICKERS.every(id=>!stkLoad()[id])')
+                    assert page.evaluate('SP_STICKERS.filter(id=>stkLoad()[id]).length')==before
                     advance(page)
                     expect(page.locator('.sp-world.is-visited')).to_have_count(stage+1)
                     expect(page.locator('.rev-modal')).to_have_count(0)
                     if stage<4:
                         expect(page.locator('.sp-expert-prizes')).to_have_count(0)
                 expect(page.locator('#sp-complete')).to_be_visible()
-                assert page.evaluate('spCleared().length')==level+1
-                if level<3:
-                    expect(page.locator('.sp-expert-prizes')).to_have_count(0)
+                panel=page.locator('.sp-expert-prizes')
+                assert page.evaluate('SP_STICKERS.filter(id=>stkLoad()[id]).length')==after
+                if journey<3:
+                    expect(panel).to_have_count(0)
                     expect(levels.nth(level+1)).to_have_attribute('aria-pressed','true')
-            expect(page.locator('.sp-prize-strip img')).to_have_count(5)
+                elif journey<8:
+                    expect(panel.locator('img')).to_have_count(1)
+                    expect(panel.locator('img')).to_have_attribute('src',f'sticker-art/sp{after}.webp')
+                else:
+                    expect(panel).to_be_visible()
+                    expect(panel.locator('img')).to_have_count(0)
             assert page.evaluate('SP_STICKERS.every(id=>stkLoad()[id]===1)')
             page.locator('.sp-expert-prizes button').click()
             expect(page.locator('[data-rarity="space"] .is-owned')).to_have_count(5)
@@ -98,4 +111,4 @@ with sync_playwright() as p:
         expect(page.locator('#sp-title')).to_have_text('Uns Among the Stars')
         assert not errors,errors
         print(f'{width}px: flight controls, difficulty selector and no training rewards passed.')
-    print('All four full difficulties verified, no mid-flight popups, and only five completed Expert stops reveal and save the five special stickers.')
+    print('No mid-flight reward popups. Five Expert trips awarded one different sticker each; a sixth awarded no duplicate.')

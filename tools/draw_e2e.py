@@ -16,7 +16,9 @@ with sync_playwright() as p:
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(URL)
         canvas=page.locator('#cv')
-        expect(page.locator('[data-ds-tool]')).to_have_count(7)
+        expect(page.locator('[data-ds-tool] img')).to_have_count(7)
+        assert all(not text.strip() for text in page.locator('[data-ds-tool]').all_text_contents())
+        page.wait_for_function("[...document.querySelectorAll('[data-ds-tool] img')].every(img=>img.naturalWidth===96)")
         assert page.evaluate('document.documentElement.scrollWidth===innerWidth')
         page.wait_for_function("document.querySelector('.ds-hero img').naturalWidth>0")
         schemes=page.evaluate("""()=>Object.keys(DRAW_TOOLS).filter(tool=>tool!=='eraser')
@@ -29,20 +31,43 @@ with sync_playwright() as p:
             else: canvas.click(position=target)
         def pixel(x,y):
             return canvas.evaluate('(cv,[x,y])=>[...cv.getContext("2d").getImageData(x,y,1,1).data]',[x,y])
+        wheel=page.locator('#ds-wheel')
+        expect(wheel).to_have_attribute('role','slider')
+        pos=wheel.bounding_box()
+        wheel.tap(position={'x':pos['width']*.88,'y':pos['height']*.5}) if width==390 else wheel.click(position={'x':pos['width']*.88,'y':pos['height']*.5})
+        expect(wheel).to_have_attribute('aria-valuenow','4')
+        wheel.scroll_into_view_if_needed()
+        pos=wheel.bounding_box()
+        x,y,r=pos['x']+pos['width']/2,pos['y']+pos['height']/2,pos['width']*.39
+        if width==390:
+            cdp=page.context.new_cdp_session(page)
+            cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y-r}]})
+            cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x+r*.7,'y':y-r*.7}]})
+            cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x+r,'y':y}]})
+            cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+        else:
+            page.mouse.move(x,y-r)
+            page.mouse.down()
+            page.mouse.move(x+r*.7,y-r*.7)
+            page.mouse.move(x+r,y)
+            page.mouse.up()
+        assert abs(page.evaluate('drawChoice(drawState().tool).rotation'))>55
         for index,tool in enumerate(('pencil','marker','water','crayon','neon','stamp')):
             page.locator(f'[data-ds-tool="{tool}"]').click()
             expect(page.locator('[data-ds-tone]')).to_have_count(6)
+            assert all(not text.strip() for text in page.locator('[data-ds-tone]').all_text_contents())
             page.locator('[data-ds-tone="3"]').click()
-            expect(page.locator('[data-ds-color]')).to_have_count(12)
-            page.locator(f'[data-ds-color="{index}"]').click()
-            expect(page.locator(f'[data-ds-color="{index}"]')).to_have_attribute('aria-pressed','true')
+            wheel.press('Home')
+            for step in range(index):
+                wheel.press('ArrowRight')
+            expect(wheel).to_have_attribute('aria-valuenow',str(index+1))
             page.locator('.ds-size input').fill('40')
             paint_point(.20+index*.12,.50)
         assert page.evaluate('G.studio.position')==6
         color=pixel(249,260)
         assert color[:3]!=[255,255,255],color
         page.locator('[data-ds-tool="eraser"]').click()
-        expect(page.locator('[data-ds-color]')).to_have_count(0)
+        expect(wheel).to_have_count(0)
         paint_point(.32,.50)
         assert pixel(249,260)==[255,255,255,255]
         page.locator('#ds-undo').click()
@@ -57,7 +82,7 @@ with sync_playwright() as p:
         page.evaluate("go('happy');go('draw')")
         assert pixel(249,260)==color
         page.locator('[data-ds-tool="marker"]').click()
-        page.locator('.ds-color-head input').fill('#22aa79')
+        page.locator('.ds-custom input').fill('#22aa79')
         canvas.press('Enter')
         canvas.press('ArrowRight')
         canvas.press('Enter')
@@ -66,4 +91,4 @@ with sync_playwright() as p:
         expect(page.locator('.stk-album')).to_be_visible()
         assert page.evaluate("D.art.length===1 && D.art[0].startsWith('data:image/png')")
         assert not errors,errors
-        print(f'{width}px: six palettes, six brush effects, eraser, keyboard, undo/redo and PNG saved to My Journey.')
+        print(f'{width}px: illustrated tools, a rotating color wheel, six brush effects, eraser, keyboard, undo/redo and PNG saved to My Journey.')

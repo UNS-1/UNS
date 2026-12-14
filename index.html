@@ -60,9 +60,7 @@ button.locked{opacity:.65;border-style:dashed;cursor:not-allowed}
 .sp-launch .sp-hero-actions{margin:0}
 .sp-room .sp-launch p{margin-block-start:6px;font-size:13px}
 .sp-expert-prizes{color:#422b61;padding:6px 0;display:grid;justify-items:center;gap:7px}
-.sp-prize-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,550px);gap:5px}
-.sp-prize-strip figure{margin:0;min-width:0;font-size:11px;overflow-wrap:anywhere}
-.sp-prize-strip img{width:100%;height:auto}
+.sp-found-sticker{display:grid;justify-items:center;gap:4px;margin:0}.sp-found-sticker img{width:min(36vw,148px);height:auto}.sp-found-sticker figcaption{font-size:15px;font-weight:750}
 .sp-room :is(h1,h2,p){margin:0;color:inherit}.sp-room button{min-height:44px}
 .sp-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-block-end:10px;flex-wrap:wrap}
 .sp-room button.sp-soft{border:1px solid #cbbadf;background:#fffbff;color:#422958;border-radius:13px;padding:6px 13px;font-size:14px}
@@ -914,36 +912,47 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:16px}
 .ds-room :is(h1,h2,p){margin:0;color:inherit}
 .ds-room button{min-height:44px}
 .ds-room :is(button,input,canvas):focus-visible{outline:3px solid #6a4595;outline-offset:2px}
-.ds-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(86px,.55fr);align-items:center;gap:7px;padding:clamp(10px,2.7vw,23px);background:radial-gradient(ellipse at 82% 10%,#fff0ad,transparent 45%),linear-gradient(120deg,#ffe7f3,#eae2ff 58%,#d7f5f0);border:1px solid #d9c6eb;border-radius:22px;overflow:hidden}
-.ds-hero h1{font-size:clamp(28px,5.5vw,47px);line-height:1.14}
-.ds-room .ds-hero p{font-size:14px;color:var(--ds-muted);margin-block-start:5px;line-height:1.45}
-.ds-hero img{max-width:100%;width:min(100%,200px);height:auto;justify-self:center;filter:drop-shadow(0 4px 5px #83619452)}
+.ds-hero{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:5px 12px;background:#f6edfb;border:1px solid #e4d6ee;border-radius:12px}
+.ds-hero h1{font-size:clamp(24px,4.5vw,36px);line-height:1.14}
+.ds-hero img{width:70px;height:52px;object-fit:contain;flex:none}
 .ds-layout{margin-block-start:10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.58fr);gap:10px;align-items:start}
 .ds-sheet,.ds-panel{background:#fffaff;border:1px solid var(--ds-line);border-radius:16px;padding:9px;min-width:0}
-.ds-sheet{background:#f3e8fc}
+.ds-sheet{background:#faf6fe}
 .ds-paper{position:relative;margin:0;background:#fff;border-radius:11px;padding:3px}
 .ds-room #cv{display:block;width:100%;max-width:none;height:auto;aspect-ratio:3/2;touch-action:none;cursor:crosshair;border:1px solid #d4bce6;border-radius:9px;box-shadow:none}
 .ds-cursor{display:none;position:absolute;pointer-events:none;border:2px solid #6b368b;border-radius:50%;width:15px;height:15px;transform:translate(-50%,-50%);background:#fffd}
 .ds-paper:focus-within .ds-cursor[data-show]{display:block}
-.ds-panel,.ds-palette{display:grid;gap:9px}
-.ds-panel h2{font-size:16px}
-.ds-tools,.ds-tones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-.ds-room button.ds-pick{min-width:0;padding:4px 2px;border:1px solid #dccbe9;border-radius:9px;background:#fff;color:var(--ds-ink);font-size:12px;line-height:1.15;overflow-wrap:anywhere}
-.ds-room button.ds-pick[aria-pressed=true]{background:#eee1fb;border-color:#855fac;box-shadow:inset 0 0 0 1px #855fac}
-.ds-tool-icon{display:block;font-size:20px;line-height:1;margin-block-end:3px}
-.ds-color-head{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
-.ds-color-head label{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ds-muted)}
-.ds-color-head input{width:44px;height:44px;padding:3px;border:1px solid var(--ds-line);border-radius:8px;background:#fff}
-.ds-tones button.ds-pick{min-height:44px}
-.ds-swatches{display:grid;grid-template-columns:repeat(6,minmax(36px,1fr));gap:4px}
-.ds-room button.ds-swatch{position:relative;display:grid;place-items:center;background:#fff;border:1px solid #cdb9df;border-radius:9px;padding:2px;min-width:0}
-.ds-swatch i{display:block;width:23px;height:23px;background:var(--ds-swatch);border:1px solid #49315b40;border-radius:7px}
-.ds-room button.ds-swatch[aria-pressed=true]{border-color:#74469b;box-shadow:inset 0 0 0 2px #74469b}
-.ds-room button.ds-swatch[aria-pressed=true]::after{content:'✓';position:absolute;inset-inline-end:1px;bottom:1px;width:16px;height:16px;line-height:16px;background:#462b69;color:#fff;border-radius:50%;font-size:11px}
+.ds-panel{display:grid;gap:7px;background:#fcf9ff}
+.ds-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:4px}
+.ds-room button.ds-pick{width:calc(25% - 4px);max-width:55px;min-width:44px;min-height:49px;aspect-ratio:1;padding:2px;border:1px solid #e3d7ef;border-radius:12px;background:#fff;box-shadow:none}
+.ds-room button.ds-pick[aria-pressed=true]{background:#f0e4ff;border-color:#8963b1;box-shadow:inset 0 0 0 1px #8963b1}
+.ds-tool-art{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.ds-palette{display:grid;justify-items:center}
+.ds-wheel{position:relative;width:min(100%,228px);aspect-ratio:1;direction:ltr;isolation:isolate}
+.ds-wheel-touch{position:absolute;inset:0;border-radius:50%;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.ds-wheel-touch:active{cursor:grabbing}
+.ds-wheel-touch:focus-visible{outline:3px solid #6a4595;outline-offset:3px}
+.ds-disc{position:absolute;inset:0;border-radius:50%;background:var(--ds-disc);transform:rotate(var(--ds-rotation));box-shadow:inset 0 0 0 2px #fdf6ffe6,0 4px 12px #785f9824;pointer-events:none}
+.ds-wheel-touch[data-custom] .ds-wheel-dot{visibility:hidden}
+.ds-wheel-dot{position:absolute;left:var(--ds-left);top:var(--ds-top);width:22px;height:22px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #39264e9e;transform:translate(-50%,-50%);pointer-events:none}
+.ds-wheel-core{position:absolute;inset:21.5%;border-radius:50%;display:grid;align-content:center;justify-items:center;gap:4px;background:#fffafe;border:3px solid #fff;box-shadow:0 2px 10px #44296926}
+.ds-custom{position:relative;display:grid;place-items:center;width:38px;height:36px;border:2px solid #fff;border-radius:11px;background:var(--ds-color);box-shadow:0 0 0 1px #9e82b8}
+.ds-custom input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.ds-custom:focus-within{outline:2px solid #6a4595;outline-offset:2px}
+.ds-custom span{display:grid;place-items:center;width:17px;height:17px;line-height:1;border-radius:50%;font-size:14px;color:#402955;background:#fff;pointer-events:none}
+.ds-tones{display:grid;grid-template-columns:repeat(3,30px);gap:0}
+.ds-room button.ds-tone{display:grid;place-items:center;width:30px;min-height:27px;padding:0;border:0;border-radius:8px;background:transparent;box-shadow:none}
+.ds-tone span{display:block;width:18px;height:18px;border-radius:50%;background:var(--ds-tone);border:1px solid #5c45744a;pointer-events:none}
+.ds-tone[aria-pressed=true] span{outline:2px solid #714899;outline-offset:2px}
+.ds-size{justify-content:center}
+.ds-size .ds-size-dot{width:15px;height:15px;border:2px solid #68488d;border-radius:50%;margin-inline-start:3px;background:#e2c9ff}
+.ds-idea{padding-block-start:5px}.ds-idea summary{cursor:pointer;width:max-content;max-width:100%}
+.ds-idea #dp{margin:4px 0}
 .ds-size,.ds-idea,.ds-actions{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px}
 .ds-size input{flex:1;min-width:90px;max-width:100%;height:44px;accent-color:#74469b}
 .ds-actions{margin-block-start:6px}
 .ds-room button.ds-action{background:#fff;border:1px solid var(--ds-line);border-radius:9px;color:var(--ds-ink);font-size:13px;padding:6px 10px}
+.ds-room button.ds-history{min-width:44px;font-size:22px;padding:1px 7px}
 .ds-room button.ds-primary{background:#67438d;color:#fff;border:1px solid #54367b}
 .ds-actions button:disabled{opacity:.55}
 .ds-room .ds-idea{color:var(--ds-muted);font-size:13px;margin-block-start:7px}
@@ -951,9 +960,8 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:16px}
  body:has(.ds-room)>header{position:static}
  .ds-layout{grid-template-columns:minmax(0,1fr);gap:7px}
  .ds-sheet,.ds-panel{padding:7px}
- .ds-tools{grid-template-columns:repeat(4,minmax(0,1fr))}
- .ds-color-head{gap:0 6px}
- .ds-hero img{max-height:96px;object-fit:contain}
+ .ds-room button.ds-pick{width:44px;min-height:44px}
+ .ds-wheel{width:min(100%,218px)}
 }
 /* Coloring album and tap-to-fill studio */
 .paint-room{--paint-ink:#392c51;--paint-muted:#695776;--paint-line:#e5d9ed;--paint-accent:#644486;max-width:870px;margin-inline:auto;color:var(--paint-ink)}
@@ -3152,21 +3160,21 @@ const DRAW_W=780,DRAW_H=520;
 const DRAW_HUES=[0,20,38,55,78,115,155,181,205,233,269,316];
 const DRAW_COLORS=[['أحمر','Red'],['برتقالي','Orange'],['ذهبي','Gold'],['أصفر','Yellow'],['ليموني','Lime'],['أخضر','Green'],['نعناعي','Mint'],['تركوازي','Turquoise'],['سماوي','Sky blue'],['أزرق','Blue'],['بنفسجي','Purple'],['وردي','Pink']];
 const DRAW_TOOLS={
- pencil:{name:['قلم رصاص','Colored pencil'],icon:'✎',hue:-5,sat:66,light:45},
- marker:{name:['قلم عريض','Marker'],icon:'▰',hue:4,sat:86,light:55},
- water:{name:['مائية','Watercolor'],icon:'◈',hue:9,sat:70,light:66},
- crayon:{name:['شمعية','Crayon'],icon:'▨',hue:1,sat:78,light:56},
- neon:{name:['نيون','Neon'],icon:'ϟ',hue:-12,sat:98,light:54},
- stamp:{name:['ختم نجمة','Star stamp'],icon:'✦',hue:12,sat:88,light:61},
- eraser:{name:['ممحاة','Eraser'],icon:'◇'},
+ pencil:{name:['قلم رصاص','Colored pencil'],hue:-5,sat:66,light:45},
+ marker:{name:['قلم عريض','Marker'],hue:4,sat:86,light:55},
+ water:{name:['مائية','Watercolor'],hue:9,sat:70,light:66},
+ crayon:{name:['شمعية','Crayon'],hue:1,sat:78,light:56},
+ neon:{name:['نيون','Neon'],hue:-12,sat:98,light:54},
+ stamp:{name:['ختم نجمة','Star stamp'],hue:12,sat:88,light:61},
+ eraser:{name:['ممحاة','Eraser']},
 };
 const DRAW_TONES=[
  [['زاهية','Bright'],0,0],[['ناعمة','Soft'],-17,13],[['فاتحة','Light'],-1,22],
  [['غامقة','Deep'],4,-16],[['ترابية','Earthy'],-38,-8],[['مضيئة','Vivid'],13,6],
 ];
 const DRAW_TEXT={
- ar:{title:'مرسم أُنس',intro:'اختر الفرشاة، وجرّب ألوانها على ورقتك.',tools:'أدوات الرسم',colors:'ألوان الفرشاة',custom:'لون خاص',redo:'أعد الخطوة',clear:'ورقة جديدة',idea:'فكرة للرسم',erase:'مرّر الممحاة فوق الجزء الذي تريد مسحه.',keyboard:'حرّك المؤشر بالأسهم. اضغط المسافة أو إدخال لبدء الرسم أو إيقافه.'},
- en:{title:'Uns’s Art Studio',intro:'Choose a brush and try its colors on your paper.',tools:'Drawing tools',colors:'Brush colors',custom:'Custom color',redo:'Redo',clear:'New sheet',idea:'Drawing idea',erase:'Move the eraser over the marks you want to erase.',keyboard:'Move with the arrows. Press Space or Enter to start or stop drawing.'}
+ ar:{title:'مرسم أُنس',intro:'اختر الفرشاة، وجرّب ألوانها على ورقتك.',tools:'أدوات الرسم',colors:'عجلة الألوان',shades:'درجات اللون',wheelHelp:'اسحب العجلة أو اضغط على لون. يمكنك أيضًا استخدام الأسهم.',custom:'لون خاص',redo:'أعد الخطوة',clear:'ورقة جديدة',idea:'فكرة للرسم',erase:'مرّر الممحاة فوق الجزء الذي تريد مسحه.',keyboard:'حرّك المؤشر بالأسهم. اضغط المسافة أو إدخال لبدء الرسم أو إيقافه.'},
+ en:{title:'Uns’s Art Studio',intro:'Choose a brush and try its colors on your paper.',tools:'Drawing tools',colors:'Color wheel',shades:'Color shades',wheelHelp:'Drag the wheel or tap a color. You can also use the arrow keys.',custom:'Custom color',redo:'Redo',clear:'New sheet',idea:'Drawing idea',erase:'Move the eraser over the marks you want to erase.',keyboard:'Move with the arrows. Press Space or Enter to start or stop drawing.'}
 };
 const drawUi=()=>DRAW_TEXT[ST.lang];
 const drawLang=()=>ST.lang==='ar'?0:1;
@@ -3175,36 +3183,103 @@ function drawState(){
  if(G.studio?.profile!==profile)G.studio={profile,tool:'marker',settings:{},history:[],position:0,size:AGEP[ageNow()].brush};
  return G.studio;
 }
-const drawChoice=tool=>drawState().settings[tool]||(drawState().settings[tool]={tone:0,color:null,custom:'#785db2'});
+const drawChoice=tool=>drawState().settings[tool]||(drawState().settings[tool]={tone:0,index:0,rotation:0,color:null,custom:'#785db2'});
 function drawColor(tool,tone,index){
  const {hue,sat,light}=DRAW_TOOLS[tool],[,s,l]=DRAW_TONES[tone];
  return `hsl(${(DRAW_HUES[index]+hue+360)%360} ${Math.min(100,sat+s)}% ${Math.min(94,Math.max(23,light+l))}%)`;
 }
+const drawWheelUnit=360/DRAW_HUES.length;
+const drawWheelIndex=value=>((value%DRAW_HUES.length)+DRAW_HUES.length)%DRAW_HUES.length;
 function drawPalette(){
- const state=drawState(),{tool}=state,ui=drawUi(),choice=drawChoice(tool);
- if(tool==='eraser')return `<p>${ui.erase}</p>`;
- const i=drawLang(),selected=choice.color||drawColor(tool,choice.tone,0);
- return `<div class="ds-color-head"><h2 id="ds-color-title">${ui.colors}</h2><label>${ui.custom}<input type="color" value="${choice.custom}" onchange="drawCustom(this.value)"></label></div>
-   <div class="ds-tones" role="group" aria-labelledby="ds-color-title">${DRAW_TONES.map(([labels],index)=>`<button type="button" class="ds-pick" data-ds-tone="${index}" aria-pressed="${index===choice.tone}" onclick="drawTone(${index})">${labels[i]}</button>`).join('')}</div>
-   <div class="ds-swatches" role="group" aria-labelledby="ds-color-title">${DRAW_HUES.map((_,index)=>{
-    const color=drawColor(tool,choice.tone,index);
-    return `<button type="button" class="ds-swatch" data-ds-color="${index}" aria-label="${DRAW_COLORS[index][i]} · ${DRAW_TONES[choice.tone][0][i]}" aria-pressed="${color===selected}" style="--ds-swatch:${color}" onclick="drawSwatch(${index})"><i aria-hidden="true"></i></button>`;
-   }).join('')}</div>`;
+ const {tool}=drawState(),ui=drawUi(),choice=drawChoice(tool);
+ if(tool==='eraser')return '';
+ const tones=DRAW_TONES.map(([labels],tone)=>`<button type="button" class="ds-tone" data-ds-tone="${tone}" aria-label="${labels[drawLang()]}" aria-pressed="${tone===choice.tone}" onclick="drawTone(${tone})"><span aria-hidden="true"></span></button>`).join('');
+ return `<div class="ds-wheel">
+  <div class="ds-wheel-touch" id="ds-wheel" role="slider" tabindex="0" aria-label="${ui.colors}" aria-valuemin="1" aria-valuemax="${DRAW_HUES.length}" aria-valuenow="${choice.index+1}" aria-describedby="ds-wheel-help" onpointerdown="drawWheelDown(event)" onpointermove="drawWheelMove(event)" onpointerup="drawWheelUp(event)" onpointercancel="drawWheelUp(event,true)" onkeydown="drawWheelKeys(event)"><span class="ds-disc" aria-hidden="true"></span><span class="ds-wheel-dot" aria-hidden="true"></span></div>
+  <div class="ds-wheel-core"><label class="ds-custom"><span aria-hidden="true">+</span><input type="color" aria-label="${ui.custom}" value="${choice.custom}" onchange="drawCustom(this.value)"></label><div class="ds-tones" role="group" aria-label="${ui.shades}">${tones}</div></div>
+  <span class="sr" id="ds-wheel-help">${ui.wheelHelp}</span>
+ </div>`;
+}
+function drawWheelRefresh(){
+ const wheel=$('#ds-wheel');
+ if(!wheel)return;
+ const tool=drawState().tool,choice=drawChoice(tool);
+ const stops=DRAW_HUES.map((_,i)=>`${drawColor(tool,choice.tone,i)} ${i*drawWheelUnit}deg ${(i+1)*drawWheelUnit}deg`);
+ wheel.style.setProperty('--ds-disc',`conic-gradient(from -${drawWheelUnit/2}deg,${stops.join(',')})`);
+ wheel.style.setProperty('--ds-rotation',`${choice.rotation}deg`);
+ const angle=(choice.index*drawWheelUnit+choice.rotation)*Math.PI/180;
+ wheel.style.setProperty('--ds-left',`${50+Math.sin(angle)*39}%`);
+ wheel.style.setProperty('--ds-top',`${50-Math.cos(angle)*39}%`);
+ wheel.setAttribute('aria-valuenow',choice.index+1);
+ wheel.toggleAttribute('data-custom',choice.color===choice.custom);
+ const i=drawLang();
+ wheel.setAttribute('aria-valuetext',`${DRAW_COLORS[choice.index][i]} · ${DRAW_TONES[choice.tone][0][i]}`);
+ $('.ds-custom').style.setProperty('--ds-color',choice.color||drawColor(tool,choice.tone,choice.index));
+ document.querySelectorAll('[data-ds-tone]').forEach(button=>{
+  const tone=Number(button.dataset.dsTone);
+  button.style.setProperty('--ds-tone',drawColor(tool,tone,choice.index));
+  button.setAttribute('aria-pressed',tone===choice.tone);
+ });
+}
+function drawWheelAngle(event){
+ const box=event.currentTarget.getBoundingClientRect();
+ return Math.atan2(event.clientX-box.left-box.width/2,box.top+box.height/2-event.clientY)*180/Math.PI;
+}
+function drawWheelDown(event){
+ const wheel=event.currentTarget;
+ if(event.button!==0||wheel.gesture)return;
+ wheel.gesture={pointer:event.pointerId,last:drawWheelAngle(event),delta:0,dragged:false};
+ wheel.setPointerCapture?.(event.pointerId);
+}
+function drawWheelMove(event){
+ const wheel=event.currentTarget,gesture=wheel.gesture;
+ if(gesture?.pointer!==event.pointerId)return;
+ const angle=drawWheelAngle(event),delta=(angle-gesture.last+540)%360-180;
+ gesture.last=angle;gesture.delta+=delta;
+ if(!gesture.dragged&&Math.abs(gesture.delta)<5)return;
+ const choice=drawChoice(drawState().tool);
+ choice.rotation=(choice.rotation+(gesture.dragged?delta:gesture.delta))%360;
+ gesture.dragged=true;
+ drawWheelSelect(Math.round(-choice.rotation/drawWheelUnit));
+}
+function drawWheelUp(event,cancel=false){
+ const wheel=event.currentTarget,gesture=wheel.gesture;
+ if(gesture?.pointer!==event.pointerId)return;
+ wheel.gesture=null;
+ if(!cancel&&!gesture.dragged){
+  const {rotation}=drawChoice(drawState().tool);
+  drawWheelSelect(Math.round((drawWheelAngle(event)-rotation)/drawWheelUnit));
+ }
+}
+function drawWheelSelect(index){
+ const {tool}=drawState(),choice=drawChoice(tool);
+ choice.index=drawWheelIndex(index);
+ choice.color=drawColor(tool,choice.tone,choice.index);
+ drawWheelRefresh();
+}
+function drawWheelKeys(event){
+ const choice=drawChoice(drawState().tool);
+ const steps={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1};
+ if(event.key==='Home'||event.key==='End'){
+  event.preventDefault();drawWheelSelect(event.key==='Home'?0:DRAW_HUES.length-1);
+ }else if(Object.hasOwn(steps,event.key)){
+  event.preventDefault();drawWheelSelect(choice.index+steps[event.key]);
+ }
 }
 function drawView(){
  const state=drawState(),ui=drawUi(),i=drawLang();
- const tools=Object.entries(DRAW_TOOLS).map(([id,tool])=>`<button type="button" class="ds-pick" data-ds-tool="${id}" aria-pressed="${state.tool===id}" onclick="drawTool('${id}')"><span class="ds-tool-icon" aria-hidden="true">${tool.icon}</span>${tool.name[i]}</button>`).join('');
- return `<section class="ds-room" aria-labelledby="ds-title"><div class="ds-hero"><div><h1 id="ds-title">${ui.title}</h1><p>${ui.intro}</p></div><img src="draw-art/studio.webp" width="320" height="220" alt=""></div>
+ const tools=Object.entries(DRAW_TOOLS).map(([id,tool])=>`<button type="button" class="ds-pick" data-ds-tool="${id}" aria-label="${tool.name[i]}" aria-pressed="${state.tool===id}" onclick="drawTool('${id}')"><img class="ds-tool-art" src="draw-art/${id}.webp" alt="" width="96" height="96"></button>`).join('');
+ return `<section class="ds-room" aria-labelledby="ds-title"><div class="ds-hero"><h1 id="ds-title">${ui.title}</h1><img src="draw-art/studio.webp" width="320" height="220" alt=""></div>
  <div class="ds-layout">
   <div class="ds-sheet">
    <figure class="ds-paper"><canvas id="cv" width="${DRAW_W}" height="${DRAW_H}" tabindex="0" aria-label="${ui.title}" aria-describedby="ds-keyboard"></canvas><span class="ds-cursor" aria-hidden="true"></span></figure>
    <p class="sr" id="ds-keyboard">${ui.keyboard}</p>
-   <div class="ds-actions"><button type="button" class="ds-action" id="ds-undo" onclick="undo()">${t('undo')}</button><button type="button" class="ds-action" id="ds-redo" onclick="drawRedo()">${ui.redo}</button><button type="button" class="ds-action" id="ds-clear" onclick="clr()">${ui.clear}</button><button type="button" class="ds-action ds-primary" id="ds-save" onclick="saveArt()">${t('save')}</button></div>
-   <div class="ds-idea"><button type="button" class="ds-action" onclick="newPrompt()">${ui.idea}</button><span role="status" id="dp">${drawPrompt()}</span></div>
+   <div class="ds-actions"><button type="button" class="ds-action ds-history" id="ds-undo" aria-label="${t('undo')}" onclick="undo()">↶</button><button type="button" class="ds-action ds-history" id="ds-redo" aria-label="${ui.redo}" onclick="drawRedo()">↷</button><button type="button" class="ds-action" id="ds-clear" onclick="clr()">${ui.clear}</button><button type="button" class="ds-action ds-primary" id="ds-save" onclick="saveArt()">${t('save')}</button></div>
+   <details class="ds-idea"><summary>${ui.idea}</summary><p role="status" id="dp">${drawPrompt()}</p><button type="button" class="ds-action" onclick="newPrompt()">${t('dr_new')}</button></details>
   </div>
   <div class="ds-panel">
-   <h2 id="ds-tools-title">${ui.tools}</h2><div class="ds-tools" role="group" aria-labelledby="ds-tools-title">${tools}</div>
-   <label class="ds-size">${t('size')} <input type="range" min="3" max="52" value="${state.size}" oninput="drawState().size=Number(this.value)"></label>
+   <h2 class="sr" id="ds-tools-title">${ui.tools}</h2><div class="ds-tools" role="group" aria-labelledby="ds-tools-title">${tools}</div>
+   <label class="ds-size"><span class="ds-size-dot" aria-hidden="true"></span><input aria-label="${t('size')}" type="range" min="3" max="52" value="${state.size}" oninput="drawState().size=Number(this.value)"></label>
    <div class="ds-palette" id="ds-palette">${drawPalette()}</div>
   </div>
  </div></section>`;
@@ -3215,24 +3290,19 @@ function drawTool(id){
  state.tool=id;
  document.querySelectorAll('[data-ds-tool]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.dsTool===id));
  $('#ds-palette').innerHTML=drawPalette();
+ drawWheelRefresh();
 }
 function drawTone(tone){
- const choice=drawChoice(drawState().tool);
- choice.tone=tone;
- choice.color=null;
- $('#ds-palette').innerHTML=drawPalette();
- $(`[data-ds-tone="${tone}"]`)?.focus({preventScroll:true});
-}
-function drawSwatch(index){
  const {tool}=drawState(),choice=drawChoice(tool);
- choice.color=drawColor(tool,choice.tone,index);
- document.querySelectorAll('[data-ds-color]').forEach(button=>button.setAttribute('aria-pressed',Number(button.dataset.dsColor)===index));
+ choice.tone=tone;
+ choice.color=drawColor(tool,tone,choice.index);
+ drawWheelRefresh();
 }
 function drawCustom(color){
  if(!/^#[0-9a-f]{6}$/i.test(color))return;
  const choice=drawChoice(drawState().tool);
  choice.color=choice.custom=color;
- document.querySelectorAll('[data-ds-color]').forEach(button=>button.setAttribute('aria-pressed','false'));
+ drawWheelRefresh();
 }
 function drawLayer(){
  const canvas=document.createElement('canvas');
@@ -3356,6 +3426,7 @@ function initCanvas(){
   if(state.stroke?.pointer==='keyboard')drawMove(kx,ky);
  };
  drawRender();
+ drawWheelRefresh();
 }
 function drawHistory(step){
  drawFinish();
@@ -3511,15 +3582,15 @@ const SP_P=[['🌙','القمر','the Moon'],['🔴','المريخ','Mars'],['�
 const SP_WORLDS=['moon','mars','saturn','nebula','castle'];
 const SP_FRIENDS=['octo','crab','puffy','boo','dino'];
 const SP_UI={
- ar:{title:'رحلة أُنس بين النجوم',intro:'حلّق مع أُنس، واجمع النجوم، والتقِ بأصدقاء الفضاء في خمس محطّات.',start:'ابدأ الرحلة',practice:'جرّب الطيران',tasks:'تحديات اليوم',map:'خريطة الرحلة',calm:'طيران هادئ',controls:'المس المسار الذي تريد الانتقال إليه أو استخدم السهمين.',locked:'أكمل تحديات اليوم لفتح المحطّات الخمس.',practiceTitle:'تدريب الطيران',practiceDone:'أحسنت الطيران مع أُنس!',done:'وصل أُنس إلى قلعة النجوم!',hearts:'قلوب الصديق',stars:'نجوم المحطّة',paused:'الرحلة متوقفة مؤقتًا',restart:'حلّق مجددًا',levels:'اختر درجة الصعوبة',expertPrize:'ملصقات رحلة النجوم الخاصة تُفتح معًا بعد إكمال محطّات المحترف الخمس.',prizes:'فتحتَ ملصقات رحلة النجوم الخمسة!',nextLevel:'جرّب المستوى التالي'},
- en:{title:'Uns Among the Stars',intro:'Fly with Uns, collect stars, and meet space friends at five destinations.',start:'Start the trip',practice:'Try flying',tasks:'Today’s challenges',map:'Flight map',calm:'Gentle flight',controls:'Tap the lane you want to move to, or use the arrow buttons.',locked:'Finish today’s challenges to unlock all five destinations.',practiceTitle:'Flight practice',practiceDone:'Well flown with Uns!',done:'Uns reached the Star Castle!',hearts:'Hearts for your friend',stars:'Stars for this stop',paused:'Flight paused',restart:'Fly again',levels:'Choose a difficulty',expertPrize:'Unlock the special star journey stickers together after all five Expert destinations.',prizes:'You unlocked all five star journey stickers!',nextLevel:'Try the next difficulty'}
+ ar:{title:'رحلة أُنس بين النجوم',intro:'حلّق مع أُنس، واجمع النجوم، والتقِ بأصدقاء الفضاء في خمس محطّات.',start:'ابدأ الرحلة',practice:'جرّب الطيران',tasks:'تحديات اليوم',map:'خريطة الرحلة',calm:'طيران هادئ',controls:'المس المسار الذي تريد الانتقال إليه أو استخدم السهمين.',locked:'أكمل تحديات اليوم لفتح المحطّات الخمس.',practiceTitle:'تدريب الطيران',practiceDone:'أحسنت الطيران مع أُنس!',done:'وصل أُنس إلى قلعة النجوم!',hearts:'قلوب الصديق',stars:'نجوم المحطّة',paused:'الرحلة متوقفة مؤقتًا',restart:'حلّق مجددًا',levels:'اختر درجة الصعوبة',expertPrize:'كل رحلة مكتملة على المحترف تمنحك ملصقًا خاصًا واحدًا. اجمعها في خمس رحلات.',prizes:'ربحت ملصقًا خاصًا!',collectionDone:'أكملت مجموعة ملصقات المحترف!',bumpStars:'تناثر بعض النجوم عند الاصطدام. تابع الجمع!',bumpHeart:'تناثر قلب عند الاصطدام. حاول مرة أخرى!',nextLevel:'جرّب المستوى التالي'},
+ en:{title:'Uns Among the Stars',intro:'Fly with Uns, collect stars, and meet space friends at five destinations.',start:'Start the trip',practice:'Try flying',tasks:'Today’s challenges',map:'Flight map',calm:'Gentle flight',controls:'Tap the lane you want to move to, or use the arrow buttons.',locked:'Finish today’s challenges to unlock all five destinations.',practiceTitle:'Flight practice',practiceDone:'Well flown with Uns!',done:'Uns reached the Star Castle!',hearts:'Hearts for your friend',stars:'Stars for this stop',paused:'Flight paused',restart:'Fly again',levels:'Choose a difficulty',expertPrize:'Finish all five Expert destinations to earn one special sticker per trip. Collect all five over five trips.',prizes:'You earned a special sticker!',collectionDone:'Your Expert sticker collection is complete!',bumpStars:'The bump scattered a few stars. Keep collecting!',bumpHeart:'The bump scattered a heart. Keep trying!',nextLevel:'Try the next difficulty'}
 };
 const spUi=()=>SP_UI[ST.lang];
 const SP_LEVELS=[
- {id:'easy',name:['سهل','Easy'], speed:172,step:16,stars:15,more:2,hearts:4,hMore:1,rocks:.20,double:.12,gap:.88},
- {id:'medium',name:['متوسط','Medium'],speed:211,step:20,stars:20,more:3,hearts:5,hMore:1,rocks:.33,double:.23,gap:.77},
- {id:'hard',name:['صعب','Hard'],speed:252,step:24,stars:26,more:4,hearts:7,hMore:2,rocks:.45,double:.38,gap:.69},
- {id:'pro',name:['محترف','Expert'],speed:295,step:29,stars:33,more:5,hearts:9,hMore:2,rocks:.59,double:.53,gap:.60},
+ {id:'easy',name:['سهل','Easy'],speed:164,step:13,stars:14,more:2,hearts:4,hMore:1,rocks:.17,double:.09,gap:.92,catchSize:36,warning:.95,heartGap:.67,heartPause:1.65,deflect:0,heartLoss:0},
+ {id:'medium',name:['متوسط','Medium'],speed:205,step:18,stars:20,more:3,hearts:5,hMore:1,rocks:.32,double:.24,gap:.79,catchSize:32,warning:.82,heartGap:.69,heartPause:1.48,deflect:0,heartLoss:0},
+ {id:'hard',name:['صعب','Hard'],speed:256,step:25,stars:29,more:4,hearts:8,hMore:2,rocks:.51,double:.49,gap:.71,catchSize:27,warning:.70,heartGap:.74,heartPause:1.24,deflect:1,heartLoss:0},
+ {id:'pro',name:['محترف','Expert'],speed:322,step:34,stars:43,more:6,hearts:11,hMore:3,rocks:.78,double:.78,gap:.64,catchSize:22,warning:.59,heartGap:.82,heartPause:1.04,deflect:3,heartLoss:1},
 ];
 const spLevel=g=>SP_LEVELS[g.difficulty]||SP_LEVELS[0];
 const spLevelName=level=>level.name[ST.lang==='ar'?0:1];
@@ -3551,12 +3622,15 @@ function spDifficulty(g){
  </section>`;
 }
 function spExpertPrizes(g){
- if(!g.expertPrizes)return '';
- const ui=spUi();
- return `<div class="sp-expert-prizes"><b>${ui.prizes}</b><div class="sp-prize-strip">${SP_STICKERS.map(id=>{
-  const sticker=SK.find(item=>item[0]===id);
-  return `<figure>${stickerImage(id)}<figcaption>${stickerName(sticker)}</figcaption></figure>`;
- }).join('')}</div><button type="button" class="stk-action" onclick="spSeeStickers()">${stickerUi().show}</button></div>`;
+ if(!g.expertPrize&&!g.expertComplete)return '';
+ const ui=spUi(),sticker=SK.find(item=>item[0]===g.expertPrize),owned=stkLoad();
+ const count=SP_STICKERS.filter(id=>owned[id]).length;
+ return `<div class="sp-expert-prizes">
+  <b>${sticker?ui.prizes:ui.collectionDone}</b>
+  ${sticker?`<figure class="sp-found-sticker">${stickerImage(sticker[0])}<figcaption>${stickerName(sticker)}</figcaption></figure>`:''}
+  <span>${spCount(count,SP_STICKERS.length)}</span>
+  <button type="button" class="stk-action" onclick="spSeeStickers()">${stickerUi().show}</button>
+ </div>`;
 }
 function spSeeStickers(){
  go('jour');
@@ -3613,26 +3687,46 @@ function spView(){
  </section>`;
 }
 function spNew(){const bg=[];for(let i=0;i<40;i++)bg.push({x:Math.random()*SP_W,y:Math.random()*SP_H,z:.3+Math.random()*.7});
- return{st:'ready',lane:1,x:SP_LX[1],t:0,p:0,got:0,tot:0,combo:0,items:[],parts:[],shield:0,magnet:0,boost:0,slow:0,shake:0,next:.5,msg:'',pause:0,sound:0,bg,flash:0,boss:null,stk:0,practice:false,calm:false,finishedAt:null,difficulty:0,chosen:0,completed:[],expertPrizes:false}}
+ return{st:'ready',lane:1,x:SP_LX[1],t:0,p:0,got:0,tot:0,combo:0,items:[],parts:[],shield:0,magnet:0,boost:0,slow:0,shake:0,next:.5,msg:'',pause:0,sound:0,bg,flash:0,boss:null,stk:0,practice:false,calm:false,finishedAt:null,difficulty:0,chosen:0,completed:[],expertPrize:null,expertComplete:false,lastStarLane:null}}
 function spSpeed(g){const level=spLevel(g);return(level.speed+g.p*level.step)*(g.boost>0?1.7:1)*(g.slow>0?.6:1)*(g.calm?.63:spReduced()?.75:1)}
-function spSpawn(g){const L=[0,1,2],free=L.slice(),level=spLevel(g);
- if(g.boost<=0&&Math.random()<level.rocks){const n=Math.random()<level.double?2:1;for(let k=0;k<n;k++){const i=Math.floor(Math.random()*free.length),l=free.splice(i,1)[0];g.items.push({k:'a',l,x:SP_LX[l],y:-30})}}
- if(!free.length)return;const l=free[Math.floor(Math.random()*free.length)],r=Math.random();
- if(g.boost<=0&&r<.07)g.items.push({k:['m','h','b'][Math.floor(Math.random()*3)],l,x:SP_LX[l],y:-30});
- else if(r<.17)g.items.push({k:'g',l,x:SP_LX[l],y:-30});
- else for(let j=0;j<3;j++)g.items.push({k:'s',l,x:SP_LX[l],y:-30-j*46})}
+function spSpawn(g){
+ const lanes=[0,1,2],level=spLevel(g);
+ const available=level.id==='pro'?lanes.filter(l=>l!==g.lastStarLane):lanes;
+ const lane=available[Math.floor(Math.random()*available.length)];
+ g.lastStarLane=lane;
+ if(g.boost<=0&&Math.random()<level.rocks){
+  const blocked=lanes.filter(l=>l!==lane),count=Math.random()<level.double?2:1;
+  if(Math.random()<.5)blocked.reverse();
+  for(const l of blocked.slice(0,count))g.items.push({k:'a',l,x:SP_LX[l],y:-30});
+ }
+ const r=Math.random(),x=SP_LX[lane];
+ if(g.boost<=0&&r<.07)g.items.push({k:['m','h','b'][Math.floor(Math.random()*3)],l:lane,x,y:-30});
+ else if(r<.17)g.items.push({k:'g',l:lane,x,y:-30});
+ else for(let j=0;j<3;j++)g.items.push({k:'s',l:lane,x,y:-30-j*46});
+}
+function spBump(g,level){
+ g.combo=0;g.slow=1.2;g.msg=t('sp_bump');
+ if(g.boss&&level.heartLoss&&g.boss.got>0){
+  g.boss.got=Math.max(0,g.boss.got-level.heartLoss);
+  g.msg=spUi().bumpHeart;
+ }else if(!g.boss&&level.deflect&&g.got>0){
+  g.got=Math.max(0,g.got-level.deflect);
+  g.msg=spUi().bumpStars;
+ }
+}
 function spBurst(g,x,y,c,n){if(spReduced())return;for(let i=0;i<n;i++){const a=Math.random()*6.283,v=60+Math.random()*140;g.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.6,c})}}
 function spGain(g,n){g.got=Math.min(spNeeded(g),g.got+n);g.tot+=n;if(g.got>=spNeeded(g)&&!g.boss)spBossStart(g)}
-function spStep(g,dt){g.t+=dt;const v=spSpeed(g);
+function spStep(g,dt){g.t+=dt;const v=spSpeed(g),level=spLevel(g);
  ['boost','slow','magnet','shake','flash'].forEach(k=>{if(g[k]>0)g[k]=Math.max(0,g[k]-dt)});
  g.x+=(SP_LX[g.lane]-g.x)*Math.min(1,dt*13);
- if(g.boss)spBossTick(g,dt);g.next-=dt;if(g.next<=0){if(g.boss){spHeart(g);g.next=.65}else{spSpawn(g);g.next=Math.max(.38,spLevel(g).gap-g.p*.05)*(g.boost>0?.5:1)}}
+ if(g.boss)spBossTick(g,dt);g.next-=dt;if(g.next<=0){if(g.boss){spHeart(g);g.next=level.heartGap}else{spSpawn(g);g.next=Math.max(.42,level.gap-g.p*.038)*(g.boost>0?.5:1)}}
  for(const it of g.items){it.y+=v*dt;
   if(g.magnet>0&&(it.k==='s'||it.k==='g'||it.k==='l')&&Math.abs(it.y-SP_PY)<170){it.x+=(g.x-it.x)*Math.min(1,dt*7)}}
  const items=g.items,keep=[];
  for(const it of items){
   if(g.items!==items)break;
-  const hit=Math.abs(it.y-SP_PY)<34&&Math.abs(it.x-g.x)<34;
+  const span=it.k==='a'||it.k==='j'?34:level.catchSize;
+  const hit=Math.abs(it.y-SP_PY)<34&&Math.abs(it.x-g.x)<span;
   if(!hit){if(it.y<SP_H+60)keep.push(it);continue}
   if(it.k==='s'){g.combo++;spGain(g,1+(g.combo%6===0?1:0));spBurst(g,it.x,it.y,'#ffe066',8);spBeep(g,500+Math.min(g.combo,12)*40,.07);if(g.combo%6===0)g.msg=t('sp_combo')}
   else if(it.k==='g'){g.combo++;spGain(g,3);spBurst(g,it.x,it.y,'#7fe7ff',16);spBeep(g,880,.12);g.msg=t('sp_gem')}
@@ -3642,7 +3736,7 @@ function spStep(g,dt){g.t+=dt;const v=spSpeed(g);
   else if(it.k==='b'){g.boost=3.5;g.msg=t('sp_bst');spBurst(g,it.x,it.y,'#ffb347',20);spBeep(g,760,.2)}
   else if(it.k==='a'||it.k==='j'){if(g.boost>0){spBurst(g,it.x,it.y,'#ffd9a0',14);spBeep(g,300,.08)}
    else if(g.shield){g.shield=0;g.msg=t('sp_pop');spBurst(g,it.x,it.y,'#9ad0ff',18);spBeep(g,260,.1)}
-   else{g.combo=0;g.slow=1.2;g.shake=0;g.msg=t('sp_bump');spBurst(g,it.x,it.y,'#c9c9c9',10);spBeep(g,160,.15)}}}
+   else{spBump(g,level);spBurst(g,it.x,it.y,'#c9c9c9',10);spBeep(g,160,.15)}}}
  if(g.items===items)g.items=keep;
  g.parts=g.parts.filter(q=>{q.l-=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;return q.l>0});
  if(!spReduced())for(const b of g.bg){b.y+=v*dt*b.z*.5;if(b.y>SP_H){b.y=-4;b.x=Math.random()*SP_W}}}
@@ -3683,10 +3777,14 @@ function spBossWin(g){
   g.st='done';g.finishedAt=performance.now();g.msg=t('sp_end');
   if(!g.practice){
    spRemember(g);
-   g.expertPrizes=spLevel(g).id==='pro'&&SP_STICKERS.every((_,i)=>g.completed.includes(i));
-   if(g.expertPrizes){
-    for(const id of SP_STICKERS)stkAdd(SK.find(sticker=>sticker[0]===id),'expert',false);
-    g.stk=SP_STICKERS.length;
+   if(spLevel(g).id==='pro'&&SP_STICKERS.every((_,i)=>g.completed.includes(i))){
+    const owned=stkLoad();
+    g.expertPrize=SP_STICKERS.find(id=>!owned[id])||null;
+    if(g.expertPrize){
+     stkAdd(SK.find(sticker=>sticker[0]===g.expertPrize),'expert',false);
+     g.stk=1;
+    }
+    g.expertComplete=SP_STICKERS.every(id=>Boolean(owned[id]));
    }
    stkGive('c','trip',false);
    g.chosen=Math.min(g.difficulty+1,SP_LEVELS.length-1);
@@ -3694,12 +3792,12 @@ function spBossWin(g){
  }else g.msg=t('sp_bw').replace('{b}',b[ST.lang==='ar'?1:2]).replace('{p}',SP_P[g.p][ST.lang==='ar'?1:2]);
 }
 function spHeart(g){const bl=g.boss.tele?g.boss.tele.l:[],fr=[0,1,2].filter(l=>!bl.includes(l)),l=fr[Math.floor(Math.random()*fr.length)];g.items.push({k:'l',l,x:SP_LX[l],y:-30})}
-function spBossTick(g,dt){const b=g.boss;b.t+=dt;b.laugh=Math.max(0,b.laugh-dt);b.bx+=(SP_LX[b.lane]-b.bx)*Math.min(1,dt*4);b.th-=dt;
- if(b.th<=0&&!b.tele){b.lane=Math.floor(Math.random()*3);b.tele={t:.7,l:[b.lane]};if(Math.random()<.3){const o=[0,1,2].filter(x=>x!==b.lane);b.tele.l.push(o[Math.floor(Math.random()*2)])}}
- if(b.tele){b.tele.t-=dt;if(b.tele.t<=0){for(const l of b.tele.l)g.items.push({k:'j',l,x:SP_LX[l],y:130});b.tele=null;b.th=1.5-Math.min(.5,g.p*.1)}}}
+function spBossTick(g,dt){const b=g.boss,level=spLevel(g);b.t+=dt;b.laugh=Math.max(0,b.laugh-dt);b.bx+=(SP_LX[b.lane]-b.bx)*Math.min(1,dt*4);b.th-=dt;
+ if(b.th<=0&&!b.tele){b.lane=Math.floor(Math.random()*3);b.tele={t:level.warning,l:[b.lane]};if(Math.random()<level.double){const o=[0,1,2].filter(x=>x!==b.lane);b.tele.l.push(o[Math.floor(Math.random()*2)])}}
+ if(b.tele){b.tele.t-=dt;if(b.tele.t<=0){for(const l of b.tele.l)g.items.push({k:'j',l,x:SP_LX[l],y:130});b.tele=null;b.th=level.heartPause-Math.min(.32,g.p*.07)}}}
 const STICKER_UI={
- ar:{album:'ألبوم ملصقاتي',back:'العودة إلى ألعابي',journey:'رحلتي',navigation:'التنقّل بين الألعاب والرحلة',collection:'من مجموعتك',stageGroup:'ملصقات رحلة النجوم',hidden:'ملصق مخفي',next:'إلى المحطّة التالية',finish:'أكمل الاحتفال',show:'شاهد ملصقاتك',new:'ملصق جديد لك!',already:'ملصقك في الألبوم!',saved:'محفوظ في «رحلتي»',pending:'بانتظارك',bonus:'ملصق إضافي لإنهاء الرحلة',unlock:'أكمل محطّات المحترف الخمس لفتح ملصقات رحلة النجوم الخاصة معًا.',fly:'العودة إلى رحلة النجوم',practice:'ملصق تدريب الطيران'},
- en:{album:'My sticker album',back:'Back to my games',journey:'My Journey',navigation:'Games and journey navigation',collection:'collected',stageGroup:'Star journey stickers',hidden:'Hidden sticker',next:'Next destination',finish:'Continue celebrating',show:'See my stickers',new:'A new sticker for you!',already:'Your sticker is in the album!',saved:'Saved in My Journey',pending:'Still to collect',bonus:'Bonus for finishing the trip',unlock:'Complete all five Expert destinations to unlock the special Star Journey stickers together.',fly:'Back to the star journey',practice:'Flight practice sticker'}
+ ar:{album:'ألبوم ملصقاتي',back:'العودة إلى ألعابي',journey:'رحلتي',navigation:'التنقّل بين الألعاب والرحلة',collection:'من مجموعتك',stageGroup:'ملصقات رحلة النجوم',hidden:'ملصق مخفي',next:'إلى المحطّة التالية',finish:'أكمل الاحتفال',show:'شاهد ملصقاتك',new:'ملصق جديد لك!',already:'ملصقك في الألبوم!',saved:'محفوظ في «رحلتي»',pending:'بانتظارك',bonus:'ملصق إضافي لإنهاء الرحلة',unlock:'بعد كل رحلة مكتملة على المحترف، يُحفظ هنا ملصق خاص واحد. تكتمل المجموعة بعد خمس رحلات.',fly:'العودة إلى رحلة النجوم',practice:'ملصق تدريب الطيران'},
+ en:{album:'My sticker album',back:'Back to my games',journey:'My Journey',navigation:'Games and journey navigation',collection:'collected',stageGroup:'Star journey stickers',hidden:'Hidden sticker',next:'Next destination',finish:'Continue celebrating',show:'See my stickers',new:'A new sticker for you!',already:'Your sticker is in the album!',saved:'Saved in My Journey',pending:'Still to collect',bonus:'Bonus for finishing the trip',unlock:'Finish an Expert trip to save one special sticker here. Complete five trips to collect them all.',fly:'Back to the star journey',practice:'Flight practice sticker'}
 };
 const stickerUi=()=>STICKER_UI[ST.lang];
 const stickerNum=n=>n.toLocaleString(ST.lang==='ar'?'ar-JO':'en');
