@@ -98,7 +98,7 @@ with sync_playwright() as p:
     expect(glow).to_have_count(0)
     page.locator('#bb-guide').click()
     expect(glow).to_have_count(1)
-    expect(page.locator('.bb-ask .mm-hear')).to_be_visible()
+    expect(page.locator('.bb-ask .mm-hear')).to_have_count(0)
     expect(page.locator('.bbody').first).to_have_css('animation-name', 'bbfloat')
     page.locator('#rm').click()
     expect(page.locator('.bbody').first).to_have_css('animation-name', 'none')
@@ -108,7 +108,7 @@ with sync_playwright() as p:
     assert page.evaluate('G.r === 0 && G.cl === 1')
     page.locator('#bb-next').click()
     assert page.evaluate('G.r === 1')
-    print('Motion setting, audio control, and child-led pacing passed')
+    print('Motion setting, removed Listen control, and child-led pacing passed')
 
     rotation=browser.new_page(viewport={'width':390,'height':810})
     rotation.goto(url)

@@ -54,15 +54,24 @@ const { load, tick, assert, pass, read } = require('./load');
 
   // --- album, palette, puzzle
   w = load('index.html'); d = w.document; await tick();
-  const N = w.eval('COL.length'); assert(N >= 14);
-  for (let k = 0; k < N; k++) { const x = new w.DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg">' + w.eval(`blank(${k})`) + '</svg>', 'image/svg+xml'); assert(!x.querySelector('parsererror'), 'picture ' + k); }
-  w.eval('G.cp=3'); w.go('color'); assert(d.querySelectorAll('.pal button').length >= 26 && d.querySelector('.pal input[type=color]'));
+  w.go('album');
+  const N = d.querySelectorAll('.paint-cover').length;
+  assert.strictEqual(N, 25);
+  assert.strictEqual(new Set([...d.querySelectorAll('.paint-cover img')].map(img => img.getAttribute('src'))).size, N);
+  w.paintOpen(3);
+  assert(d.querySelector('#paint-canvas') && d.querySelectorAll('.paint-swatch').length === 12);
   w.go('draw'); const cv = d.querySelector('#cv'); d.querySelectorAll('.pal button')[5].click(); assert.strictEqual(d.querySelector('#cv'), cv, 'picking a color must not wipe the canvas');
   const ev = new w.KeyboardEvent('keydown', { key: ' ', bubbles: true }); cv.dispatchEvent(ev); cv.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
   assert.strictEqual(cv.getAttribute('tabindex'), '0');
-  w.go('puzzle'); assert.strictEqual(d.querySelectorAll('#app .chips button').length, 13);
-  for (let n = 0; n < 13; n++) { w.eval(`G.pc.n=${n};G.pc.p=${n % N}`); w.startPz(); let g = 0; while (g++ < 90) { const o = w.eval('G.pz.o.slice()'); const k = o.findIndex((v, i) => v !== i); if (k < 0) break; w.pzTap(o.indexOf(k)); w.pzTap(k); } assert(/🌟/.test(d.querySelector('#app').textContent), 'size ' + n); }
-  pass(`album of ${N} well-formed pictures, 26-colour palette + picker, keyboard drawing, all 13 puzzle sizes solvable`);
+  w.go('puzzle');
+  assert.strictEqual(d.querySelector('#pz-count').options.length, 13);
+  for (let n = 0; n < 13; n++) {
+    w.eval(`G.pc.n=${n};G.pc.p=PZ_SCENES[${n}].id`);
+    w.startPz();
+    for (const id of w.eval('G.pz.left.slice()')) w.pzPlace(id,id);
+    assert(d.querySelector('.pz-done'), 'size ' + n);
+  }
+  pass(`album of ${N} coloring pictures, keyboard drawing, all 13 puzzle sizes solvable`);
 
   // --- i18n sweep: no raw keys in any view, both languages
   const views = ['landing', 'home', 'feel', 'health', 'acad', 'happy', 'story', 'pets', 'adopt', 'album', 'color', 'puzzle', 'mem', 'match', 'draw', 'wish', 'jour', 'people', 'skills', 'care', 'nurse', 'onb'];

@@ -1,0 +1,93 @@
+"""Exercise the illustrated coloring album in Chromium."""
+import os
+from playwright.sync_api import sync_playwright, expect
+
+url=os.environ.get('UNS_URL','http://localhost:3005/#album')
+launch={'args':['--no-sandbox']}
+if os.environ.get('PW_CHROME'):
+    launch['executable_path']=os.environ['PW_CHROME']
+
+
+def ready(page):
+    canvas=page.locator('#paint-canvas')
+    expect(canvas).to_have_attribute('aria-busy','false')
+    assert canvas.evaluate('canvas=>canvas.paint.centers.filter(Boolean).length>=4')
+    return canvas
+
+
+def primary_region(canvas):
+    return canvas.evaluate("""canvas=>{
+      const {centers,labels}=canvas.paint,counts=Array(centers.length).fill(0);
+      for (const id of labels) if(id) counts[id]++;
+      const id=counts.indexOf(Math.max(...counts));
+      return centers[id];
+    }""")
+
+
+def pixel(canvas, point):
+    return canvas.evaluate("(canvas,[x,y])=>Array.from(canvas.getContext('2d').getImageData(x,y,1,1).data)",point)
+
+
+with sync_playwright() as p:
+    browser=p.chromium.launch(**launch)
+    for width in (320,390,1200):
+        page=browser.new_page(viewport={'width':width,'height':850},has_touch=width==390)
+        errors=[]
+        page.on('pageerror',lambda error:errors.append(str(error)))
+        page.goto(url)
+        expect(page.locator('.paint-cover')).to_have_count(25)
+        page.locator('[data-paint-filter="1"]').click()
+        expect(page.locator('.paint-cover')).to_have_count(5)
+        page.locator('[data-paint-filter="-1"]').click()
+        assert page.evaluate('document.documentElement.scrollWidth===innerWidth')
+        page.locator('[data-paint-cover="race-car"]').click()
+        canvas=ready(page)
+        original=primary_region(canvas)
+        prior=pixel(canvas,original)
+        page.locator('[data-paint-color="6"]').click()
+        area=canvas.bounding_box()
+        position={'x':original[0]*area['width']/400,'y':original[1]*area['height']/400}
+        if width==390:
+            canvas.tap(position=position)
+        else:
+            canvas.click(position=position)
+        filled=pixel(canvas,original)
+        assert filled != prior and filled[2]>filled[0],(prior,filled)
+        expect(page.locator('#paint-save')).to_be_enabled()
+        page.locator('#paint-undo').click()
+        assert pixel(canvas,original)==prior
+        expect(page.locator('#paint-save')).to_be_disabled()
+        canvas.press('Home')
+        expect(page.locator('.paint-cursor')).to_be_visible()
+        canvas.press('Enter')
+        expect(page.locator('#paint-save')).to_be_enabled()
+        page.locator('.paint-header .paint-secondary').click()
+        page.locator('[data-paint-cover="race-car"]').click()
+        ready(page)
+        expect(page.locator('#paint-save')).to_be_enabled()
+        page.locator('#paint-save').click()
+        assert page.evaluate('ST.view==="jour" && D.art.length===1')
+        page.evaluate("go('puzzle')")
+        page.locator('#pz-drawing').select_option(index=1)
+        expect(page.locator('.pz-feature image')).to_have_attribute('href',page.evaluate('D.art[0]'))
+        page.locator('.pz-primary').click()
+        expect(page.locator('.pz-piece').first).to_be_visible()
+        assert not errors,errors
+        print(width,'palette, region fill, undo, keyboard, and saving to my drawings passed')
+
+    page=browser.new_page(viewport={'width':390,'height':850})
+    page.goto(url)
+    ids=page.locator('.paint-cover').evaluate_all('buttons=>buttons.map(b=>b.dataset.paintCover)')
+    assert len(set(ids))==25
+    for id in ids:
+        page.locator(f'[data-paint-cover="{id}"]').click()
+        canvas=ready(page)
+        part=primary_region(canvas)
+        original=pixel(canvas,part)
+        canvas.evaluate("""(canvas,[x,y])=>paintRegion(canvas,canvas.paint.labels[y*400+x])""",part)
+        assert pixel(canvas,part)!=original,id
+        page.locator('.paint-header .paint-secondary').click()
+    page.evaluate("go('match')")
+    expect(page.locator('.bb-ask .mm-hear')).to_have_count(0)
+    expect(page.locator('.bb-spot-focus')).to_be_visible()
+    print('All 25 images paint successfully; the matching guide remains available without Listen.')

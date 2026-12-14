@@ -49,15 +49,15 @@ function mkClient(cfg) { const calls = [];
     const own = w.eval("sklPool().length"), expect = w.eval("ACT.filter(a=>a.ages.includes(ageNow())&&!SKL_EX.includes(a.id)).length"); assert.strictEqual(own, expect);
     assert(d.querySelectorAll('.skl .skl-card').length >= 4, 'parents get suggestions for ' + age);
     assert.strictEqual(w.eval("ACT.length"), 20, 'every activity still exists; the age only chooses what is suggested first');
-    w.go('album'); assert.strictEqual(d.querySelectorAll('#app .grid > button').length, 14, 'all 14 coloring pictures for ' + age);
+    w.go('album'); assert.strictEqual(d.querySelectorAll('#app .paint-cover').length, 25, 'all 25 coloring pictures for ' + age);
     w.go('mem'); w.setMem(6); assert.strictEqual(ev(w, 'G.c.length'), 24); w.setMem(1); assert.strictEqual(ev(w, 'G.c.length'), 6);
     w.go('match'); w.setMatch(4); assert.strictEqual(ev(w, 'G.mlv'), 4); w.setMatch(1); assert.strictEqual(ev(w, 'G.mlv'), 1);
     w.go('puzzle'); assert.strictEqual(d.querySelectorAll('#app .chips button').length, 13); ev(w, 'G.pc.n=12'); w.startPz(); assert.strictEqual(ev(w, 'G.pz.o.length'), 49, '49 pieces are available to a ' + age + ' child');
     w.go('acad'); w.openAcad(0); w.ansQ(1, 0); assert(/deeper|أعمق/.test(txt(w)) || ev(w, 'lvl("quiz")') >= 2, 'the deeper question is always reachable'); }
   const a78 = await boot('7-8'), a1112 = await boot('11-12'); a78.go('album'); a1112.go('album');
-  const sizes = w => [...w.document.querySelectorAll('#app .grid > button small')].map(s => s.textContent);
-  assert.notStrictEqual(J(sizes(a78)), J(sizes(a1112)), 'coloring order differs'); assert(/Simple|بسيطة/.test(sizes(a78)[0]) && /Detailed|مفصّلة/.test(sizes(a1112)[0]), 'simple first for 7-8, detailed first for 11-12');
-  pass('nothing is blocked: all 20 activities, 14 pictures, 6 memory levels, 4 match levels, 13 puzzle sizes (up to 49) and the deeper question are open to every age');
+  const album = w => [...w.document.querySelectorAll('.paint-cover')].map(b => b.dataset.paintCover);
+  assert.strictEqual(J(album(a78)), J(album(a1112)), 'the whole new album is available at every age');
+  pass('nothing is blocked: all 20 activities, 25 pictures, 6 memory levels, 4 match levels, 13 puzzle sizes (up to 49) and the deeper question are open to every age');
 
   // ---------- starting points by age
   const starts = {};

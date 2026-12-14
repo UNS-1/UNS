@@ -55,7 +55,7 @@ function mkClient(cfg) { const calls = [];
   w = await boot('9-10'); w.go('match'); playMatch(w); assert(bub(w) && /Match the Picture/.test(bub(w).textContent), 'matching');
   w = await boot('9-10'); w.go('acad'); w.openAcad(0); w.ansQ(1, 0); w.ansQ(2, 0); assert(bub(w), 'academy topic');
   w = await boot('9-10'); w.go('story'); w.storyGo(3); assert(bub(w) && /ending|نهاية/.test(bub(w).textContent), 'story ending'); w.storyGo(0); assert(!bub(w));
-  w = await boot('9-10'); ev(w, 'G.cp=2'); w.go('color'); w.saveCol(); assert.strictEqual(ev(w, 'ST.view'), 'jour'); assert(bub(w) && /saved|حفظ/.test(bub(w).textContent), 'coloring saved'); w.go('draw'); w.saveArt(); assert(bub(w) && /saved|حفظ/.test(bub(w).textContent), 'drawing saved');
+  w = await boot('9-10'); w.paintOpen(2); w.document.querySelector('#paint-canvas').paint={id:'steam-train'}; ev(w,"paintDrawing('steam-train').fills.set(1,0)"); w.saveCol(); assert.strictEqual(ev(w, 'ST.view'), 'jour'); assert(bub(w) && /saved|حفظ/.test(bub(w).textContent), 'coloring saved'); w.go('draw'); w.saveArt(); assert(bub(w) && /saved|حفظ/.test(bub(w).textContent), 'drawing saved');
   w = await boot('9-10'); w.go('adopt'); ev(w, "ST.pa='dog';ST.pn='Rex'"); w.adoptPet(); for (let i = 0; i < 4; i++) w.petDo('play', 0); assert(!bub(w), 'not after every pet action'); w.petDo('play', 0); assert(bub(w), 'every fifth pet action');
   w = await boot('9-10'); w.go('wish'); w.addWish('wm1'); assert(bub(w) && /wish|أمنيتك|طلبك/.test(bub(w).textContent), 'wishes');
   pass('encouragement after puzzle, memory, matching, academy, story ending, coloring and drawing saves, pet care (every 5th action) and wishes; the bubble clears when a new round starts');
