@@ -37,13 +37,15 @@ const { load, tick, assert, pass } = require('./load');
   assert.strictEqual(saved.d.length, 4); assert.strictEqual(saved.ids.length, 5);
   pass('state is saved locally (this browser only)');
 
-  // --- locked game
-  w.go('happy'); assert(d.querySelector('#app button.locked'), 'Star Sky is locked in My Happy Space');
-  assert.strictEqual(d.querySelector('#app button.locked').getAttribute('aria-disabled'), 'true');
-  assert(!d.querySelector('#app .star-tile'));
-  w.go('star'); assert.strictEqual(w.eval('ST.view'), 'happy', 'direct go() to the game is refused while locked');
-  w.location.hash = '#star'; await tick(); assert.strictEqual(w.eval('ST.view'), 'happy', 'typing #star in the URL is refused while locked');
-  pass('game is locked until all five tasks are done (tile, go() and URL hash)');
+  // --- The flight lobby and practice are open; the complete trip still needs the daily challenges.
+  w.go('happy'); assert(d.querySelector('#app .star-tile'), 'the flight lobby is reachable from My Happy Space');
+  w.go('star'); assert.strictEqual(w.eval('ST.view'), 'star');
+  assert(!w.eval('dtUnlocked()'));
+  w.spGo(); assert.strictEqual(w.eval('G.sp.st'), 'ready', 'the full run still needs the unlock');
+  d.querySelector('.sp-hero .sp-go').click(); assert(w.eval('G.sp.st==="play" && G.sp.practice'));
+  w.spStop(); w.eval('G.sp=null'); w.go('happy');
+  w.location.hash = '#star'; await tick(); assert.strictEqual(w.eval('ST.view'), 'star', 'the direct link opens the lobby');
+  pass('training is available before the complete trip unlocks');
 
   // --- timer behind the brain button
   w.go('home'); assert(!d.querySelector('#dtc'), 'timer hidden by default');
@@ -57,7 +59,7 @@ const { load, tick, assert, pass } = require('./load');
   w.dtMark(ids[3], 1); w.dtMark(ids[4], 1); w.go('home');
   assert.strictEqual(d.querySelector('#dtp').textContent, '100%'); assert(d.querySelector('#dt .card.c4'), 'celebration + play button');
   w.go('happy'); assert(d.querySelector('#app .star-tile') && !d.querySelector('#app button.locked'));
-  w.go('star'); assert.strictEqual(w.eval('ST.view'), 'star'); assert(d.querySelector('#spc'), 'game canvas');
+  w.go('star'); assert.strictEqual(w.eval('ST.view'), 'star'); assert(d.querySelector('.sp-hero .sp-go'), 'lobby start button');
   pass('finishing all 5 tasks unlocks Star Rocket');
 
   // --- Star Rocket logic (canvas drawing is mocked; the rules are tested directly)
@@ -78,20 +80,24 @@ const { load, tick, assert, pass } = require('./load');
   // spawn never blocks all three lanes
   for (let i = 0; i < 3000; i++) { ev("G.sp.items=[];spSpawn(G.sp)"); assert(ev("new Set(G.sp.items.filter(x=>x.k==='a').map(x=>x.l)).size")<3, 'a free lane always exists'); }
   pass('Star Rocket rules: stars/gems/combo, asteroids only slow (never lose stars), shield, turbo, magnet, lanes, pause, always a free lane');
-  // reaching planets
-  ev("G.sp.items=[];G.sp.got=SP_NEED-1;G.sp.p=0;G.sp.items=[{k:'s',l:1,x:SP_LX[1],y:SP_PY}];G.sp.lane=1;G.sp.x=SP_LX[1];spStep(G.sp,.016)");
-  assert.strictEqual(ev('G.sp.p'), 1); assert.strictEqual(ev('G.sp.got'), 0); assert(ev('G.sp.boost') > 0, 'arriving gives a speed boost');
-  ev("G.sp.p=4;G.sp.got=SP_NEED-1;G.sp.items=[{k:'s',l:1,x:SP_LX[1],y:SP_PY}];spStep(G.sp,.016)"); assert.strictEqual(ev('G.sp.st'), 'done');
-  w.R(); assert(d.querySelector('#app .sp-go'), 'play again button at the end'); d.querySelector('#app .sp-go').click(); assert.strictEqual(ev('G.sp.p'), 0); assert.strictEqual(ev('G.sp.st'), 'play');
-  // full simulated run reaches the end without errors
-  ev("G.sp.items=[];for(let i=0;i<20000&&G.sp.st==='play';i++){const s=G.sp;const tgt=s.items.filter(x=>(x.k==='s'||x.k==='g')&&x.y<SP_PY).sort((a,b)=>b.y-a.y)[0];if(tgt)s.lane=tgt.l;spStep(s,.016)}");
-  assert.strictEqual(ev('G.sp.st'), 'done', 'a simple bot can finish all 5 planets'); assert.deepStrictEqual(w.__errs, []);
-  pass('5 planets reached in order; ends with a celebration; play again; a bot can finish the trip');
+  // At each stop, collecting stars introduces a friend and hearts finish the encounter.
+  for (let stop=0;stop<5;stop++){
+    ev("(()=>{const g=G.sp;g.got=SP_NEED-1;g.x=SP_LX[g.lane];g.next=99;g.items=[{k:'s',l:g.lane,x:g.x,y:SP_PY}];spStep(g,.016)})()");
+    assert.strictEqual(ev('G.sp.p'),stop);
+    assert(ev('G.sp.boss'), 'a friend appears at each destination');
+    ev("(()=>{const g=G.sp;g.boss.got=g.boss.hp-1;g.items=[{k:'l',l:g.lane,x:g.x,y:SP_PY}];spStep(g,.016)})()");
+    assert.strictEqual(ev('G.sp.p'),stop+1);
+  }
+  assert.strictEqual(ev('G.sp.st'), 'done');
+  assert.strictEqual(ev('G.sp.stk'), 1, 'only a full trip awards a sticker');
+  w.revClose(); assert(d.querySelector('#sp-complete'), 'completed trip celebrates');
+  d.querySelector('#app .sp-go').click(); assert.strictEqual(ev('G.sp.p'), 0); assert.strictEqual(ev('G.sp.st'), 'play');
+  pass('five destinations, friendly encounters, completion sticker and replay');
 
   // --- 24h renewal (also when the tab was closed)
   offset += 24 * 3600e3 + 1000; w.dtTick();
   assert.strictEqual(w.eval('D.dt.d.length'), 0, 'tasks reset after 24h'); w.go('happy');
-  assert(d.querySelector('#app button.locked'), 'game locks again with the new tasks');
+  assert(!w.eval('dtUnlocked()'), 'the full trip locks again with the new tasks');
   w.go('home'); assert.strictEqual($$('#dt .dt-row').length, 5); assert.strictEqual(d.querySelector('#dtp').textContent, '20%');
   w.localStorage.setItem(w.eval('dtKey()'), JSON.stringify({ s: realNow() + offset - 25 * 3600e3, ids: ['memory'], d: ['memory'] }));
   w.eval('D.dt=null;D.dtk=""'); w.go('home'); assert.strictEqual(w.eval('D.dt.ids.length'), 5, 'tampered/old stored state is rebuilt safely');
