@@ -480,6 +480,14 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:16px}
 .paint-paper,.paint-tools{min-width:0;background:#fffdf9;border:1px solid var(--paint-line);border-radius:16px;padding:9px}
 .paint-paper{position:relative;isolation:isolate}
 .paint-paper canvas{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:9px;cursor:crosshair;touch-action:manipulation}
+.paint-room .paint-resume{display:block;margin:0 0 10px}
+.paint-cover small{color:#4d3466;font-weight:700}
+.paint-sheet{position:relative}
+.paint-paper #paint-guide{position:absolute;inset:0;background:transparent;border-color:transparent;box-shadow:none;pointer-events:none}
+.paint-room button.paint-mode[aria-pressed=true]{background:#efe5fc;border-color:#8967ad}
+.paint-room button.paint-mode{justify-self:start}
+.paint-number span{display:grid;place-items:center;width:30px;height:30px;border:4px solid var(--swatch);border-radius:9px;background:#fff;font-size:15px;font-weight:800}
+.paint-room .paint-autosave{font-size:12px;color:var(--paint-muted);min-height:1.2em}
 .paint-paper canvas[aria-busy=true]{cursor:wait}
 .paint-cursor{position:absolute;display:none;width:27px;height:27px;transform:translate(-50%,-50%);border:3px solid #a83288;border-radius:50%;box-shadow:0 0 0 2px #fff;pointer-events:none;z-index:1}
 .paint-paper:focus-within .paint-cursor[data-visible]{display:block}
@@ -1653,18 +1661,42 @@ const PAINT_COLORS=[
  ['#cfadbc','وردي غباري','Dusty pink'],['#9c92af','بنفسجي رمادي','Muted lavender'],['#bd6858','طوبي','Brick'],['#5a514b','بنّي حجري','Stone brown'],
 ];
 const PAINT_TEXT={
- ar:{title:'ألبوم التلوين',back:'مكاني السعيد',gallery:'الرسومات',groups:'اختر فئتك العمرية',photos:'الرسومات',palette:'اختر لونًا',tip:'اضغط على الجزء الذي تريد تلوينه.',undo:'تراجع',save:'احفظ الصورة',finish:'أنهيت التلوين',done:'اكتملت لوحتك!',custom:'لون مخصّص',tones:'درجات الألوان',retry:'إعادة المحاولة',loading:'جارٍ تجهيز الرسمة…',error:'تعذّر تحميل الرسمة.',kbd:'استخدم الأسهم للتنقّل بين الأجزاء، ثم اضغط مفتاح الإدخال للتلوين.',part:'الجزء'},
- en:{title:'Coloring album',back:'My Happy Space',gallery:'Pictures',groups:'Choose your age group',photos:'Pictures',palette:'Choose a color',tip:'Tap the part you want to color.',undo:'Undo',save:'Save picture',finish:'I’m finished',done:'Your picture is complete!',custom:'Custom color',tones:'Color groups',retry:'Try again',loading:'Getting your picture ready…',error:'Your picture could not load.',kbd:'Use the arrow keys to move between parts, then press Enter to color.',part:'Part'},
+ ar:{title:'ألبوم التلوين',back:'مكاني السعيد',gallery:'الرسومات',groups:'اختر فئتك العمرية',photos:'الرسومات',palette:'اختر لونًا',tip:'اضغط على الجزء الذي تريد تلوينه.',undo:'تراجع',save:'احفظ الصورة',finish:'أنهيت التلوين',done:'اكتملت لوحتك!',custom:'لون مخصّص',tones:'درجات الألوان',retry:'إعادة المحاولة',loading:'جارٍ تجهيز الرسمة…',error:'تعذّر تحميل الرسمة.',kbd:'استخدم الأسهم للتنقّل بين الأجزاء، ثم اضغط مفتاح الإدخال للتلوين.',part:'الجزء',numberMode:'التلوين بالأرقام',numberTip:'اختر لونًا مُرقّمًا واضغط على جزء يحمل الرقم نفسه. تظهر الأجزاء المطابقة بلونٍ خفيف.',wrong:'جرّب اللون رقم',autosaved:'حُفظ تقدّمك على هذا الجهاز.',unsaved:'تعذّر حفظ التقدّم على هذا الجهاز.',resume:'أكمل تلوين',started:'قيد التلوين',completed:'مكتملة'},
+ en:{title:'Coloring album',back:'My Happy Space',gallery:'Pictures',groups:'Choose your age group',photos:'Pictures',palette:'Choose a color',tip:'Tap the part you want to color.',undo:'Undo',save:'Save picture',finish:'I’m finished',done:'Your picture is complete!',custom:'Custom color',tones:'Color groups',retry:'Try again',loading:'Getting your picture ready…',error:'Your picture could not load.',kbd:'Use the arrow keys to move between parts, then press Enter to color.',part:'Part',numberMode:'Color by number',numberTip:'Pick a numbered color and tap a part with the same number. Matching parts are highlighted.',wrong:'Try color number',autosaved:'Progress saved on this device.',unsaved:'Progress could not be saved on this device.',resume:'Keep coloring',started:'In progress',completed:'Finished'},
 };
 const paintUi=()=>PAINT_TEXT[ST.lang];
 const paintName=(_,ar,en)=>ST.lang==='ar'?ar:en;
 const paintArtSrc=id=>`color-art/${id}.webp`;
 const paintInfo=()=>PAINT_ART.find(([id])=>id===G.paintId);
-const paintState=()=>G.paintState||(G.paintState={group:0,tone:0,color:PAINT_COLORS[0][0],custom:'#6e51a4',drawings:new Map(),assets:null});
+const PAINT_NUMBERS=[0,2,4,5,7,15,8,37,26,30];
+const PAINT_NUM_LIMITS=[6,8,10];
+const paintHex=value=>typeof value==='string'&&/^#[0-9a-f]{6}$/i.test(value);
+const paintAge=id=>PAINT_GROUPS.findIndex(group=>group.ids.includes(id));
+const paintNumberText=number=>number.toLocaleString(ST.lang==='ar'?'ar-JO':'en');
+const paintState=()=>{
+ const who=PS.link?'child-'+PS.link:psKey();
+ if(G.paintState?.who!==who)G.paintState={who,group:0,tone:0,color:PAINT_COLORS[0][0],custom:'#6e51a4',drawings:new Map(),assets:null};
+ return G.paintState;
+};
+const paintKeyFor=id=>'uns_coloring_v1_'+paintState().who+'_'+id;
 function paintDrawing(id){
  const drawings=paintState().drawings;
- if(!drawings.has(id))drawings.set(id,{fills:new Map(),changes:[]});
+ if(!drawings.has(id)){
+  let saved;
+  try{saved=JSON.parse(localStorage.getItem(paintKeyFor(id)))}catch(e){}
+  const valid=entry=>Array.isArray(entry)&&Number.isInteger(entry[0])&&entry[0]>0&&entry[0]<256;
+  const fills=new Map(Array.isArray(saved?.fills)?saved.fills.filter(entry=>valid(entry)&&paintHex(entry[1])):[]);
+  const changes=Array.isArray(saved?.changes)?saved.changes.slice(-128).filter(entry=>valid(entry)&&(entry[1]===null||paintHex(entry[1]))):[];
+  drawings.set(id,{fills,changes,numbered:saved?.numbered===true,number:Number.isInteger(saved?.number)&&saved.number>=1&&saved.number<=PAINT_NUM_LIMITS[paintAge(id)]?saved.number:1,updated:Number.isFinite(saved?.updated)?saved.updated:0,finishedAt:saved?.finished&&fills.size?performance.now():null});
+ }
  return drawings.get(id);
+}
+function paintStore(id,drawing,update=true){
+ if(update)drawing.updated=Date.now();
+ try{
+  localStorage.setItem(paintKeyFor(id),JSON.stringify({fills:[...drawing.fills],changes:drawing.changes.slice(-128),numbered:drawing.numbered,number:drawing.number,finished:Boolean(drawing.finishedAt),updated:drawing.updated}));
+  return true;
+ }catch(e){return false}
 }
 function paintAlbum(){
  const ui=paintUi(),active=paintState().group,level=PAINT_GROUPS[active];
@@ -1672,12 +1704,19 @@ function paintAlbum(){
   <button type="button" data-paint-filter="${i}" aria-pressed="${i===active}" aria-controls="paint-gallery" style="--paint-hue:${hue}" onclick="paintFilter(${i})">
    <b>${paintName('',...age)}</b><span>${paintName('',...description)}</span>
   </button>`).join('');
+ const latest=PAINT_ART.reduce((recent,art)=>{
+  const drawing=paintDrawing(art[0]);
+  return drawing.fills.size&&!drawing.finishedAt&&drawing.updated>(recent?.updated||0)?{art,updated:drawing.updated}:recent;
+ },null);
  const covers=level.ids.map(id=>{
   const art=PAINT_ART.find(([key])=>key===id);
-  return `<button type="button" class="paint-cover" data-paint-cover="${id}" style="--paint-hue:${level.hue}" onclick="paintOpen('${id}')"><img src="${paintArtSrc(id)}" width="400" height="400" alt="" loading="lazy" decoding="async"><span>${paintName(...art)}</span></button>`;
+  const drawing=paintDrawing(id);
+  const status=drawing.fills.size?`<small>${drawing.finishedAt?ui.completed:ui.started}</small>`:'';
+  return `<button type="button" class="paint-cover" data-paint-cover="${id}" style="--paint-hue:${level.hue}" onclick="paintOpen('${id}')"><img src="${paintArtSrc(id)}" width="400" height="400" alt="" loading="lazy" decoding="async"><span>${paintName(...art)}</span>${status}</button>`;
  }).join('');
  return `<section class="paint-room" aria-labelledby="paint-title">
   <div class="paint-header"><h1 id="paint-title">${ui.title}</h1><button type="button" class="paint-secondary" onclick="go('happy')">${ui.back}</button></div>
+  ${latest?`<button type="button" class="paint-secondary paint-resume" onclick="paintOpen('${latest.art[0]}')">${ui.resume} «${paintName(...latest.art)}»</button>`:''}
   <h2 id="paint-age-title">${ui.groups}</h2>
   <div class="paint-filters" role="group" aria-labelledby="paint-age-title">${filters}</div>
   <div class="paint-gallery" id="paint-gallery" aria-label="${ui.gallery} — ${paintName('',...level.age)}">${covers}</div>
@@ -1692,6 +1731,7 @@ function paintFilter(group){
 function paintOpen(id){
  if(!PAINT_ART.some(([key])=>key===id))return;
  G.paintId=id;
+ paintState().group=paintAge(id);
  go('color');
 }
 function paintBack(){
@@ -1704,6 +1744,59 @@ function paintSwatches(){
   const index=first+i;
   return `<button type="button" class="paint-swatch" data-paint-color="${index}" aria-label="${paintName('',ar,en)}" aria-pressed="${state.color===hex}" style="--swatch:${hex}" onclick="paintSelect(${index})"><i aria-hidden="true"></i></button>`;
  }).join('');
+}
+function paintNumberSwatches(id,drawing){
+ return PAINT_NUMBERS.slice(0,PAINT_NUM_LIMITS[paintAge(id)]).map((index,i)=>{
+  const [hex,ar,en]=PAINT_COLORS[index],number=i+1,digit=paintNumberText(number);
+  return `<button type="button" class="paint-swatch paint-number" data-paint-number="${number}" aria-label="${digit} · ${paintName('',ar,en)}" aria-pressed="${drawing.number===number}" style="--swatch:${hex}" onclick="paintSelectNumber(${number})"><span>${digit}</span></button>`;
+ }).join('');
+}
+function paintMode(){
+ const canvas=$('#paint-canvas');
+ if(!canvas?.paint)return;
+ const drawing=paintDrawing(canvas.paint.id);
+ drawing.numbered=!drawing.numbered;
+ const saved=paintStore(canvas.paint.id,drawing);
+ R();
+ $('#paint-number-mode').focus({preventScroll:true});
+ if(!saved)$('#paint-autosave').textContent=paintUi().unsaved;
+}
+function paintSelectNumber(number){
+ const canvas=$('#paint-canvas');
+ if(!canvas?.paint)return;
+ const drawing=paintDrawing(canvas.paint.id);
+ drawing.number=number;
+ paintStore(canvas.paint.id,drawing,false);
+ document.querySelectorAll('[data-paint-number]').forEach(button=>button.setAttribute('aria-pressed',Number(button.dataset.paintNumber)===number));
+ $('#paint-message').textContent='';
+ paintGuide(canvas,drawing);
+}
+function paintGuide(canvas,drawing){
+ const overlay=$('#paint-guide');
+ if(!overlay)return;
+ const ctx=overlay.getContext('2d'),{numbers,marks,labels}=canvas.paint;
+ ctx.clearRect(0,0,PAINT_SIZE,PAINT_SIZE);
+ const light=ctx.createImageData(PAINT_SIZE,PAINT_SIZE),ink=light.data;
+ for(let i=0;i<labels.length;i++){
+  const id=labels[i];
+  if(numbers[id]!==drawing.number||drawing.fills.has(id))continue;
+  const p=i*4;
+  ink[p]=120;ink[p+1]=82;ink[p+2]=177;ink[p+3]=65;
+ }
+ ctx.putImageData(light,0,0);
+ ctx.textAlign='center';
+ ctx.textBaseline='middle';
+ for(const [id,x,y,space] of marks){
+  if(drawing.fills.has(id)||space<5)continue;
+  const active=numbers[id]===drawing.number,radius=Math.min(10,space);
+  ctx.beginPath();
+  ctx.arc(x,y,radius,0,Math.PI*2);
+  ctx.fillStyle=active?'#5e3988':'#fff';
+  ctx.fill();
+  ctx.font=`700 ${Math.max(8,radius*1.35)}px sans-serif`;
+  ctx.fillStyle=active?'#fff':'#36234d';
+  ctx.fillText(paintNumberText(numbers[id]),x,y+.6,radius*1.8);
+ }
 }
 function paintCelebration(drawing){
  const ui=paintUi();
@@ -1719,13 +1812,13 @@ function paintView(){
  return `<section class="paint-room" aria-labelledby="paint-title">
   <div class="paint-header"><h1 id="paint-title">${name}</h1><button type="button" class="paint-secondary" onclick="paintBack()">${ui.photos}</button></div>
   <div class="paint-workspace">
-   <figure class="paint-paper"><canvas id="paint-canvas" width="${PAINT_SIZE}" height="${PAINT_SIZE}" tabindex="0" aria-busy="true" aria-label="${name}" aria-describedby="paint-keyboard" onclick="paintTap(event)" onkeydown="paintKey(event)" onblur="paintHideCursor()"></canvas><span class="paint-cursor" aria-hidden="true"></span></figure>
-   <div class="paint-tools"><h2 id="paint-palette">${ui.palette}</h2><p class="paint-instruction">${ui.tip}</p>
-    <div class="paint-tones" role="group" aria-label="${ui.tones}">${tones}</div>
-    <div id="paint-swatches" class="paint-swatches" role="group" aria-labelledby="paint-palette">${paintSwatches()}</div>
-    <label class="paint-custom">${ui.custom}<input type="color" value="${state.custom}" onchange="paintCustom(this.value)"></label>
+   <figure class="paint-paper"><div class="paint-sheet"><canvas id="paint-canvas" width="${PAINT_SIZE}" height="${PAINT_SIZE}" tabindex="0" aria-busy="true" aria-label="${name}" aria-describedby="paint-keyboard" onclick="paintTap(event)" onkeydown="paintKey(event)" onblur="paintHideCursor()"></canvas>${drawing.numbered?`<canvas id="paint-guide" width="${PAINT_SIZE}" height="${PAINT_SIZE}" aria-hidden="true"></canvas>`:''}<span class="paint-cursor" aria-hidden="true"></span></div></figure>
+   <div class="paint-tools"><button type="button" class="paint-secondary paint-mode" id="paint-number-mode" aria-pressed="${drawing.numbered}" onclick="paintMode()">${ui.numberMode}</button><h2 id="paint-palette">${ui.palette}</h2><p class="paint-instruction">${drawing.numbered?ui.numberTip:ui.tip}</p>
+    ${drawing.numbered?'':`<div class="paint-tones" role="group" aria-label="${ui.tones}">${tones}</div>`}
+    <div id="paint-swatches" class="paint-swatches" role="group" aria-labelledby="paint-palette">${drawing.numbered?paintNumberSwatches(art[0],drawing):paintSwatches()}</div>
+    ${drawing.numbered?'':`<label class="paint-custom">${ui.custom}<input type="color" value="${state.custom}" onchange="paintCustom(this.value)"></label>`}
     <div class="paint-actions"><button type="button" class="paint-secondary" id="paint-undo" onclick="paintUndo()" ${drawing.changes.length?'':'disabled'}>${ui.undo}</button><button type="button" class="paint-secondary" id="paint-save" onclick="saveCol()" disabled${drawing.finishedAt?' hidden':''}>${ui.save}</button><button type="button" class="paint-save" id="paint-finish" onclick="paintFinish()" disabled>${ui.finish}</button><button type="button" class="paint-secondary" id="paint-retry" onclick="paintRetry()" hidden>${ui.retry}</button></div>
-    <p class="paint-message" id="paint-message" role="status">${ui.loading}</p><p class="sr" id="paint-keyboard">${ui.kbd}</p>
+    <p class="paint-autosave" id="paint-autosave" role="status"></p><p class="paint-message" id="paint-message" role="status">${ui.loading}</p><p class="sr" id="paint-keyboard">${ui.kbd}</p>
    </div>
   </div>
   <div class="paint-party" id="paint-party">${drawing.finishedAt?paintCelebration(drawing):''}</div>
@@ -1760,7 +1853,33 @@ async function paintLoad(id){
   const x=i%PAINT_SIZE,y=Math.floor(i/PAINT_SIZE),d=(x-xs[id]/counts[id])**2+(y-ys[id]/counts[id])**2;
   if(d<distances[id]){distances[id]=d;centers[id]=[x,y]}
  }
- return {id,labels,centers,regionCount:centers.filter(Boolean).length,paper,output:ctx.createImageData(PAINT_SIZE,PAINT_SIZE)};
+ // Find an interior point with room for a label in each irregular shape.
+ const marks=[],spaces=new Uint16Array(labels.length),best=new Uint16Array(256);
+ const anchors=[];
+ for(let y=1;y<PAINT_SIZE-1;y++){
+  for(let x=1;x<PAINT_SIZE-1;x++){
+   const p=y*PAINT_SIZE+x,id=labels[p];
+   if(!id)continue;
+   spaces[p]=1+Math.min(labels[p-1]===id?spaces[p-1]:0,labels[p-PAINT_SIZE]===id?spaces[p-PAINT_SIZE]:0);
+  }
+ }
+ for(let y=PAINT_SIZE-2;y>0;y--){
+  for(let x=PAINT_SIZE-2;x>0;x--){
+   const p=y*PAINT_SIZE+x,id=labels[p];
+   if(!id)continue;
+   const space=spaces[p]=Math.min(spaces[p],1+Math.min(labels[p+1]===id?spaces[p+1]:0,labels[p+PAINT_SIZE]===id?spaces[p+PAINT_SIZE]:0));
+   if(space<=best[id]||paper.data[p*4]<210)continue;
+   best[id]=space;
+   anchors[id]=[id,x,y,Math.floor(space*.7)];
+  }
+ }
+ const numbers=new Uint8Array(256),limit=PAINT_NUM_LIMITS[paintAge(id)];
+ centers.forEach((center,part)=>{
+  if(!center)return;
+  numbers[part]=(marks.length%limit)+1;
+  marks.push(anchors[part]||[part,...center,0]);
+ });
+ return {id,labels,centers,numbers,marks,regionCount:marks.length,paper,output:ctx.createImageData(PAINT_SIZE,PAINT_SIZE)};
 }
 function paintMount(){
  const canvas=$('#paint-canvas'),id=G.paintId,state=paintState();
@@ -1816,6 +1935,7 @@ function paintRender(canvas=$('#paint-canvas')){
   }
  }
  canvas.getContext('2d').putImageData(output,0,0);
+ paintGuide(canvas,drawing);
  $('#paint-save').disabled=!drawing.fills.size;
  $('#paint-save').hidden=Boolean(drawing.finishedAt);
  $('#paint-finish').disabled=!drawing.fills.size||Boolean(drawing.finishedAt);
@@ -1826,14 +1946,22 @@ function paintRender(canvas=$('#paint-canvas')){
 function paintRegion(canvas,id){
  if(!canvas.paint?.centers[id])return;
  const drawing=paintDrawing(canvas.paint.id),before=drawing.fills.get(id);
- const color=paintState().color,next=color==='#ffffff'?undefined:color;
+ const number=canvas.paint.numbers[id];
+ if(drawing.numbered&&drawing.number!==number){
+  $('#paint-message').textContent=`${paintUi().wrong} ${paintNumberText(number)}.`;
+  return;
+ }
+ $('#paint-message').textContent='';
+ const color=drawing.numbered?PAINT_COLORS[PAINT_NUMBERS[number-1]][0]:paintState().color;
+ const next=color==='#ffffff'?undefined:color;
  if(before===next)return;
- drawing.changes.push([id,before]);
+ drawing.changes.push([id,before??null]);
  if(next===undefined)drawing.fills.delete(id);else drawing.fills.set(id,next);
  const wasFinished=Boolean(drawing.finishedAt);
  drawing.finishedAt=null;
  paintRender(canvas);
  if(!wasFinished&&drawing.fills.size===canvas.paint.regionCount)paintFinish();
+ else paintSaveProgress(canvas.paint.id,drawing);
 }
 function paintTap(event){
  const canvas=event.currentTarget,assets=canvas.paint;
@@ -1862,7 +1990,7 @@ function paintKey(event){
  cursor.style.left=(c.left-p.left+x*c.width/PAINT_SIZE)+'px';
  cursor.style.top=(c.top-p.top+y*c.height/PAINT_SIZE)+'px';
  cursor.setAttribute('data-visible','');
- $('#paint-message').textContent=`${paintUi().part} ${id.toLocaleString(ST.lang==='ar'?'ar-JO':'en')}`;
+ $('#paint-message').textContent=`${paintUi().part} ${paintNumberText(paintDrawing(assets.id).numbered?assets.numbers[id]:id)}`;
 }
 function paintUndo(){
  const canvas=$('#paint-canvas');
@@ -1870,9 +1998,15 @@ function paintUndo(){
  const drawing=paintDrawing(canvas.paint.id),change=drawing.changes.pop();
  if(!change)return;
  const [id,before]=change;
- if(before===undefined)drawing.fills.delete(id);else drawing.fills.set(id,before);
+ if(before==null)drawing.fills.delete(id);else drawing.fills.set(id,before);
  drawing.finishedAt=null;
  paintRender(canvas);
+ paintSaveProgress(canvas.paint.id,drawing);
+}
+function paintSaveProgress(id,drawing){
+ const message=paintStore(id,drawing)?paintUi().autosaved:paintUi().unsaved;
+ const status=$('#paint-autosave');
+ if(status.textContent!==message)status.textContent=message;
 }
 function paintFinish(){
  const canvas=$('#paint-canvas');
@@ -1880,6 +2014,7 @@ function paintFinish(){
  const drawing=paintDrawing(canvas.paint.id);
  if(!drawing.fills.size||drawing.finishedAt)return;
  drawing.finishedAt=performance.now();
+ paintSaveProgress(canvas.paint.id,drawing);
  const party=$('#paint-party');
  party.innerHTML=paintCelebration(drawing);
  party.firstElementChild.classList.add('pz-animate');

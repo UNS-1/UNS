@@ -144,3 +144,61 @@ with sync_playwright() as p:
     expect(page.locator('.bb-ask .mm-hear')).to_have_count(0)
     expect(page.locator('.bb-spot-focus')).to_be_visible()
     print('All 25 images paint successfully; the matching guide remains available without Listen.')
+
+    page=browser.new_page(viewport={'width':390,'height':850},has_touch=True)
+    page.goto(url)
+    page.locator('[data-paint-cover="sailboat"]').tap()
+    canvas=ready(page)
+    mode=page.locator('#paint-number-mode')
+    mode.tap()
+    canvas=ready(page)
+    expect(mode).to_have_attribute('aria-pressed','true')
+    expect(page.locator('[data-paint-number]')).to_have_count(6)
+    overlay=page.locator('#paint-guide')
+    expect(overlay).to_be_visible()
+    expect(overlay).to_have_css('background-color','rgba(0, 0, 0, 0)')
+    assert overlay.bounding_box()==canvas.bounding_box()
+    region,point,number=canvas.evaluate("""canvas=>{
+      const point=canvas.paint.centers[2];
+      return [2,point,canvas.paint.numbers[2]];
+    }""")
+    area=canvas.bounding_box()
+    position={'x':point[0]*area['width']/400,'y':point[1]*area['height']/400}
+    original=pixel(canvas,point)
+    assert number!=1
+    canvas.tap(position=position)
+    expect(page.locator('#paint-message')).not_to_be_empty()
+    assert pixel(canvas,point)==original
+    page.locator(f'[data-paint-number="{number}"]').tap()
+    canvas.tap(position=position)
+    expect(page.locator('#paint-autosave')).not_to_be_empty()
+    colored=pixel(canvas,point)
+    assert colored!=original
+    page.locator('.paint-header .paint-secondary').tap()
+    expect(page.locator('[data-paint-cover="sailboat"] small')).to_be_visible()
+    expect(page.locator('.paint-resume')).to_be_visible()
+    page.reload()
+    page.locator('.paint-resume').tap()
+    canvas=ready(page)
+    expect(mode).to_have_attribute('aria-pressed','true')
+    expect(page.locator(f'[data-paint-number="{number}"]')).to_have_attribute('aria-pressed','true')
+    assert pixel(canvas,point)==colored
+    assert canvas.evaluate('(canvas,id)=>canvas.paint.numbers[id]',region)==number
+    assert page.evaluate("""()=>{
+      const layer=document.querySelector('#paint-guide').getContext('2d');
+      const drawing=paintDrawing('sailboat');
+      return drawing.fills.size===1&&layer.getImageData(0,0,400,400).data.some((value,i)=>i%4===3&&value>0);
+    }""")
+    mode.tap()
+    canvas=ready(page)
+    expect(mode).to_have_attribute('aria-pressed','false')
+    expect(page.locator('#paint-guide')).to_have_count(0)
+    expect(page.locator('[data-paint-color]')).to_have_count(12)
+    assert pixel(canvas,point)==colored
+    page.locator('#paint-undo').tap()
+    assert pixel(canvas,point)==original
+    page.goto(url)
+    expect(page.locator('.paint-resume')).to_have_count(0)
+    page.locator('[data-paint-cover="sailboat"]').tap()
+    assert pixel(ready(page),point)==original
+    print('Numbered colors, matching guidance, reload recovery, mode switching, and persisted undo passed.')
