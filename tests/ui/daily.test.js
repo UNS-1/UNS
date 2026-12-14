@@ -89,8 +89,8 @@ const { load, tick, assert, pass } = require('./load');
     assert.strictEqual(ev('G.sp.p'),stop+1);
   }
   assert.strictEqual(ev('G.sp.st'), 'done');
-  assert.strictEqual(ev('G.sp.stk'), 1, 'only a full trip awards a sticker');
-  w.revClose(); assert(d.querySelector('#sp-complete'), 'completed trip celebrates');
+  assert.strictEqual(ev('G.sp.stk'), 5, 'a completed trip awards five destination stickers');
+  while(w.eval('revq().length'))w.revClose(); assert(d.querySelector('#sp-complete'), 'completed trip celebrates');
   d.querySelector('#app .sp-go').click(); assert.strictEqual(ev('G.sp.p'), 0); assert.strictEqual(ev('G.sp.st'), 'play');
   pass('five destinations, friendly encounters, completion sticker and replay');
 

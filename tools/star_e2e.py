@@ -51,11 +51,24 @@ with sync_playwright() as p:
           g.boss.got=g.boss.hp-1;
           g.items=[{k:'l',l:g.lane,x:g.x,y:SP_PY}];
         }""")
-        expect(page.locator('#sp-complete')).to_be_visible()
-        assert page.evaluate('!revq().length && !Object.keys(stkLoad()).length')
+        modal=page.locator('.rev-modal')
+        expect(modal).to_be_visible()
+        expect(modal.locator('.rev-stage-image')).to_have_attribute('src','sticker-art/sp1.webp')
+        assert page.evaluate('Object.keys(stkLoad()).join()')=='sp1'
+        modal.locator('.stk-action').click()
+        expect(page.locator('.stk-album')).to_be_visible()
+        expect(page.locator('[data-sticker="sp1"]')).to_have_class('stk is-owned')
+        expect(page.locator('[data-sticker]')).to_have_count(45)
         if width==390:
-            page.evaluate("D.dt.d=D.dt.ids.slice();R()")
-            page.locator('.sp-done .sp-go').click()
+            page.reload()
+            expect(page.locator('[data-sticker="sp1"]')).to_have_class('stk is-owned')
+            assert page.evaluate("""async()=> {
+                const images=[...document.querySelectorAll('[data-sticker] img')];
+                const responses=await Promise.all(images.map(img=>fetch(img.src)));
+                return responses.length===45&&responses.every(response=>response.ok);
+            }""")
+            page.evaluate("D.dt.d=D.dt.ids.slice();go('star')")
+            page.locator('.sp-hero .sp-go').click()
             assert page.evaluate('!G.sp.practice')
             for index in range(5):
                 page.evaluate("""i=>{
@@ -67,16 +80,26 @@ with sync_playwright() as p:
                   g.boss.got=g.boss.hp-1;
                   g.items=[{k:'l',l:g.lane,x:g.x,y:SP_PY}];
                 }""",index)
-                if index<4:
-                    expect(page.locator('.sp-world.is-visited')).to_have_count(index+1)
+                expect(modal).to_be_visible()
+                expect(modal.locator('.rev-stage-image')).to_have_attribute('src',f'sticker-art/sp{index+1}.webp')
+                assert page.evaluate('(index)=>stkLoad()["sp"+(index+1)]===1',index)
+                expect(page.locator('.sp-world.is-visited')).to_have_count(index+1)
+                if index==1:
+                    modal.locator('.stk-action').click()
+                    expect(page.locator('[data-sticker="sp2"]')).to_have_class('stk is-owned')
+                    page.locator('.game-nav button').last.click()
+                    expect(page.locator('.sp-pause-sheet')).to_be_visible()
+                    page.locator('#sp-resume').click()
+                elif index<4:
+                    modal.locator('.rev-primary').click()
             expect(page.locator('#sp-complete')).to_be_visible()
-            expect(page.locator('.sp-world.is-visited')).to_have_count(5)
-            expect(page.locator('.rev-modal')).to_be_visible()
-            assert page.evaluate('G.sp.stk===1 && Object.keys(stkLoad()).length===1')
-            page.locator('.rev-modal button').click()
-            expect(page.locator('.rev-modal')).to_have_count(0)
+            expect(modal.locator('.rev-bonus img')).to_be_visible()
+            assert page.evaluate('G.sp.stk===5 && Object.keys(stkLoad()).length===6')
+            modal.locator('.stk-action').click()
+            expect(page.locator('.stk.is-owned')).to_have_count(6)
+        page.locator('.game-nav button').last.click()
         page.locator('#lg').click()
         expect(page.locator('#sp-title')).to_have_text('Uns Among the Stars')
         assert not errors,errors
-        print(f'{width}px: public practice, direct lane selection, arrow controls, pause, gentle flight and celebration passed.')
-    print('Unlocked trip visits all five illustrated destinations and awards its sticker once.')
+        print(f'{width}px: public practice, controls, a saved Moon sticker and returning from the album passed.')
+    print('The full flight awards all five illustrated destination stickers and a bonus.')
