@@ -207,9 +207,16 @@ button.locked{opacity:.65;border-style:dashed;cursor:not-allowed}
 .bb-hero{display:grid;gap:6px;background:#fcfbf5}
 .bb-hero h2{font-size:20px;padding-inline:3px}
 .bb-scene{display:block;width:100%;height:auto;aspect-ratio:3/2;border-radius:11px;overflow:hidden;background:#e9f4f5}
-.bb-spot{fill:none;stroke:#fff7d4;stroke-width:3px;vector-effect:non-scaling-stroke}
-.bb-spot-shadow{stroke:#58462f;stroke-width:5px;stroke-opacity:.82}
-.bb-spot-found{stroke:#ffffdb}
+.bb-spot{fill:none;vector-effect:non-scaling-stroke}
+.bb-spot-shadow{stroke:#503c25;stroke-width:5px;stroke-opacity:.82}
+.bb-spot-halo{stroke:#ffb744;stroke-width:8px;opacity:.76;filter:drop-shadow(0 0 4px #ffcb56);animation:bb-beacon 2s ease-in-out infinite}
+.bb-spot-focus{stroke:#fff7a4;stroke-width:3px}
+.bb-spot-found{stroke:#e8ffd9;stroke-width:2.5px;filter:drop-shadow(0 0 2px #175436)}
+@keyframes bb-beacon{50%{opacity:1;stroke-width:10px}}
+.bb-guide-swatch{display:inline-block;width:13px;height:13px;flex:none;border:2px solid #976308;border-radius:50%;background:#fff2ab;box-shadow:0 0 5px #ffca5a}
+.bb-guide-line{display:flex;align-items:center;gap:5px;color:#6b4718;font-size:13px}
+.bb-ask-actions{display:flex;gap:4px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.bb button.bb-guide[aria-pressed=true]{border-color:#b37a26;background:#fff5db}
 .bb-ask{display:flex;justify-content:space-between;align-items:center;gap:7px;min-width:0;border-bottom:1px solid #dce9ed;padding-block-end:7px}
 .bb-q{display:flex;align-items:center;gap:7px;min-width:0;font-weight:700;font-size:15px;line-height:1.45}
 .bb-q-text{display:grid;gap:2px}
@@ -256,6 +263,7 @@ button.locked{opacity:.65;border-style:dashed;cursor:not-allowed}
  .bb-hero,.bb-stage{padding:6px}
  .bb-hero h2{font-size:17px}
  .bb-ask{gap:4px}.bb-q{font-size:13px;gap:5px}.bb-q .bb-crop{width:41px;height:41px}
+ .bb-ask-actions{max-width:92px}.bb-ask-actions button.bb-outline{padding-inline:6px;font-size:12px}
  .bb-grid{gap:5px}
  .bb button.bub,.bb-matched{min-height:59px;padding:3px;border-radius:14px}
  .bb .bbody{max-width:72px}
@@ -1577,26 +1585,33 @@ const BUB_STAGES=[
  {"id":"studio","name":["طاولة الرسم","Art desk"],"items":[{"name":["العدسة المكبّرة","Magnifying glass"],"box":[59,77,223,252],"detail":[146,116,76,76]},{"name":["علبة الألوان","Paintbox"],"box":[304,67,279,232],"detail":[387,172,76,76]},{"name":["دفتر الرسم","Sketchbook"],"box":[602,43,247,261],"detail":[614,77,74,74]},{"name":["المقصّ","Scissors"],"box":[59,319,225,226],"detail":[78,403,75,75]},{"name":["المسطرة","Ruler"],"box":[289,369,316,135],"detail":[448,405,72,72]},{"name":["المنبّه","Alarm clock"],"box":[622,316,202,238],"detail":[690,384,83,83]}]},
  {"id":"beach","name":["أغراض الشاطئ","Beach finds"],"items":[{"name":["مظلّة الشاطئ","Beach umbrella"],"box":[49,13,260,200],"group":"shade"},{"name":["قبعة الشمس","Sun hat"],"box":[319,54,249,157],"group":"shade"},{"name":["النظّارة الشمسية","Sunglasses"],"box":[605,100,249,120],"group":"shade"},{"name":["القارب الشراعي","Sailboat"],"box":[72,216,202,179],"group":"water"},{"name":["عوامة السباحة","Swim ring"],"box":[311,216,232,188],"group":"water"},{"name":["المجداف","Paddle"],"box":[565,224,279,163],"group":"water"},{"name":["دلو الرمل","Sand bucket"],"box":[93,404,178,169],"group":"sand"},{"name":["مِجرفة الرمل","Sand shovel"],"box":[325,395,209,201],"group":"sand"},{"name":["قلعة الرمل","Sandcastle"],"box":[602,363,225,210],"group":"sand"}]}
 ];
+const BUB_ALTERNATE_BOARDS=[
+ {"id":"station","name":["محطّة المركبات","Transit square"],"items":[{"name":["سيارة الأجرة","Taxi"],"box":[42,193,252,138]},{"name":["شاحنة الإطفاء","Fire engine"],"box":[310,183,275,149]},{"name":["الترام البنفسجي","Purple tram"],"box":[609,176,247,155]},{"name":["عربة التخييم","Camper van"],"box":[24,343,271,187]},{"name":["الجرّار البرتقالي","Orange tractor"],"box":[317,347,264,191]},{"name":["الحفّارة الصفراء","Yellow excavator"],"box":[613,317,275,219]}]},
+ {"id":"greenhouse","name":["بيت الأزهار الزجاجي","The greenhouse"],"items":[{"name":["زهور الخشخاش","Poppies"],"box":[60,22,245,271]},{"name":["الزنابق البيضاء","White lilies"],"box":[326,14,250,281]},{"name":["زهور الأوركيد","Orchids"],"box":[606,21,270,270]},{"name":["أزهار القطيفة","Marigolds"],"box":[41,299,254,284]},{"name":["زهور السوسن","Irises"],"box":[316,287,259,294]},{"name":["زهور القرنفل","Carnations"],"box":[603,289,282,296]}]},
+ {"id":"trail","name":["ركن الرحلات","Hiking supplies"],"items":[{"name":["حقيبة الظهر","Backpack"],"box":[58,28,257,269],"detail":[167,123,80,80]},{"name":["البوصلة","Compass"],"box":[348,62,210,241],"detail":[406,139,78,78]},{"name":["الفانوس","Lantern"],"box":[618,24,180,273],"detail":[669,140,71,71]},{"name":["قارورة الماء","Water flask"],"box":[107,297,124,225],"detail":[123,307,78,78]},{"name":["المنظار","Binoculars"],"box":[296,324,253,197],"detail":[329,421,78,78]},{"name":["حذاء الرحلات","Hiking boot"],"box":[586,298,273,229],"detail":[676,350,78,78]}]},
+ {"id":"picnic","name":["نزهة في الحديقة","A park picnic"],"items":[{"name":["التفاحة","Apple"],"box":[151,75,147,163],"group":"snacks"},{"name":["الشطيرة","Sandwich"],"box":[341,79,223,154],"group":"snacks"},{"name":["قطعة الحلوى","Cupcake"],"box":[610,73,160,161],"group":"snacks"},{"name":["الكوب","Cup"],"box":[132,234,173,126],"group":"table"},{"name":["الشوكة","Fork"],"box":[335,241,215,114],"group":"table"},{"name":["الصحن","Plate"],"box":[580,233,224,139],"group":"table"},{"name":["الطائرة الورقية","Kite"],"box":[104,362,222,197],"group":"games"},{"name":["الكرة","Ball"],"box":[348,360,181,181],"group":"games"},{"name":["حبل القفز","Jump rope"],"box":[575,379,239,178],"group":"games"}]}
+];
+const BUB_STAGE_LABELS=[['المركبات','Vehicles'],['الأزهار','Flowers'],['التفاصيل','Details'],['المجموعات','Groups']];
 const BUB_NB=[3,4,5,6],BUB_PRIZES=BUB_STAGES.flatMap(stage=>stage.items.slice(0,3).map(item=>({stage,item})));
 const BUB_IMG_W=900,BUB_IMG_H=600;
 Object.assign(T.ar,{
- gm2:'عدسة أُنس',bb_map:'المراحل',bb_back:'مكاني السعيد',bb_pic:'أي فقاعة فيها الجزء المضيء من الصورة؟',bb_word:'اختر الغرض المطلوب من الصورة.',bb_detail:'انظر إلى التفصيل واختر الجزء الذي ينتمي إليه.',bb_group:'اختر الأجزاء الثلاثة التي تنتمي إلى هذه المجموعة.',
+ gm2:'عدسة أُنس',bb_map:'المراحل',bb_back:'مكاني السعيد',bb_pic:'اضغط على الفقاعة التي تُظهر الجزء داخل الدائرة.',bb_word:'اضغط على الفقاعة التي فيها هذا الغرض.',bb_detail:'طابق التفصيل الصغير مع الفقاعة التي يظهر فيها.',bb_group:'اضغط على ثلاث فقاعات من هذه المجموعة.',bb_guide:'الدائرة',bb_glow:'الدائرة تُريك مكان الغرض في اللوحة.',
  bb_try:'جرّب فقاعة أخرى.',bb_more:'بقيت أجزاء من المجموعة.',bb_right:'وجدت المطابقة!',bb_done:'أكملت هذه المرحلة!',bb_chest:'افتح صندوق الاكتشاف',bb_new:'أضفت صورة إلى ألبومك!',bb_full:'جمعت كل صور الألبوم!',bb_aq:'ألبوم الاكتشاف',bb_hear:'استمع',bb_next:'المطابقة التالية',bb_next_stage:'المرحلة التالية',bb_replay:'أعد المرحلة',bb_round:'المطابقة',bb_stages:'المراحل المكتملة',bb_of:'من',
- c_shade:'أغراض تقي من الشمس',c_water:'أغراض للعب في الماء',c_sand:'أغراض للعب بالرمل'
+ c_shade:'أغراض تقي من الشمس',c_water:'أغراض للعب في الماء',c_sand:'أغراض للعب بالرمل',c_snacks:'أطعمة النزهة',c_table:'أدوات المائدة',c_games:'أغراض للّعب'
 });
 Object.assign(T.en,{
- gm2:'Uns’s Magnifying Glass',bb_map:'Stages',bb_back:'My Happy Space',bb_pic:'Which bubble shows the highlighted part?',bb_word:'Find the named object in this picture.',bb_detail:'Look closely and choose the part it belongs to.',bb_group:'Choose the three parts that belong in this group.',
+ gm2:'Uns’s Magnifying Glass',bb_map:'Stages',bb_back:'My Happy Space',bb_pic:'Tap the bubble that shows the part inside the circle.',bb_word:'Tap the bubble with this object.',bb_detail:'Match the small detail to the bubble it comes from.',bb_group:'Tap three bubbles that belong to this group.',bb_guide:'Circle',bb_glow:'The circle shows where to look in the picture.',
  bb_try:'Try another bubble.',bb_more:'Keep looking for the rest of the group.',bb_right:'You found the match!',bb_done:'You finished this stage!',bb_chest:'Open the discovery chest',bb_new:'You added a picture to your album!',bb_full:'You found every picture in the album!',bb_aq:'Discovery album',bb_hear:'Listen',bb_next:'Next match',bb_next_stage:'Next stage',bb_replay:'Replay stage',bb_round:'Match',bb_stages:'Stages finished',bb_of:'of',
- c_shade:'Sun protection',c_water:'Playing in the water',c_sand:'Playing in the sand'
+ c_shade:'Sun protection',c_water:'Playing in the water',c_sand:'Playing in the sand',c_snacks:'Picnic food',c_table:'Tableware',c_games:'Playtime toys'
 });
 const bubNumber=n=>n.toLocaleString(ST.lang==='ar'?'ar-JO':'en');
 const bubName=item=>item.name[ST.lang==='ar'?0:1];
 const bubSource=stage=>`match-art/${stage.id}.webp`;
-function buildBubbles(level,rng=Math.random){
+function buildBubbles(level,board,rng=Math.random){
  const shuffle=list=>list.map(item=>[rng(),item]).sort((a,b)=>a[0]-b[0]).map(pair=>pair[1]);
- const {items}=BUB_STAGES[level-1],count=BUB_NB[level-1];
+ const {items}=board,count=BUB_NB[level-1];
  if(level<4){
-  return shuffle(items).map(item=>{
+  return shuffle(items).slice(0,4).map(item=>{
    const other=shuffle(items.filter(candidate=>candidate!==item)).slice(0,count-1);
    return {kind:['pic','word','detail'][level-1],tgt:[item],bub:shuffle([item,...other]),need:1};
   });
@@ -1617,14 +1632,19 @@ function bubLoad(){
  const clean=(values,min,max)=>Array.isArray(values)?[...new Set(values.filter(n=>Number.isInteger(n)&&n>=min&&n<=max))]:[];
  D.sea=clean(saved?.sea,0,BUB_PRIZES.length-1);
  D.bubStages=clean(saved?.stages,1,BUB_STAGES.length);
+ D.bubBoards=BUB_STAGES.map((_,i)=>saved?.boards?.[i]===1?1:0);
 }
 function bubSave(){
- try{localStorage.setItem(D.bubKey,JSON.stringify({sea:D.sea,stages:D.bubStages}))}catch(e){}
+ try{localStorage.setItem(D.bubKey,JSON.stringify({sea:D.sea,stages:D.bubStages,boards:D.bubBoards}))}catch(e){}
 }
 function newMatch(level=lvl('match')){
  bubLoad();
+ const index=level-1,variant=D.bubBoards[index];
+ const board=variant?BUB_ALTERNATE_BOARDS[index]:BUB_STAGES[index];
+ D.bubBoards[index]=1-variant;
+ bubSave();
  ST.cb=null;
- Object.assign(G,{mlv:level,mr:buildBubbles(level),r:0,w:0,fc:0,rec:null,pp:[],cl:0,lp:-1,wj:-1,wm:0,chest:0});
+ Object.assign(G,{mlv:level,bbBoard:board,bbGuide:true,mr:buildBubbles(level,board),r:0,w:0,fc:0,rec:null,pp:[],cl:0,lp:-1,wj:-1,wm:0,chest:0});
 }
 function bubChooseStage(level){
  mmStop();
@@ -1632,6 +1652,11 @@ function bubChooseStage(level){
  R();
  $('#bb-stage-title').focus({preventScroll:true});
  $('#bb-stage-title').scrollIntoView?.({block:'nearest'});
+}
+function bubToggleGuide(){
+ G.bbGuide=!G.bbGuide;
+ R();
+ $('#bb-guide').focus({preventScroll:true});
 }
 function popB(j){
  const rd=G.mr[G.r],item=rd?.bub[j];
@@ -1692,11 +1717,15 @@ function bubCrop(stage,item,detail=false){
 }
 function bubScene(stage,round){
  const i=ST.lang==='ar'?0:1, found=round?G.pp.map(index=>round.bub[index]):[];
- const marked=found.length?found:round?.kind==='pic'?round.tgt:[];
- const marks=marked.map(item=>{
-  const [x,y,w,h]=item.box,area=`x="${x}" y="${y}" width="${w}" height="${h}" rx="12"`;
-  return `<rect class="bb-spot bb-spot-shadow" ${area}/><rect class="bb-spot${found.length?' bb-spot-found':''}" ${area}/>`;
- }).join('');
+ const guide=round&&(round.kind==='pic'||G.bbGuide)?round.tgt.find(item=>!found.includes(item)):null;
+ const ring=(item,highlight)=>{
+  const [x,y,w,h]=item.box,cx=x+w/2,cy=y+h/2;
+  const rx=Math.min(w*.54,cx-3,BUB_IMG_W-cx-3),ry=Math.min(h*.57,cy-3,BUB_IMG_H-cy-3);
+  const area=`cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"`;
+  return highlight?`<ellipse class="bb-spot bb-spot-shadow" ${area}/><ellipse class="bb-spot bb-spot-halo" ${area}/><ellipse class="bb-spot bb-spot-focus" ${area}/>`:
+   `<ellipse class="bb-spot bb-spot-found" ${area}/>`;
+ };
+ const marks=found.map(item=>ring(item,false)).join('')+(guide?ring(guide,true):'');
  return `<figure class="bb-hero"><h2 id="bb-stage-title" tabindex="-1">${stage.name[i]}</h2>
  <svg class="bb-scene" viewBox="0 0 ${BUB_IMG_W} ${BUB_IMG_H}" role="img" aria-label="${stage.name[i]}">${bubImage(stage)}${marks}</svg></figure>`;
 }
@@ -1716,6 +1745,8 @@ function bubPlay(stage,round){
  const detail=kind==='detail'?bubCrop(stage,item,true):'';
  const count=kind==='group'?` · ${bubNumber(G.pp.length)} ${t('bb_of')} ${bubNumber(round.need)}`:'';
  const hint=kind==='pic'||kind==='detail'?` aria-label="${t('bb_'+kind)} ${bubName(item)}"`:'';
+ const helper=kind==='pic'?'':`<button type="button" id="bb-guide" class="bb-outline bb-guide" aria-pressed="${G.bbGuide}" onclick="bubToggleGuide()">${t('bb_guide')}</button>`;
+ const hintLine=kind!=='pic'&&G.bbGuide&&!G.cl?`<span class="bb-guide-line"><i class="bb-guide-swatch" aria-hidden="true"></i>${t('bb_glow')}</span>`:'';
  const hear=mmCan()?`<button type="button" class="bb-outline mm-hear" onclick="bubHear()">${t('bb_hear')}</button>`:'';
  const choices=round.bub.map((object,j)=>{
   const art=`<span class="bbody" aria-hidden="true" style="animation-delay:${j*.24}s">${bubCrop(stage,object)}</span>`;
@@ -1729,16 +1760,16 @@ function bubPlay(stage,round){
  const progress=`${t('bb_round')} ${bubNumber(G.r+1)} ${t('bb_of')} ${bubNumber(G.mr.length)}`;
  return `<section class="bb-stage" aria-label="${progress}">
   <div class="bb-toolbar"><span>${progress}</span><progress aria-label="${t('bb_round')}" max="${G.mr.length}" value="${G.r+(G.cl?1:0)}"></progress></div>
-  <div class="bb-ask"><div class="bb-q" id="bb-question" tabindex="-1"${hint}>${detail}<span class="bb-q-text">${target}<span>${t('bb_'+kind)}${count}</span></span></div>${hear}</div>
+  <div class="bb-ask"><div class="bb-q" id="bb-question" tabindex="-1"${hint}>${detail}<span class="bb-q-text">${target}<span>${t('bb_'+kind)}${count}</span>${hintLine}</span></div><div class="bb-ask-actions">${hear}${helper}</div></div>
   <div class="bb-grid" data-cols="${round.bub.length===4?4:3}">${choices}</div>
   <p class="bb-feedback${G.cl?' bb-cel':G.wm?' bb-try':''}" role="status">${status?t(status):''}</p>
   ${G.cl?`<button type="button" class="bb-action bb-next" id="bb-next" onclick="bubNext()">${t('bb_next')}</button>`:''}</section>`;
 }
 function bubView(){
- const stage=BUB_STAGES[G.mlv-1],i=ST.lang==='ar'?0:1,round=G.mr[G.r];
- const route=BUB_STAGES.map((step,k)=>{
+ const stage=G.bbBoard,i=ST.lang==='ar'?0:1,round=G.mr[G.r];
+ const route=BUB_STAGE_LABELS.map((label,k)=>{
   const level=k+1,done=D.bubStages.includes(level);
-  return `<button type="button" class="bb-stop" data-stage="${level}" ${G.mlv===level?'aria-current="step"':''} ${done?'data-finished':''} onclick="bubChooseStage(${level})"><span class="bb-stop-mark" aria-hidden="true">${done?'✓':bubNumber(level)}</span><span>${step.name[i]}</span></button>`;
+  return `<button type="button" class="bb-stop" data-stage="${level}" ${G.mlv===level?'aria-current="step"':''} ${done?'data-finished':''} onclick="bubChooseStage(${level})"><span class="bb-stop-mark" aria-hidden="true">${done?'✓':bubNumber(level)}</span><span>${label[i]}</span></button>`;
  }).join('');
  return `<section class="bb" aria-labelledby="bb-title">
   <div class="bb-head"><h1 id="bb-title">${t('gm2')}</h1><button type="button" class="bb-outline" onclick="go('happy')">${t('bb_back')}</button></div>
