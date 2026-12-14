@@ -456,6 +456,65 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:16px}
  .pz-celebration-scene{height:130px}
 }
 .pz-ghost svg{display:block;width:100%;height:auto}
+/* Illustrated memory cards */
+.mem-room{--mem-ink:#35264f;--mem-muted:#625477;--mem-line:#dfd1eb;--mem-purple:#684389;max-width:850px;margin-inline:auto;color:var(--mem-ink)}
+.mem-room :is(h1,h2,p){margin:0;color:inherit}
+.mem-room button{min-height:44px}
+.mem-room button:focus-visible{outline:3px solid #66438e;outline-offset:3px}
+.mem-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px;margin-block-end:10px}
+.mem-room button.mem-soft{border:1px solid var(--mem-line);background:#fffaf5;color:var(--mem-ink);padding:5px 12px;border-radius:11px;font-size:14px}
+.mem-hero{position:relative;isolation:isolate;display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(122px,.52fr);gap:12px;padding:clamp(12px,3vw,23px);border:1px solid #dacce8;border-radius:23px;background:radial-gradient(ellipse at 88% 40%,#ffeabf 0,transparent 56%),linear-gradient(125deg,#fffaf7 0,#eee3ff 62%,#fce9f4 100%);overflow:hidden}
+.mem-hero h1{font-size:clamp(27px,5.2vw,48px);line-height:1.12;letter-spacing:-.02em}
+.mem-hero p{margin-block-start:9px;color:var(--mem-muted);font-size:clamp(13px,2.5vw,17px);max-width:31ch}
+.mem-sample{position:relative;display:grid;place-items:center;aspect-ratio:2/1;min-height:88px;max-height:150px}
+.mem-sample-img{position:absolute;width:34%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:13%;border:2px solid #fffaf4;box-shadow:0 5px 11px #5e3b7b2b;background:#fffcf6}
+.mem-sample-img:nth-child(1){transform:translateX(-62%) rotate(-13deg)}
+.mem-sample-img:nth-child(2){transform:translateX(62%) rotate(13deg)}
+.mem-sample-img:nth-child(3){transform:translateY(-3%) rotate(-2deg)}
+.mem-layout{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:12px;margin-block-start:11px;align-items:start}
+.mem-controls,.mem-board-panel{min-width:0;border:1px solid var(--mem-line);border-radius:18px;background:#fffdfb;padding:11px}
+.mem-controls h2{font-size:15px;margin-block-end:7px}
+.mem-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.mem-room button.mem-level{display:grid;align-content:center;gap:1px;min-width:0;min-height:48px;padding:3px;background:#fbf5ff;border:1px solid var(--mem-line);border-radius:10px;color:var(--mem-ink);font-size:15px;line-height:1.25}
+.mem-level small{font-size:10px;font-weight:500}
+.mem-room button.mem-level[aria-pressed=true]{background:#eadbff;border-color:#8a62ad;box-shadow:inset 0 0 0 1px #8a62ad}
+.mem-board-panel{background:linear-gradient(180deg,#fbf7ff,#f3eafc)}
+.mem-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mem-muted)}
+.mem-meta strong{color:var(--mem-ink)}
+.mem-progress{width:100%;height:8px;display:block;margin:7px 0 6px;border:0;border-radius:12px;appearance:none;background:#e5d9f1;overflow:hidden;accent-color:#7c55a1}
+.mem-progress::-webkit-progress-bar{background:#e5d9f1}
+.mem-progress::-webkit-progress-value{background:linear-gradient(90deg,#7d54a4,#55a58d);border-radius:12px;transition:width .25s ease}
+.mem-progress::-moz-progress-bar{background:#77529d;border-radius:12px}
+.mem-room .mem-feedback{min-height:1.5em;font-size:14px;color:#4e376a;margin-block-end:8px}
+.mem-grid{display:grid;grid-template-columns:repeat(var(--mem-cols),minmax(0,118px));justify-content:center;gap:clamp(5px,1.3vw,10px)}
+.mem-room button.mem-card{display:block;width:100%;min-width:0;min-height:0;padding:0;border:0;border-radius:12%;background:none;box-shadow:none;aspect-ratio:1;perspective:620px;touch-action:manipulation}
+.mem-room button.mem-card:hover{transform:none}
+.mem-turn{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .32s cubic-bezier(.2,.69,.28,1.05)}
+.mem-card.is-open .mem-turn{transform:rotateY(180deg)}
+.mem-face{position:absolute;inset:0;display:grid;place-items:center;border-radius:12%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mem-back{color:#f7ebff;border:1px solid #724691;background:radial-gradient(circle at 23% 20%,#e6bfef4a 0 3%,transparent 4%),radial-gradient(circle at 79% 79%,#f7d8ee42 0 4%,transparent 5%),linear-gradient(145deg,#8759aa,#5a397d);box-shadow:inset 0 0 0 3px #ffffff24,0 2px 3px #52386b26}
+.mem-back::before{content:'';position:absolute;inset:11%;border:1px solid #e6c7f67a;border-radius:20%;transform:rotate(8deg)}
+.mem-back-mark{position:relative;display:grid;place-items:center;width:49%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f5dbf44a,transparent 72%);color:#ffe4a4;font-size:clamp(22px,4.7vw,44px);line-height:1;text-shadow:0 3px 8px #2e174e5e}
+.mem-front{border:2px solid #d9c5e7;background:#fffcf6;transform:rotateY(180deg)}
+.mem-front img{height:100%;width:100%;object-fit:cover}
+.mem-card.is-matched .mem-front{border-color:#65a892}
+.mem-check{position:absolute;inset-inline-end:4px;bottom:4px;width:23px;height:23px;display:none;place-items:center;border-radius:50%;border:1px solid #fff;background:#257259;color:#fff;font-size:14px;line-height:1}
+.mem-card.is-matched .mem-check{display:grid}
+.mem-card:not(.is-open):hover .mem-back{filter:brightness(1.13)}
+.mem-finish{margin-block-start:12px}
+.mem-finish h2{font-size:clamp(20px,5vw,30px);color:var(--mem-ink)}
+.mem-finish button.mem-soft{justify-self:center}
+@media(max-width:690px){
+ body:has(.mem-room)>header{position:static}
+ .mem-layout{grid-template-columns:minmax(0,1fr);gap:8px}
+ .mem-controls,.mem-board-panel{padding:8px}
+ .mem-levels{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ .mem-grid{grid-template-columns:repeat(var(--mem-mobile),minmax(0,106px))}
+ .mem-top button{flex:0 1 auto}
+}
+.rm .mem-turn{transition:none}
+.rm .mem-finish :is(.pz-celebration-star,.pz-burst,.pz-party-shape){animation:none}
+@media(prefers-reduced-motion:reduce){.mem-turn{transition:none}.mem-progress::-webkit-progress-value{transition:none}}
 /* Coloring album and tap-to-fill studio */
 .paint-room{--paint-ink:#392c51;--paint-muted:#695776;--paint-line:#e5d9ed;--paint-accent:#644486;max-width:870px;margin-inline:auto;color:var(--paint-ink)}
 .paint-room h1,.paint-room h2,.paint-room p,.paint-room figure{margin:0;color:inherit}
@@ -623,7 +682,7 @@ function setCh(v){PS.p.settings.challenge=v;psSave();R()}
 function setHints(v){PS.p.settings.hints=v;psSave();R()}
 function setLvG(L,g){setLevel(PS.p,g,L);psSave();R()}
 function resetLv(){PS.p.levels={};PS.p.recent={};PS.confirm=0;psSave();R()}
-function setMem(L){setLevel(PS.p,'memory',L);psSave();newMem(L);R()}
+function setMem(L){setLevel(PS.p,'memory',L);psSave();newMem(L);R();$(`[data-mem-level="${L}"]`)?.focus({preventScroll:true})}
 function setMatch(L){setLevel(PS.p,'match',L);psSave();newMatch(L);R()}
 function newPrompt(){ST.dp=(ST.dp||0)+1;const e=document.getElementById('dp');if(e)e.textContent=drawPrompt()}
 function drawPrompt(){const a=DRAW_PROMPTS[ageNow()];return a[(ST.dp||0)%a.length][ST.lang==='ar'?0:1]}
@@ -666,7 +725,7 @@ function setTh(k){ST.theme=k;R()}
 function renderTh(){{const ad=ST.view==='nurse'||ST.view==='care'||ST.view==='landing',e=document.documentElement;if(ad)e.removeAttribute('data-age');else e.setAttribute('data-age',ageNow())}thSave(ST.theme);thRender(ST.theme,ST.view==='nurse'||ST.view==='care',k=>t('th_'+k),'setTh')}
 ST.theme=thLoad(ST.theme);
 function R(){renderTh();document.documentElement.lang=ST.lang;document.documentElement.dir=ST.lang==='ar'?'rtl':'ltr';$('#lg').textContent=t('lang');$('#rm').textContent=t('rm');$('#rm').setAttribute('aria-pressed',ST.rm);$('#top').innerHTML=nav();$('#ft').textContent=t('about')+' · v2026-12-08-academy';
-const mainView=['match','puzzle','pzplay','album','color'].includes(ST.view)?V[ST.view]()+compBubble():compBubble()+V[ST.view]();$('#app').innerHTML=mainView+skillStrip()+taskBar();if(ST.view==='puzzle')$('#pz-scenes').scrollLeft=G.pc.galleryScroll||0;dtSync();if(ST.view==='star')spInit();revShow();if(ST.view==='draw')initCanvas();if(ST.view==='color')paintMount();if(ST.view==='acad'&&ST.lb)libProbe();if(ST.view==='health'&&ST.step===1)initBody()}
+const mainView=['match','mem','puzzle','pzplay','album','color'].includes(ST.view)?V[ST.view]()+compBubble():compBubble()+V[ST.view]();$('#app').innerHTML=mainView+skillStrip()+taskBar();if(ST.view==='puzzle')$('#pz-scenes').scrollLeft=G.pc.galleryScroll||0;dtSync();if(ST.view==='star')spInit();revShow();if(ST.view==='draw')initCanvas();if(ST.view==='color')paintMount();if(ST.view==='acad'&&ST.lb)libProbe();if(ST.view==='health'&&ST.step===1)initBody()}
 const back=(to='home')=>`<p><button onclick="go('${to}')">← ${t('back')}</button></p>`;
 const V={
 landing:()=>{const x=(p,q)=>ST.lang==='ar'?p:q,i=ST.lang==='ar'?0:1,ACC=['crown','scarf','bow','hat','glasses','none','bow','none','hat','glasses'],sel=ST.lpf,nm=sel?COMP_NAMES[sel][i]:'',
@@ -729,7 +788,7 @@ album:()=>paintAlbum(),
 color:()=>paintView(),
 puzzle:()=>pzSetup(),
 pzplay:()=>pzPlay(),
-mem:()=>{const done=G.c.length>0&&G.m.length===G.c.length;return back('happy')+`<h2>🃏 ${t('gm1')}</h2><p><small>${t('mem_how')}</small></p><h3>${t('lv_t')}</h3>${levelChips('memory','setMem',G.ml)}<p><small>${t('lv_pairs').replace('{n}',MEM_PAIRS[G.ml-1])}</small></p><div class="grid" style="grid-template-columns:repeat(${MEM_COLS[G.ml-1]},1fr)">${G.c.map((e,i)=>{const s=G.o.includes(i)||G.m.includes(i);return`<button style="min-height:64px;font-size:30px" aria-label="${s?e:t('gcard')}" onclick="flip(${i})">${s?e:'⭐'}</button>`}).join('')}</div>${done?`<p class="card c2"><b>${t('gdone')}</b></p>${adaptNote(G.mrec)}`:''}<p><button onclick="newMem();R()">${t('gnew')}</button></p>`},
+mem:()=>memView(),
 match:()=>bubView(),
 draw:()=>back('happy')+`<h2>${t('draw')}</h2><p class="card c4">💡 ${t('dr_idea')}: <b id="dp">${drawPrompt()}</b> <button onclick="newPrompt()">${t('dr_new')}</button></p><canvas id="cv" width="520" height="360" aria-label="${t('draw')}" tabindex="0"></canvas><p><small>${t('kbd')}</small></p><div class="chips"><span class="pal" style="display:contents">${palette()}</span><label>${t('size')} <input type="range" min="2" max="24" value="${ST.sz}" oninput="ST.sz=+this.value"></label></div><div class="chips"><button onclick="undo()">↩ ${t('undo')}</button><button onclick="clr()">${t('clr')}</button><button class="pri" onclick="saveArt()">${t('save')}</button></div>`,
 wish:()=>{const mine=D.wishes.filter(w=>!w.demo).slice().reverse();return back()+`<h2>🌸 ${t('wish')}</h2><p class="card c3">${t('wnote')}</p>${ST.wmsg===1?`<p class="card c2" role="status">${t('wsent')}</p>`:''}${ST.wmsg===2?`<p class="card c4" role="status">${t('w_empty')}</p>`:''}<div class="card c0"><label for="wt"><h3>✍️ ${t('w_own')}</h3></label><textarea id="wt" rows="3" maxlength="200" placeholder="${t('w_ph')}" oninput="ST.wtxt=this.value;wcount()">${esc(ST.wtxt||'')}</textarea><p><small id="wc">${(ST.wtxt||'').length}/200</small></p><p><button class="pri" onclick="addOwnWish()">${t('w_send')}</button></p><p><small>${t('w_priv')}</small></p></div><p>${t('w_or')}</p><div class="chips">${[1,2,3,4,5].map(i=>`<button onclick="addWish('wm${i}')">🌼 ${t('wm'+i)}</button>`).join('')}</div>${mine.length?`<div class="card c1"><h3>${t('w_mine')}</h3>${mine.map(w=>`<p>🌼 ${wishText(w)}<br><small>${w.rev?'✅ '+t('w_seen'):'⏳ '+t('w_wait')}</small>${w.reply?`<br><b>💬 ${t('wr'+w.reply)}</b> <small>— ${t('wr_from')}</small>`:''}</p>`).join('')}</div>`:''}`},
@@ -1071,8 +1130,136 @@ const mmRow=r=>`<span class="mm-mini">${r.v.map(x=>mmFaceSvg([x],null,44)).join(
 function mmCare(){const l=D.reports.filter(r=>mmCareSees(r)&&r.mm);return l.length?`<div class="mm-care">${l.slice(-6).reverse().map(r=>`<span class="mm-mini" title="${esc(r.ts)}">${r.v.map(x=>mmFaceSvg([x],null,40)).join('')}<span aria-hidden="true">${r.w.map(x=>MMI[x]||'').join('')}</span></span>`).join('')}</div><small>${t('mm_carenote')}</small>`:''}
 
 function sendSym(){D.reports.push({id:nid++,k:'sym',a:[...ST.a],pain:ST.pain,q:ST.q,s:[...ST.s],h:[...ST.h],bm:packMarks(ageNow(),ST.bm),ts:now()});ST.step=6;compEvent('health_ack',{},'health');R()}
-function newMem(l){ST.cb=null;const L=l||lvl('memory'),e=MEM_EMO.slice(0,MEM_PAIRS[L-1]);G.ml=L;G.c=[...e,...e].sort(()=>Math.random()-.5);G.o=[];G.m=[];G.lock=0;G.mv=0;G.mrec=null}
-function flip(i){if(G.lock||G.o.includes(i)||G.m.includes(i))return;G.o.push(i);if(G.o.length===2){G.mv++;if(G.c[G.o[0]]===G.c[G.o[1]]){G.m.push(...G.o);G.o=[];if(G.m.length===G.c.length&&!G.mrec){G.mrec=record(PS.p,'memory',G.c.length/2/G.mv,false,ageNow(),G.ml);psSave();compEvent('done',{x:t('gm1'),res:G.mrec},'mem')}}else{G.lock=1;R();setTimeout(()=>{G.o=[];G.lock=0;R()},1000);return}}R()}
+const MEM_PICTURES={
+ 'race-car':['سيارة السباق','Race car'],sunflower:['دوّار الشمس','Sunflower'],rocket:['الصاروخ','Rocket'],cupcake:['قطعة الحلوى','Cupcake'],
+ balloon:['المنطاد','Hot-air balloon'],'watering-can':['إبريق الريّ','Watering can'],fox:['الثعلب','Fox'],sailboat:['القارب الشراعي','Sailboat'],
+ camera:['آلة التصوير','Camera'],butterfly:['الفراشة','Butterfly'],'ice-cream':['المثلجات','Ice cream'],kite:['الطائرة الورقية','Kite'],
+ train:['القطار','Train'],cactus:['الصبّار','Cactus'],umbrella:['المظلّة','Umbrella'],teapot:['إبريق الشاي','Teapot'],
+};
+const MEM_TEXT={
+ ar:{title:'لعبة الذاكرة',tip:'اقلب بطاقتين واعثر على الرسمتين المتطابقتين.',start:'اختر بطاقة لتبدأ.',second:'اختر بطاقة ثانية.',match:'أحسنت! وجدت زوجًا.',retry:'تذكّر مكان البطاقتين وحاول مجددًا.',found:'الأزواج',moves:'المحاولات',pairs:'أزواج',pick:'اختر المستوى',done:'وجدت جميع الأزواج!',covered:'بطاقة مقلوبة',matched:'تمّت المطابقة',again:'جولة جديدة'},
+ en:{title:'Memory Cards',tip:'Turn over two cards and find the matching pictures.',start:'Pick a card to begin.',second:'Pick a second card.',match:'Well done! You found a pair.',retry:'Remember where the cards are and try again.',found:'Pairs found',moves:'Turns',pairs:'pairs',pick:'Choose a level',done:'You found every pair!',covered:'Face-down card',matched:'Matched',again:'New round'},
+};
+const memUi=()=>MEM_TEXT[ST.lang];
+const memNum=n=>n.toLocaleString(ST.lang==='ar'?'ar-JO':'en');
+const memImg=id=>`memory-art/${id}.webp`;
+const memDone=()=>G.c.length>0&&G.m.length===G.c.length;
+const memCount=(found,total)=>`${memNum(found)} ${ST.lang==='ar'?'من':'of'} ${memNum(total)}`;
+const memPairLabel=n=>memNum(n)+' '+(ST.lang==='ar'&&n>10?'زوجًا':memUi().pairs);
+function memCardState(i){
+ const matched=G.m.includes(i),open=matched||G.o.includes(i);
+ const picture=MEM_PICTURES[G.c[i]][ST.lang==='ar'?0:1],ui=memUi();
+ return {matched,open,label:`${memNum(i+1)} · ${open?picture:ui.covered}${matched?` · ${ui.matched}`:''}`};
+}
+function memView(){
+ const ui=memUi(),total=G.c.length/2,found=G.m.length/2,columns=MEM_COLS[G.ml-1];
+ const levels=MEM_PAIRS.map((pairs,i)=>`<button type="button" class="mem-level" data-mem-level="${i+1}" aria-pressed="${G.ml===i+1}" aria-label="${ui.pick} ${memNum(i+1)} · ${memPairLabel(pairs)}" onclick="setMem(${i+1})"><b>${memNum(i+1)}</b><small>${memPairLabel(pairs)}</small></button>`).join('');
+ const cards=G.c.map((id,i)=>{
+  const {matched,open,label}=memCardState(i);
+  return `<button type="button" class="mem-card${open?' is-open':''}${matched?' is-matched':''}" data-mem-card="${i}" aria-label="${label}" aria-disabled="${matched||open||Boolean(G.lock)}" onclick="flip(${i})"><span class="mem-turn" aria-hidden="true"><span class="mem-face mem-back"><span class="mem-back-mark">✦</span></span><span class="mem-face mem-front"><img src="${memImg(id)}" width="224" height="224" alt="" decoding="async"><span class="mem-check">✓</span></span></span></button>`;
+ }).join('');
+ return `<section class="mem-room" aria-labelledby="mem-title">
+  <div class="mem-top"><button class="mem-soft" type="button" onclick="go('happy')">${t('n_s')}</button><button class="mem-soft" id="mem-restart" type="button" onclick="memRestart()">${ui.again}</button></div>
+  <div class="mem-hero"><div><h1 id="mem-title">${ui.title}</h1><p>${ui.tip}</p></div><div class="mem-sample" aria-hidden="true">${['sunflower','race-car','rocket'].map(id=>`<img class="mem-sample-img" src="${memImg(id)}" alt="" width="224" height="224">`).join('')}</div></div>
+  <div class="mem-layout">
+   <div class="mem-controls"><h2 id="mem-level-title">${ui.pick}</h2><div class="mem-levels" role="group" aria-labelledby="mem-level-title">${levels}</div></div>
+   <div class="mem-board-panel">
+    <div class="mem-meta"><span>${ui.found} <strong id="mem-found">${memCount(found,total)}</strong></span><span>${ui.moves} <strong id="mem-moves">${memNum(G.mv)}</strong></span></div>
+    <progress class="mem-progress" id="mem-progress" value="${found}" max="${total}" aria-label="${ui.found}"></progress>
+    <p id="mem-feedback" class="mem-feedback" role="status">${ui[G.memFeedback]}</p>
+    <div class="mem-grid" role="group" aria-label="${ui.title}" style="--mem-cols:${columns};--mem-mobile:${Math.min(columns,4)}" onkeydown="memKey(event)">${cards}</div>
+    ${memDone()?memFinishView():''}
+   </div>
+  </div>
+ </section>`;
+}
+function memFinishView(){
+ const ui=memUi();
+ return `<div class="mem-finish pz-celebration pz-animate" aria-labelledby="mem-done">${unsCelebrationArt(G.memFinished)}<h2 id="mem-done" tabindex="-1">${ui.done}</h2><button class="mem-soft" type="button" onclick="memRestart()">${ui.again}</button>${adaptNote(G.mrec)}</div>`;
+}
+function memShuffled(items){
+ const result=items.slice();
+ for(let i=result.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [result[i],result[j]]=[result[j],result[i]];
+ }
+ return result;
+}
+function newMem(l){
+ clearTimeout(G.memTimer);
+ ST.cb=null;
+ const level=l||lvl('memory'),count=MEM_PAIRS[level-1];
+ let pictures=memShuffled(Object.keys(MEM_PICTURES)).slice(0,count);
+ if(G.c?.length===count*2&&pictures.every(id=>G.c.includes(id))){
+  const next=Object.keys(MEM_PICTURES).find(id=>!G.c.includes(id));
+  pictures=[...pictures.slice(1),next];
+ }
+ G.ml=level;G.c=memShuffled([...pictures,...pictures]);G.o=[];G.m=[];G.lock=0;G.mv=0;G.mrec=null;
+ G.memFeedback='start';G.memFinished=null;
+}
+function memRestart(){
+ newMem();
+ R();
+ $('[data-mem-card="0"]')?.focus({preventScroll:true});
+ $('#mem-feedback')?.scrollIntoView?.({block:'nearest'});
+}
+function memSync(){
+ if(ST.view!=='mem')return;
+ document.querySelectorAll('[data-mem-card]').forEach(button=>{
+  const {matched,open,label}=memCardState(Number(button.dataset.memCard));
+  button.classList.toggle('is-open',open);
+  button.classList.toggle('is-matched',matched);
+  button.setAttribute('aria-label',label);
+  button.setAttribute('aria-disabled',matched||open||Boolean(G.lock));
+ });
+ const found=G.m.length/2;
+ $('#mem-found').textContent=memCount(found,G.c.length/2);
+ $('#mem-moves').textContent=memNum(G.mv);
+ $('#mem-progress').value=found;
+ const feedback=$('#mem-feedback'),message=memUi()[G.memFeedback];
+ if(feedback.textContent!==message)feedback.textContent=message;
+}
+function flip(i){
+ if(G.lock||!G.c[i]||G.o.includes(i)||G.m.includes(i))return;
+ G.o.push(i);
+ if(G.o.length===1){G.memFeedback='second';memSync();return}
+ G.mv++;
+ if(G.c[G.o[0]]!==G.c[G.o[1]]){
+  G.lock=1;
+  G.memFeedback='retry';
+  memSync();
+  G.memTimer=setTimeout(()=>{G.o=[];G.lock=0;memSync()},1000);
+  return;
+ }
+ G.m.push(...G.o);G.o=[];G.memFeedback='match';
+ if(!memDone()){memSync();return}
+ G.memFinished=performance.now();
+ G.mrec=record(PS.p,'memory',G.c.length/2/G.mv,false,ageNow(),G.ml);
+ psSave();
+ compEvent('done',{x:t('gm1'),res:G.mrec},'mem');
+ memSync();
+ $('.mem-board-panel').insertAdjacentHTML('beforeend',memFinishView());
+ $('#app > .cbub')?.remove();
+ $('.mem-room').insertAdjacentHTML('afterend',compBubble());
+ // Let the last card finish turning before moving focus to the celebration.
+ G.memTimer=setTimeout(()=>{
+  if(ST.view!=='mem')return;
+  const heading=$('#mem-done');
+  heading?.focus({preventScroll:true});
+  heading?.scrollIntoView?.({block:'nearest'});
+ },ST.rm||window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches?0:340);
+}
+function memKey(event){
+ const index=Number(event.target.dataset.memCard);
+ if(!Number.isInteger(index))return;
+ const columns=getComputedStyle(event.currentTarget).gridTemplateColumns.split(' ').length,rtl=ST.lang==='ar'?-1:1;
+ const steps={ArrowRight:rtl,ArrowLeft:-rtl,ArrowUp:-columns,ArrowDown:columns};
+ if(!Object.hasOwn(steps,event.key))return;
+ event.preventDefault();
+ const next=index+steps[event.key];
+ if((event.key==='ArrowRight'||event.key==='ArrowLeft')&&Math.floor(next/columns)!==Math.floor(index/columns))return;
+ $(`[data-mem-card="${next}"]`)?.focus({preventScroll:true});
+}
 function nurseLock(){ST.npt=null;ST.nok=0;ST.nerr=0;ST.role='child';go('home')}
 /* ===== Nursing board v2 (demo): patient list -> one private file per patient, each with its own family code ===== */
 const ncGen=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=crypto.getRandomValues(new Uint8Array(10)),c=[...b].map(q=>A[q%A.length]).join('');return c.slice(0,5)+'-'+c.slice(5)};
