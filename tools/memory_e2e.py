@@ -17,12 +17,24 @@ with sync_playwright() as playwright:
         page.goto(URL)
         levels=page.locator('[data-mem-level]')
         cards=page.locator('[data-mem-card]')
-        expect(levels).to_have_count(6)
-        levels.nth(5).click()
-        expect(cards).to_have_count(24)
-        assert page.evaluate('document.documentElement.scrollWidth===innerWidth')
-        assert cards.first.bounding_box()['width']>=44
-        levels.first.click()
+        ages=page.locator('[data-mem-age]')
+        expect(ages).to_have_count(3)
+        expect(ages.first).to_have_attribute('aria-pressed','true')
+        expect(cards).to_have_count(6)
+        sizes=[]
+        for band,(regular,extra) in enumerate(((6,8),(12,16),(20,24))):
+            ages.nth(band).click()
+            expect(ages.nth(band)).to_have_attribute('aria-pressed','true')
+            expect(levels).to_have_count(2)
+            expect(cards).to_have_count(regular)
+            sizes.append(cards.first.bounding_box()['width'])
+            levels.last.click()
+            expect(cards).to_have_count(extra)
+            assert page.evaluate('document.documentElement.scrollWidth===innerWidth')
+        assert sizes[0]>sizes[1]>sizes[2]>=44,sizes
+
+        ages.first.click()
+        expect(ages.first).to_be_focused()
         expect(cards).to_have_count(6)
         deck=page.evaluate('G.c.slice()')
         different=next(i for i,id in enumerate(deck) if id!=deck[0])
@@ -52,11 +64,26 @@ with sync_playwright() as playwright:
         page.locator('.mem-finish button').click()
         expect(page.locator('#mem-progress')).to_have_js_property('value',0)
         assert set(page.evaluate('G.c'))!=set(deck)
+        expect(ages.first).to_have_attribute('aria-pressed','true')
+        levels.last.click()
+        page.evaluate("PS.p.recent.memory=[{s:100,h:false},{s:100,h:false}]")
+        page.evaluate("""()=>{
+          const pairs={};G.c.forEach((id,i)=>(pairs[id]??=[]).push(i));
+          for(const [a,b] of Object.values(pairs)){flip(a);flip(b)}
+        }""")
+        page.locator('.mem-finish button').click()
+        expect(cards).to_have_count(8)
+        expect(ages.first).to_have_attribute('aria-pressed','true')
         reduced=page.locator('#rm')
         reduced.click()
         expect(page.locator('.mem-turn').first).to_have_css('transition-duration','0s')
         english=page.locator('#lg')
         english.click()
         expect(page.locator('#mem-title')).to_have_text('Memory Cards')
+        labels=ages.locator('b').all_text_contents()
+        page.evaluate("go('album')")
+        assert page.locator('[data-paint-filter] b').all_text_contents()==labels
+        page.evaluate("go('mem')")
+        expect(ages.first).to_have_attribute('aria-pressed','true')
         assert not errors,errors
-        print(f'{width}px: six levels, keyboard, picture flip, mismatch, matches, celebration, restart and reduced motion passed.')
+        print(f'{width}px: three age groups, six levels, larger first cards, keyboard, picture flip, mismatch, matches, celebration, restart and reduced motion passed.')
