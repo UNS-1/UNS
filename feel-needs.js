@@ -46,11 +46,15 @@ try {
 const feelMirrorArt = (key,character=feelMirrorCharacter) =>
  `feel-art/people/${FEEL_MIRROR_AGE.includes(mmAge())?mmAge():'9-10'}/${character}/${key}.webp`;
 
-function feelChooseMirror(character){
- if(character!=='boy'&&character!=='girl')return;
+function feelSaveMirrorCharacter(character){
+ if(!Object.hasOwn(FEEL_MIRROR_CHARACTERS,character))return false;
  feelMirrorCharacter=character;
  try { sessionStorage.setItem('uns_mirror_character',character); } catch(error) {}
- mmR();
+ return true;
+}
+
+function feelChooseMirror(character){
+ if(feelSaveMirrorCharacter(character))mmR();
 }
 
 function feelMirrorPicker(){

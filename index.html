@@ -1031,12 +1031,15 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:16px}
 @media(max-width:350px){.paint-swatches{grid-template-columns:repeat(5,minmax(44px,1fr))}}
 </style>
 <link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="personalize.css"><link rel="stylesheet" href="soft.css"><link rel="stylesheet" href="pet-homes.css"><link rel="stylesheet" href="pet-room-motion.css"><link rel="stylesheet" href="habitat.css"><link rel="stylesheet" href="reactions.css"><link rel="stylesheet" href="bedtime.css"><link rel="stylesheet" href="care-polish.css"><link rel="stylesheet" href="bowl-shower.css"><link rel="stylesheet" href="play-meal.css"><link rel="stylesheet" href="feel-mirror.css"><link rel="stylesheet" href="feel-breathing.css"><link rel="stylesheet" href="feel-needs.css"></head><body>
+<link rel="stylesheet" href="personalize.css"><link rel="stylesheet" href="soft.css"><link rel="stylesheet" href="pet-homes.css"><link rel="stylesheet" href="pet-room-motion.css"><link rel="stylesheet" href="habitat.css"><link rel="stylesheet" href="reactions.css"><link rel="stylesheet" href="bedtime.css"><link rel="stylesheet" href="care-polish.css"><link rel="stylesheet" href="bowl-shower.css"><link rel="stylesheet" href="play-meal.css"><link rel="stylesheet" href="feel-mirror.css"><link rel="stylesheet" href="feel-breathing.css"><link rel="stylesheet" href="feel-needs.css"><link rel="stylesheet" href="health-journal.css">
+<script src="health-journal.js"></script>
+</head><body>
 <header><b style="font-family:'Baloo 2'">✨ UNS</b><nav id="top"></nav><span id="th" role="group" aria-label="Theme"></span><span><button onclick="L()" id="lg"></button> <button onclick="RM()" id="rm" aria-pressed="false"></button></span></header>
 <main id="app" aria-live="polite"></main>
 <footer id="ft"></footer>
 <script src="theme.js"></script>
 <script src="pwa.js"></script>
+
 <script src="catalog.js"></script>
 <script src="personalize.js"></script>
 <script src="companion.js"></script>
@@ -1211,14 +1214,7 @@ return`<div class="card" style="background:var(--lav)"><div class="hello" style=
 daily:()=>back()+dtCard(),
 video:()=>{const v=acVid(ST.vid);if(!v)return back('daily')+`<p class="card c4">${t('empty')}</p>`;return back(ST.cok?'care':'daily')+`<h2>🎬 ${esc(v.title)}</h2><div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?rel=0&amp;modestbranding=1&amp;playsinline=1" title="${esc(v.title)}" sandbox="allow-scripts allow-same-origin allow-presentation" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>`},
 feel:()=>mmView(),
-health:()=>{const s=ST.step,age=ageNow(),sf=`<p class="card c3">⚠️ ${t('safe')}</p>`,arr=ST.lang==='ar'?'◀':'▶',nx=(skip)=>`<button class="pri" onclick="hlGo(${s+1})">${t('next')} ${arr}</button>${skip?`<button onclick="hlGo(${s+1})">${t('skip')}</button>`:''}`;
-if(s===0)return hlWrap(s,sf+`<h2>${t('body')}</h2>`+`<div class="hl-okw"><button class="hl-ok" onclick="hlNoPain()">${face(0,40)} ${t('hl_ok')}</button></div>`+hlCards(E.a,x=>ST.a.includes(x),x=>`tg(ST.a,'${x}');R()`,x=>hlFig(x,age),x=>t('a_'+x))+`<p class="hl-note">🔒 ${t('bm_priv')}</p>`,nx());
-if(s===1)return hlWrap(s,bodyStep(sf));
-if(s===2)return hlWrap(s,`<h2>${t('hm')}</h2><p>${t('fpsr')}</p>${typeof ST.pain==='number'?`<div class="hl-pick" role="status">${face(ST.pain/2,96)}<b>${ST.pain}<small>/10</small></b></div>`:''}${painRow(ST.pain,true)}<div class="chips hl-wide">${chip(ST.pain==='na',`ST.pain='na';R()`,t('fpsn'))}</div>`,nx());
-if(s===3)return hlWrap(s,`<h2>${t('q')}</h2>`+hlCards(E.q,x=>ST.q===x,x=>`ST.q='${x}';R()`,x=>HL_IC.q[x],x=>t('q_'+x)),nx(1));
-if(s===4)return hlWrap(s,`<h2>${t('os')}</h2>`+hlCards(E.s,x=>ST.s.includes(x),x=>`tg(ST.s,'${x}');R()`,x=>HL_IC.s[x],x=>t('s_'+x)),nx(1));
-if(s===5)return hlWrap(s,`<h2>${t('wl')}</h2>`+hlCards(E.h,x=>ST.h.includes(x),x=>`tg(ST.h,'${x}');R()`,x=>HL_IC.h[x],x=>t('h_'+x))+hlSummary(),`<button class="pri" onclick="sendSym()">${t('sendb')} 💌</button>`);
-return`<div class="hl hl-a${age.replace('-','')}"><div class="card c2 hero hl-in"><div class="uns">🌟</div><h2>${t('thx')}</h2><p>${t('saved')}</p>${hlSummary()}${sf}<div class="mm-act"><button class="pri" onclick="go('home')">${t('home')}</button><button onclick="go('feel')">💗 ${t('n_f')}</button></div></div></div>`},
+health:()=>healthJournalView(),
 acad:()=>{const i=ST.lang==='ar'?0:1;if(ST.top==null)return back()+`<h2>📚 ${t('lib')}</h2><div class="grid">${AC.map((a,k)=>`<button class="nav c${k%5}" onclick="ST.top=${k};ST.qz=null;ST.qs=null;R()"><span class="big">${a[1]}</span>${a[2+i]}<br><small>${t('cat'+a[0])}${D.done.includes(k)?' ✅':''}</small></button>`).join('')}</div>`;
 const k=ST.top,a=AC[k],x=ACX[k],L=lvl('quiz'),qs=ST.qs=ST.qs||{p1:null,f1:null,p2:null,f2:null,two:0,rec:null},two=L>=2||qs.two,fl=k%2===1,o2=fl?[x[3],x[2]]:[x[2],x[3]],ok2=fl?1:0,d1=qs.p1===a[10],all=d1&&(!two||qs.p2===ok2);
 return back('acad')+`<div class="card c1"><small>${t('cat'+a[0])}</small><h2>${a[1]} ${a[2+i]}</h2><p>${a[4+i]}</p><h3>${a[6+i]}</h3><div class="chips">${[0,1].map(j=>chip(qs.p1===j,`ansQ(1,${j})`,a[8+j][i])).join('')}</div><p><b>${qs.p1==null?'':d1?t('right2'):t('wrong')}</b></p>${two?`<h3>${x[i]}</h3><div class="chips">${[0,1].map(j=>chip(qs.p2===j,`ansQ(2,${j})`,o2[j][i])).join('')}</div><p><b>${qs.p2==null?'':qs.p2===ok2?t('right2'):t('wrong')}</b></p>`:(d1?`<p><button onclick="ST.qs.two=1;R()">${t('qz_deeper')}</button></p>`:'')}${all?`${adaptNote(qs.rec)}${(L>=3||ST.ab==='11-12')?`<p class="card c4">💭 ${REFLECT[i]}</p>`:''}`:''}<p class="demo">${t('cont')}</p></div>`},
@@ -1457,9 +1453,6 @@ function mmView(){
   <img class="feel-card-art" src="feel-art/support-${feelSupportArt(key)}.webp" width="72" height="72" alt="" decoding="async">
   <span class="mm-l">${t('mm_w_'+key)}</span><span class="feel-need-arrow" aria-hidden="true">${ar?'←':'→'}</span>
  </button>`;
- const theme=`<div class="feel-theme-picker" role="group" aria-label="${words('لون الصفحة','Page color')}">
-  <span>${words('لون الصفحة','Page color')}</span>${TH.map(([key,,[light,accent]])=>`<button type="button" data-mk="feel-theme:${key}" aria-label="${t('th_'+key)}" aria-pressed="${ST.theme===key}" style="--sw-light:${light};--sw-accent:${accent}" onclick="ST.theme='${key}';mmR()"></button>`).join('')}
- </div>`;
  const act=(main,skip)=>`<div class="mm-act">${main}${skip||''}</div>`;
  let b='';
  if(s===0)b=`<h2>${t('hf')}</h2><p class="mm-hint">${t('mm_tap')}</p><div class="mm-grid feel-emotions">${feelEmotions().map(x=>{const on=em.includes(x);return`<button class="mm-card mm-e${on?' on':''}" data-mk="e:${x}" style="--tint:${MM_TINT[x]}" aria-pressed="${on}" onclick="mmPick('${x}')"><img class="feel-face" src="${feelMirrorArt(x)}" alt="" width="96" height="96" decoding="async"><span class="mm-l">${t('f_'+x)}</span>${on?'<b class="mm-ck" aria-hidden="true">✔</b>':''}</button>`}).join('')}</div>`+act(`<button class="pri" ${em.length?'':'disabled'} onclick="mmGo(1)">${t('next')}</button>`,`<button onclick="mmNotNow()">${t('mm_notnow')}</button>`);
@@ -1478,7 +1471,7 @@ function mmView(){
   +`<div class="mm-act"><button class="pri" onclick="mmReset();R()">${words('مرآة جديدة','New mirror')}</button><button onclick="go('home')">${t('home')}</button></div>`}
  const tint=MM_TINT[em[em.length-1]]||MM_TINT.none;
  const caption=em.length?em.map(x=>`<span style="--feel-chip:${MM_TINT[x]}">${t('f_'+x)}</span>`).join(''):`<span class="feel-caption-empty">${words('مرآتي','My mirror')}</span>`;
- return`<div class="${cl}" data-mirror-character="${feelMirrorCharacter}">${top}<div class="feel-preferences">${feelMirrorPicker()}${theme}</div>${progress}<div class="mm-stage"><figure class="mm-mirror"><div class="feel-scene" data-feeling="${em[em.length-1]||'none'}" style="--feel-tint:${tint}">${mmMirror()}</div><figcaption class="feel-caption">${caption}</figcaption></figure><div class="mm-panel">${b}</div></div></div>`}
+ return`<div class="${cl}" data-mirror-character="${feelMirrorCharacter}">${top}<div class="feel-preferences">${feelMirrorPicker()}</div>${progress}<div class="mm-stage"><figure class="mm-mirror"><div class="feel-scene" data-feeling="${em[em.length-1]||'none'}" style="--feel-tint:${tint}">${mmMirror()}</div><figcaption class="feel-caption">${caption}</figcaption></figure><div class="mm-panel">${b}</div></div></div>`}
 
 /* Story paths use the same choice, ending and journey format as the rest of UNS. */
 function unsStory(id, age, icon, feelings, title, summary, nodes, endings, reflect) {
@@ -2645,7 +2638,7 @@ function bmView(v){ST.bm.view=v;ST.bm.touched=1;R()}
 function bmTool(x){ST.bm.tool=x;R()}
 function bmUndo(){ST.bm[ST.bm.view].pop();R()}
 function bmClear(){ST.bm[ST.bm.view]=[];R()}
-function bmLayer(){const B=ST.bm,e=document.getElementById('bmst');if(e)e.innerHTML=strokesSvg(B[B.view],FIGP[ageNow()]||FIGP['9-10'])}
+function bmLayer(){const B=ST.bm,e=document.getElementById('bmst');if(e)e.innerHTML=strokesSvg(B[B.view],FIGP[ageNow()]||FIGP['9-10'],e.closest('.hj-figure')?'var(--hj-mark)':BM_COLOR);const count=document.querySelector('.hj-mark-count');if(count)count.textContent=hjMarkCount(B)}
 function initBody(){const sv=document.getElementById('bmsvg');if(!sv)return;const B=ST.bm;let cur=null,kx=500,ky=500,pen=false;
  const pt=e=>{const r=sv.getBoundingClientRect(),w=r.width||200,h=r.height||400;return[bmClamp((e.clientX-r.left)/w*1000),bmClamp((e.clientY-r.top)/h*1000)]};
  const add=st=>{const L=B[B.view];if(L.length>=BM_MAX_STROKES||bmTotal(B)+st.length>BM_MAX_TOTAL)return false;L.push(st);return true};

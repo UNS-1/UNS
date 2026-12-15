@@ -17,10 +17,10 @@ function figGeo(age){const p=FIGP[age]||FIGP['9-10'],top=6,neck=8,cx=100,headCy=
 const bmTr=g=>`translate(0 8) translate(100 0) scale(${g.s.toFixed(4)}) translate(-100 0)`;
 function zoneCenter(age,view,zone){if(!BM_ZONES[view]||!BM_ZONES[view].includes(zone))return null;const g=figGeo(age),z=g.zones[zone][0];
  const x=z.c?z.c[0]:z.r[0]+z.r[2]/2,y=z.c?z.c[1]:z.r[1]+z.r[3]/2;return[bmClamp((100+(x-100)*g.s)/200*1000),bmClamp((8+y*g.s)/400*1000)]}
-function strokesSvg(strokes,p){p=p||FIGP['9-10'];return(strokes||[]).map(st=>{
- if(st.length===1){const x=st[0][0]*.2,y=st[0][1]*.4;return`<circle cx="${x}" cy="${y}" r="${p.dot+1.6}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${p.dot}" fill="${BM_COLOR}" fill-opacity=".8"/>`}
+function strokesSvg(strokes,p,color=BM_COLOR){p=p||FIGP['9-10'];return(strokes||[]).map(st=>{
+ if(st.length===1){const x=st[0][0]*.2,y=st[0][1]*.4;return`<circle cx="${x}" cy="${y}" r="${p.dot+1.6}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${p.dot}" fill="${color}" fill-opacity=".8"/>`}
  const pts=st.map(q=>q[0]*.2+','+q[1]*.4).join(' ');
- return`<polyline points="${pts}" fill="none" stroke="#fff" stroke-width="${p.pen+3}" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pts}" fill="none" stroke="${BM_COLOR}" stroke-opacity=".8" stroke-width="${p.pen}" stroke-linecap="round" stroke-linejoin="round"/>`}).join('')}
+ return`<polyline points="${pts}" fill="none" stroke="#fff" stroke-width="${p.pen+3}" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pts}" fill="none" stroke="${color}" stroke-opacity=".8" stroke-width="${p.pen}" stroke-linecap="round" stroke-linejoin="round"/>`}).join('')}
 let BM_UID=0;                                  // unique gradient ids per drawn figure (several figures can share a page)
 function bodySvg(age,view,strokes,o){o=o||{};const g=figGeo(age),p=g.p,back=view==='back',u='bmg'+(++BM_UID),ln='#6d5e82',skin=`url(#${u}s)`,shirt=`url(#${u}t)`,pants=`url(#${u}p)`,hair=`url(#${u}h)`,cx=g.cx,hr=p.hr,hy=g.headCy,F=n=>+(+n).toFixed(1),acc='#a58ad8';
  const R=(x,y,w,h,rx,fill)=>`<rect x="${F(x)}" y="${F(y)}" width="${F(w)}" height="${F(h)}" rx="${F(rx)}" fill="${fill}"/>`,Cc=(x,y,r,fill)=>`<circle cx="${F(x)}" cy="${F(y)}" r="${F(r)}" fill="${fill}"/>`;

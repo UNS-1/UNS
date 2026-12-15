@@ -38,42 +38,6 @@ html[data-th=sun] .feel-mirror { --feel-window-tint: 46deg; }
 .feel-mirror .mm-act .pri:disabled { background: var(--lav); color: var(--feel-ink); border-color: var(--feel-line); }
 .feel-mirror button:focus-visible { outline-color: var(--feel-accent); }
 
-.feel-theme-picker {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
-  padding: 1px 8px;
-  background: var(--feel-paper);
-  border: 1px solid var(--feel-line);
-  border-radius: 14px;
-  margin: 0 0 13px;
-  width: fit-content;
-}
-.feel-theme-picker > span { color: var(--feel-ink); font-size: .92rem; font-weight: 800; margin-inline-end: 6px; }
-.feel-mirror .feel-theme-picker button {
-  display: grid;
-  place-items: center;
-  margin: 0;
-  padding: 0;
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  border-radius: 50%;
-}
-.feel-theme-picker button::before {
-  content: "";
-  width: 23px;
-  height: 23px;
-  border-radius: 50%;
-  background: linear-gradient(135deg,var(--sw-light) 48%,var(--sw-accent) 52%);
-  box-shadow: 0 0 0 1px #3332;
-}
-.feel-theme-picker button[aria-pressed=true]::before { outline: 2px solid var(--feel-accent); outline-offset: 3px; }
 .feel-frame-explorer,.feel-frame-portrait { display: none; }
 .mm-a910 .feel-frame-young,.mm-a1112 .feel-frame-young { display: none; }
 .mm-a910 .feel-frame-explorer,.mm-a1112 .feel-frame-portrait { display: inline; }
@@ -166,10 +130,6 @@ html[data-th=sun] .feel-mirror { --feel-window-tint: 46deg; }
   .feel-room-picture img { width: min(36%,150px); }
   .feel-mirror .feel-reason-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
-@media(max-width:360px) {
-  .feel-theme-picker { padding-inline: 3px; gap: 1px; max-width: 100%; }
-  .feel-theme-picker > span { font-size: .79rem; margin-inline-end: 2px; }
-}
 @media(prefers-reduced-motion:reduce) {
   .feel-room-picture.warmed img { animation: none; }
 }
@@ -182,7 +142,6 @@ body.rm .feel-room-picture.warmed img { animation: none; }
   gap: 8px 13px;
   margin-bottom: 14px;
 }
-.feel-preferences .feel-theme-picker { margin: 0; }
 .feel-mirror-picker { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
 .feel-mirror .feel-mirror-picker button {
   display: flex;
