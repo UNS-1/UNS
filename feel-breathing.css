@@ -1,0 +1,346 @@
+.feel-breathe {
+  --breath-delay: 0ms;
+  --breath-time: 0ms;
+  scroll-margin-top: 14px;
+}
+.feel-breath-top {
+  display: flex;
+  align-items: center;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+  margin: 0 0 14px;
+}
+.feel-breath-top h1 {
+  margin: 0;
+  font: 900 clamp(1.55rem,4vw,2.55rem)/1.2 Tajawal,sans-serif;
+  color: var(--feel-ink);
+}
+.feel-breath-top h1:focus { outline: none; }
+.feel-breath-layout {
+  display: grid;
+  grid-template-columns: minmax(0,1.58fr) minmax(240px,1fr);
+  overflow: hidden;
+  background: #fffbf6;
+  border: 1px solid #e4d5eb;
+  border-radius: 28px;
+  box-shadow: 0 12px 32px #4b315b16;
+}
+.feel-breath-meadow {
+  min-height: clamp(340px,46vw,476px);
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #ebd6ed url("feel-art/breath-meadow.webp") center 65% / cover no-repeat;
+}
+.feel-breath-glow {
+  position: absolute;
+  z-index: -1;
+  width: min(69%,330px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle,#fff7d7be,#fff3e471 42%,#faeff226 61%,transparent 73%);
+}
+.feel-breath-uns {
+  position: relative;
+  width: min(47%,254px);
+  aspect-ratio: 1;
+  transform: scale(.73);
+  filter: drop-shadow(0 13px 12px #774c493c);
+}
+.feel-breath-uns img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.feel-breath-mouth {
+  position: absolute;
+  left: 50%;
+  top: 61.5%;
+  translate: -50% -50%;
+  width: 11%;
+  height: 6%;
+  border: clamp(2px,.48vw,4px) solid #74411f;
+  border-width: 0 0 clamp(2px,.48vw,4px);
+  border-radius: 0 0 52% 52% / 0 0 96% 96%;
+}
+.feel-breath-wind {
+  position: absolute;
+  width: 17%;
+  height: 9%;
+  left: 50%;
+  top: 61.5%;
+  translate: -50% 0;
+  border: 2px solid #fffaf1d9;
+  border-width: 2px 0 0;
+  border-radius: 55%;
+  transform: rotate(-13deg);
+  opacity: 0;
+}
+.feel-breath-wind::after {
+  content: "";
+  position: absolute;
+  inset: 18% -19% 0 21%;
+  border: solid #fff9eacc;
+  border-width: 2px 0 0;
+  border-radius: 65%;
+}
+.feel-breath-seed {
+  position: absolute;
+  left: 53%;
+  top: 62%;
+  width: .55rem;
+  height: 1rem;
+  border-top: 2px dotted #fffbee;
+  border-inline-start: 2px solid #fff3d9;
+  border-radius: 48%;
+  filter: drop-shadow(0 1px 2px #80594da0);
+  opacity: 0;
+  --seed-x: 43px;
+  --seed-y: 38px;
+  --seed-spin: 48deg;
+}
+.feel-breath-seed:nth-of-type(3) {
+  --seed-x: 90px;
+  --seed-y: 18px;
+  --seed-spin: 100deg;
+}
+.feel-breath-seed:nth-of-type(4) {
+  --seed-x: -52px;
+  --seed-y: 56px;
+  --seed-spin: -39deg;
+}
+.feel-breathe[data-phase=inhale] .feel-breath-uns { animation: uns-breath-in var(--breath-time) var(--breath-delay) ease-in-out both; }
+.feel-breathe[data-phase=exhale] .feel-breath-uns { animation: uns-breath-out var(--breath-time) var(--breath-delay) ease-in-out both; }
+.feel-breathe[data-phase=exhale] .feel-breath-wind { animation: uns-breath-wind var(--breath-time) var(--breath-delay) ease-out both; }
+.feel-breathe[data-phase=exhale] .feel-breath-seed { animation: uns-breath-seeds var(--breath-time) var(--breath-delay) ease-out both; }
+.feel-breathe[data-phase=exhale] .feel-breath-mouth {
+  width: 6%;
+  height: 8%;
+  border: 0;
+  background: #74411f;
+  border-radius: 50%;
+  box-shadow: inset 0 -2px 1px #be7464;
+}
+.feel-breathe[data-paused=true] .feel-breath-meadow * { animation-play-state: paused; }
+@keyframes uns-breath-in { from { transform: scale(.73); } to { transform: scale(1.16); } }
+@keyframes uns-breath-out { from { transform: scale(1.16); } to { transform: scale(.73); } }
+@keyframes uns-breath-wind {
+  0% { opacity: 0; transform: translateY(-6px) scale(.22) rotate(-13deg); }
+  16% { opacity: .95; }
+  65% { opacity: .58; }
+  100% { opacity: 0; transform: translate(17px,29px) scale(1.7) rotate(-7deg); }
+}
+@keyframes uns-breath-seeds {
+  0%,9% { opacity: 0; transform: scale(.45); }
+  24% { opacity: 1; }
+  80% { opacity: .8; }
+  100% { opacity: 0; transform: translate(var(--seed-x),var(--seed-y)) rotate(var(--seed-spin)); }
+}
+.feel-breath-panel {
+  display: grid;
+  align-content: center;
+  gap: 20px;
+  padding: clamp(19px,4.2vw,50px);
+  color: var(--feel-ink);
+}
+.feel-breath-prompt h2 {
+  min-height: 1.25em;
+  margin: 0 0 7px;
+  font: 900 clamp(1.7rem,4.2vw,2.95rem)/1.2 Tajawal,sans-serif;
+  color: #503265;
+}
+.feel-breath-prompt p { margin: 0; min-height: 2.9em; color: #625070; }
+.feel-breath-progress { display: flex; gap: 10px; }
+.feel-breath-progress span {
+  width: 24px;
+  height: 24px;
+  background: #eadcf0;
+  clip-path: polygon(50% 0,65% 33%,100% 38%,75% 64%,80% 100%,50% 82%,20% 100%,25% 64%,0 38%,35% 33%);
+}
+.feel-breath-progress [data-state=current] { background: #ae89c8; }
+.feel-breath-progress [data-state=complete] { background: #a9651b; }
+.feel-breath-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.feel-breathe button {
+  min-height: 44px;
+  padding: 8px 14px;
+  color: #5d397c;
+  background: #fffcfa;
+  border: 1px solid #dbcae7;
+  border-radius: 12px;
+  box-shadow: none;
+  font-weight: 800;
+}
+.feel-breathe .feel-breath-start {
+  color: #fff;
+  background: #694588;
+  border-color: #694588;
+  min-width: 143px;
+}
+.feel-breathe[data-reduced=true] .feel-breath-meadow * { animation: none!important; }
+.feel-breathe[data-reduced=true][data-phase=inhale] .feel-breath-uns { transform: scale(.99); }
+.feel-breathe[data-reduced=true][data-phase=exhale] .feel-breath-wind { opacity: .8; }
+@media(prefers-reduced-motion:reduce) {
+  .feel-breathe .feel-breath-meadow * { animation: none!important; }
+  .feel-breathe[data-phase=inhale] .feel-breath-uns { transform: scale(.99); }
+  .feel-breathe[data-phase=exhale] .feel-breath-wind { opacity: .8; }
+}
+@media(max-width:720px) {
+  .feel-breath-layout { grid-template-columns: minmax(0,1fr); border-radius: 21px; }
+  .feel-breath-meadow { min-height: clamp(230px,54vw,315px); }
+  .feel-breath-uns { width: min(47%,175px); }
+  .feel-breath-panel { text-align: center; gap: 10px; }
+  .feel-breath-prompt p { min-height: 0; }
+  .feel-breath-progress,.feel-breath-actions { justify-content: center; }
+}
+
+
+.feel-breath-meadow { padding-top: 36px; }
+.feel-breath-stage-label {
+  position: absolute;
+  z-index: 2;
+  top: clamp(10px,3vw,22px);
+  left: 50%;
+  translate: -50% 0;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 3px 17px 2px;
+  border: 1px solid #fff9;
+  border-radius: 30px;
+  color: #4e3661;
+  background: #fffaf1f2;
+  text-align: center;
+  font: 900 clamp(1.2rem,4vw,1.85rem)/1.45 Tajawal,sans-serif;
+}
+.feel-breathe[data-phase=inhale]:not([data-paused=true]) .feel-breath-stage-label { color:#215650; background:#e5f4ee; }
+.feel-breathe[data-phase=exhale]:not([data-paused=true]) .feel-breath-stage-label { color:#624276; background:#f2e7f6; }
+.feel-breath-steps {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); list-style:none;
+  padding:0; margin:0; gap:8px;
+}
+.feel-breath-steps li {
+  display:flex; justify-content:center; align-items:center; gap:5px;
+  padding:7px 4px; border-radius:12px; color:#625070; background:#f6eef5;
+  border:1px solid #e9ddea; text-align:center; font-weight:800;
+}
+.feel-breath-steps li[aria-current=step] {
+  color:#fff; background:#4b7770; border-color:#4b7770;
+}
+.feel-breath-steps li[data-breath-step=exhale][aria-current=step] { background:#72548c; border-color:#72548c; }
+.feel-breath-steps li span { font:800 1.3rem/1 system-ui,sans-serif; }
+.feel-breath-prompt p { min-height:2.7em; line-height:1.46; }
+.feel-breath-wind { top:60%; }
+@media(max-width:720px){
+ .feel-breath-meadow { min-height:245px; }
+ .feel-breath-prompt p { min-height:0; }
+}
+
+
+.feel-breathe[data-breath-kind=lungs] .feel-lungs-scene {
+  background: radial-gradient(ellipse at 50% 49%,#fffef9 8%,#e9f4f2 58%,#c6dde0);
+}
+.feel-breathe[data-breath-kind=lungs] .feel-breath-start {
+  background:#386f70;
+  border-color:#386f70;
+}
+.feel-lungs-diagram {
+  width:min(65%,300px);
+  aspect-ratio:1;
+  position:relative;
+  display:grid;
+  place-items:center;
+  isolation:isolate;
+}
+.feel-lungs-ring {
+  position:absolute;
+  width:98%;
+  aspect-ratio:1;
+  top:52%;
+  left:50%;
+  translate:-50% -50%;
+  border-radius:50%;
+  z-index:-1;
+  background:radial-gradient(circle,#ffffffa8,#f1f8f5b0 65%,transparent 72%);
+  box-shadow:0 0 0 1px #87b8ba45,0 0 0 18px #d9eeeb52;
+}
+.feel-lungs-image {
+  width:94%;
+  height:auto;
+  display:block;
+  transform:scale(.88,.94);
+  transform-origin:50% 15%;
+  filter:drop-shadow(0 7px 16px #77575a2b);
+}
+.feel-lungs-air {
+  display:grid;
+  place-items:center;
+  position:absolute;
+  top:13%;
+  right:7%;
+  width:36px;
+  aspect-ratio:1;
+  font:800 1.4rem/1 system-ui,sans-serif;
+  color:#24605f;
+  background:#f4fbf8;
+  border:1px solid #a8ccc5;
+  border-radius:50%;
+  opacity:0;
+}
+.feel-lungs-air span { display:none; }
+.feel-breathe[data-phase=inhale] .feel-lungs-air,.feel-breathe[data-phase=exhale] .feel-lungs-air { opacity:1; }
+.feel-breathe[data-phase=inhale] .feel-lungs-air span:first-child,.feel-breathe[data-phase=exhale] .feel-lungs-air span:last-child { display:block; }
+.feel-breathe[data-phase=inhale] .feel-lungs-image {
+  animation:feel-lungs-in var(--breath-time) var(--breath-delay) ease-in-out both;
+}
+.feel-breathe[data-phase=exhale] .feel-lungs-image {
+  animation:feel-lungs-out var(--breath-time) var(--breath-delay) ease-in-out both;
+}
+@keyframes feel-lungs-in { from {transform:scale(.88,.94)} to {transform:scale(1.1,1.045)} }
+@keyframes feel-lungs-out { from {transform:scale(1.1,1.045)} to {transform:scale(.88,.94)} }
+.feel-breathe[data-paused=true] .feel-lungs-image { animation-play-state:paused; }
+.feel-breathe[data-reduced=true][data-phase=inhale] .feel-lungs-image{transform:scale(1.04,1.01)}
+.feel-breathe[data-reduced=true][data-phase=exhale] .feel-lungs-image{transform:scale(.9,.96)}
+@media(prefers-reduced-motion:reduce) {
+ .feel-breathe[data-phase=inhale] .feel-lungs-image{transform:scale(1.04,1.01)}
+ .feel-breathe[data-phase=exhale] .feel-lungs-image{transform:scale(.9,.96)}
+}
+
+/* The countdown is in front of the illustration, with a single large digit at a time. */
+.feel-breath-countdown {
+  position:absolute;
+  z-index:3;
+  top:50%; left:50%;
+  translate:-50% -50%;
+  display:grid;
+  place-items:center;
+  min-width:clamp(96px,15vw,144px);
+  aspect-ratio:1;
+  border-radius:50%;
+  border:1px solid #fefdf7;
+  background:#fffdf5f5;
+  color:var(--feel-ink,#3f2b54);
+  box-shadow:0 10px 27px #46354b23;
+  font:900 clamp(3.25rem,9vw,5.2rem)/1 Tajawal,system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.feel-breath-countdown[hidden] { display:none; }
+.feel-breathe[data-breath-kind=lungs] .feel-breath-progress span {
+  width:28px; height:6px; border-radius:6px; clip-path:none; background:#e1e9e6;
+}
+.feel-breathe[data-breath-kind=lungs] .feel-breath-progress [data-state=current] { background:#91aaa9; }
+.feel-breathe[data-breath-kind=lungs] .feel-breath-progress [data-state=complete] { background:#4d7173; }
+.feel-breathe[data-phase=between]:not([data-paused=true]) .feel-breath-stage-label {
+  color:#425568;
+  background:#edf2f6;
+}
+
+.feel-breathe[data-breath-kind=lungs] .feel-lungs-scene-older {
+  background:radial-gradient(ellipse at 49% 46%,#fffdf8 5%,#f1e8e0 63%,#e2d4c9 100%);
+}
+.feel-lungs-scene-older .feel-lungs-ring {
+  background:radial-gradient(circle,#fffdf7c0,#f6ede46b 64%,transparent 72%);
+  box-shadow:0 0 0 1px #a48b7950,0 0 0 15px #fcf6efa0;
+}
+.feel-lungs-scene-older .feel-lungs-air {
+  color:#674d42;
+  border-color:#d3bbaa;
+  background:#fff9f1;
+}

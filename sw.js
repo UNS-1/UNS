@@ -1,8 +1,8 @@
 /* UNS service worker: network-first, so a new upload always shows up right away when online;
    the cached copy is used only when the device is offline. Only same-origin GET files are cached
    (never Supabase or any other site, never account data). Bump V to clear old caches. */
-const V = 'uns-pet-habitat-v31';
-const CORE = ['./', 'index.html', 'app.html', 'theme.css', 'theme.js', 'soft.css', 'personalize.css', 'personalize.js',
+const V = 'uns-feel-mirror-v32';
+const CORE = ['feel-mirror.css', 'feel-needs.css', 'feel-needs.js', 'feel-breathing.css', 'feel-breathing.js', './', 'index.html', 'app.html', 'theme.css', 'theme.js', 'soft.css', 'personalize.css', 'personalize.js',
   'pet-homes.js', 'pet-room-motion.js', 'habitat.js',
   'pet-homes.css', 'pet-room-motion.css', 'habitat.css', 'reactions.css',
   'bedtime.css', 'care-polish.css', 'bowl-shower.css', 'play-meal.css',
