@@ -1,8 +1,8 @@
 /* UNS service worker: network-first, so a new upload always shows up right away when online;
    the cached copy is used only when the device is offline. Only same-origin GET files are cached
    (never Supabase or any other site, never account data). Bump V to clear old caches. */
-const V = 'uns-people-portraits-v36';
-const CORE = ['people-room.css', 'people-room.js', 'wish-post.css', 'wish-post.js', 'daily-garden.css', 'daily-garden.js', 'health-journal.css', 'health-journal.js', 'feel-mirror.css', 'feel-needs.css', 'feel-needs.js', 'feel-breathing.css', 'feel-breathing.js', './', 'index.html', 'app.html', 'theme.css', 'theme.js', 'soft.css', 'personalize.css', 'personalize.js',
+const V = 'uns-wish-layout-happy-v37';
+const CORE = ['happy-island.css', 'happy-island.js', 'people-room.css', 'people-room.js', 'wish-post.css', 'wish-post.js', 'daily-garden.css', 'daily-garden.js', 'health-journal.css', 'health-journal.js', 'feel-mirror.css', 'feel-needs.css', 'feel-needs.js', 'feel-breathing.css', 'feel-breathing.js', './', 'index.html', 'app.html', 'theme.css', 'theme.js', 'soft.css', 'personalize.css', 'personalize.js',
   'pet-homes.js', 'pet-room-motion.js', 'habitat.js',
   'pet-homes.css', 'pet-room-motion.css', 'habitat.css', 'reactions.css',
   'bedtime.css', 'care-polish.css', 'bowl-shower.css', 'play-meal.css',
@@ -61,8 +61,9 @@ const PEOPLE_ART = [
   'gma', 'gpa', 'letters', 'living-room', 'mom', 'music', 'nur', 'oth',
   'play', 'read', 'rel', 'self', 'sis', 'talk', 'tch', 'treehouse'
 ].map(name => `people-art/${name}.webp`);
+const HAPPY_ART = ['book', 'bubbles', 'colour', 'easel', 'island', 'memory', 'pieces', 'rocket'].map(name => `happy-art/${name}.webp`);
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(V).then(c => Promise.allSettled([...CORE, ...PEOPLE_ART, ...WISH_ART, ...DAILY_ART, ...HEALTH_ART, ...STORY_ART, ...PUZZLE_ART, ...MATCH_ART, ...STAR_ART, ...DRAW_ART, ...STICKER_ART, ...MEMORY_ART, ...COLOR_ART].map(u => c.add(u)))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(V).then(c => Promise.allSettled([...CORE, ...HAPPY_ART, ...PEOPLE_ART, ...WISH_ART, ...DAILY_ART, ...HEALTH_ART, ...STORY_ART, ...PUZZLE_ART, ...MATCH_ART, ...STAR_ART, ...DRAW_ART, ...STICKER_ART, ...MEMORY_ART, ...COLOR_ART].map(u => c.add(u)))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));

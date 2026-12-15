@@ -24,7 +24,7 @@ function wpFocus(id,{scroll=false}={}){
  const element=document.getElementById(id);
  if(!element)return;
  element.focus({preventScroll:true});
- if(scroll)element.scrollIntoView({block:'start',behavior:'instant'});
+ if(scroll)element.scrollIntoView({block:'nearest',behavior:'instant'});
 }
 function wpArt(stamp){
  return `<img src="wish-art/${stamp[1]}.webp" width="118" height="118" alt="" decoding="async">`;
@@ -114,10 +114,12 @@ function wpMailbox(stamp){
  const custom=stamp?.[0]==='custom';
  return `<section class="wp-compose" aria-labelledby="${delivery?'wp-delivery-status':sent?'wp-sent-title':'wp-compose-heading'}">
  ${sent?'':`<h2 id="wp-compose-heading" tabindex="-1">${wpText('أمنيتك','Your wish')}</h2>`}
+ <div class="wp-compose-body" data-custom="${custom&&!sent}">
  ${custom&&!sent?`<div class="wp-field"><label for="wt">${wpText('ماذا تتمنّى؟','What do you wish for?')}</label>
  <textarea id="wt" rows="3" maxlength="200" placeholder="${t('w_ph')}" oninput="wpEditText(this.value)" aria-describedby="wp-draft-note wc">${esc(ST.wtxt||'')}</textarea>
  <p class="wp-draft-note" id="wp-draft-note">${wpText('احتفظ باسمك الكامل وعنوانك ورقم هاتفك لنفسك.','Keep your full name, address, and phone number private.')}</p><bdi id="wc" dir="ltr">${(ST.wtxt||'').length}/200</bdi></div>`:''}
  ${sent?wpDeliveryScene(delivery):wpEnvelope(stamp)}
+ </div>
  ${delivery?`<p class="wp-delivery-status" id="wp-delivery-status" role="status" tabindex="-1">${wpText('أُنس يرسل أمنيتك…','Uns is mailing your wish…')}</p>`:
  sent?`<div class="wp-sent" role="status"><strong id="wp-sent-title" tabindex="-1">${wpText('أُرسلت أمنيتك','Your wish was sent')}</strong></div>
  <button type="button" class="wp-action" onclick="wpRestart()">${wpText('أمنية جديدة','Make another wish')}</button>`:
@@ -150,14 +152,15 @@ function wishPostView(){
  <button type="button" onclick="${backAction}">${t('back')}</button>
  ${entries.length&&!ST.wpArchive&&!ST.wpDelivery?`<button type="button" onclick="wpShowArchive(true)">${wpText('الأمنيات المُرسلة','Sent wishes')}</button>`:''}
  </div>
- <div class="wp-hero"><div class="wp-hero-copy"><h1 id="wp-title" tabindex="-1">${wpText('بريد الأمنيات','Wish Post')}</h1>
+ <div class="wp-hero"><h1 id="wp-title" tabindex="-1">${wpText('بريد الأمنيات','Wish Post')}</h1>
  ${picking?`<p>${wpText('رسالة صغيرة يرسلها أُنس لفريق الرعاية.','Uns mails your wish to your care team.')}</p>`:''}</div>
+ <div class="wp-workbench">
  ${picking?`<div class="wp-hero-art" aria-hidden="true">
   <img src="wish-art/post.webp" width="1200" height="800" alt="">
   <img class="wp-paint" src="wish-art/post-mailbox.webp" width="1200" height="800" alt="">
   <img class="wp-scarf" src="wish-art/post-scarf.webp" width="1200" height="800" alt="">
- </div>`:''}</div>
- <div class="wp-workbench">${ST.wpArchive?wpHistory(entries):picking?wpStampPicker():wpMailbox(stamp)}</div>
+ </div>`:''}
+ ${ST.wpArchive?wpHistory(entries):picking?wpStampPicker():wpMailbox(stamp)}</div>
  ${!picking&&!ST.wpArchive&&!ST.wmsg?`<details class="wp-privacy" id="wp-privacy"><summary>${wpText('قبل أن ترسل','Before you send')}</summary><p>${t('wnote')}</p><p>${t('w_priv')}</p></details>`:''}
  </section>`;
 }

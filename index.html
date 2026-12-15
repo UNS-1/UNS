@@ -1039,6 +1039,8 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:16px}
 <script src="daily-garden.js"></script>
 <link rel="stylesheet" href="people-room.css">
 <script src="people-room.js"></script>
+<link rel="stylesheet" href="happy-island.css">
+<script src="happy-island.js"></script>
 </head><body>
 <header><b style="font-family:'Baloo 2'">✨ UNS</b><nav id="top"></nav><span id="th" role="group" aria-label="Theme"></span><span><button onclick="L()" id="lg"></button> <button onclick="RM()" id="rm" aria-pressed="false"></button></span></header>
 <main id="app" aria-live="polite"></main>
@@ -1189,7 +1191,7 @@ function setTh(k){ST.theme=k;R()}
 function renderTh(){{const ad=ST.view==='nurse'||ST.view==='care'||ST.view==='landing',e=document.documentElement;if(ad)e.removeAttribute('data-age');else e.setAttribute('data-age',ageNow())}thSave(ST.theme);thRender(ST.theme,ST.view==='nurse'||ST.view==='care',k=>t('th_'+k),'setTh')}
 ST.theme=thLoad(ST.theme);
 function R(){renderTh();document.documentElement.lang=ST.lang;document.documentElement.dir=ST.lang==='ar'?'rtl':'ltr';$('#lg').textContent=t('lang');$('#rm').textContent=t('rm');$('#rm').setAttribute('aria-pressed',ST.rm);$('#top').innerHTML=nav();$('#ft').textContent=t('about')+' · v2026-12-08-academy';
-const mainView=['match','mem','puzzle','pzplay','album','color','star','wish','people'].includes(ST.view)?V[ST.view]()+compBubble():compBubble()+V[ST.view]();$('#app').innerHTML=feelReturnBanner()+gameNav()+mainView+skillStrip()+taskBar();if(ST.view==='puzzle')$('#pz-scenes').scrollLeft=G.pc.galleryScroll||0;dtSync();if(ST.view==='star')spInit();revShow();if(ST.view==='draw')initCanvas();if(ST.view==='color')paintMount();if(ST.view==='acad'&&ST.lb)libProbe();if(ST.view==='health'&&ST.step===1)initBody();if(ST.view==='petcare')petRoomMount();if(ST.view==='feel'&&feelBreathSession)feelBreathMount()}
+const mainView=['match','mem','puzzle','pzplay','album','color','star','wish','people','happy'].includes(ST.view)?V[ST.view]()+compBubble():compBubble()+V[ST.view]();$('#app').innerHTML=feelReturnBanner()+gameNav()+mainView+skillStrip()+taskBar();if(ST.view==='puzzle')$('#pz-scenes').scrollLeft=G.pc.galleryScroll||0;dtSync();if(ST.view==='star')spInit();revShow();if(ST.view==='draw')initCanvas();if(ST.view==='color')paintMount();if(ST.view==='acad'&&ST.lb)libProbe();if(ST.view==='health'&&ST.step===1)initBody();if(ST.view==='petcare')petRoomMount();if(ST.view==='feel'&&feelBreathSession)feelBreathMount()}
 const back=(to='home')=>`<p><button onclick="go('${to}')">← ${t('back')}</button></p>`;
 const V={
 'feel-activities':()=>feelActivitiesView(),
@@ -1225,7 +1227,7 @@ health:()=>healthJournalView(),
 acad:()=>{const i=ST.lang==='ar'?0:1;if(ST.top==null)return back()+`<h2>📚 ${t('lib')}</h2><div class="grid">${AC.map((a,k)=>`<button class="nav c${k%5}" onclick="ST.top=${k};ST.qz=null;ST.qs=null;R()"><span class="big">${a[1]}</span>${a[2+i]}<br><small>${t('cat'+a[0])}${D.done.includes(k)?' ✅':''}</small></button>`).join('')}</div>`;
 const k=ST.top,a=AC[k],x=ACX[k],L=lvl('quiz'),qs=ST.qs=ST.qs||{p1:null,f1:null,p2:null,f2:null,two:0,rec:null},two=L>=2||qs.two,fl=k%2===1,o2=fl?[x[3],x[2]]:[x[2],x[3]],ok2=fl?1:0,d1=qs.p1===a[10],all=d1&&(!two||qs.p2===ok2);
 return back('acad')+`<div class="card c1"><small>${t('cat'+a[0])}</small><h2>${a[1]} ${a[2+i]}</h2><p>${a[4+i]}</p><h3>${a[6+i]}</h3><div class="chips">${[0,1].map(j=>chip(qs.p1===j,`ansQ(1,${j})`,a[8+j][i])).join('')}</div><p><b>${qs.p1==null?'':d1?t('right2'):t('wrong')}</b></p>${two?`<h3>${x[i]}</h3><div class="chips">${[0,1].map(j=>chip(qs.p2===j,`ansQ(2,${j})`,o2[j][i])).join('')}</div><p><b>${qs.p2==null?'':qs.p2===ok2?t('right2'):t('wrong')}</b></p>`:(d1?`<p><button onclick="ST.qs.two=1;R()">${t('qz_deeper')}</button></p>`:'')}${all?`${adaptNote(qs.rec)}${(L>=3||ST.ab==='11-12')?`<p class="card c4">💭 ${REFLECT[i]}</p>`:''}`:''}<p class="demo">${t('cont')}</p></div>`},
-happy:()=>back()+`<h2>🎨 ${t('n_s')}</h2><div class="grid"><button class="nav c0" onclick="go('draw')"><span class="big">🖍️</span>${t('draw')}</button><button class="nav c1" onclick="go('mem')"><span class="big">🃏</span>${t('gm1')}</button><button class="nav c2" onclick="go('match')"><span class="big">🫧</span>${t('gm2')}</button><button class="nav c3" onclick="go('story')"><span class="big">☁️</span>${t('gm4')}</button><button class="nav c4" onclick="go('album')"><span class="big">🖌️</span>${t('gm3')}</button><button class="nav c0" onclick="go('puzzle')"><span class="big">🖼️</span>${t('pz')}</button><button class="nav c1 star-tile" onclick="go('star')"><span class="big">🚀</span>${spUi().title}${dtUnlocked()?'':`<br><small>${spUi().practice}</small>`}</button></div>`,
+happy:()=>happyIslandView(),
 story:()=>styView(),
 pets:()=>petHomeList(),
 adopt:()=>petHomeAdopt(),
