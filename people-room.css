@@ -1,3 +1,4 @@
+:root:has(.people-room) { scrollbar-gutter:stable }
 body:has(.people-room) {
  --people-bg:#f5f0f7;
  --people-paper:#fffcf7;
@@ -41,17 +42,18 @@ body:has(.people-room)>header #th .dot { border-color:var(--people-paper) }
 .people-room .people-solid { background:var(--people-accent); color:#fff; border-color:var(--people-accent) }
 .people-room .people-solid:hover { background:color-mix(in srgb,var(--people-accent) 86%,#16120e); color:#fff }
 .people-bar { display:flex; margin-block:-4px 4px }
-.people-hero {
- display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); min-height:235px; overflow:hidden;
- border:1px solid var(--people-line); border-radius:19px; background:var(--people-paper);
+.people-intro h1 {
+ font-size:clamp(2rem,4vw,2.65rem); line-height:1.14; color:var(--people-accent); text-shadow:none;
 }
-.people-intro {
- display:flex; flex-direction:column; justify-content:center; gap:9px; padding:clamp(17px,3.7vw,34px);
- background:radial-gradient(ellipse at 90% 100%,var(--people-soft),transparent 74%);
+.people-room-art {
+ display:block; width:100%; height:auto;
+ object-fit:contain; border-radius:10px;
 }
-.people-intro h1 { font-size:clamp(2.4rem,6vw,3.9rem); line-height:1.14; color:var(--people-accent); text-shadow:none }
-.people-intro p { line-height:1.65; color:var(--people-muted); max-width:34ch }
-.people-room-art { width:100%; height:100%; max-height:330px; object-fit:cover; object-position:60% 56%; display:block }
+.people-room[data-people-tab="messages"] .people-panel,
+.people-room[data-people-tab="memories"] .people-panel {
+ display:grid; grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);
+ align-items:start; gap:clamp(12px,2.6vw,21px);
+}
 .people-tabs {
  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px;
  max-width:460px; padding:4px; margin:13px auto 10px; border:1px solid var(--people-line); border-radius:13px;
@@ -121,6 +123,9 @@ body:has(.people-room)>header #th .dot { border-color:var(--people-paper) }
  padding:4px; min-height:44px; min-width:44px; background:transparent; border:0; box-shadow:none;
 }
 @media(max-width:680px) {
+ .people-room[data-people-tab="messages"] .people-panel,
+ .people-room[data-people-tab="memories"] .people-panel { grid-template-columns:minmax(0,1fr) }
+
  body:has(.people-room)>header { display:grid; grid-template-columns:auto 1fr; gap:2px 6px; padding:5px 9px }
  :root body:has(.people-room)>header button { min-height:35px; padding:3px 5px; font-size:.75rem }
  body:has(.people-room)>header > span:last-child { justify-self:end }
@@ -129,22 +134,12 @@ body:has(.people-room)>header #th .dot { border-color:var(--people-paper) }
  :root body:has(.people-room)>header #top button { min-width:0; line-height:1.3; padding:3px 2px }
  body:has(.people-room)>header #th .dot { min-width:30px; min-height:30px; height:30px }
  .people-room { font-size:15px }
- .people-hero { display:flex; flex-direction:column; min-height:0; border-radius:15px }
- .people-room-art { order:-1; height:153px; object-position:60% 56% }
- .people-intro { padding:11px 12px; gap:4px }
- .people-intro h1 { font-size:2.08rem }
- .people-intro p { line-height:1.5 }
  .people-tabs { margin-block:8px }
  .people-relations { grid-template-columns:repeat(3,minmax(0,1fr)) }
  .people-profile-top { grid-template-columns:46px minmax(0,1fr) auto }
  .people-profile-photo { width:46px; height:46px }
 }
 
-.people-room[data-people-tab="circle"] .people-hero {
- display:block; min-height:0; border:0; border-radius:0; background:transparent;
-}
-.people-room[data-people-tab="circle"] .people-intro { padding:0; background:none }
-.people-room[data-people-tab="circle"] .people-intro h1 { font-size:clamp(2rem,4vw,2.65rem) }
 .people-tree {
  position:relative; isolation:isolate; display:block; width:min(100%,730px); margin:0 auto;
  border-radius:14px; overflow:hidden; background:#f1ecd9;

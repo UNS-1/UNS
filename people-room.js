@@ -237,12 +237,12 @@ function peopleRoomView(){
  const content=tab==='messages'?peopleMessages():tab==='memories'?peopleMemories():peopleCircle();
  return `<section class="people-room" data-people-tab="${tab}" aria-labelledby="people-title">
  <div class="people-bar"><button class="people-link" type="button" onclick="go('home')">${t('back')}</button></div>
- <div class="people-hero"><div class="people-intro"><h1 id="people-title">${t('n_p')}</h1>
- ${tab==='circle'?'':`<p>${peopleWord('رسائل ورسومات تذكّرك بأوقاتكم معًا.','Messages and drawings to remember your time together.')}</p>`}</div>
- ${tab==='circle'?'':'<img class="people-room-art" src="people-art/living-room.webp" width="1200" height="800" alt="">'}</div>
+ <div class="people-intro"><h1 id="people-title">${t('n_p')}</h1></div>
  <div class="people-tabs" role="group" aria-label="${peopleWord('أقسام ناسي','My people sections')}">
  ${PEOPLE_ROOM_TABS.map(([key,ar,en])=>`<button type="button" id="people-tab-${key}" aria-pressed="${tab===key}" onclick="peopleTab('${key}')">${peopleWord(ar,en)}</button>`).join('')}
  </div>
- <div class="people-panel">${content}</div>
+ <div class="people-panel">
+ ${tab==='circle'?'':`<img class="people-room-art" src="people-art/${tab==='messages'?'reading-letter':'living-room'}.webp" width="1200" height="800" alt="">`}
+ ${content}</div>
  </section>`;
 }

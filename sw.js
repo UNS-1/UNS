@@ -1,7 +1,7 @@
 /* UNS service worker: network-first, so a new upload always shows up right away when online;
    the cached copy is used only when the device is offline. Only same-origin GET files are cached
    (never Supabase or any other site, never account data). Bump V to clear old caches. */
-const V = 'uns-people-cabin-v35';
+const V = 'uns-people-portraits-v36';
 const CORE = ['people-room.css', 'people-room.js', 'wish-post.css', 'wish-post.js', 'daily-garden.css', 'daily-garden.js', 'health-journal.css', 'health-journal.js', 'feel-mirror.css', 'feel-needs.css', 'feel-needs.js', 'feel-breathing.css', 'feel-breathing.js', './', 'index.html', 'app.html', 'theme.css', 'theme.js', 'soft.css', 'personalize.css', 'personalize.js',
   'pet-homes.js', 'pet-room-motion.js', 'habitat.js',
   'pet-homes.css', 'pet-room-motion.css', 'habitat.css', 'reactions.css',
@@ -56,6 +56,7 @@ const DAILY_ART = [
   'daily-art/talk.webp'
 ];
 const PEOPLE_ART = [
+  'reading-letter',
   'bro', 'cabin-summer-day', 'cabin-summer-night', 'cabin-winter-day', 'cabin-winter-night', 'color', 'dad', 'fr',
   'gma', 'gpa', 'letters', 'living-room', 'mom', 'music', 'nur', 'oth',
   'play', 'read', 'rel', 'self', 'sis', 'talk', 'tch', 'treehouse'
