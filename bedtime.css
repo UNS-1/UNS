@@ -1,0 +1,79 @@
+.ph-stage[data-phase=sleep] .ph-animal{
+ width:min(38%,clamp(112px,23vw,250px));height:61%;z-index:3;
+}
+.ph-stage[data-phase=sleep] .habitat-pet{transform:translateY(0)}
+.ph-stage[data-phase=sleep] .habitat-pet .habitat-actor{
+ transform:none;animation:none
+}
+.ph-stage[data-phase=sleep] .habitat-pet .habitat-character{
+ opacity:1;transform-origin:center 88%;
+ animation:bedtime-arrive .94s ease-out both,bedtime-breath 3.8s .94s ease-in-out infinite;
+ animation-delay:calc(0ms - var(--sleep-elapsed,0ms)),calc(940ms - var(--sleep-elapsed,0ms));
+}
+.ph-stage[data-phase=sleep] .habitat-pet:is([data-species=parrot],[data-species=turtle],[data-species=duck]) .habitat-character{
+ animation-name:bedtime-arrive,bedtime-nest-breath
+}
+.ph-stage[data-phase=sleep] .habitat-awake-frame{
+ animation:bedtime-fold .65s cubic-bezier(.26,.64,.3,1) both;
+ animation-delay:calc(0ms - var(--sleep-elapsed,0ms));transform-origin:center 88%
+}
+.ph-stage[data-phase=sleep] .habitat-drowsy-frame{
+ animation:bedtime-close .85s ease-in-out both;
+ animation-delay:calc(0ms - var(--sleep-elapsed,0ms));transform-origin:center 88%
+}
+.ph-stage[data-phase=sleep] .ph-furniture .ph-pet-bed{z-index:4}
+.ph-stage[data-phase=sleep] .ph-bed-back,.ph-stage[data-phase=sleep] .ph-furniture .ph-pet-bed{
+ animation:bedtime-cushion 1s ease-out both;
+ animation-delay:calc(0ms - var(--sleep-elapsed,0ms));transform-origin:center bottom
+}
+.habitat-bedtime-shade{
+ position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 73% 71%,#ffcfaa24 4%,#2c23553b 74%);
+ animation:bedtime-lights .85s ease-out both;animation-delay:calc(0ms - var(--sleep-elapsed,0ms))
+}
+.ph-stage[data-phase=sleep] .habitat-dream{left:78%;bottom:34%;width:12%;height:20%;z-index:4}
+.ph-stage[data-phase=sleep] .habitat-dream i{animation-delay:calc(720ms - var(--sleep-elapsed,0ms))}
+.ph-stage[data-phase=sleep] .habitat-dream i:nth-child(2){animation-delay:calc(1170ms - var(--sleep-elapsed,0ms))}
+.ph-stage[data-phase=sleep] .habitat-dream i:nth-child(3){animation-delay:calc(1580ms - var(--sleep-elapsed,0ms))}
+.ph-stage[data-phase=wake] .habitat-actor{animation:bedtime-stretch .74s ease-in-out}
+@keyframes bedtime-lights{from{opacity:0}to{opacity:1}}
+@keyframes bedtime-fold{
+ 0%{opacity:1;transform:translateY(2%) scale(1)}
+ 40%{opacity:.94;transform:translateY(9%) scale(1.06,.79) rotate(-6deg)}
+ 100%{opacity:0;transform:translateY(15%) scale(1.16,.55) rotate(-9deg)}
+}
+@keyframes bedtime-close{
+ 0%,18%{opacity:0;transform:translateY(5%) scale(1.02,.86)}
+ 36%,48%{opacity:1;transform:translateY(10%) scale(1.12,.73) rotate(-6deg)}
+ 100%{opacity:0;transform:translateY(14%) scale(1.16,.56) rotate(-8deg)}
+}
+@keyframes bedtime-arrive{
+ 0%,24%{opacity:0;transform:translateY(-6%) scale(.92,1.08)}
+ 100%{opacity:1;transform:translate(0,0) scale(1)}
+}
+@keyframes bedtime-breath{
+ 0%,100%{transform:scale(1)}
+ 52%{transform:scale(1.017,1.04)}
+}
+@keyframes bedtime-nest-breath{
+ 0%,100%{transform:scale(1)}
+ 52%{transform:scale(1.009,1.026)}
+}
+@keyframes bedtime-cushion{
+ 0%,27%{transform:translateX(-50%) scaleY(1)}
+ 64%{transform:translateX(-50%) scaleY(.9)}
+ 100%{transform:translateX(-50%) scaleY(.96)}
+}
+@keyframes bedtime-stretch{
+ 0%{transform:translateY(9%) scale(1.08,.76)}
+ 47%{transform:translateY(-3%) scale(.95,1.04)}
+ 100%{transform:translateY(0) scale(1)}
+}
+@media(max-width:700px){
+ .ph-stage[data-phase=sleep] .ph-animal{width:39%;height:62%}
+}
+.ph-stage[data-phase=sleep] .ph-pet-bed{width:42%;height:29%}
+.ph-stage[data-phase=sleep] .habitat-pet[data-species=dog] .habitat-character{animation-duration:.94s,4.55s}
+.ph-stage[data-phase=sleep] .habitat-pet[data-species=hamster] .habitat-character{animation-duration:.94s,2.9s}
+.ph-stage[data-phase=sleep] .habitat-pet[data-species=turtle] .habitat-character{animation-duration:.94s,5.2s}
+.ph-stage[data-phase=sleep] .habitat-pet[data-species=parrot] .habitat-character{animation-duration:.94s,3.15s}

@@ -1,0 +1,42 @@
+/* Room furniture is sized for the current animal, independently of the controls. */
+.ph-stage .ph-pet-bed,.ph-stage[data-phase=sleep] .ph-pet-bed{
+ width:var(--bed-width);height:var(--bed-height);transform-origin:center 85%
+}
+.ph-stage[data-phase=sleep] .ph-animal{
+ width:var(--sleeper-width);min-width:0;max-width:none;height:63%
+}
+.ph-stage[data-phase=sleep] .habitat-pet .habitat-character,
+.ph-stage[data-phase=sleep] .habitat-pet:is([data-species=parrot],[data-species=duck],[data-species=turtle]) .habitat-character{
+ opacity:1;animation:care-sleep-breathe 4.2s ease-in-out infinite;
+ animation-delay:calc(0ms - var(--sleep-elapsed,0ms));
+ transform-origin:center 87%;
+}
+.ph-stage[data-phase=sleep] .ph-pet-bed{animation:none}
+.ph-stage[data-phase=sleep] .habitat-pet[data-species=turtle] .habitat-character{animation-duration:5.4s}
+.ph-stage[data-phase=sleep] .habitat-pet[data-species=hamster] .habitat-character{animation-duration:3s}
+@keyframes care-sleep-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.01,1.028)}}
+.ph-stage:is([data-phase=feed],[data-phase=drink]) .ph-animal{width:43%;height:56%}
+.ph-stage[data-phase=feed] .habitat-pet .habitat-character{
+ transform-origin:80% 89%;animation:care-nibble .53s ease-in-out 4
+}
+.ph-stage[data-phase=drink] .habitat-pet .habitat-character{
+ transform-origin:80% 89%;animation:care-sip .57s ease-in-out 3
+}
+@keyframes care-nibble{0%,100%{transform:translate(0,0)}56%{transform:translate(-1.9%,1.1%) rotate(-1.5deg)}}
+@keyframes care-sip{0%,100%{transform:translate(0,0)}60%{transform:translate(-1.1%,1.7%) rotate(-1deg)}}
+.ph-stage .ph-pet-bowl{width:20%;height:15.5%;bottom:3.9%}
+.ph-stage .habitat-full-bowl{width:14.8%;height:6.2%;bottom:10%;border-radius:50%}
+.ph-stage .habitat-full-bowl.is-water{height:2.95%;bottom:11.9%;width:13.4%}
+.ph-stage .habitat-full-bowl span img{filter:drop-shadow(0 1px 1px #57382957)}
+.ph-item .ph-item-visual{background:radial-gradient(ellipse at center,#fff5ed,#f2e6ee)}
+.ph-pets .ph-item .ph-item-visual img{width:80%;max-width:80px;height:53px;padding:2px}
+.ph-pets .ph-item b{font-size:.88rem}
+.ph-pets .ph-item{min-height:80px}
+.ph-pets .ph-shelters .ph-item-visual img{width:100%;max-width:none;height:auto;padding:0}
+.ph-room[data-care-view=bath] .ph-items,.ph-room[data-care-view=sleep] .ph-items{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ph-room[data-care-view=bath] .ph-item .ph-item-visual img,.ph-room[data-care-view=sleep] .ph-item .ph-item-visual img{height:64px;max-width:104px}
+@media(max-width:700px){
+ .ph-pets .ph-item .ph-item-visual img{height:46px}
+ .ph-room[data-care-view=bath] .ph-item .ph-item-visual img,.ph-room[data-care-view=sleep] .ph-item .ph-item-visual img{height:53px}
+}
+.ph-stage .ph-pet-bowl,.ph-stage .habitat-full-bowl{left:29.2%}

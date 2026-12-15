@@ -1,8 +1,11 @@
 /* UNS service worker: network-first, so a new upload always shows up right away when online;
    the cached copy is used only when the device is offline. Only same-origin GET files are cached
    (never Supabase or any other site, never account data). Bump V to clear old caches. */
-const V = 'uns-match-puzzle-v30';
+const V = 'uns-pet-habitat-v31';
 const CORE = ['./', 'index.html', 'app.html', 'theme.css', 'theme.js', 'soft.css', 'personalize.css', 'personalize.js',
+  'pet-homes.js', 'pet-room-motion.js', 'habitat.js',
+  'pet-homes.css', 'pet-room-motion.css', 'habitat.css', 'reactions.css',
+  'bedtime.css', 'care-polish.css', 'bowl-shower.css', 'play-meal.css',
   'catalog.js', 'companion.js', 'bodymap.js', 'supabase.js', 'config.js', 'pwa.js', 'fonts/fonts.css', 'manifest.webmanifest', 'icons/icon-192.png', 'draw-art/studio.webp',
   'story-art/nour-star.webp', 'story-art/sami-pillow.webp', 'story-art/maya-window.webp', 'story-art/yazan-card.webp', 'story-art/leila-colors.webp', 'story-art/rana-letter.webp', 'story-art/salma-space.webp', 'story-art/jad-poster.webp', 'story-art/dana-voice.webp'];
 const PUZZLE_ART = ['orchard', 'lighthouse', 'rain', 'balloon', 'library', 'camp', 'bakery', 'coral', 'snow', 'train',

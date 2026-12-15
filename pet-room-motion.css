@@ -1,0 +1,78 @@
+.ph-stage .ph-animal{width:48%;height:65%;z-index:2;overflow:visible}
+.ph-furniture{position:absolute;inset:0;pointer-events:none;z-index:3;isolation:isolate}
+.ph-furniture img{position:absolute;display:block;object-fit:contain;filter:drop-shadow(0 4px 4px #3727443d)}
+.ph-pet-bowl{left:24%;bottom:3%;width:17%;height:13%;transform:translateX(-50%)}
+.ph-pet-bed{left:76%;bottom:7%;width:34%;height:25%;transform:translateX(-50%)}
+.ph-dish-food{
+ position:absolute;display:grid;place-items:center;left:24%;bottom:10%;
+ transform:translateX(-50%);width:11%;height:7%;
+ font-size:clamp(15px,3vw,30px);line-height:1;filter:drop-shadow(0 2px 2px #43314342)
+}
+.ph-being-eaten{animation:ph-eat-food 1.66s linear forwards}
+@keyframes ph-eat-food{
+ 0%,21%{opacity:1;transform:translateX(-50%) scale(1)}
+ 30%,51%{opacity:1;transform:translateX(-50%) scale(.76)}
+ 62%,82%{opacity:.85;transform:translateX(-50%) scale(.48)}
+ 100%{opacity:0;transform:translateX(-50%) scale(.2)}
+}
+.ph-room-quick.ph-lamp,.ph-room-quick.ph-quick-nap{z-index:5}
+.ph-stage[data-phase=walking] .ph-animal .pt-body{
+ animation:ph-pet-step .33s ease-in-out infinite;transform-origin:center bottom
+}
+.ph-stage[data-phase=walking] .ph-animal[data-gait=hop] .pt-body{animation:ph-pet-hop .44s ease-in-out infinite}
+.ph-stage[data-phase=walking] .ph-animal[data-gait=slow] .pt-body{animation:ph-pet-step .63s ease-in-out infinite}
+.ph-stage[data-phase=walking] .ph-animal[data-gait=waddle] .pt-body{animation:ph-pet-waddle .42s ease-in-out infinite}
+.ph-stage[data-phase=feed] .ph-animal .pt-body{animation:ph-pet-nibble .57s ease-in-out 3;transform-origin:center bottom}
+.ph-stage[data-phase=sleep] .ph-animal .pt-body{animation:ph-pet-sleep 2.3s ease-in-out infinite;transform-origin:center bottom}
+.ph-room-zzz{
+ display:block;position:absolute;z-index:4;left:80%;bottom:38%;color:#fff3ec;
+ text-shadow:0 1px 2px #502852,0 2px 4px #472446;
+ font:700 clamp(17px,3vw,31px)/1.1 Georgia,serif;letter-spacing:.15em;direction:ltr;
+ animation:ph-pet-dream 1.85s ease-in-out infinite;pointer-events:none
+}
+@keyframes ph-pet-step{
+ 0%,100%{transform:translateY(0) rotate(-2deg)}
+ 50%{transform:translateY(-5px) rotate(2deg)}
+}
+@keyframes ph-pet-hop{
+ 0%,100%{transform:translateY(0) scale(1.03,.97)}
+ 49%{transform:translateY(-13px) scale(.98,1.035)}
+}
+@keyframes ph-pet-waddle{
+ 0%,100%{transform:translateY(0) rotate(-5deg)}
+ 50%{transform:translateY(-3px) rotate(5deg)}
+}
+@keyframes ph-pet-nibble{
+ 0%,100%{transform:rotate(0) scaleY(1)}
+ 42%,62%{transform:rotate(-4deg) translateY(5px) scaleY(.94)}
+}
+@keyframes ph-pet-dream{
+ from{transform:translateY(7px);opacity:.38}
+ 60%{opacity:1}
+ to{transform:translateY(-12px);opacity:.15}
+}
+@media(max-width:700px){
+ .ph-stage .ph-animal{width:51%;height:68%}
+ .ph-pet-bowl{width:19%;height:15%}
+ .ph-pet-bed{width:37%;height:26%}
+}
+@media(prefers-reduced-motion:reduce){
+ .ph-stage[data-phase=sleep] .ph-animal .pt-body{transform:translateY(6px) rotate(-8deg) scale(1.04,.74)}
+}
+body.rm .ph-stage[data-phase=sleep] .ph-animal .pt-body{transform:translateY(6px) rotate(-8deg) scale(1.04,.74)}
+.ph-stage .ph-bed-back{position:absolute;display:block;object-fit:contain;filter:drop-shadow(0 4px 4px #3727443d);pointer-events:none;z-index:1}
+.ph-furniture .ph-pet-bed{clip-path:inset(55% 0 0 0);filter:none}
+.ph-stage[data-phase=feed] .pt-pet-head{
+ transform-box:fill-box;transform-origin:center 82%;
+ transform:translateY(11px) rotate(-5deg);
+ animation:ph-head-bite .58s ease-in-out 3
+}
+.ph-stage[data-phase=sleep] .ph-animal .pt-body{transform:translateY(13px) rotate(-14deg) scale(1.08,.62)}
+@keyframes ph-head-bite{
+ 0%,100%{transform:translateY(9px) rotate(-3deg)}
+ 47%{transform:translateY(20px) rotate(-9deg) scale(.99,.95)}
+}
+@keyframes ph-pet-sleep{
+ 0%,100%{transform:translateY(13px) rotate(-14deg) scale(1.08,.62)}
+ 50%{transform:translateY(11px) rotate(-14deg) scale(1.085,.645)}
+}

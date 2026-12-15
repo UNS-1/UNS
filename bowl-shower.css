@@ -1,0 +1,59 @@
+/* Bowl back, meal and front lip are separate layers so the muzzle can overlap the opening. */
+.habitat-dish-layer{position:absolute;inset:0;z-index:1;pointer-events:none}
+.ph-stage .ph-pet-bowl{left:29.2%;position:absolute;width:20%;height:15.5%;bottom:3.9%;transform:translateX(-50%);object-fit:contain}
+.habitat-bowl-rear{filter:drop-shadow(0 3px 3px #49335335)}
+.ph-stage .habitat-bowl-rim{filter:none}
+.ph-stage .habitat-full-bowl{left:29.2%;bottom:10.2%}
+.ph-stage .habitat-full-bowl.is-water{bottom:11.65%}
+.ph-stage[data-phase=feed] .habitat-pet .habitat-character{animation:meal-contact .5s ease-in-out 4;transform-origin:78% 89%}
+.ph-stage[data-phase=drink] .habitat-pet .habitat-character{animation:sip-contact .55s ease-in-out 3;transform-origin:78% 89%}
+@keyframes meal-contact{0%,100%{transform:translate(0,-1.3%)}55%{transform:translate(-.9%,.8%) rotate(-.4deg)}}
+@keyframes sip-contact{0%,100%{transform:translate(0,-.9%)}57%{transform:translate(-.4%,.6%)}}
+
+/* The fixture stays put while its streams and impacts appear only after arrival. */
+.habitat-shower{position:absolute;inset:0;pointer-events:none;isolation:isolate}
+.ph-furniture .habitat-shower-head{
+ display:block;position:absolute;left:43.7%;top:6%;width:26%;height:24%;
+ object-fit:contain;object-position:left bottom;filter:drop-shadow(0 2px 3px #3f33533f);
+}
+.habitat-shower-water{
+ position:absolute;left:51%;top:29%;width:3%;height:48%;
+ transform:translateX(-50%);isolation:isolate;
+}
+.habitat-shower-water i{
+ position:absolute;left:calc(var(--ray)*12% + 13%);top:0;height:100%;width:1.6px;
+ border-radius:70%;transform-origin:50% 0;
+ transform:rotate(calc((3 - var(--ray))*5.3deg));
+ background:repeating-linear-gradient(to bottom,#f4feffe0 0px,#99e0f3b8 5px,#d8f6fd72 8px,transparent 12px,transparent 19px);
+ background-size:100% 19px;animation:shower-fall .36s var(--fall-delay) linear infinite;
+ box-shadow:0 0 2px #bcf3ff9c;opacity:.95
+}
+.habitat-shower-water i:nth-child(2n){width:1.1px;opacity:.8}
+@keyframes shower-fall{to{background-position-y:19px}}
+.habitat-shower-splash{
+ position:absolute;left:40%;top:74%;width:24%;height:10%;isolation:isolate
+}
+.habitat-shower-splash i{
+ position:absolute;left:calc(25% + var(--splash)*15%);top:calc(var(--splash)*4%);width:16%;height:34%;
+ border:1px solid #ebfdfe;border-radius:50%;
+ transform-origin:center;animation:shower-ripple .82s var(--fall-delay) ease-out infinite
+}
+.habitat-shower-splash i::after{
+ content:"";position:absolute;left:50%;bottom:55%;width:22%;aspect-ratio:1;border-radius:60% 45% 60% 54%;
+ background:#f4fdff;box-shadow:5px -3px 0 #c3ecf8,-4px -2px 0 #eafeff;
+ animation:shower-spray .66s var(--fall-delay) ease-out infinite
+}
+@keyframes shower-ripple{0%,100%{transform:scale(.28);opacity:0}24%{opacity:1}70%{transform:scale(1.18,.78);opacity:0}}
+@keyframes shower-spray{0%,100%{transform:translateY(2px);opacity:0}25%{opacity:1}58%{transform:translateY(-7px);opacity:.7}}
+.habitat-shower-tub{left:51%;bottom:5%;width:37%;height:28%}
+.ph-stage[data-phase=bath]:has(.habitat-shower[data-running=true]) .habitat-pet .habitat-actor{animation:rinse-flinch 1.8s ease-in-out 2}
+@keyframes rinse-flinch{
+ 0%,100%{transform:translateY(0) scale(1)}
+ 22%{transform:translateY(2%) scale(1.018,.977)}
+ 39%{transform:translateY(0) rotate(-1deg)}
+ 62%{transform:translateY(1%) rotate(1deg)}
+}
+@media(max-width:700px){
+ .ph-furniture .habitat-shower-head{width:29%;height:26%;top:4%;left:42.9%}
+ .habitat-shower-tub{width:42%}
+}

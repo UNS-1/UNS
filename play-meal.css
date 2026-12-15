@@ -1,0 +1,106 @@
+/* One frame is visible at a time, with the paws aligned throughout the bite. */
+.ph-stage[data-phase=feed] .habitat-actor{container-type:size}
+.habitat-meal-motion{
+ position:absolute;left:50%;bottom:0;translate:-50% 0;
+ width:min(100cqw,100cqh);aspect-ratio:1;
+ background:var(--meal-frames) no-repeat 0 100% / 100% 1200%;
+ animation:feeding-motion var(--meal-beat) calc(var(--meal-intro) - var(--care-elapsed)) linear 5 both
+}
+@keyframes feeding-motion{
+ 0%{background-position:0 100%}
+ 14%{background-position:0 100%;animation-timing-function:steps(11,end)}
+ 41%{background-position:0 0}
+ 55%{background-position:0 0;animation-timing-function:steps(11,end)}
+ 88%,100%{background-position:0 100%}
+}
+.habitat-actor .habitat-meal-lift{
+ position:absolute;inset:0;display:block;width:100%;height:100%;
+ object-fit:contain;object-position:center bottom;opacity:0;pointer-events:none
+}
+.ph-stage[data-phase=drink] .habitat-pet .habitat-character{
+ animation:feeding-contact 590ms calc(0ms - var(--care-elapsed)) linear 3
+}
+.ph-stage[data-phase=drink] .habitat-actor .habitat-meal-lift{
+ animation:feeding-lift 590ms calc(0ms - var(--care-elapsed)) linear 3
+}
+@keyframes feeding-contact{
+ 0%,19%,81%,100%{opacity:0}
+ 34%,65%{opacity:1}
+}
+@keyframes feeding-lift{
+ 0%,19%,81%,100%{opacity:1}
+ 34%,65%{opacity:0}
+}
+.habitat-portioned image{
+ filter:drop-shadow(0 3px 2px #4c2b395e);
+ transition:opacity 90ms ease-out
+}
+.habitat-portioned image[data-served=false],.habitat-portioned[data-pieces-left="0"] .habitat-meal-shadow{opacity:0}
+.habitat-portioned[data-pieces-left="4"] .habitat-meal-shadow{opacity:.6}
+.habitat-portioned[data-pieces-left="2"] .habitat-meal-shadow{opacity:.32}
+body.rm .habitat-meal-motion{animation:none;background-position:0 0}
+.ph-stage .habitat-sipping{animation-delay:calc(0ms - var(--care-elapsed))}
+.ph-stage .habitat-sipping i{animation-delay:calc(0ms - var(--care-elapsed))}
+.ph-stage .habitat-sipping i:nth-child(2){animation-delay:calc(100ms - var(--care-elapsed))}
+
+.habitat-play-prop{
+ --toy-delay:calc(0ms - var(--care-elapsed));
+ position:absolute;bottom:5%;left:54%;width:13%;height:24%;
+ pointer-events:none;transform-origin:50% 91%;
+ filter:drop-shadow(0 4px 4px #4a335b3e)
+}
+.ph-furniture .habitat-play-prop img{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom
+}
+.habitat-play-prop[data-toy=patchball]{width:12%;height:19%;left:52%}
+.habitat-play-prop[data-toy=yarn]{width:11%;height:15%;left:53%}
+.habitat-play-prop[data-toy=tennis]{width:9.2%;height:13%;left:53%}
+.habitat-play-prop[data-toy=kite]{bottom:44%;height:32%;width:15%;left:55%;transform-origin:50% 65%}
+.habitat-play-prop[data-toy=balloon]{bottom:22%;height:28%;width:12%;left:55%;transform-origin:50% 95%}
+.habitat-play-prop[data-toy=drum]{width:17%;height:22%;left:51%}
+.habitat-play-prop[data-playing=true][data-toy=patchball]{animation:toy-roll 1.42s var(--toy-delay) ease-in-out 3}
+.habitat-play-prop[data-playing=true][data-toy=yarn]{animation:toy-yarn 1.38s var(--toy-delay) ease-in-out 3}
+.habitat-play-prop[data-playing=true][data-toy=tennis]{animation:toy-tennis 1.4s var(--toy-delay) cubic-bezier(.27,.5,.43,.96) 3}
+.habitat-play-prop[data-playing=true][data-toy=kite]{animation:toy-kite 2.05s var(--toy-delay) ease-in-out 2}
+.habitat-play-prop[data-playing=true][data-toy=balloon]{animation:toy-balloon 1.35s var(--toy-delay) ease-in-out 3}
+.habitat-play-prop[data-playing=true][data-toy=drum]{animation:toy-drum .7s var(--toy-delay) ease-in-out 6}
+.toy-string{
+ display:block;position:absolute;z-index:-1;top:85%;left:45%;width:28%;
+ height:112%;border-radius:0 0 24px 50%;border-inline-start:1.3px solid #b16e69;
+ border-block-end:1px solid #b16e69;transform:rotate(8deg)
+}
+.habitat-play-prop[data-toy=balloon] .toy-string{height:47%;top:91%;transform:rotate(-12deg)}
+.toy-pulse{
+ position:absolute;inset:20% 12% auto;width:76%;height:43%;
+ border:2px solid #ffdf98;border-radius:50%;opacity:0;pointer-events:none
+}
+.habitat-play-prop[data-playing=true] .toy-pulse{animation:toy-drum-ripple .7s var(--toy-delay) ease-out 6}
+.habitat-play-prop[data-playing=true] .toy-pulse:last-child{animation-delay:calc(105ms - var(--care-elapsed))}
+@keyframes toy-roll{0%,18%,100%{transform:translateX(0) rotate(0)}55%{transform:translateX(62%) rotate(115deg)}74%{transform:translateX(73%) rotate(140deg)}}
+@keyframes toy-yarn{0%,21%,100%{transform:translate(0,0) rotate(0)}45%{transform:translate(40%,-4%) rotate(51deg)}68%{transform:translate(53%,0) rotate(70deg)}85%{transform:translate(9%,0) rotate(9deg)}}
+@keyframes toy-tennis{0%,20%,100%{transform:translate(0,0) rotate(0)}44%{transform:translate(40%,-128%) rotate(54deg)}67%{transform:translate(63%,0) rotate(108deg)}82%{transform:translate(28%,-44%) rotate(58deg)}}
+@keyframes toy-kite{0%,100%{transform:translate(0,0) rotate(-10deg)}50%{transform:translate(31%,-24%) rotate(12deg)}}
+@keyframes toy-balloon{0%,19%,100%{transform:translate(0,0) rotate(-6deg)}52%{transform:translate(8%,-78%) rotate(11deg)}81%{transform:translate(-11%,-31%) rotate(-4deg)}}
+@keyframes toy-drum{0%,100%{transform:rotate(0) scale(1)}39%{transform:rotate(2deg) scale(1.03,.95)}56%{transform:rotate(-1deg) scale(1,.99)}}
+@keyframes toy-drum-ripple{0%,23%,100%{opacity:0;scale:.73}37%{opacity:.84}86%{opacity:0;scale:1.42}}
+
+.ph-stage[data-phase=play] .habitat-pet[data-species=cat] .habitat-character{transform:scaleX(-1)}
+.ph-stage[data-phase=play] .habitat-actor{animation-delay:calc(0ms - var(--care-elapsed))}
+.ph-stage[data-phase=play][data-toy=patchball] .habitat-actor{animation:pet-push-toy 1.42s calc(0ms - var(--care-elapsed)) ease-in-out 3}
+.ph-stage[data-phase=play][data-toy=yarn] .habitat-actor{animation:pet-swipe-toy 1.38s calc(0ms - var(--care-elapsed)) ease-in-out 3}
+.ph-stage[data-phase=play][data-toy=tennis] .habitat-actor{animation:pet-chase-toy 1.4s calc(0ms - var(--care-elapsed)) ease-in-out 3}
+.ph-stage[data-phase=play][data-toy=kite] .habitat-actor{animation:pet-watch-toy 2.05s calc(0ms - var(--care-elapsed)) ease-in-out 2}
+.ph-stage[data-phase=play][data-toy=balloon] .habitat-actor{animation:pet-tap-balloon 1.35s calc(0ms - var(--care-elapsed)) ease-in-out 3}
+.ph-stage[data-phase=play][data-toy=drum] .habitat-actor{animation:pet-tap-drum .7s calc(0ms - var(--care-elapsed)) ease-in-out 6}
+@keyframes pet-push-toy{0%,100%{transform:none}26%{transform:translate(8%,2%) rotate(4deg) scale(1.02,.94)}61%{transform:translate(4%,0) rotate(-2deg)}}
+@keyframes pet-swipe-toy{0%,100%{transform:none}22%{transform:translate(9%,1%) rotate(7deg) scale(1.02,.93)}47%{transform:translate(4%,-2%) rotate(-4deg)}}
+@keyframes pet-chase-toy{0%,100%{transform:none}24%{transform:translate(5%,2%) scale(1.04,.91)}51%{transform:translate(11%,-13%) rotate(5deg)}72%{transform:translate(8%,0) scale(1.04,.94)}}
+@keyframes pet-watch-toy{0%,100%{transform:none}55%{transform:translate(4%,-2.5%) rotate(5deg) scale(.99,1.04)}}
+@keyframes pet-tap-balloon{0%,100%{transform:none}26%{transform:translate(8%,-7%) rotate(5deg) scale(.98,1.045)}67%{transform:translate(3%,-2%) rotate(-4deg)}}
+@keyframes pet-tap-drum{0%,100%{transform:none}36%{transform:translate(4%,2%) rotate(4deg) scale(1.015,.95)}56%{transform:translate(2%,-2%) rotate(-1deg)}}
+.ph-room[data-care-view=play] .ph-items{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ph-room[data-care-view=play] .ph-item-visual{background:radial-gradient(ellipse at 45% 51%,#fff5e7,#f2e6f0)}
+@media(prefers-reduced-motion:reduce){
+ .habitat-meal-motion{animation:none;background-position:0 0}
+ .ph-stage .habitat-actor .habitat-meal-lift{opacity:0}
+}

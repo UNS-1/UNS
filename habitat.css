@@ -1,0 +1,77 @@
+.ph-pets{--ph-ink:#382846;--ph-muted:#665874;--ph-line:#e8dbea;--ph-panel:#fefaf7;--ph-accent:#79488f}
+.ph-pets .ph-main-action{background:#79488f;border-color:#79488f}
+.habitat-pet{position:relative;display:grid;place-items:end center;min-width:0;width:100%;height:100%}
+.habitat-character{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;transform-origin:center 88%}
+.habitat-coat-1 .habitat-character{filter:brightness(1.1) saturate(.84)}
+.habitat-coat-2 .habitat-character{filter:hue-rotate(10deg) saturate(.88) brightness(.91)}
+.ph-intro{background:#f5e5ed;border-color:#e9d7e4}
+.habitat-welcome{position:relative;min-height:220px;isolation:isolate;overflow:hidden}
+.ph-intro .habitat-welcome>img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;z-index:-1;object-position:center 66%}
+.ph-intro .habitat-welcome .habitat-pet{position:absolute;inset:auto auto 7% 13%;width:28%;height:65%}
+.ph-intro .habitat-welcome .habitat-pet:nth-of-type(2){left:36%;width:31%;height:76%}
+.ph-intro .habitat-welcome .habitat-pet:nth-of-type(3){left:64%;width:25%;height:57%}
+.ph-intro .habitat-welcome .habitat-character{object-fit:contain;min-height:0;aspect-ratio:auto;filter:drop-shadow(0 5px 4px #4d2b404a)}
+.ph-pet-thumb .habitat-pet,.ph-preview .habitat-pet{position:absolute;left:50%;bottom:5%;width:64%;height:80%;transform:translateX(-50%);filter:drop-shadow(0 5px 4px #4d2b404a)}
+.ph-species .habitat-pet{width:min(85%,70px);height:54px;margin:0 auto}
+.ph-pets .ph-species[aria-pressed=true]{background:#f1dfec;border-color:#926396}
+.ph-stage-panel .ph-room-bg{object-position:50% 70%}
+.ph-pets .ph-animal{width:40%;height:57%}
+.ph-animal .habitat-pet{filter:drop-shadow(0 4px 6px #49304e42)}
+.ph-room-quick.ph-lamp,.ph-room-quick.ph-quick-nap{background:#fff7eced;color:#60406d}
+.ph-pet-bowl{width:22%;height:17%;bottom:2.8%}
+.ph-pet-bed{width:34%;height:25%;bottom:6%}
+.habitat-full-bowl{
+ position:absolute;left:24%;bottom:10.1%;width:16%;height:8.5%;transform:translateX(-50%);
+ border-radius:45% 45% 42% 42%;isolation:isolate;overflow:hidden;
+}
+.habitat-full-bowl>span{position:absolute;left:var(--x);top:var(--y);width:36%;height:61%;transform:translate(-50%,-30%) rotate(var(--r))}
+.habitat-full-bowl>span img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 0 #643b4e5e)}
+.habitat-full-bowl.habitat-eating>span{animation:habitat-bite .3s var(--bite) linear forwards}
+.habitat-full-bowl.is-water{border-radius:50%;height:3.7%;bottom:12%;width:14%;background:radial-gradient(ellipse at 31% 25%,#d6f5f6,#78c4d7 62%,#5b97bf);border:1px solid #78abc4}
+.habitat-full-bowl.habitat-sipping{animation:habitat-sip 1.7s ease-in-out forwards}
+@keyframes habitat-bite{to{opacity:0;transform:translate(-20%,-78%) rotate(var(--r)) scale(.15)}}
+@keyframes habitat-sip{to{opacity:0;scale:.7 .5}}
+.habitat-bath,.habitat-toy,.habitat-bed-item{position:absolute;filter:drop-shadow(0 3px 4px #4e30463d)}
+.habitat-bath{width:34%;height:29%;left:51%;bottom:5%;transform:translateX(-50%)}
+.habitat-bath img,.habitat-toy img,.habitat-bed-item img{width:100%;height:100%;object-fit:contain}
+.habitat-bath i{position:absolute;border-radius:50%;width:13%;aspect-ratio:1;left:calc(10% + var(--bubble)*17%);bottom:45%;background:#ecfbfa91;border:1px solid white;animation:habitat-bubbles 1.3s calc(var(--bubble)*.11s) ease-out infinite}
+@keyframes habitat-bubbles{to{translate:0 -115%;opacity:0}}
+.habitat-toy{width:16%;height:22%;left:51%;bottom:5%;animation:habitat-toy-bounce .72s ease-in-out infinite}
+@keyframes habitat-toy-bounce{50%{translate:18% -19%;rotate:14deg}}
+.habitat-bed-item{width:12%;height:17%;left:81%;bottom:15%}
+.habitat-spark{position:absolute;left:28%;top:20%;width:48%;height:56%}
+.habitat-spark i{position:absolute;top:calc(21% + var(--spark)*7%);left:calc(8% + var(--spark)*23%);width:12%;aspect-ratio:1;background:#f8d48d;clip-path:polygon(50% 0,61% 40%,100% 50%,61% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:habitat-spark 1.2s calc(var(--spark)*.12s) ease-out forwards}
+@keyframes habitat-spark{0%{opacity:0;scale:.7}40%{opacity:1;scale:1.1}100%{opacity:0;translate:0 -35%}}
+.ph-items .ph-item-visual img{max-width:55px;width:100%;height:41px;object-fit:contain}
+.ph-items.ph-shelters .ph-item-visual img{max-width:none;height:auto;aspect-ratio:1.66;object-fit:cover}
+.ph-item-visual{background:#f7e9e8}
+.habitat-looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.ph-pets .habitat-look{min-width:0;display:grid;align-items:center;grid-template-rows:auto 1fr;gap:4px;background:#fffaf7;border:1px solid #ebdfe8;border-radius:11px;box-shadow:none;padding:4px;color:#442d56;font-size:.85rem;line-height:1.2}
+.ph-pets .habitat-look[aria-pressed=true]{background:#f4e7f2;border-color:#926396;box-shadow:inset 0 0 0 1px #926396}
+.habitat-look-model{display:block;height:clamp(77px,12vw,126px);padding:5px;background:var(--habitat-color);border-radius:8px}
+.habitat-look b{overflow-wrap:anywhere}
+.ph-closet-head{display:flex;justify-content:space-between;align-items:start;gap:5px;margin:8px 0}
+.ph-closet-head :is(h2,p){margin:0}
+.ph-closet-head p{font-size:.85rem;color:#695477;margin-top:2px}
+.ph-pets .ph-undress{background:transparent;border:0;box-shadow:none;color:#765483;text-decoration:underline;text-underline-offset:3px;font-size:.8rem;min-height:36px;padding:4px 0;flex:none}
+.ph-pets .ph-undress:disabled{visibility:hidden}
+@media(max-width:700px){
+ .habitat-welcome{grid-row:1;min-height:155px}
+ .ph-pets .ph-animal{width:42%;height:56%}
+ .ph-pet-bowl{width:24%;height:18%}
+ .habitat-full-bowl{width:17%;bottom:10%}
+}
+.habitat-bath img.habitat-bath-tool{inset:auto auto 0 -13%;width:42%;height:54%}
+.habitat-adopt-looks{margin-top:10px;border-top:1px solid #eee2eb;padding-top:6px}
+.habitat-adopt-looks summary{min-height:38px;padding:5px;font-weight:700;cursor:pointer;color:#755084}
+.habitat-adopt-looks figure{margin:0;background:#fff8f9;border:1px solid #eedee9;border-radius:8px;padding:3px;min-width:0}
+.habitat-adopt-looks figcaption{font-size:.83rem;color:#544165;text-align:center;font-weight:700;line-height:1.35}
+.habitat-tab-icon{display:block;width:27px;height:22px}
+.habitat-tab-icon img{display:block;width:100%;height:100%;object-fit:contain;border-radius:4px}
+.ph-pets .ph-tabs button{gap:2px;min-height:54px;background:#fcf5f5}
+.ph-pets .ph-tabs button[aria-pressed=true]{background:#f3e4ef;border-color:#a1729c}
+.habitat-dream{position:absolute;z-index:4;left:80%;bottom:43%;width:13%;height:21%;pointer-events:none;filter:drop-shadow(0 2px 4px #6d4363c0)}
+.habitat-dream i{position:absolute;background:#f7e4a9;aspect-ratio:1;animation:habitat-bubbles 1.9s ease-out infinite}
+.habitat-dream i:first-child{width:48%;bottom:0;left:13%;border-radius:50%;background:transparent;box-shadow:inset 7px -4px 0 #f6dfa4}
+.habitat-dream i:nth-child(n+2){width:23%;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);left:57%;bottom:42%;animation-delay:.2s}
+.habitat-dream i:nth-child(3){left:37%;bottom:66%;width:17%;animation-delay:.4s}

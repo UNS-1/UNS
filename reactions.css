@@ -1,0 +1,92 @@
+.habitat-actor{display:block;position:relative;width:100%;height:100%;transform-origin:center 87%;isolation:isolate}
+.habitat-actor .habitat-character,.habitat-actor .habitat-bite-frame{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;transform:none;animation:none}
+.habitat-actor .habitat-bite-frame{opacity:0}
+.habitat-coat-1 .habitat-actor{filter:brightness(1.10) saturate(.86)}
+.habitat-coat-2 .habitat-actor{filter:hue-rotate(10deg) saturate(.88) brightness(.91)}
+.habitat-coat-1 .habitat-character,.habitat-coat-2 .habitat-character{filter:none}
+.ph-stage[data-phase] .habitat-pet .habitat-character{animation:none;transform:none}
+.ph-stage[data-phase=idle] .habitat-actor{animation:reactions-breathe 3.4s ease-in-out infinite}
+.ph-stage[data-phase=walking] .habitat-pet{transform:scaleX(var(--travel-facing,1))}
+.ph-stage[data-phase=walking][data-walk-direction=left] .habitat-pet:not([data-species=cat]){--travel-facing:-1}
+.ph-stage[data-phase=walking][data-walk-direction=right] .habitat-pet[data-species=cat]{--travel-facing:-1}
+.ph-stage[data-phase=walking] [data-gait=prowl] .habitat-actor{animation:reactions-prowl .43s ease-in-out infinite}
+.ph-stage[data-phase=walking] [data-gait=trot] .habitat-actor{animation:reactions-trot .32s ease-in-out infinite}
+.ph-stage[data-phase=walking] [data-gait=hop] .habitat-actor{animation:reactions-hop .55s cubic-bezier(.26,.65,.46,.98) infinite}
+.ph-stage[data-phase=walking] [data-gait=scurry] .habitat-actor{animation:reactions-scurry .24s ease-in-out infinite}
+.ph-stage[data-phase=walking] [data-gait=flutter] .habitat-actor{animation:reactions-flutter .43s cubic-bezier(.24,.69,.48,1) infinite}
+.ph-stage[data-phase=walking] [data-gait=crawl] .habitat-actor{animation:reactions-crawl .86s ease-in-out infinite}
+.ph-stage[data-phase=walking] [data-gait=waddle] .habitat-actor{animation:reactions-waddle .52s ease-in-out infinite}
+.ph-stage[data-phase=walking] [data-gait=shuffle] .habitat-actor{animation:reactions-shuffle .36s ease-in-out infinite}
+@keyframes reactions-breathe{50%{transform:translateY(-1.5%) scaleY(1.025)}}
+@keyframes reactions-prowl{0%,100%{transform:scale(1.02,.96) rotate(-1deg)}50%{transform:translateY(-3%) rotate(2deg) scale(.99,1.015)}}
+@keyframes reactions-trot{0%,100%{transform:translateY(0) rotate(-3deg) scale(1.03,.96)}45%{transform:translateY(-8%) rotate(4deg) scale(.97,1.04)}}
+@keyframes reactions-hop{0%,100%{transform:translateY(0) scale(1.09,.87)}25%{transform:translateY(-11%) scale(.94,1.055) rotate(-2deg)}46%{transform:translateY(-23%) scale(.96,1.06) rotate(3deg)}77%{transform:translateY(-8%) scale(.97,1.08)}}
+@keyframes reactions-scurry{0%,100%{transform:translateY(0) scale(1.07,.92)}50%{transform:translateY(-4%) rotate(4deg) scale(.95,1.02)}}
+@keyframes reactions-flutter{0%,100%{transform:translateY(-2%) rotate(-7deg)}35%{transform:translateY(-17%) rotate(8deg) scale(1.055,.99)}68%{transform:translateY(-12%) rotate(-3deg) scale(.94,1.04)}}
+@keyframes reactions-crawl{0%,100%{transform:translateY(1%) rotate(-1deg) scale(1.035,.95)}50%{transform:translateY(-1%) rotate(1deg) scale(.97,1.03)}}
+@keyframes reactions-waddle{0%,100%{transform:translateX(-3%) rotate(-8deg)}50%{transform:translateX(3%) translateY(-3%) rotate(8deg)}}
+@keyframes reactions-shuffle{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-2%) rotate(4deg) scale(1.04,.96)}}
+.ph-stage[data-phase=sleep] .habitat-actor{transform:translate(3%,13%) rotate(-31deg) scale(.9,.64);animation:reactions-nap 3.1s ease-in-out infinite}
+.ph-stage[data-phase=sleep] :is([data-species=parrot],[data-species=duck],[data-species=turtle]) .habitat-actor{transform:translateY(17%) rotate(-12deg) scale(.93,.65);animation:reactions-nest 3.1s ease-in-out infinite}
+@keyframes reactions-nap{50%{transform:translate(3%,12%) rotate(-30deg) scale(.91,.66)}}
+@keyframes reactions-nest{50%{transform:translateY(16%) rotate(-11deg) scale(.94,.67)}}
+.habitat-blanket{
+ position:absolute;pointer-events:none;z-index:3;left:75%;bottom:9%;width:24%;height:11%;
+ transform:translateX(-50%) rotate(-3deg);border-radius:44% 43% 50% 34%;
+ border-block-end:2px solid #ab8376;background:repeating-linear-gradient(108deg,#f6d4ad 0 8px,#f1c79d 9px 10px,#f6d4ad 11px 14px);
+ box-shadow:0 4px 5px #513a513b,inset 0 2px 4px #fff3d4
+}
+.ph-stage[data-phase=play] .habitat-actor{animation:reactions-trot .51s ease-in-out 4}
+.ph-stage[data-phase=bath] .habitat-actor{animation:reactions-waddle .53s ease-in-out 3}
+.ph-stage[data-phase=love] .habitat-actor{animation:reactions-hop .65s ease-in-out 2}
+.ph-stage[data-phase=love] [data-gait=crawl] .habitat-actor{animation:reactions-crawl .66s ease-in-out 2}
+.ph-stage[data-phase=love] [data-gait=waddle] .habitat-actor{animation:reactions-waddle .61s ease-in-out 2}
+.ph-stage[data-phase=love] [data-gait=flutter] .habitat-actor{animation:reactions-flutter .63s ease-in-out 2}
+.ph-stage[data-phase=wear] .habitat-actor{animation:reactions-prowl .6s ease-in-out 2}
+.habitat-full-bowl.habitat-eating{overflow:visible}
+.habitat-flying-bit{
+ position:absolute;display:block;left:41%;top:35%;width:29%;height:62%;opacity:0;
+ animation:reactions-bite-bit .47s .1s linear 3;pointer-events:none
+}
+.habitat-flying-bit img{width:100%;height:100%;object-fit:contain}
+@keyframes reactions-bite-bit{0%{opacity:0;transform:translate(0,0) scale(.82)}20%{opacity:1}81%{opacity:.88}100%{opacity:0;transform:translate(12%,-160%) scale(.43)}}
+.habitat-full-bowl.is-water{overflow:visible}
+.habitat-full-bowl.habitat-sipping{animation:reactions-water-level 1.9s ease-in-out forwards}
+.habitat-sipping i{position:absolute;inset:17% 28%;border:1px solid #e6fcff;border-radius:50%;opacity:.97;animation:reactions-ripple .49s ease-out 4}
+.habitat-sipping i:nth-child(2){animation-delay:.10s}
+@keyframes reactions-water-level{45%{opacity:.72;scale:.87 .84}80%{opacity:.42;scale:.72 .6}100%{opacity:0;scale:.65 .48}}
+@keyframes reactions-ripple{to{scale:2.05 1.6;opacity:0}}
+@media(prefers-reduced-motion:reduce){.ph-stage[data-phase=feed] .habitat-bite-frame,.ph-stage[data-phase=drink] .habitat-bite-frame{opacity:1}}
+body.rm .ph-stage[data-phase=feed] .habitat-bite-frame,body.rm .ph-stage[data-phase=drink] .habitat-bite-frame{opacity:1}
+.ph-stage[data-phase=sleep] .habitat-actor{animation:reactions-settle .55s ease-out,reactions-nap 3.1s .55s ease-in-out infinite}
+.ph-stage[data-phase=sleep] :is([data-species=parrot],[data-species=duck],[data-species=turtle]) .habitat-actor{animation:reactions-settle-nest .55s ease-out,reactions-nest 3.1s .55s ease-in-out infinite}
+.habitat-blanket{animation:reactions-tuck .55s ease-out both}
+@keyframes reactions-settle{
+ from{transform:translate(0,1%) rotate(0) scale(1)}
+ to{transform:translate(3%,13%) rotate(-31deg) scale(.9,.64)}
+}
+@keyframes reactions-settle-nest{
+ from{transform:translateY(1%) scale(1)}
+ to{transform:translateY(17%) rotate(-12deg) scale(.93,.65)}
+}
+@keyframes reactions-tuck{from{opacity:0;translate:0 18%}to{opacity:1;translate:0 0}}
+.ph-pets .ph-quick-nap{top:9px;bottom:auto}
+/* The dining frames lower the muzzle independently of the paws and the body. */
+.ph-pet-bowl,.habitat-full-bowl{left:31%}
+.ph-stage[data-phase=feed] .habitat-actor,
+.ph-stage[data-phase=drink] .habitat-actor{transform:none;animation:none}
+.ph-stage[data-phase=feed] .habitat-bite-frame{animation:reactions-bite-contact .45s steps(1,end) 4}
+.ph-stage[data-phase=drink] .habitat-bite-frame{animation:reactions-bite-contact .5s steps(1,end) 4}
+@keyframes reactions-bite-contact{0%,100%{opacity:0}26%,69%{opacity:1}83%{opacity:0}}
+.habitat-awake-frame,.habitat-drowsy-frame{
+ position:absolute;inset:0;display:block;width:100%;height:100%;
+ object-fit:contain;object-position:center bottom;pointer-events:none;opacity:0
+}
+.ph-stage[data-phase=sleep] .habitat-awake-frame{animation:reactions-close-first .36s linear both}
+.ph-stage[data-phase=sleep] .habitat-drowsy-frame{animation:reactions-close-second .66s linear both}
+@keyframes reactions-close-first{0%,26%{opacity:1}100%{opacity:0}}
+@keyframes reactions-close-second{0%{opacity:0}28%,52%{opacity:1}100%{opacity:0}}
+.ph-pet-bowl{bottom:8.8%}
+.habitat-full-bowl{bottom:16.1%}
+.habitat-full-bowl.is-water{bottom:18%}
+@media(max-width:700px){.habitat-full-bowl{bottom:16%}.habitat-full-bowl.is-water{bottom:18%}}
