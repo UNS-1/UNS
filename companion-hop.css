@@ -1,0 +1,30 @@
+.hello .home-companion-hop {
+ --portrait-size:clamp(100px,27vw,138px);
+ flex:0 0 var(--portrait-size); display:grid; justify-items:center; gap:1px;
+ width:var(--portrait-size); min-width:0; padding:12px 0 3px; margin:0;
+ border:0; border-radius:16px; background:transparent; box-shadow:none;
+ color:var(--tx); line-height:1.3; transform:none; cursor:pointer;
+}
+.hello .home-companion-hop:focus-visible {
+ outline:3px solid var(--ring,var(--ac)); outline-offset:3px;
+}
+.home-hop-portrait {
+ position:relative; display:block; width:100%; aspect-ratio:1;
+}
+.home-hop-portrait .home-companion-art {
+ position:absolute; inset:0; display:block; width:100%; height:100%; pointer-events:none;
+}
+.home-hop-shadow {
+ position:absolute; left:29%; right:29%; bottom:5%; height:5px;
+ background:#624876; border-radius:50%; filter:blur(3px); opacity:.30; pointer-events:none;
+}
+.home-hop-label {
+ display:block; padding:2px 8px; border-radius:12px; background:#ffffffb8;
+ font-size:clamp(.64rem,2.6vw,.80rem); font-weight:800; text-align:center;
+}
+.home-companion-hop:hover .home-hop-label,
+.home-companion-hop.is-hopping .home-hop-label { background:#fff; color:var(--ac) }
+.home-hop-status {
+ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+}
+.hello > div { min-width:0; overflow-wrap:anywhere }

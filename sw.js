@@ -1,8 +1,8 @@
 /* UNS service worker: network-first, so a new upload always shows up right away when online;
    the cached copy is used only when the device is offline. Only same-origin GET files are cached
    (never Supabase or any other site, never account data). Bump V to clear old caches. */
-const V = 'uns-companion-everywhere-v39';
-const CORE = ['companion-studio.css?v=4', 'companion-studio.js?v=6', 'companion.js?v=3', 'happy-island.css', 'happy-island.js', 'people-room.css', 'people-room.js', 'wish-post.css', 'wish-post.js', 'daily-garden.css', 'daily-garden.js', 'health-journal.css', 'health-journal.js', 'feel-mirror.css', 'feel-needs.css', 'feel-needs.js', 'feel-breathing.css', 'feel-breathing.js', './', 'index.html', 'app.html', 'theme.css', 'theme.js', 'soft.css', 'personalize.css', 'personalize.js',
+const V = 'uns-companion-hop-v40';
+const CORE = ['companion-hop.css', 'companion-hop.js', 'companion-studio.css?v=4', 'companion-studio.js?v=6', 'companion.js?v=3', 'happy-island.css', 'happy-island.js', 'people-room.css', 'people-room.js', 'wish-post.css', 'wish-post.js', 'daily-garden.css', 'daily-garden.js', 'health-journal.css', 'health-journal.js', 'feel-mirror.css', 'feel-needs.css', 'feel-needs.js', 'feel-breathing.css', 'feel-breathing.js', './', 'index.html', 'app.html', 'theme.css', 'theme.js', 'soft.css', 'personalize.css', 'personalize.js',
   'pet-homes.js', 'pet-room-motion.js', 'habitat.js',
   'pet-homes.css', 'pet-room-motion.css', 'habitat.css', 'reactions.css',
   'bedtime.css', 'care-polish.css', 'bowl-shower.css', 'play-meal.css',
