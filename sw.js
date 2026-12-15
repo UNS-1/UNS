@@ -1,8 +1,8 @@
 /* UNS service worker: network-first, so a new upload always shows up right away when online;
    the cached copy is used only when the device is offline. Only same-origin GET files are cached
    (never Supabase or any other site, never account data). Bump V to clear old caches. */
-const V = 'uns-wish-layout-happy-v37';
-const CORE = ['happy-island.css', 'happy-island.js', 'people-room.css', 'people-room.js', 'wish-post.css', 'wish-post.js', 'daily-garden.css', 'daily-garden.js', 'health-journal.css', 'health-journal.js', 'feel-mirror.css', 'feel-needs.css', 'feel-needs.js', 'feel-breathing.css', 'feel-breathing.js', './', 'index.html', 'app.html', 'theme.css', 'theme.js', 'soft.css', 'personalize.css', 'personalize.js',
+const V = 'uns-companion-wardrobe-v38';
+const CORE = ['companion-studio.css?v=3', 'companion-studio.js?v=5', 'companion.js?v=3', 'happy-island.css', 'happy-island.js', 'people-room.css', 'people-room.js', 'wish-post.css', 'wish-post.js', 'daily-garden.css', 'daily-garden.js', 'health-journal.css', 'health-journal.js', 'feel-mirror.css', 'feel-needs.css', 'feel-needs.js', 'feel-breathing.css', 'feel-breathing.js', './', 'index.html', 'app.html', 'theme.css', 'theme.js', 'soft.css', 'personalize.css', 'personalize.js',
   'pet-homes.js', 'pet-room-motion.js', 'habitat.js',
   'pet-homes.css', 'pet-room-motion.css', 'habitat.css', 'reactions.css',
   'bedtime.css', 'care-polish.css', 'bowl-shower.css', 'play-meal.css',
@@ -62,8 +62,22 @@ const PEOPLE_ART = [
   'play', 'read', 'rel', 'self', 'sis', 'talk', 'tch', 'treehouse'
 ].map(name => `people-art/${name}.webp`);
 const HAPPY_ART = ['book', 'bubbles', 'colour', 'easel', 'island', 'memory', 'pieces', 'rocket'].map(name => `happy-art/${name}.webp`);
+const COMPANION_TYPES = ['star', 'fox', 'bunny', 'bear', 'owl', 'cloud', 'butterfly', 'whale', 'dino', 'robot'];
+const COMPANION_UPDATED_COLOURS = ['star', 'fox', 'dino'];
+const COMPANION_ART = [
+  'buddy-art/studio.webp',
+  ...COMPANION_TYPES.flatMap(type => [
+    `buddy-art/${type}.webp`,
+    ...[0, 1, 2].flatMap(colour => {
+      const suffix = colour ? `-color-${colour}` : '';
+      const revision = colour === 1 && COMPANION_UPDATED_COLOURS.includes(type) ? '-v2' : '';
+      const outfits = [1, 2].map(outfit => `buddy-art/wardrobe/${type}-outfit-${outfit}${suffix}${revision}.webp`);
+      return colour ? [`buddy-art/wardrobe/${type}${suffix}${revision}.webp`, ...outfits] : outfits;
+    })
+  ])
+];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(V).then(c => Promise.allSettled([...CORE, ...HAPPY_ART, ...PEOPLE_ART, ...WISH_ART, ...DAILY_ART, ...HEALTH_ART, ...STORY_ART, ...PUZZLE_ART, ...MATCH_ART, ...STAR_ART, ...DRAW_ART, ...STICKER_ART, ...MEMORY_ART, ...COLOR_ART].map(u => c.add(u)))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(V).then(c => Promise.allSettled([...CORE, ...COMPANION_ART, ...HAPPY_ART, ...PEOPLE_ART, ...WISH_ART, ...DAILY_ART, ...HEALTH_ART, ...STORY_ART, ...PUZZLE_ART, ...MATCH_ART, ...STAR_ART, ...DRAW_ART, ...STICKER_ART, ...MEMORY_ART, ...COLOR_ART].map(u => c.add(u)))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));

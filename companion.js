@@ -14,7 +14,8 @@ const COMP_MOOD={greet:'wave',greet_first:'wave',done:'celebrate',create:'celebr
 // ---- never trusted: choices come from storage or the server
 const compOkName=s=>typeof s==='string'?s.replace(/[<>&"'`\u0000-\u001f\u007f]/g,'').trim().slice(0,14):'';
 function cleanComp(x){if(!x||typeof x!=='object')return null;const t=COMP_TYPES.includes(x.t)?x.t:'star';
- return{t,n:compOkName(x.n),c:/^#[0-9a-fA-F]{6}$/.test(x.c)?x.c.toLowerCase():COMP_DEF[t],a:COMP_ACCS.includes(x.a)?x.a:'none',q:COMP_Q.includes(x.q)?x.q:'normal'}}
+ const outfit=x.studioOutfit===t+'-1'||x.studioOutfit===t+'-2'?{studioOutfit:x.studioOutfit}:{};
+ return{...outfit,t,n:compOkName(x.n),c:/^#[0-9a-fA-F]{6}$/.test(x.c)?x.c.toLowerCase():COMP_DEF[t],a:COMP_ACCS.includes(x.a)?x.a:'none',q:COMP_Q.includes(x.q)?x.q:'normal'}}
 const compDefault=()=>cleanComp({t:'star'});
 function cleanProg(x){const o={tried:[],ms:[],last:0};if(!x||typeof x!=='object')return o;
  if(Array.isArray(x.tried))o.tried=[...new Set(x.tried.filter(s=>typeof s==='string'&&/^[a-z0-9-]{1,12}$/.test(s)))].slice(0,25);

@@ -1041,6 +1041,8 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:16px}
 <script src="people-room.js"></script>
 <link rel="stylesheet" href="happy-island.css">
 <script src="happy-island.js"></script>
+<link rel="stylesheet" href="companion-studio.css?v=3">
+<script src="companion-studio.js?v=5"></script>
 </head><body>
 <header><b style="font-family:'Baloo 2'">✨ UNS</b><nav id="top"></nav><span id="th" role="group" aria-label="Theme"></span><span><button onclick="L()" id="lg"></button> <button onclick="RM()" id="rm" aria-pressed="false"></button></span></header>
 <main id="app" aria-live="polite"></main>
@@ -1051,7 +1053,7 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:16px}
 
 <script src="catalog.js"></script>
 <script src="personalize.js"></script>
-<script src="companion.js"></script>
+<script src="companion.js?v=3"></script>
 <script src="bodymap.js"></script>
 <script src="supabase.js"></script>
 <script src="config.js"></script>
@@ -1114,7 +1116,14 @@ function compPicker(){const c=compOf(),i=ST.lang==='ar'?0:1;return`<h3>${t('cp_c
 const pwaRow=x=>{const P=window.PWA||{};return P.standalone?'':P.ev?`<p style="text-align:center;margin:0"><button class="pri" onclick="PWA.install()">📲 ${x('ثبّت أُنس على جهازك','Install UNS on your device')}</button></p>`:P.ios?`<p style="text-align:center;margin:0"><small>📲 ${x('لتثبيت أُنس: اضغط «مشاركة» ثم «إضافة إلى الشاشة الرئيسية».','To install UNS: tap “Share”, then “Add to Home Screen”.')}</small></p>`:''};
 function lpPick(k){ST.lpf=ST.lpf===k?null:k;R()}
 function lpGo(){if(ST.lpf&&!PS.link)setComp('t',ST.lpf,true);ST.step=0;go('onb')}
-function setComp(k,v,quiet){const c=Object.assign({},compOf());if(k==='t'&&c.c===COMP_DEF[c.t])c.c=COMP_DEF[v];c[k]=v;PS.p.comp=cleanComp(c);psSave();if(quiet)compPrev();else R()}
+function saveComp(c,quiet){PS.p.comp=cleanComp(c);psSave();if(quiet)compPrev();else R()}
+function setComp(k,v,quiet,color){
+ const c={...compOf()};
+ if(color)c.c=color;else if(k==='t'&&c.c===COMP_DEF[c.t])c.c=COMP_DEF[v];
+ if(k==='a'||k==='c')delete c.studioOutfit;
+ c[k]=v;
+ saveComp(c,quiet);
+}
 function setCompName(v){const c=Object.assign({},compOf());c.n=v;PS.p.comp=cleanComp(c);psSave();compPrev()}
 function compPrev(){const e=document.getElementById('cpprev');if(e)e.innerHTML=compAv(ST.view==='onb'?120:140,'happy')+`<p><b>${esc(compCName())}</b></p>`}
 const lvl=g=>levelOf(PS.p,g,ageNow());
@@ -1166,7 +1175,7 @@ loadPets();
 D.fam=[];D.pid=1;D.done=[];D.ncode='N7K4Q';D.nname='Demo Nurse';D.codes=[];D.msgs=[{ar:'نحبك يا ليلى! 💜',en:'We love you, Lily! 💜',demo:1}];D.cons={f:0,h:0,p:0};
 const t=k=>{const o=(AGEI[ST.ab]||{})[ST.lang];return(o&&o[k])||T[ST.lang][k]||k},$=s=>document.querySelector(s);
 const tg=(arr,v)=>{const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1)};
-function enter(v){feelBeforeEnter(v);if(ST.view==='feel')feelBreathLeave();if(ST.view==='petcare'&&v!=='petcare')petRoomLeave();if(ST.view==='draw'&&v!=='draw')drawFinish();if((ST.view==='story'||ST.view==='match')&&v!==ST.view)mmStop();if(v==='skills')v='home';if(v==='color'&&!paintInfo())v='album';if(v!=='acad')libStopAu();insVisit(v);if(v!=='star')spStop();if(v==='star'&&!G.sp)G.sp=spNew();if(v==='star'&&G.sp.st==='play')G.sp.pause=1;ST.view=v;if(ST.cb){if(ST.cb.keep)ST.cb.keep=0;else ST.cb=null}if(PS.k!==psKey()&&!PS.link)psLoad();if(v==='wish')wpReset();if(v==='people'){ST.peopleCabin=false;ST.peopleAlbumPage=0;ST.peopleRoomTab='circle';ST.pAdd=0;ST.pSel=0;ST.pDel=0;ST.pn='';ST.pr='';ST.pmsg=0;ST.pi=0}if(['pets','adopt','petcare'].includes(v)&&D.pk!==petKey())loadPets();if(v==='feel'){mmReset();feelRestoreMirror();}if(v==='health'){ST.step=0;ST.a=[];ST.pain=null;ST.q=null;ST.s=[];ST.h=[];ST.bm=newBm()}if(v==='acad'){ST.qz=null;ST.top=null;ST.qs=null}if(v==='mem')newMem();if(v==='story'){ST.sid='';ST.sn='s';ST.syp=[];ST.sugg='';ST.styAge=''}if(v==='match')newMatch();if(v==='puzzle')pzInitSetup();if(v==='settings')PS.confirm=0;if(v==='care'){plInit();ST.ct='sum';ST.sklf='';ST.sklw=0}if(v==='acad')ST.lb=null;if(v==='companion')ST.cs.sample=null;{const id=actOfView();if(id)markTried(id)}if(v==='home')compHomeInit();R();scrollTo(0,0);if(v==='match'&&window.matchMedia?.('(max-width:650px)')?.matches)$('#bb-title')?.scrollIntoView({block:'start'});if(v==='color'&&window.matchMedia?.('(max-width:690px)')?.matches)$('#paint-title')?.scrollIntoView({block:'start'})}
+function enter(v){feelBeforeEnter(v);if(ST.view==='feel')feelBreathLeave();if(ST.view==='petcare'&&v!=='petcare')petRoomLeave();if(ST.view==='draw'&&v!=='draw')drawFinish();if((ST.view==='story'||ST.view==='match')&&v!==ST.view)mmStop();if(v==='skills')v='home';if(v==='color'&&!paintInfo())v='album';if(v!=='acad')libStopAu();insVisit(v);if(v!=='star')spStop();if(v==='star'&&!G.sp)G.sp=spNew();if(v==='star'&&G.sp.st==='play')G.sp.pause=1;ST.view=v;if(ST.cb){if(ST.cb.keep)ST.cb.keep=0;else ST.cb=null}if(PS.k!==psKey()&&!PS.link)psLoad();if(v==='wish')wpReset();if(v==='people'){ST.peopleCabin=false;ST.peopleAlbumPage=0;ST.peopleRoomTab='circle';ST.pAdd=0;ST.pSel=0;ST.pDel=0;ST.pn='';ST.pr='';ST.pmsg=0;ST.pi=0}if(['pets','adopt','petcare'].includes(v)&&D.pk!==petKey())loadPets();if(v==='feel'){mmReset();feelRestoreMirror();}if(v==='health'){ST.step=0;ST.a=[];ST.pain=null;ST.q=null;ST.s=[];ST.h=[];ST.bm=newBm()}if(v==='acad'){ST.qz=null;ST.top=null;ST.qs=null}if(v==='mem')newMem();if(v==='story'){ST.sid='';ST.sn='s';ST.syp=[];ST.sugg='';ST.styAge=''}if(v==='match')newMatch();if(v==='puzzle')pzInitSetup();if(v==='settings')PS.confirm=0;if(v==='care'){plInit();ST.ct='sum';ST.sklf='';ST.sklw=0}if(v==='acad')ST.lb=null;if(v==='companion'){ST.cs.sample=null;ST.companionStudioTab='cast'}{const id=actOfView();if(id)markTried(id)}if(v==='home')compHomeInit();R();scrollTo(0,0);if(v==='match'&&window.matchMedia?.('(max-width:650px)')?.matches)$('#bb-title')?.scrollIntoView({block:'start'});if(v==='color'&&window.matchMedia?.('(max-width:690px)')?.matches)$('#paint-title')?.scrollIntoView({block:'start'})}
 const NEEDS={color:()=>!!paintInfo(),petcare:()=>D.pets[ST.pi],pzplay:()=>G.pz,acad:()=>ST.cok,video:()=>!!acVid(ST.vid)},PARENT={color:'album',petcare:'pets',pzplay:'puzzle',acad:'home',video:'daily'};
 function routeOf(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}if(!h||h==='careMain'||!V[h])return'landing';return NEEDS[h]&&!NEEDS[h]()?PARENT[h]:h}
 let hsup=0;
@@ -1186,7 +1195,7 @@ function flagged(r){return r.k==='feel'?(r.v.includes('scared')||r.v.includes('p
 function desc(r){if(r.k==='feel')return r.v.map(x=>t('f_'+x)).join('، ')+(r.c&&r.c.length?' · '+t('mm_cs')+': '+r.c.map(x=>t('mm_c_'+x)).join('، '):'')+(r.rl&&r.rl.length?' · '+r.rl.map(x=>t('pr_'+x)).join('، '):'')+(r.w.length?' · '+r.w.map(x=>t('w_'+x)).join('، '):'')+(r.txt?' · “'+esc(r.txt)+'”':'');
 return r.a.map(x=>t('a_'+x)).join('، ')+' · '+t('pain')+': '+(r.pain==='na'?t('nopain'):r.pain==null?t('nopain'):r.pain+'/10')+(r.q?' · '+t('q_'+r.q):'')+(r.s.length?' · '+r.s.map(x=>t('s_'+x)).join('، '):'')+' · '+r.h.map(x=>t('h_'+x)).join('، ')}
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function nav(){const v=ST.view;if(v==='landing'||v==='onb')return'';const b=(vw,go_,txt)=>`<button${v===vw?' class="on" aria-current="page"':''} onclick="${go_}">${txt}</button>`;return b('home',"go('home')",'🏠 '+t('home'))+' '+b('settings',"go('settings')",'⚙️ '+t('n_set'))+' '+b('nurse',"go('nurse')",'🩺 '+t('n_n'))+' '+b('care',"go('care')",'👪 '+t('n_c'))}
+function nav(){const v=ST.view;if(v==='landing'||v==='onb')return'';const b=(vw,go_,txt)=>`<button${v===vw?' class="on" aria-current="page"':''} onclick="${go_}">${txt}</button>`;return b('home',"go('home')",(v==='companion'?'':'🏠 ')+t('home'))+' '+b('settings',"go('settings')",(v==='companion'?'':'⚙️ ')+t('n_set'))+' '+b('nurse',"go('nurse')",(v==='companion'?'':'🩺 ')+t('n_n'))+' '+b('care',"go('care')",(v==='companion'?'':'👪 ')+t('n_c'))}
 function setTh(k){ST.theme=k;R()}
 function renderTh(){{const ad=ST.view==='nurse'||ST.view==='care'||ST.view==='landing',e=document.documentElement;if(ad)e.removeAttribute('data-age');else e.setAttribute('data-age',ageNow())}thSave(ST.theme);thRender(ST.theme,ST.view==='nurse'||ST.view==='care',k=>t('th_'+k),'setTh')}
 ST.theme=thLoad(ST.theme);
@@ -1244,7 +1253,7 @@ return back()+`<div class="set"><h1>⚙️ ${t('n_set')}</h1><p class="card c3">
 +sec('🎮',t('set_games'),`<h3>${t('pz_chal')}</h3><div class="chips">${chip(PS.p.settings.challenge==='auto',`setCh('auto')`,t('ch_auto'))}${chip(PS.p.settings.challenge==='keep',`setCh('keep')`,t('ch_keep'))}</div><p><small>${PS.p.settings.challenge==='auto'?t('ch_auto_n'):t('ch_keep_n')}</small></p><h3>${t('pz_hints')}</h3><div class="chips">${chip(PS.p.settings.hints==null,`setHints(null)`,t('h_auto'))}${chip(PS.p.settings.hints===true,`setHints(true)`,t('h_on'))}${chip(PS.p.settings.hints===false,`setHints(false)`,t('h_off'))}</div>`)
 +`<details class="set-sec set-ad"${PS.confirm?' open':''}><summary>⚙️ ${t('set_adv')}</summary><h3>${t('lv_t')}</h3>${G4.map(g=>{const L=levelOf(PS.p,g,A),x=lt(g,L);return`<div class="card" style="margin:6px 0"><b>${gl[g]}</b> ${x?`<small>(${x})</small>`:''}${levelChips(g,'setLvG',L,`'${g}'`)}</div>`}).join('')}<p>${PS.confirm?`<button onclick="resetLv()">${t('lv_reset2')}</button>`:`<button onclick="PS.confirm=1;R()">${t('lv_reset')}</button>`}</p></details>`
 +`<details class="set-sec set-ad"${accOpen}><summary>🔗 ${t('set_acc')}</summary>${linkV()}</details><p><button class="pri" onclick="go('home')">${t('home')}</button></p></div>`},
-companion:()=>{ST.cs.sample=ST.cs.sample||compMessage('greet',compCtx({}));return back()+`<h2>🎨 ${t('cp_title')}</h2><div class="card c4" style="text-align:center"><div id="cpprev">${compAv(140,'happy')}<p><b>${esc(compCName())}</b></p></div><p>${esc(ST.cs.sample)}</p></div>${compPicker()}<h3>${t('cp_talk')}</h3><div class="chips">${COMP_Q.map(q=>chip(compOf().q===q,`setComp('q','${q}')`,t('cp_q_'+q))).join('')}</div><p class="card c3"><small>${t('cp_note')}</small></p>`},
+companion:()=>companionStudioView(),
 album:()=>paintAlbum(),
 color:()=>paintView(),
 puzzle:()=>pzSetup(),
