@@ -123,3 +123,8 @@ main:has(> .companion-studio) { max-width:1040px }
 @media(max-width:350px) { .studio-cast { grid-template-columns:repeat(4,minmax(0,1fr)) } }
 @media(prefers-reduced-motion:reduce) { .studio-cast img { transition:none } .studio-cast button:hover img { transform:none } }
 body.rm .studio-cast button:hover img { transform:none }
+
+.companion-portrait { max-inline-size:100%; block-size:auto; aspect-ratio:1; object-fit:contain; vertical-align:middle }
+.home-companion-art {
+ display:block; width:clamp(84px,18vw,112px); height:auto; aspect-ratio:1; object-fit:contain;
+}

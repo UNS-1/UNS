@@ -428,7 +428,7 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:16px}
 .lp .lp-say{display:inline-block;margin:4px auto 6px;padding:6px 16px;border-radius:999px;background:#fff;box-shadow:0 2px 8px #0002;font-weight:700;color:#3d3358}
 .lp .lp-pals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px 4px;margin:4px 0 10px}
 .lp .lp-pal{display:flex;flex-direction:column;align-items:center;gap:0;min-height:0;padding:2px 0 4px;border:0;background:transparent;box-shadow:none;border-radius:18px;font-size:12px;line-height:1.2;color:#34502f;font-weight:700}
-.lp .lp-pal svg{width:100%;max-width:62px;height:auto;filter:drop-shadow(0 3px 2px #0003)}
+.lp .lp-pal img{width:100%;max-width:62px;height:auto;filter:drop-shadow(0 3px 2px #0003)}
 .lp .lp-pal small{font-size:12px;opacity:1}
 .lp .lp-pal.on{background:#ffffffcc;box-shadow:0 0 0 3px var(--ac,#8d73b8)}
 .lp .lp-go{width:calc(100% - 8px);max-width:430px;min-height:66px;font-size:23px;margin:4px 0 8px}
@@ -439,8 +439,8 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:16px}
 .lp .lp-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:112px;padding:10px 4px;border:0;border-radius:24px;line-height:1.25;font-size:15px}
 .lp .lp-tile span{font-size:34px}.lp .lp-tile small{font-size:12px;font-weight:600;opacity:.85}
 .lp .lp-feat{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.lp .lp-feat span{padding:8px 14px;border-radius:999px;background:var(--card,#fff);box-shadow:0 2px 8px #0001;font-weight:700}
-@media (prefers-reduced-motion:no-preference){.lp .lp-pal svg{animation:lpbob 2.6s ease-in-out var(--d,0s) infinite}.lp .lp-pal.on svg{animation:lphop .9s ease-in-out infinite}.lp .lp-cl.a{animation:lpdrift 9s ease-in-out infinite}.lp .lp-cl.b{animation:lpdrift 12s ease-in-out 1s infinite reverse}.lp .lp-sun{animation:lpspin 24s linear infinite}.lp .lp-go{animation:lppulse 2.6s ease-in-out infinite}}
-.rm .lp .lp-pal svg,.rm .lp .lp-cl,.rm .lp .lp-sun,.rm .lp .lp-go{animation:none!important}
+@media (prefers-reduced-motion:no-preference){.lp .lp-pal img{animation:lpbob 2.6s ease-in-out var(--d,0s) infinite}.lp .lp-pal.on img{animation:lphop .9s ease-in-out infinite}.lp .lp-cl.a{animation:lpdrift 9s ease-in-out infinite}.lp .lp-cl.b{animation:lpdrift 12s ease-in-out 1s infinite reverse}.lp .lp-sun{animation:lpspin 24s linear infinite}.lp .lp-go{animation:lppulse 2.6s ease-in-out infinite}}
+.rm .lp .lp-pal img,.rm .lp .lp-cl,.rm .lp .lp-sun,.rm .lp .lp-go{animation:none!important}
 @keyframes lpbob{50%{transform:translateY(-6px)}}@keyframes lphop{40%{transform:translateY(-14px) scale(1.08)}}@keyframes lpdrift{50%{transform:translateX(22px)}}@keyframes lpspin{to{transform:rotate(360deg)}}@keyframes lppulse{50%{transform:scale(1.03)}}
 /* Illustrated story library and reader */
 .sty-library,.sty-reader{--story-ink:#35274b;--story-muted:#614f73;--story-edge:#ddd0ef;--story-violet:#68499b;color:var(--story-ink)}
@@ -611,7 +611,7 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:16px}
  inline-size:var(--star-size);block-size:var(--star-size);opacity:.94;animation:none;
  filter:drop-shadow(0 1px 1px #64452165)
 }
-.sty-reader .sty-act .sty-ai svg{inline-size:100%;block-size:100%;translate:var(--peek-x,0px) var(--peek-y,0px)}
+.sty-reader .sty-act .sty-ai img{inline-size:100%;block-size:100%;translate:var(--peek-x,0px) var(--peek-y,0px)}
 .sty-reader .sty-star-shelter{
  display:block;position:absolute;inset:0;inline-size:100%;block-size:100%;
  object-fit:cover;pointer-events:none;z-index:2;
@@ -797,7 +797,7 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:16px}
 .pz-celebration-scene{position:relative;isolation:isolate;height:148px;display:grid;place-items:center;overflow:hidden;border-radius:14px;background:radial-gradient(ellipse at center,#fff4d1,transparent 67%);pointer-events:none}
 .pz-celebration-scene::after{content:'';position:absolute;width:55px;height:8px;bottom:13px;border-radius:50%;background:#72548b2a;z-index:-1}
 .pz-celebration-star{filter:drop-shadow(0 3px 2px #785f8a36)}
-.pz-celebration-star svg{max-width:100%;height:auto}
+.pz-celebration-star img{max-width:100%;height:auto}
 .pz-burst{position:absolute;width:0;height:0;color:var(--burst-color);z-index:-1;opacity:.65}
 .pz-burst i{position:absolute;inset:0;width:0;height:0;transform:rotate(var(--ray-turn))}
 .pz-burst i::before,.pz-burst i::after{content:'';position:absolute;left:-1px;border-radius:5px;background:currentColor}
@@ -1041,8 +1041,8 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:16px}
 <script src="people-room.js"></script>
 <link rel="stylesheet" href="happy-island.css">
 <script src="happy-island.js"></script>
-<link rel="stylesheet" href="companion-studio.css?v=3">
-<script src="companion-studio.js?v=5"></script>
+<link rel="stylesheet" href="companion-studio.css?v=4">
+<script src="companion-studio.js?v=6"></script>
 </head><body>
 <header><b style="font-family:'Baloo 2'">✨ UNS</b><nav id="top"></nav><span id="th" role="group" aria-label="Theme"></span><span><button onclick="L()" id="lg"></button> <button onclick="RM()" id="rm" aria-pressed="false"></button></span></header>
 <main id="app" aria-live="polite"></main>
@@ -1093,7 +1093,9 @@ const compOf=()=>PS.p.comp||compDefault();
 const compCName=()=>compNameOf(compOf(),ST.lang);
 const compTalk=()=>compOf().q;
 const compSize=()=>({'7-8':92,'9-10':76,'11-12':54}[ageNow()]);
-const compAv=(size,mood)=>{const c=compOf();return compSvg(c.t,{c:c.c,a:c.a,mood:mood||'happy',label:compCName()},size||compSize())};
+const compAv=size=>studioImage(compOf(),'companion-portrait',size||compSize());
+const compCardAv=(type,size)=>studioImage(compOf().t===type?compOf():{t:type,c:COMP_DEF[type]},'companion-portrait',size);
+const unsPortrait=size=>studioImage(compDefault(),'companion-portrait',size);
 const compCtx=x=>Object.assign({age:ageNow(),lang:ST.lang,n:ST.nick||DM,c:compCName(),rng:Math.random,last:ST.cs.last},x);
 const objText=a=>a.objs.slice(0,2).map(o=>OBJ[o][1+(ST.lang==='ar'?0:1)]).join(ST.lang==='ar'?'، ':', ');
 function compSuggestNow(excl){const s=compSuggest(ACT.filter(a=>a.acad==null),ageNow(),new Set(PS.p.prog.tried),excl||ST.cs.lastAct,Math.random,OBJ);if(!s)return null;ST.cs.lastAct=s.act.id;return{id:s.act.id,text:compMessage(s.again?'again':'suggest',compCtx({x:actTitle(s.act),y:objText(s.act)}))}}
@@ -1101,7 +1103,7 @@ function compEvent(kind,extra,view,keep){const q=compTalk();if(!compAllows(q,kin
  if((kind==='done'||kind==='create')&&compAllows(q,'suggest')){const s=compSuggestNow(actOfView(view||ST.view));if(s){text=base+' '+s.text;act=s.id}}
  ST.cb={view:view||ST.view,text,base,mood:COMP_MOOD[compKind(kind)]||'happy',act,keep:keep?1:0};ST.cs.last=base}
 function compBubble(){const b=ST.cb;if(!b||b.view!==ST.view||['home','landing','onb','nurse','care','settings','companion'].includes(ST.view)||compTalk()==='off')return'';
- return`<div class="card cbub" role="status" aria-live="polite" style="display:flex;gap:10px;align-items:center"><div class="cav${ST.rm?'':' cwig'}">${compAv(compSize(),b.mood)}</div><div style="flex:1"><b>${esc(compCName())}</b><p style="margin:2px 0">${esc(b.text)}</p>${b.act?`<button class="pri" onclick="launch('${b.act}')">${t('cp_try')}</button> <button onclick="compNext()">${t('cp_other')}</button>`:''}</div><button aria-label="${t('cp_close')}" onclick="compClose()">✖</button></div>`}
+ return`<div class="card cbub" role="status" aria-live="polite" style="display:flex;gap:10px;align-items:center"><div class="cav${ST.rm?'':' cwig'}">${compAv()}</div><div style="flex:1"><b>${esc(compCName())}</b><p style="margin:2px 0">${esc(b.text)}</p>${b.act?`<button class="pri" onclick="launch('${b.act}')">${t('cp_try')}</button> <button onclick="compNext()">${t('cp_other')}</button>`:''}</div><button aria-label="${t('cp_close')}" onclick="compClose()">✖</button></div>`}
 function compNext(){if(ST.view==='home'){ST.cs.sug=compSuggestNow(ST.cs.sug&&ST.cs.sug.id)}else if(ST.cb){const s=compSuggestNow(ST.cb.act);if(s){ST.cb.text=(ST.cb.base||'')+' '+s.text;ST.cb.act=s.id}}R()}
 function compClose(){if(ST.view==='home'){ST.cs.line=null;ST.cs.sug=null}else ST.cb=null;R()}
 function compHomeInit(){const cs=ST.cs,q=compTalk(),pr=PS.p.prog,first=!cs.greeted;cs.greeted=true;cs.line=null;cs.sug=null;if(q==='off')return;
@@ -1111,11 +1113,17 @@ function compHome(){if(compTalk()==='off')return`<p><button onclick="go('compani
  return`<div style="margin-top:10px"><div role="status" aria-live="polite">${cs.line?`<p style="margin:2px 0">${esc(cs.line)}</p>`:''}${cs.sug?`<p style="margin:2px 0">${esc(cs.sug.text)}</p><button class="pri" onclick="launch('${cs.sug.id}')">${t('cp_try')}</button> <button onclick="compNext()">${t('cp_other')}</button>`:''}</div></div><p><button onclick="go('companion')">🎨 ${t('cp_meet')}</button></p>`}
 function markTried(id){D.tried.add(id);const pr=PS.p.prog;if(pr.tried.includes(id)||pr.tried.length>=25||!/^[a-z0-9-]{1,12}$/.test(id))return;pr.tried.push(id);const m=compMilestones(pr,ACT)[0];
  if(m&&compAllows(compTalk(),'milestone')){pr.ms.push(m);compEvent('milestone_'+m,{},ST.view)}psSave()}
-function compCharRow(){const c=compOf(),i=ST.lang==='ar'?0:1;return`<div class="chips">${COMP_TYPES.map(k=>`<button class="${c.t===k?'on':''}" aria-pressed="${c.t===k}" aria-label="${COMP_TYPE_LABEL[k][i]}" style="padding:4px;min-height:0" onclick="setComp('t','${k}')">${compSvg(k,{c:c.t===k?c.c:COMP_DEF[k],mood:'happy',label:''},56)}</button>`).join('')}</div>`}
-function compPicker(){const c=compOf(),i=ST.lang==='ar'?0:1;return`<h3>${t('cp_char')}</h3>${compCharRow()}<h3>${t('cp_name')}</h3><input type="text" id="cpn" maxlength="14" value="${esc(c.n)}" placeholder="${esc(compNameOf({t:c.t},ST.lang))}" aria-label="${t('cp_name')}" oninput="setCompName(this.value)"><h3>${t('cp_color')}</h3><div class="chips">${COMP_COLORS.map(k=>`<button aria-label="${k}" aria-pressed="${c.c===k}" style="background:${k};width:44px;min-height:44px;padding:0${c.c===k?';outline:4px solid var(--ring,var(--ac));outline-offset:2px':''}" onclick="setComp('c','${k}')"></button>`).join('')}<label style="display:inline-flex;align-items:center;gap:6px">🎨 <input type="color" value="${c.c}" aria-label="${t('cust')}" oninput="setComp('c',this.value,1)" style="width:56px;height:44px;padding:0;margin:0"></label></div><h3>${t('cp_acc')}</h3><div class="chips">${COMP_ACCS.map(k=>chip(c.a===k,`setComp('a','${k}')`,COMP_ACC_LABEL[k][i])).join('')}</div>`}
+function compCharRow(){
+ const c=compOf(),i=ST.lang==='ar'?0:1;
+ return `<div class="chips">${COMP_TYPES.map(k=>`<button class="${c.t===k?'on':''}" aria-pressed="${c.t===k}" aria-label="${COMP_TYPE_LABEL[k][i]}" style="padding:4px;min-height:0" onclick="studioSelectCharacter('${k}')">${compCardAv(k,56)}</button>`).join('')}</div>`;
+}
+function compPicker(){
+ const c=compOf();
+ return `<h3>${t('cp_char')}</h3>${compCharRow()}<h3>${t('cp_name')}</h3><input type="text" id="cpn" maxlength="14" value="${esc(c.n)}" placeholder="${esc(compNameOf({t:c.t},ST.lang))}" aria-label="${t('cp_name')}" oninput="setCompName(this.value)">${studioLook(c)}`;
+}
 const pwaRow=x=>{const P=window.PWA||{};return P.standalone?'':P.ev?`<p style="text-align:center;margin:0"><button class="pri" onclick="PWA.install()">📲 ${x('ثبّت أُنس على جهازك','Install UNS on your device')}</button></p>`:P.ios?`<p style="text-align:center;margin:0"><small>📲 ${x('لتثبيت أُنس: اضغط «مشاركة» ثم «إضافة إلى الشاشة الرئيسية».','To install UNS: tap “Share”, then “Add to Home Screen”.')}</small></p>`:''};
 function lpPick(k){ST.lpf=ST.lpf===k?null:k;R()}
-function lpGo(){if(ST.lpf&&!PS.link)setComp('t',ST.lpf,true);ST.step=0;go('onb')}
+function lpGo(){if(ST.lpf&&!PS.link)studioSelectCharacter(ST.lpf,true);ST.step=0;go('onb')}
 function saveComp(c,quiet){PS.p.comp=cleanComp(c);psSave();if(quiet)compPrev();else R()}
 function setComp(k,v,quiet,color){
  const c={...compOf()};
@@ -1125,7 +1133,7 @@ function setComp(k,v,quiet,color){
  saveComp(c,quiet);
 }
 function setCompName(v){const c=Object.assign({},compOf());c.n=v;PS.p.comp=cleanComp(c);psSave();compPrev()}
-function compPrev(){const e=document.getElementById('cpprev');if(e)e.innerHTML=compAv(ST.view==='onb'?120:140,'happy')+`<p><b>${esc(compCName())}</b></p>`}
+function compPrev(){const e=document.getElementById('cpprev');if(e)e.innerHTML=compAv(ST.view==='onb'?120:140)+`<p><b>${esc(compCName())}</b></p>`}
 const lvl=g=>levelOf(PS.p,g,ageNow());
 const pzIdx=L=>PZ.findIndex(g=>g[0]*g[1]===PUZ_PIECES[L-1]);
 const levelChips=(g,fn,cur,extra)=>`<div class="chips" role="group" aria-label="${t('lv_t')}">${[...Array(GAMES[g].max).keys()].map(k=>chip(cur===k+1,`${fn}(${k+1}${extra?','+extra:''})`,String(k+1))).join('')}</div>`;
@@ -1205,8 +1213,8 @@ const back=(to='home')=>`<p><button onclick="go('${to}')">← ${t('back')}</butt
 const V={
 'feel-activities':()=>feelActivitiesView(),
 ...Object.fromEntries(FEEL_SUPPORT_ROOMS.map(key=>['feel-'+key,()=>feelSupportView(key)])),
-landing:()=>{const x=(p,q)=>ST.lang==='ar'?p:q,i=ST.lang==='ar'?0:1,ACC=['crown','scarf','bow','hat','glasses','none','bow','none','hat','glasses'],sel=ST.lpf,nm=sel?COMP_NAMES[sel][i]:'',
-pals=COMP_TYPES.map((k,j)=>`<button class="lp-pal${sel===k?' on':''}" style="--d:${(j%5)*.4}s${j%2?';margin-top:12px':''}" aria-pressed="${sel===k}" aria-label="${COMP_TYPE_LABEL[k][i]}: ${COMP_NAMES[k][i]}" onclick="lpPick('${k}')">${compSvg(k,{c:COMP_DEF[k],a:ACC[j],mood:sel===k?'wave':'happy',label:''},60)}<small>${COMP_NAMES[k][i]}</small></button>`).join('');
+landing:()=>{const x=(p,q)=>ST.lang==='ar'?p:q,i=ST.lang==='ar'?0:1,sel=ST.lpf,nm=sel?COMP_NAMES[sel][i]:'',
+pals=COMP_TYPES.map((k,j)=>`<button class="lp-pal${sel===k?' on':''}" style="--d:${(j%5)*.4}s${j%2?';margin-top:12px':''}" aria-pressed="${sel===k}" aria-label="${COMP_TYPE_LABEL[k][i]}: ${COMP_NAMES[k][i]}" onclick="lpPick('${k}')">${compCardAv(k,60)}<small>${COMP_NAMES[k][i]}</small></button>`).join('');
 return`<div class="lp"><section class="lp-scene" aria-labelledby="lpT"><div class="lp-sky" aria-hidden="true"><span class="lp-sun">☀️</span><span class="lp-cl a">☁️</span><span class="lp-cl b">☁️</span></div>
 <svg class="lp-hills" viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 Q90 14 190 56 T400 44 V240 H0Z" fill="#bfe8b8"/><path d="M0 120 Q110 66 230 108 T400 96 V240 H0Z" fill="#9fd69f"/></svg>
 <div class="lp-ttl"><h1 id="lpT">${t('wel')}</h1><p>${t('sub')}</p></div>
@@ -1224,11 +1232,11 @@ return`<div class="card c4">`
 +sec(t('obCm'),`<div class="chips">${['pic','aud','txt','mix'].map(k=>chip(ST.cm===k,`ST.cm='${k}';R()`,t('cm_'+k))).join('')}</div>`)
 +sec(t('obAct'),`<div class="chips">${['draw','story','music','puzzle','fam'].map(k=>chip(ST.fa.includes(k),`tg(ST.fa,'${k}');R()`,t('ac_'+k))).join('')}</div>`)
 +sec(t('obAge'),`<div class="chips">${AGES.map(k=>chip(ST.ab===k,`setAge('${k}')`,AGEP[k].ic+' '+k.replace('-','–')+' · '+AGEP[k].name[ST.lang==='ar'?0:1])).join('')}</div><p><small>${t('obAgeN')}</small></p>`)
-+sec(t('cp_meet_t'),`<div id="cpprev" style="text-align:center">${compAv(120,'wave')}<p><b>${esc(compCName())}</b></p></div>${compPicker()}`)
++sec(t('cp_meet_t'),`<div id="cpprev" style="text-align:center">${compAv(120)}<p><b>${esc(compCName())}</b></p></div>${compPicker()}`)
 +`<p><button onclick="go('landing')">${t('back')}</button> <button class="pri" onclick="go('home')">${t('go')}</button></p></div>`},
 home:()=>{const age=ageNow(),ORD={'7-8':['feel','health','daily','happy','pets','wish','people','jour'],'9-10':['feel','health','daily','happy','wish','pets','people','jour'],'11-12':['feel','health','daily','happy','wish','people','pets','jour']}[age],
  C={daily:['📋','dt_t'],feel:['💗','n_f'],health:['🩹','n_h'],acad:['📚','n_a'],happy:['🎨','n_s'],wish:['🌸','n_w'],people:['👨‍👩‍👧','n_p'],pets:['🐾','n_pt'],jour:['🗺️','n_j']};
-return`<div class="card" style="background:var(--lav)"><div class="hello" style="display:flex;align-items:center;gap:12px"><div class="cav${ST.rm?'':' cwig'}" id="hav">${compAv(72,ST.cs.line&&compTalk()!=='off'?'wave':'happy')}</div><div><h1 style="margin:0">${t('hello')}${esc(ST.nick||DM)}${age==='11-12'?'':'!'}</h1><div class="hname"><b>${esc(compCName())}</b></div></div></div><p>${t('wait')}</p>${compTalk()==='off'?`<p>🌟 ${t('sug')}</p>`:''}${compHome()}${ST.ab?'':`<p><button class="pri" onclick="go('settings')">${t('pz_choose')}</button></p>`}</div><br><div class="grid home8">${ORD.map((k,i)=>`<button class="nav c${i%5}" onclick="go('${k}')"><span class="big">${C[k][0]}</span>${t(C[k][1])}${k==='daily'?`<small>${(plSyncDay(),dtPct())}%</small>`:''}</button>`).join('')}</div><br><div class="card c4 adult" role="region" aria-label="${t('adult')}"><b>${t('adult')}</b> <small>${t('adultn')}</small><p><button class="nav-ad" onclick="go('nurse')">🩺 ${t('n_n')}</button> <button class="nav-ad" onclick="go('care')">👪 ${t('n_c')}</button></p></div>`},
+return`<div class="card" style="background:var(--lav)"><div class="hello" style="display:flex;align-items:center;gap:12px"><div class="cav${ST.rm?'':' cwig'}" id="hav">${studioImage(compOf(),'home-companion-art',112)}</div><div><h1 style="margin:0">${t('hello')}${esc(ST.nick||DM)}${age==='11-12'?'':'!'}</h1><div class="hname"><b>${esc(compCName())}</b></div></div></div><p>${t('wait')}</p>${compTalk()==='off'?`<p>🌟 ${t('sug')}</p>`:''}${compHome()}${ST.ab?'':`<p><button class="pri" onclick="go('settings')">${t('pz_choose')}</button></p>`}</div><br><div class="grid home8">${ORD.map((k,i)=>`<button class="nav c${i%5}" onclick="go('${k}')"><span class="big">${C[k][0]}</span>${t(C[k][1])}${k==='daily'?`<small>${(plSyncDay(),dtPct())}%</small>`:''}</button>`).join('')}</div><br><div class="card c4 adult" role="region" aria-label="${t('adult')}"><b>${t('adult')}</b> <small>${t('adultn')}</small><p><button class="nav-ad" onclick="go('nurse')">🩺 ${t('n_n')}</button> <button class="nav-ad" onclick="go('care')">👪 ${t('n_c')}</button></p></div>`},
 daily:()=>dailyGardenView(),
 video:()=>{const v=acVid(ST.vid);if(!v)return back('daily')+`<p class="card c4">${t('empty')}</p>`;return back(ST.cok?'care':'daily')+`<h2>🎬 ${esc(v.title)}</h2><div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?rel=0&amp;modestbranding=1&amp;playsinline=1" title="${esc(v.title)}" sandbox="allow-scripts allow-same-origin allow-presentation" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>`},
 feel:()=>mmView(),
@@ -1247,7 +1255,7 @@ const accOpen=SBC&&PS.status!=='local'?' open':'';
 return back()+`<div class="set"><h1>⚙️ ${t('n_set')}</h1><p class="card c3">${t('pz_note')}</p>`
 +sec('🧒',t('set_me'),`<input type="text" id="nk" maxlength="20" value="${esc(ST.nick)}" aria-label="${t('nick')}" placeholder="${t('nick')}" oninput="ST.nick=this.value"><p class="demo">${t('consent')}</p>`)
 +sec('🌈',t('th'),`<div class="set-ths">${TH.map(x=>`<button class="set-th${ST.theme===x[0]?' on':''}" aria-pressed="${ST.theme===x[0]}" onclick="setTh('${x[0]}')"><span class="sw-c" style="background:linear-gradient(135deg,${x[2][0]} 50%,${x[2][1]} 50%)"><span aria-hidden="true">${x[1]}</span></span><b>${t('th_'+x[0])}</b></button>`).join('')}</div>`)
-+sec('🎨',t('cp_title'),`<div style="text-align:center"><div class="cav">${compAv(84,'happy')}</div><p><b>${esc(compCName())}</b></p></div>${compCharRow()}<p><button onclick="go('companion')">${t('cp_meet')}</button></p>`)
++sec('🎨',t('cp_title'),`<div style="text-align:center"><div class="cav">${compAv(84)}</div><p><b>${esc(compCName())}</b></p></div>${compCharRow()}<p><button onclick="go('companion')">${t('cp_meet')}</button></p>`)
 +sec('💬',t('set_how'),`<div class="set-grid set-cm">${['pic','aud','txt','mix'].map(k=>chip(ST.cm===k,`ST.cm='${k}';R()`,`<span class="set-ic" aria-hidden="true">${CMI[k]}</span><b>${t('cm_'+k)}</b>`,'set-card')).join('')}</div><div class="set-sws">${sw(false,'L()','🌐',t('lang'))}${sw(!!ST.rm,'RM()','🐢',t('rm'))}${sw(!!ST.maud,'setMaud()','🔊',t('mm_audon'))}</div>`)
 +sec('🎂',t('pz_age'),`<div class="chips">${AGES.map(b=>chip(ST.ab===b,`setAge('${b}')`,`<span class="set-ic" aria-hidden="true">${AGEP[b].ic}</span><b>${b.replace('-','–')}</b><small>${AGEP[b].name[i]}</small>`,'set-age')).join('')}</div><p><small>${ST.ab?AGEP[ST.ab].desc[i]:t('pz_unset')}</small></p>${ro?`<p class="card c2"><small>${t('pz_ro')}</small></p>`:''}${PS.legacy?`<p class="card c3"><small>${t('pz_legacy')}</small></p>`:''}`)
 +sec('🎮',t('set_games'),`<h3>${t('pz_chal')}</h3><div class="chips">${chip(PS.p.settings.challenge==='auto',`setCh('auto')`,t('ch_auto'))}${chip(PS.p.settings.challenge==='keep',`setCh('keep')`,t('ch_keep'))}</div><p><small>${PS.p.settings.challenge==='auto'?t('ch_auto_n'):t('ch_keep_n')}</small></p><h3>${t('pz_hints')}</h3><div class="chips">${chip(PS.p.settings.hints==null,`setHints(null)`,t('h_auto'))}${chip(PS.p.settings.hints===true,`setHints(true)`,t('h_on'))}${chip(PS.p.settings.hints===false,`setHints(false)`,t('h_off'))}</div>`)
@@ -1849,7 +1857,7 @@ function styScene(s){
  const [x,y,edge]=STY_STAR_SPOTS[s.id][ST.sn][ST.syHide??0];
  const star=found?'':`<button class="sty-act" type="button"
    data-mk="sty:act" onclick="styTap(this,event)" aria-label="${ui.starLabel}">
-   <span class="sty-ai" aria-hidden="true">${compSvg('star',{c:'#ffdc78',mood:'happy'},38)}</span>
+   <span class="sty-ai" aria-hidden="true">${unsPortrait(38)}</span>
    <i class="sty-pf" aria-hidden="true">✦</i><i class="sty-pf" aria-hidden="true">✦</i><i class="sty-pf" aria-hidden="true">✧</i>
   </button>`;
  return `<div class="sty-stage${ST.sn==='s'?'':' sty-branch'}">
@@ -2081,15 +2089,15 @@ function nurseLock(){ST.npt=null;ST.nok=0;ST.nerr=0;ST.role='child';go('home')}
 /* ===== Nursing board v2 (demo): patient list -> one private file per patient, each with its own family code ===== */
 const ncGen=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=crypto.getRandomValues(new Uint8Array(10)),c=[...b].map(q=>A[q%A.length]).join('');return c.slice(0,5)+'-'+c.slice(5)};
 D.pts=[{id:'p1',live:1,code:ncGen(),used:0},
-{id:'p2',name:'سُلاف',av:'🦊',ab:'9-10',code:ncGen(),used:0,demo:1,reports:[{id:201,k:'feel',v:['worried'],w:['parent'],txt:'',ts:'DEMO',demo:1,rev:0},{id:202,k:'sym',a:['head'],pain:6,q:'ache',s:['tired'],h:['nurse'],ts:'DEMO',demo:1,rev:0},{id:203,k:'feel',v:['happy'],w:['draw'],txt:'',ts:'DEMO',demo:1,rev:1}],wishes:[{id:204,m:'wm2',ts:'DEMO',demo:1}],notes:[]},
-{id:'p3',name:'ياسر',av:'🐻',ab:'7-8',code:ncGen(),used:1,demo:1,reports:[{id:301,k:'feel',v:['calm'],w:['story'],txt:'',ts:'DEMO',demo:1,rev:1},{id:302,k:'sym',a:['stomach'],pain:2,q:'cramp',s:[],h:['rest'],ts:'DEMO',demo:1,rev:0}],wishes:[],notes:[]}];
+{id:'p2',name:'سُلاف',compType:'fox',ab:'9-10',code:ncGen(),used:0,demo:1,reports:[{id:201,k:'feel',v:['worried'],w:['parent'],txt:'',ts:'DEMO',demo:1,rev:0},{id:202,k:'sym',a:['head'],pain:6,q:'ache',s:['tired'],h:['nurse'],ts:'DEMO',demo:1,rev:0},{id:203,k:'feel',v:['happy'],w:['draw'],txt:'',ts:'DEMO',demo:1,rev:1}],wishes:[{id:204,m:'wm2',ts:'DEMO',demo:1}],notes:[]},
+{id:'p3',name:'ياسر',compType:'bear',ab:'7-8',code:ncGen(),used:1,demo:1,reports:[{id:301,k:'feel',v:['calm'],w:['story'],txt:'',ts:'DEMO',demo:1,rev:1},{id:302,k:'sym',a:['stomach'],pain:2,q:'cramp',s:[],h:['rest'],ts:'DEMO',demo:1,rev:0}],wishes:[],notes:[]}];
 D.pn=3;
-const ptCur=()=>D.pts.find(p=>p.id===ST.npt)||null,ptName=p=>p.live?esc(ST.nick||DM):esc(p.name),ptAv=p=>p.live?(ST.av||'🌟'):p.av,ptAb=p=>(p.live?ST.ab:p.ab)||'',
+const ptCur=()=>D.pts.find(p=>p.id===ST.npt)||null,ptName=p=>p.live?esc(ST.nick||DM):esc(p.name),ptAv=p=>p.live?compAv(48):studioImage({t:p.compType,c:COMP_DEF[p.compType]},'companion-portrait',48),ptAb=p=>(p.live?ST.ab:p.ab)||'',
 ptRep=p=>p.live?D.reports.filter(nurseSees):p.reports,ptWish=p=>p.live?D.wishes:p.wishes,ptNotes=p=>p.live?D.notes:p.notes,
 allRep=()=>[...D.reports,...D.pts.flatMap(p=>p.reports||[])],allWish=()=>[...D.wishes,...D.pts.flatMap(p=>p.wishes||[])];
 function repRev(id){const r=allRep().find(x=>x.id==id);if(r){r.rev=1;R()}}
 function wsRev(id){const w=allWish().find(x=>x.id==id);if(w){w.rev=1;R()}}
-function npAdd(){const nm=$('#npn').value.trim().slice(0,20);ST.npn=nm;ST.npo=1;if(!nm){ST.npe=1;return R()}ST.npe=0;if(D.pts.length>=8)return R();const p={id:'p'+(++D.pn),name:nm,av:['🐱','🐢','🦋','🐬','🦉'][D.pn%5],ab:ST.npa||'9-10',code:ncGen(),used:0,demo:1,reports:[],wishes:[],notes:[]};D.pts.push(p);ST.npn='';ST.npo=0;ST.npt=p.id;ST.nt=0;R()}
+function npAdd(){const nm=$('#npn').value.trim().slice(0,20);ST.npn=nm;ST.npo=1;if(!nm){ST.npe=1;return R()}ST.npe=0;if(D.pts.length>=8)return R();const p={id:'p'+(++D.pn),name:nm,compType:COMP_TYPES[D.pn%COMP_TYPES.length],ab:ST.npa||'9-10',code:ncGen(),used:0,demo:1,reports:[],wishes:[],notes:[]};D.pts.push(p);ST.npn='';ST.npo=0;ST.npt=p.id;ST.nt=0;R()}
 function npNewCode(id){const p=D.pts.find(x=>x.id===id);if(p&&!p.used){p.code=ncGen();R()}}
 function addN2(){const p=ptCur(),v=$('#nn').value.trim();if(p&&v){ptNotes(p).push({m:v,f:$('#nf').value.trim(),ts:now()});R()}}
 const npRow=r=>`<div class="card ${flagged(r)?'flag':''}" style="margin:8px 0"><small>${r.k==='feel'?'💗 '+t('n_f'):'🩹 '+t('n_h')}${r.demo?' · '+t('demo'):''}</small><br>${r.k==='feel'?mmRow(r):''}${r.k==='sym'&&typeof r.pain==='number'?`<span class="mm-mini">${face(r.pain/2,44)}</span> `:''}${desc(r)}<br>${r.k==='sym'&&r.bm?bmMini(r.bm)+`<small>${t('bm_note')}</small><br>`:''}<small>${r.ts==='DEMO'?'—':r.ts} · ${r.rev?'✅ '+t('rev'):'📥 '+t('st')}</small>${r.rev?'':`<p><button class="pri" onclick="repRev(${r.id})">${t('mark')}</button></p>`}</div>`;
@@ -2106,7 +2114,7 @@ function npFile(p){const ar=ST.lang==='ar',x=(a,b)=>ar?a:b,rs=ptRep(p),k=ST.nt||
  if(k===1){const f=ST.nrf||'',L=rs.filter(r=>!f||r.k===f).slice().reverse().sort((a,c)=>(a.rev?1:0)-(c.rev?1:0)),pn=rs.filter(r=>r.k==='sym'&&typeof r.pain==='number'),fe=rs.filter(r=>r.k==='feel');
   b=`<div class="chips">${chip(!f,"ST.nrf='';R()",x('الكل','All'))}${chip(f==='feel',"ST.nrf='feel';R()",'💗 '+t('n_f'))}${chip(f==='sym',"ST.nrf='sym';R()",'🩹 '+t('n_h'))}</div>${L.map(npRow).join('')||'<p>—</p>'}<details class="card"><summary><b>📈 ${x('ملخص بياني','Chart summary')}</b></summary><h3>${t('chk')}</h3>${E.f.map(q=>{const c=fe.filter(r=>r.v.includes(q)).length;return c?`<div>${t('f_'+q)} ${bar(c,c*40)}</div>`:''}).join('')||'—'}<h3>${t('pain')}</h3>${pn.map(r=>`<div>${bar(r.pain+'/10',r.pain*20)} <small>${r.ts==='DEMO'?'—':r.ts}</small></div>`).join('')||'—'}</details><p><small>${t('miss')}</small></p>`}
  if(k===2)b=(ws.map(w=>`<div class="card" style="margin:8px 0">🌼 ${wishText(w)}${w.txt!=null?` <small>${t('w_by')}</small>`:''}<br><small>${w.demo?t('demo'):w.ts} · ${w.rev?'✅ '+t('rev'):'📥 '+t('st')}</small> ${w.rev?'':`<button onclick="wsRev(${w.id})">${t('mark')}</button>`}<p><small>${t('wr_t')}</small></p><div class="chips">${[1,2,3,4,5].map(i=>chip(w.reply===i,`wReply(${w.id},${i})`,t('wr'+i))).join('')}</div></div>`).join('')||'<p>—</p>')+`<p class="demo">${t('wnote')}</p>`;
- if(k===3)b=p.live?`<div class="card"><p>${ST.av} <b>${ptName(p)}</b></p><p>${t('th')}: ${t('th_'+ST.theme)}<br>${t('pf1')}: ${ST.fa.length?ST.fa.map(q=>t('ac_'+q)).join('، '):t('pf1v')}${ST.cm?`<br>${t('obCm')}: ${t('cm_'+ST.cm)}`:''}<br>${t('pz_age')}: ${ST.ab?AGEP[ST.ab].name[ar?0:1]+' ('+ST.ab.replace('-','–')+')':'—'}<br>${t('lv_t')}: ${['puzzle','memory','match','quiz'].map(g=>g+' '+lvl(g)).join(' · ')}<br><small>${t('pz_note')}</small></p><hr><b>${t('msgs')}</b> (${D.msgs.length})${D.msgs.map(m=>`<p>💌 ${esc(m[ST.lang]||m.m)}</p>`).join('')}<b>${t('fam')}</b>: ${D.fam.map(q=>pName(q)+(q.name?' ('+t('pr_'+q.rel)+')':'')).join('، ')||'—'}<hr><small>${t('c1')}: ${D.cons.f?'✔':'✖'}<br>${t('c2')}: ${D.cons.h?'✔':'✖'}<br>${t('c3')}: ${D.cons.p?'✔':'✖'}</small></div>`:`<div class="card"><p>${ptAv(p)} <b>${ptName(p)}</b></p><p>${t('pz_age')}: ${ptAb(p).replace('-','–')}</p><p><small>${x('ملف تجريبي بلا بيانات حقيقية. تظهر هنا بيانات الطفل بعد ربطه بحسابه.','Demo file with no real data. The child’s details appear here once linked to their account.')}</small></p></div>`;
+ if(k===3)b=p.live?`<div class="card"><p>${ptAv(p)} <b>${ptName(p)}</b></p><p>${t('th')}: ${t('th_'+ST.theme)}<br>${t('pf1')}: ${ST.fa.length?ST.fa.map(q=>t('ac_'+q)).join('، '):t('pf1v')}${ST.cm?`<br>${t('obCm')}: ${t('cm_'+ST.cm)}`:''}<br>${t('pz_age')}: ${ST.ab?AGEP[ST.ab].name[ar?0:1]+' ('+ST.ab.replace('-','–')+')':'—'}<br>${t('lv_t')}: ${['puzzle','memory','match','quiz'].map(g=>g+' '+lvl(g)).join(' · ')}<br><small>${t('pz_note')}</small></p><hr><b>${t('msgs')}</b> (${D.msgs.length})${D.msgs.map(m=>`<p>💌 ${esc(m[ST.lang]||m.m)}</p>`).join('')}<b>${t('fam')}</b>: ${D.fam.map(q=>pName(q)+(q.name?' ('+t('pr_'+q.rel)+')':'')).join('، ')||'—'}<hr><small>${t('c1')}: ${D.cons.f?'✔':'✖'}<br>${t('c2')}: ${D.cons.h?'✔':'✖'}<br>${t('c3')}: ${D.cons.p?'✔':'✖'}</small></div>`:`<div class="card"><p>${ptAv(p)} <b>${ptName(p)}</b></p><p>${t('pz_age')}: ${ptAb(p).replace('-','–')}</p><p><small>${x('ملف تجريبي بلا بيانات حقيقية. تظهر هنا بيانات الطفل بعد ربطه بحسابه.','Demo file with no real data. The child’s details appear here once linked to their account.')}</small></p></div>`;
  if(k===4)b=`<p class="demo">${t('nnote')}</p><textarea id="nn" rows="3" placeholder="${t('nph')}" aria-label="${t('notes')}"></textarea><input type="text" id="nf" placeholder="${t('fup')}" aria-label="${t('fup')}" style="margin-top:8px"><p><button class="pri" onclick="addN2()">${t('addn')}</button></p>${ptNotes(p).map(q=>`<div class="card c2" style="margin:6px 0"><b>🩺 ${t('prof')}</b><br>${esc(q.m)}${q.f?`<br><b>${t('fup')}:</b> ${esc(q.f)}`:''}<br><small>${q.ts}</small></div>`).join('')}`;
  return`<p><button onclick="ST.npt=null;R()">${ar?'→':'←'} ${x('كل المرضى','All patients')}</button></p><div class="card" style="display:flex;gap:12px;align-items:center"><span style="font-size:48px" aria-hidden="true">${ptAv(p)}</span><div><h2 style="margin:0">${ptName(p)}</h2><small>${ptAb(p)?ptAb(p).replace('-','–'):'—'}</small></div></div>${code}<div class="chips">${tabs.map((q,i)=>chip(k===i,`ST.nt=${i};R()`,q[0]+(q[1]?` <span class="pill">${q[1]}</span>`:''))).join('')}</div>${b}`}
 function nurseTabs(){const p=ptCur();return`<h1>🩺 ${t('nd')}</h1><p class="demo">${t('demo')} · <button onclick="ST.role='child';go('home')">${t('home')}</button> <button onclick="nurseLock()">🔒 ${t('lockn')}</button></p>`+(p?npFile(p):npList())+`<p class="demo">${t('phase2')}</p>`}
@@ -2232,7 +2240,7 @@ function unsCelebrationArt(finishedAt){
  return `<div class="pz-celebration-scene" aria-hidden="true">
    ${bursts.map(([x,y,color,delay])=>`<span class="pz-burst" style="inset-inline-start:${x}%;top:${y}%;--burst-color:${color};--burst-delay:${delay}ms">${rays}</span>`).join('')}
    ${confetti.map(([shape,x,y,tilt,color])=>`<span class="pz-party-shape" style="--shape-x:${x}%;--shape-y:${y}%;--tilt:${tilt}deg;--shape-color:${color}">${shape}</span>`).join('')}
-   <div class="pz-celebration-star" style="--pz-hop-delay:-${elapsed}ms">${compSvg('star',{mood:'celebrate'},108)}</div>
+   <div class="pz-celebration-star" style="--pz-hop-delay:-${elapsed}ms">${unsPortrait(108)}</div>
   </div>`;
 }
 function pzCelebration(ui,z){

@@ -47,9 +47,18 @@ function studioTab(tab){
  R();
  studioFocus('studio-tab-'+tab);
 }
+function studioSelectCharacter(type,quiet){
+ const comp=compOf();
+ if(!COMP_TYPES.includes(type))return;
+ if(comp.t===type&&comp.a==='none'&&(comp.c===COMP_DEF[type]||studioColorIndex(comp))){
+  if(!quiet)R();
+  return;
+ }
+ saveComp({...comp,t:type,c:COMP_DEF[type],a:'none'},quiet);
+}
 function studioChange(key,value,focus){
- const color=key==='t'&&compOf().t!==value?COMP_DEF[value]:undefined;
- setComp(key,value,false,color);
+ if(key==='t')studioSelectCharacter(value);
+ else setComp(key,value);
  studioFocus(focus);
  if(key==='t'&&!document.body.classList.contains('rm')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   document.querySelector('.studio-model')?.animate(
@@ -77,25 +86,26 @@ function studioChooseLook(kind,index){
   if(!color)return;
   next.c=color[0];
  }else if(kind==='outfit'&&Number.isInteger(index)&&index>=0&&index<=STUDIO_WARDROBE[comp.t].outfits.length){
-  if(comp.c===STUDIO_WARDROBE[comp.t].previousColor)next.c=studioColors(comp.t)[1][0];
+  next.c=studioColors(comp.t)[studioColorIndex(comp)][0];
   if(index)next.studioOutfit=comp.t+'-'+index;
   else delete next.studioOutfit;
  }else return;
  saveComp(next);
  studioFocus('studio-'+kind+'-'+index);
 }
+function studioImage(comp,className='companion-portrait',size=344){
+ const source=studioPortrait(comp.t,studioColorIndex(comp),studioOutfitIndex(comp));
+ return `<img class="${className}" src="${source}" width="${size}" height="${size}" alt="">`;
+}
 function studioModel(comp){
- const image=studioPortrait(comp.t,studioColorIndex(comp),studioOutfitIndex(comp));
- return `<div class="studio-model">
- <img class="studio-character-art" src="${image}" width="344" height="344" alt="">
- </div>`;
+ return `<div class="studio-model">${studioImage(comp,'studio-character-art')}</div>`;
 }
 function studioCharacters(comp){
  return `<section aria-labelledby="studio-panel-heading">
  <h2 id="studio-panel-heading">${studioWords('اختر رفيقك','Choose your companion')}</h2>
  <div class="studio-cast">${COMP_TYPES.map(key=>`<button type="button" id="studio-character-${key}" aria-pressed="${comp.t===key}"
  onclick="studioChange('t','${key}','studio-character-${key}')">
- <img src="buddy-art/${key}.webp" width="94" height="94" alt=""><span>${studioLabel(COMP_NAMES[key])}</span></button>`).join('')}</div>
+ ${studioImage(comp.t===key?comp:{t:key,c:COMP_DEF[key]},'companion-portrait',94)}<span>${studioLabel(COMP_NAMES[key])}</span></button>`).join('')}</div>
  </section>`;
 }
 function studioLookCard(kind,index,image,label,active){
