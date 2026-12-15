@@ -1037,12 +1037,15 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:16px}
 <script src="wish-post.js"></script>
 <link rel="stylesheet" href="daily-garden.css">
 <script src="daily-garden.js"></script>
+<link rel="stylesheet" href="people-room.css">
+<script src="people-room.js"></script>
 </head><body>
 <header><b style="font-family:'Baloo 2'">✨ UNS</b><nav id="top"></nav><span id="th" role="group" aria-label="Theme"></span><span><button onclick="L()" id="lg"></button> <button onclick="RM()" id="rm" aria-pressed="false"></button></span></header>
 <main id="app" aria-live="polite"></main>
 <footer id="ft"></footer>
 <script src="theme.js"></script>
 <script src="pwa.js"></script>
+
 
 <script src="catalog.js"></script>
 <script src="personalize.js"></script>
@@ -1161,7 +1164,7 @@ loadPets();
 D.fam=[];D.pid=1;D.done=[];D.ncode='N7K4Q';D.nname='Demo Nurse';D.codes=[];D.msgs=[{ar:'نحبك يا ليلى! 💜',en:'We love you, Lily! 💜',demo:1}];D.cons={f:0,h:0,p:0};
 const t=k=>{const o=(AGEI[ST.ab]||{})[ST.lang];return(o&&o[k])||T[ST.lang][k]||k},$=s=>document.querySelector(s);
 const tg=(arr,v)=>{const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1)};
-function enter(v){feelBeforeEnter(v);if(ST.view==='feel')feelBreathLeave();if(ST.view==='petcare'&&v!=='petcare')petRoomLeave();if(ST.view==='draw'&&v!=='draw')drawFinish();if((ST.view==='story'||ST.view==='match')&&v!==ST.view)mmStop();if(v==='skills')v='home';if(v==='color'&&!paintInfo())v='album';if(v!=='acad')libStopAu();insVisit(v);if(v!=='star')spStop();if(v==='star'&&!G.sp)G.sp=spNew();if(v==='star'&&G.sp.st==='play')G.sp.pause=1;ST.view=v;if(ST.cb){if(ST.cb.keep)ST.cb.keep=0;else ST.cb=null}if(PS.k!==psKey()&&!PS.link)psLoad();if(v==='wish')wpReset();if(v==='people'){ST.pAdd=0;ST.pSel=0;ST.pDel=0;ST.pn='';ST.pr='';ST.pmsg=0;ST.pi=0}if(['pets','adopt','petcare'].includes(v)&&D.pk!==petKey())loadPets();if(v==='feel'){mmReset();feelRestoreMirror();}if(v==='health'){ST.step=0;ST.a=[];ST.pain=null;ST.q=null;ST.s=[];ST.h=[];ST.bm=newBm()}if(v==='acad'){ST.qz=null;ST.top=null;ST.qs=null}if(v==='mem')newMem();if(v==='story'){ST.sid='';ST.sn='s';ST.syp=[];ST.sugg='';ST.styAge=''}if(v==='match')newMatch();if(v==='puzzle')pzInitSetup();if(v==='settings')PS.confirm=0;if(v==='care'){plInit();ST.ct='sum';ST.sklf='';ST.sklw=0}if(v==='acad')ST.lb=null;if(v==='companion')ST.cs.sample=null;{const id=actOfView();if(id)markTried(id)}if(v==='home')compHomeInit();R();scrollTo(0,0);if(v==='match'&&window.matchMedia?.('(max-width:650px)')?.matches)$('#bb-title')?.scrollIntoView({block:'start'});if(v==='color'&&window.matchMedia?.('(max-width:690px)')?.matches)$('#paint-title')?.scrollIntoView({block:'start'})}
+function enter(v){feelBeforeEnter(v);if(ST.view==='feel')feelBreathLeave();if(ST.view==='petcare'&&v!=='petcare')petRoomLeave();if(ST.view==='draw'&&v!=='draw')drawFinish();if((ST.view==='story'||ST.view==='match')&&v!==ST.view)mmStop();if(v==='skills')v='home';if(v==='color'&&!paintInfo())v='album';if(v!=='acad')libStopAu();insVisit(v);if(v!=='star')spStop();if(v==='star'&&!G.sp)G.sp=spNew();if(v==='star'&&G.sp.st==='play')G.sp.pause=1;ST.view=v;if(ST.cb){if(ST.cb.keep)ST.cb.keep=0;else ST.cb=null}if(PS.k!==psKey()&&!PS.link)psLoad();if(v==='wish')wpReset();if(v==='people'){ST.peopleCabin=false;ST.peopleAlbumPage=0;ST.peopleRoomTab='circle';ST.pAdd=0;ST.pSel=0;ST.pDel=0;ST.pn='';ST.pr='';ST.pmsg=0;ST.pi=0}if(['pets','adopt','petcare'].includes(v)&&D.pk!==petKey())loadPets();if(v==='feel'){mmReset();feelRestoreMirror();}if(v==='health'){ST.step=0;ST.a=[];ST.pain=null;ST.q=null;ST.s=[];ST.h=[];ST.bm=newBm()}if(v==='acad'){ST.qz=null;ST.top=null;ST.qs=null}if(v==='mem')newMem();if(v==='story'){ST.sid='';ST.sn='s';ST.syp=[];ST.sugg='';ST.styAge=''}if(v==='match')newMatch();if(v==='puzzle')pzInitSetup();if(v==='settings')PS.confirm=0;if(v==='care'){plInit();ST.ct='sum';ST.sklf='';ST.sklw=0}if(v==='acad')ST.lb=null;if(v==='companion')ST.cs.sample=null;{const id=actOfView();if(id)markTried(id)}if(v==='home')compHomeInit();R();scrollTo(0,0);if(v==='match'&&window.matchMedia?.('(max-width:650px)')?.matches)$('#bb-title')?.scrollIntoView({block:'start'});if(v==='color'&&window.matchMedia?.('(max-width:690px)')?.matches)$('#paint-title')?.scrollIntoView({block:'start'})}
 const NEEDS={color:()=>!!paintInfo(),petcare:()=>D.pets[ST.pi],pzplay:()=>G.pz,acad:()=>ST.cok,video:()=>!!acVid(ST.vid)},PARENT={color:'album',petcare:'pets',pzplay:'puzzle',acad:'home',video:'daily'};
 function routeOf(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}if(!h||h==='careMain'||!V[h])return'landing';return NEEDS[h]&&!NEEDS[h]()?PARENT[h]:h}
 let hsup=0;
@@ -1186,7 +1189,7 @@ function setTh(k){ST.theme=k;R()}
 function renderTh(){{const ad=ST.view==='nurse'||ST.view==='care'||ST.view==='landing',e=document.documentElement;if(ad)e.removeAttribute('data-age');else e.setAttribute('data-age',ageNow())}thSave(ST.theme);thRender(ST.theme,ST.view==='nurse'||ST.view==='care',k=>t('th_'+k),'setTh')}
 ST.theme=thLoad(ST.theme);
 function R(){renderTh();document.documentElement.lang=ST.lang;document.documentElement.dir=ST.lang==='ar'?'rtl':'ltr';$('#lg').textContent=t('lang');$('#rm').textContent=t('rm');$('#rm').setAttribute('aria-pressed',ST.rm);$('#top').innerHTML=nav();$('#ft').textContent=t('about')+' · v2026-12-08-academy';
-const mainView=['match','mem','puzzle','pzplay','album','color','star','wish'].includes(ST.view)?V[ST.view]()+compBubble():compBubble()+V[ST.view]();$('#app').innerHTML=feelReturnBanner()+gameNav()+mainView+skillStrip()+taskBar();if(ST.view==='puzzle')$('#pz-scenes').scrollLeft=G.pc.galleryScroll||0;dtSync();if(ST.view==='star')spInit();revShow();if(ST.view==='draw')initCanvas();if(ST.view==='color')paintMount();if(ST.view==='acad'&&ST.lb)libProbe();if(ST.view==='health'&&ST.step===1)initBody();if(ST.view==='petcare')petRoomMount();if(ST.view==='feel'&&feelBreathSession)feelBreathMount()}
+const mainView=['match','mem','puzzle','pzplay','album','color','star','wish','people'].includes(ST.view)?V[ST.view]()+compBubble():compBubble()+V[ST.view]();$('#app').innerHTML=feelReturnBanner()+gameNav()+mainView+skillStrip()+taskBar();if(ST.view==='puzzle')$('#pz-scenes').scrollLeft=G.pc.galleryScroll||0;dtSync();if(ST.view==='star')spInit();revShow();if(ST.view==='draw')initCanvas();if(ST.view==='color')paintMount();if(ST.view==='acad'&&ST.lb)libProbe();if(ST.view==='health'&&ST.step===1)initBody();if(ST.view==='petcare')petRoomMount();if(ST.view==='feel'&&feelBreathSession)feelBreathMount()}
 const back=(to='home')=>`<p><button onclick="go('${to}')">← ${t('back')}</button></p>`;
 const V={
 'feel-activities':()=>feelActivitiesView(),
@@ -1250,11 +1253,7 @@ draw:()=>drawView(),
 wish:()=>wishPostView(),
 jour:()=>{const it=[...D.art.map((a,i)=>`<div class="card"><img src="${a}" width="200" alt="drawing"><br><button onclick="D.art.splice(${i},1);R()">${t('del')}</button></div>`),...styJourney(),...D.done.map(k=>`<div class="card c1">📖 ${AC[k][ST.lang==='ar'?2:3]}</div>`),...D.wishes.filter(w=>!w.demo).map(w=>`<div class="card c0">🌼 ${wishText(w)}</div>`)];
 return `<h1 class="journey-heading">${t('jour')}</h1>`+stkAlbum()+(it.length?`<div class="grid">${it.join('')}</div>`:'')},
-people:()=>{const n=D.fam.length,sel=D.fam.find(p=>p.id===ST.pSel),relOf=p=>t('pr_'+p.rel);
-const circle=`<div class="grid"><div class="card"><span class="big">${ST.av}</span><br><b>${t('p_me')}</b></div>${D.fam.map((p,k)=>`<button class="nav c${k%5}" aria-pressed="${p.id===ST.pSel}" onclick="pSel(${p.id})"><span class="big">${RELIC[p.rel]}</span>${pName(p)}${p.name?`<small>${relOf(p)}</small>`:''}</button>`).join('')}</div>`;
-const form=`<div class="card" role="group" aria-label="${t('p_add')}"><label for="pn"><b>${t('p_who')}</b></label><input type="text" id="pn" maxlength="20" autocomplete="off" value="${esc(ST.pn||'')}" oninput="ST.pn=this.value"><p><b>${t('p_rel')}</b></p><div class="chips">${REL.map(([k,ic])=>chip(ST.pr===k,`ST.pr='${k}';R()`,`${ic} ${t('pr_'+k)}`)).join('')}</div>${ST.pmsg?`<p role="alert">${t('p_need')}</p>`:''}<p><button class="pri" onclick="pSave()">${t('p_save')}</button> <button onclick="pClose()">${t('p_cancel')}</button></p></div>`;
-const det=sel?`<div class="card c2" role="region" aria-label="${pName(sel)}"><h3>${RELIC[sel.rel]} ${pName(sel)}${sel.name?` <small>${relOf(sel)}</small>`:''}</h3><p>${t('p_loves')}</p><div class="chips">${[1,2,3,4,5].map(i=>chip(sel.loves.includes(i),`pLove(${sel.id},${i})`,'🌟 '+t('tt'+i))).join('')}</div><p><button onclick="pSel(0)">${t('p_close')}</button> ${ST.pDel===sel.id?`<span role="alert">${t('p_delq')}</span> <button onclick="pRemove(${sel.id})">${t('p_yes')}</button> <button onclick="ST.pDel=0;R()">${t('p_no')}</button>`:`<button onclick="ST.pDel=${sel.id};R()">${t('p_del')}</button>`}</p></div>`:'';
-return back()+`<h2>👨‍👩‍👧 ${t('n_p')}</h2><p>${t('p_sub')}</p><div class="card c0"><h3>💛 ${t('p_circle')}</h3>${circle}${n?'':`<p>${t('p_none')}</p>`}${ST.pAdd?form:(n<12?`<p><button class="pri" onclick="pOpen()">${t('p_add')}</button></p>`:'')}<p><small>${t('p_priv')}</small></p></div>${det}<div class="card c3"><h3>🌟 ${t('p_idea')}</h3><p><b>${pIdea()}</b></p><p><button onclick="ST.pi++;R()">${t('p_next')}</button></p></div><div class="card c2"><h3>💌 ${t('msgs')}</h3>${D.msgs.map(m=>`<p class="card">${esc(m[ST.lang]||m.m)}${m.demo?` <small class="demo">${t('demo')}</small>`:''}</p>`).join('')}</div><div class="card c4"><h3>📸 ${t('album')}</h3>${D.art.length?`<div class="grid">${D.art.slice(0,6).map(a=>`<img src="${a}" alt="${t('p_art')}" style="width:100%;border-radius:12px">`).join('')}</div><p><button onclick="go('jour')">${t('p_jour')}</button></p>`:`<p>${t('empty')}</p><p><button onclick="go('draw')">${t('p_draw')}</button></p>`}</div>`},
+people:()=>peopleRoomView(),
 star:()=>spView(),
 care:()=>ST.cok?V.careMain():careGate(),
 careMain:()=>{const ct=ST.ct||'sum',ar=ST.lang==='ar',x=(a,b)=>ar?a:b,tab=(k,l)=>chip(ct===k,`ST.ct='${k}';R()`,l);
@@ -3259,7 +3258,15 @@ function wishText(w){return w.txt!=null?esc(w.txt):t(w.m)}
 function pName(p){return p.name?esc(p.name):t('pr_'+p.rel)}
 function pOpen(){ST.pAdd=1;ST.pmsg=0;R()}
 function pClose(){ST.pAdd=0;ST.pn='';ST.pr='';ST.pmsg=0;R()}
-function pSave(){if(D.fam.length>=12)return;const nm=(ST.pn||'').replace(/\s+/g,' ').trim().slice(0,20),r=ST.pr||'';if(!nm&&!r){ST.pmsg=1;R();return}D.fam.push({id:D.pid++,name:nm,rel:r||'oth',loves:[]});ST.pAdd=0;ST.pn='';ST.pr='';ST.pmsg=0;R()}
+function pSave(){
+ const name=(ST.pn||'').replace(/\s+/g,' ').trim().slice(0,20);
+ const relation=ST.pr||'';
+ if(!name&&!relation){ST.pmsg=1;return null}
+ const person={id:D.pid++,name,rel:relation||'oth',loves:[]};
+ D.fam.push(person);
+ ST.pAdd=0;ST.pn='';ST.pr='';ST.pmsg=0;
+ return person;
+}
 function pSel(id){ST.pSel=ST.pSel===id?0:id;ST.pDel=0;R()}
 function pLove(id,i){const p=D.fam.find(x=>x.id===id);if(!p)return;const j=p.loves.indexOf(i);if(j<0)p.loves.push(i);else p.loves.splice(j,1);R()}
 function pRemove(id){D.fam=D.fam.filter(p=>p.id!==id);ST.pSel=0;ST.pDel=0;R()}
