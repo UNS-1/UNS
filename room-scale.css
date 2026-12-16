@@ -1,0 +1,91 @@
+body {
+ min-block-size: 100svh;
+ box-shadow: inset 0 0 0 100vmax rgb(24 20 30 / 5%);
+}
+
+.ph-pet-entry { min-inline-size:0; }
+.ph-pets .ph-pet-entry .ph-pet-card { display:block; inline-size:100%; }
+.ph-pet-options { position:relative; margin-block-start:4px; }
+.ph-pet-options summary {
+ display:grid; place-items:center; inline-size:48px; min-block-size:44px; padding:0;
+ list-style:none; border:1px solid var(--ph-line); border-radius:11px;
+ color:var(--ph-ink); background:var(--ph-panel); cursor:pointer;
+}
+.ph-pet-options summary::-webkit-details-marker { display:none; }
+.ph-pet-options summary span { font-size:1.55rem; font-weight:900; letter-spacing:.08em; line-height:1; }
+.ph-pet-options summary:is(:hover,:focus-visible) { background:var(--ph-soft); border-color:var(--ph-accent); }
+.ph-pet-options summary:focus-visible { outline:2px solid var(--ph-accent); outline-offset:2px; }
+.ph-pet-options > button {
+ position:absolute; inset-block-start:calc(100% + 4px); inset-inline-start:0; z-index:3;
+ inline-size:max-content; max-inline-size:calc(100vw - 30px); box-shadow:0 6px 15px #4b327c25;
+}
+.ph-pets .ph-pet-remove { background:#fff8fa; color:#802e4e; border-color:#dec1cf; font-size:1rem; }
+.ph-remove-status:empty { display:none; }
+.ph-pets .ph-remove-dialog {
+ inline-size:min(440px, calc(100% - 32px)); max-inline-size:none; padding:22px;
+ border:1px solid var(--ph-line); border-radius:18px; background:var(--ph-panel); color:var(--ph-ink);
+ box-shadow:0 15px 50px #281a3e35;
+}
+.ph-remove-dialog::backdrop { background:#241b36a0; }
+.ph-remove-actions { display:flex; flex-wrap:wrap; gap:9px; margin-block-start:16px; }
+
+@media (min-width:1050px) {
+ #site-header button.garden-brand {
+  padding:8px 10px; min-block-size:62px; overflow:visible;
+  color:color-mix(in srgb,var(--garden-accent) 62%,#172936);
+  line-height:1.42;
+ }
+ #garden-site-name { display:block; padding-block: .06em 0; line-height:1.42; }
+ #app:has(> :is(.feel-mirror,.health-journal)) {
+  inline-size:calc(100% - clamp(44px,6vw,144px));
+  max-inline-size:clamp(1240px,89vw,1860px);
+  padding:clamp(19px,3.1vh,36px) 0 38px;
+ }
+ #app > :is(.feel-mirror,.health-journal) { max-inline-size:none; }
+ #app > .feel-mirror { margin-block:0 18px; }
+ .feel-mirror .mm-stage { grid-template-columns:minmax(0,.86fr) minmax(0,1.25fr); gap:clamp(16px,1.9vw,35px); }
+ .feel-mirror .mm-ttl,.hj-brand { font-size:clamp(1.4rem,2.25vw,1.75rem); }
+ .feel-mirror .mm-panel h2,.health-journal .hj-heading h1 { font-size:clamp(1.85rem,3.2vw,2.55rem); }
+ .feel-mirror :is(.mm-hint,.mm-note,.mm-act button,.mm-aud,.feel-steps li,.feel-preferences button),
+ .health-journal :is(.hj-heading p,.hj-progress li,.hj-actions button,.hj-zone-option,.hj-zone-privacy,.hj-zone-count) { font-size:1.1rem; }
+ .feel-mirror .feel-emotions { gap:clamp(8px,1vw,16px); }
+ .feel-mirror .mm-card .mm-l { font-size:clamp(1.05rem,1.6vw,1.27rem); }
+ .feel-mirror .mm-card { min-block-size:clamp(114px,13.8vh,153px); }
+ .feel-mirror .feel-face { inline-size:min(107px,94%); block-size:clamp(77px,10vh,101px); }
+ .feel-mirror .feel-scene { min-block-size:clamp(375px,53vh,550px); }
+ .feel-mirror .mm-mirror .feel-scene > svg { inline-size:min(77%,370px); }
+ .feel-mirror .feel-caption span { font-size:1.11rem; }
+ .health-journal .hj-zone-layout { inline-size:min(100%,1190px); gap:clamp(16px,2vw,34px); }
+ .health-journal .hj-zone-figure { inline-size:min(100%,clamp(224px,28vh,284px)); }
+ .health-journal .hj-zone-scene { padding:14px; gap:9px; }
+ .health-journal :is(.hj-zone-switch,.hj-character-picker) button { min-block-size:51px; font-size:1.1rem; }
+ .health-journal .hj-zone-list { gap:11px; }
+ .health-journal .hj-zone-option { min-block-size:82px; padding:9px 11px; }
+ .hj-zone-option .hj-zone-symbol { inline-size:61px; block-size:61px; }
+ .hj-zone-pin > span { inline-size:22px; block-size:22px; }
+ .health-journal .hj-progress li { min-block-size:44px; text-wrap:balance; }
+ .health-journal .hj-choice { min-block-size:120px; font-size:1.08rem; }
+ .health-journal .hj-map-portrait #bmsvg { inline-size:min(58%,240px); }
+
+ .people-room .people-tree { max-inline-size:clamp(930px,108vh,1100px); }
+ .people-room .people-circle > .people-section-line { max-inline-size:clamp(930px,108vh,1100px); margin-inline:auto; }
+ .people-room .people-circle > .people-section-line h2,.people-room .people-cabin h2 { font-size:1.42rem; }
+ .people-room .people-cabin { inline-size:min(100%,1060px); }
+ .people-cabin .people-cabin-scene { inline-size:min(100%,clamp(760px,97vh,950px)); }
+ .people-room button.people-cabin-door { font-size:1.13rem; min-block-size:48px; }
+ .people-room .people-tree-self figcaption { font-size:1.05rem; }
+ .people-room .people-mood button,.people-room .people-tree-hint,.people-cabin .people-mood-status { font-size:1rem; }
+
+ .wish-post:not([data-wish-step="stamps"]) .wp-hero h1 { font-size:clamp(2rem,4vw,2.85rem); }
+ .wish-post .wp-compose { max-inline-size:975px; }
+ .wish-post .wp-envelope { inline-size:min(100%,565px); min-block-size:234px; padding:11px 17px 45px; margin-block:11px 23px; }
+ .wish-post .wp-envelope::before { block-size:115px; }
+ .wish-post .wp-envelope-fold { block-size:94px; }
+ .wish-post .wp-envelope-fold span { inline-size:23px; block-size:23px; }
+ .wish-post .wp-paper { min-block-size:165px; padding:16px 15px 58px; }
+ .wish-post .wp-paper-stamp img { inline-size:64px; block-size:64px; }
+ .wish-post :is(.wp-paper-to,.wp-paper #wp-draft,.wp-delivery-status,.wp-privacy) { font-size:1.1rem; }
+ .wish-post .wp-action { min-block-size:53px; font-size:1.15rem; }
+ .wish-post .wp-delivery { inline-size:min(100%,650px); }
+ .wish-post .wp-sent { font-size:1.27rem; }
+}

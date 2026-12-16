@@ -183,14 +183,47 @@ function petHomeImage(key,className=''){
  return habitatRoom(key,className);
 }
 
+function petHomeAskRemove(index){
+ const pet=D.pets[index];
+ const dialog=document.getElementById('ph-remove-dialog');
+ if(!pet||!dialog||dialog.open)return;
+ dialog.dataset.index=index;
+ dialog.querySelector('#ph-remove-title').textContent=petWord(
+  `هل تريد إزالة ${pet.name}؟`,`Remove ${pet.name}?`);
+ dialog.showModal();
+}
+function petHomeConfirmRemove(){
+ const dialog=document.getElementById('ph-remove-dialog');
+ if(ST.view!=='pets'||!dialog?.open)return;
+ const index=Number(dialog.dataset.index);
+ const pet=D.pets[index];
+ if(!Number.isInteger(index)||!pet)return;
+ D.pets.splice(index,1);
+ if(ST.pi>=index)ST.pi=Math.max(0,ST.pi-1);
+ savePets();
+ dialog.close();
+ petHomeRender();
+ const next=Math.min(index,D.pets.length-1);
+ const focus=document.getElementById('ph-options-'+next)||document.querySelector('.ph-intro .ph-main-action');
+ focus?.focus({preventScroll:true});
+ document.getElementById('ph-remove-status').textContent=petWord(
+  `أُزيل ${pet.name} من حيواناتك الأليفة.`,`${pet.name} was removed from your pets.`);
+}
+
 function petHomeList(){
  const language=petWord(2,3);
  const pets=D.pets.map((pet,index)=>{
   const type=PT.find(item=>item[0]===pet.type);
-  return `<button type="button" class="ph-pet-card" onclick="petHomeOpen(${index})">
-   <span class="ph-pet-thumb">${petHomeImage(pet.bg)}${habitatPet(pet,'idle',type[language])}</span>
-   <span class="ph-card-caption"><b>${petText(pet.name)}</b><small>${PET_HOMES[pet.bg][language-2]}</small></span>
-  </button>`;
+  return `<article class="ph-pet-entry">
+   <button type="button" class="ph-pet-card" onclick="petHomeOpen(${index})">
+    <span class="ph-pet-thumb">${petHomeImage(pet.bg)}${habitatPet(pet,'idle',type[language])}</span>
+    <span class="ph-card-caption"><b>${petText(pet.name)}</b><small>${PET_HOMES[pet.bg][language-2]}</small></span>
+   </button>
+   <details class="ph-pet-options">
+    <summary id="ph-options-${index}" aria-label="${petWord('خيارات','Options for')} ${petText(pet.name)}"><span aria-hidden="true">···</span></summary>
+    <button type="button" class="ph-pet-remove" onclick="petHomeAskRemove(${index})">${petWord('إزالة الحيوان','Remove pet')}</button>
+   </details>
+  </article>`;
  }).join('');
  const adopt=D.pets.length<6?`<button class="pri ph-main-action" onclick="petHomeAdoptStart()">${t('pt_adopt')}</button>`:'';
  return back()+`<section class="ph-pets ph-list">
@@ -200,6 +233,15 @@ function petHomeList(){
   </div>
   ${pets?`<div class="ph-pet-grid">${pets}</div>`:`<p class="ph-empty">${t('pt_none')}</p>`}
   <p class="ph-note">${t('pt_note')}</p>
+  <p id="ph-remove-status" class="ph-remove-status" role="status"></p>
+  <dialog id="ph-remove-dialog" class="ph-remove-dialog" aria-labelledby="ph-remove-title" aria-describedby="ph-remove-note">
+   <h2 id="ph-remove-title"></h2>
+   <p id="ph-remove-note">${petWord('سيُحذف الحيوان وبيته وملابسه من هذا الجهاز.','This removes the pet, its home and outfits from this device.')}</p>
+   <form method="dialog" class="ph-remove-actions">
+    <button type="submit" autofocus>${petWord('إلغاء','Cancel')}</button>
+    <button class="ph-pet-remove" type="button" onclick="petHomeConfirmRemove()">${petWord('إزالة الحيوان','Remove pet')}</button>
+   </form>
+  </dialog>
  </section>`;
 }
 
