@@ -237,3 +237,24 @@ body:has(.people-room)>header #th .dot { border-color:var(--people-paper) }
  .people-room button.people-cabin-door { min-height:33px; padding:3px 5px; font-size:.72em }
  .people-room .people-mood button { padding-inline:6px }
 }
+
+.people-tree-self { margin:0 }
+.people-cabin-scene .people-cabin-self { z-index:1; pointer-events:none }
+.people-cabin-scene .people-cabin-self img { border-color:#e8b461 }
+.people-cabin-scene .people-cabin-self span { background:#f9dfac }
+
+.people-room .people-mood > #people-mood-auto {
+ min-height:44px;
+ text-decoration:none;
+}
+.people-room .people-mood > #people-mood-auto[aria-pressed="true"] {
+ background:var(--people-accent);
+ border-color:var(--people-accent);
+ color:#fff;
+}
+.people-cabin .people-mood-status {
+ margin-block:6px 0;
+ color:var(--people-muted);
+ font-size:.84em;
+ text-align:center;
+}

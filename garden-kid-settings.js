@@ -18,7 +18,7 @@ function kidSettingsProfile(){
  const ro=PS.link&&PS.role==='child';
  const name=`<input type="text" id="nk" maxlength="20" value="${esc(ST.nick)}" autocomplete="off"
    aria-label="${studioWords('اسمك المفضّل','Your preferred name')}"
-   placeholder="${studioWords('مثلًا: نور','For example: Robin')}" oninput="ST.nick=this.value">
+   placeholder="${studioWords('مثلًا: نور','For example: Robin')}" ${ro?'readonly':'onchange="deviceRename(this.value)"'}>
   <p class="work-muted">${studioWords('اكتب اسمًا تحب أن نناديك به.','Choose a name you’d like us to call you.')}</p>`;
  const ages=`<div class="kid-age-grid" role="group" aria-label="${t('pz_age')}">${AGES.map((key,i)=>{
   const text=`<bdi dir="ltr">${key.replace('-','–')}</bdi> ${studioWords(i===2?'سنة':'سنوات','years')}`;

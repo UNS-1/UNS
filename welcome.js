@@ -6,7 +6,15 @@ function welcomeChoose(type){
  const scene=document.querySelector('.welcome-world-hop');
  if(scene)hopHomeCompanion(scene);
 }
+function welcomeCanResume(){
+ return !!ST.nick&&!!ST.ab&&(!ST.lpf||ST.lpf===compOf().t);
+}
 function welcomeGo(){
+ if(welcomeCanResume()){
+  go('home');
+  document.getElementById('garden-title')?.focus({preventScroll:true});
+  return;
+ }
  lpGo();
  document.getElementById('onb-title')?.focus({preventScroll:true});
 }
@@ -35,11 +43,11 @@ function welcomeView(){
    <div class="welcome-lead">
     <h1 id="welcome-title" tabindex="-1">${x('أهلًا بك في عالم أُنس','Welcome to Uns')}</h1>
     <p>${x('مساحة للّعب والتعبير عمّا تشعر به، مع رفيق تختاره بنفسك.','Play and share how you feel, with a buddy you choose.')}</p>
-    <button class="welcome-start lp-go" type="button" onclick="welcomeGo()">${x('ابدأ رحلتك','Start your journey')}</button>
+    <button class="welcome-start lp-go" type="button" onclick="welcomeGo()">${welcomeCanResume()?x('تابع رحلتك','Continue your journey'):x('ابدأ رحلتك','Start your journey')}</button>
    </div>
    ${selectedComp?`<div class="welcome-world-stage">${homeHopButton(selectedComp,{welcome:true})}</div>`:
     `<picture class="welcome-art">
-     <source media="(max-width:680px)" srcset="welcome-art/gateway-mobile.webp">
+     <source media="(max-width:720px)" srcset="welcome-art/gateway-mobile.webp">
      <img src="welcome-art/gateway.webp" width="1280" height="854" alt="" fetchpriority="high">
     </picture>`}
   </section>

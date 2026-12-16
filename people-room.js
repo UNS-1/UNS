@@ -33,6 +33,7 @@ function peopleSave(){
  const person=pSave();
  if(!person){R();peopleFocus('pn');return}
  person.treePlace=inCabin?'cabin':'tree';
+ deviceSaveChild();
  if(inCabin){
   ST.peopleCabin=true;
   ST.peopleAlbumPage=Math.floor(peopleCabinEntries().indexOf(person)/PEOPLE_CABIN_SPOTS.length);
@@ -55,10 +56,12 @@ function peopleSelect(id){
 }
 function peopleLike(id,activity){
  pLove(id,activity);
+ deviceSaveChild();
  peopleFocus('people-like-'+activity);
 }
 function peopleRemove(id){
  pRemove(id);
+ deviceSaveChild();
  peopleFocus('people-circle-heading',true);
 }
 function peopleNextIdea(){
@@ -117,11 +120,19 @@ function peopleScenePortrait(person,[x,y]){
   style="--tree-x:${x}%;--tree-y:${y}%" aria-label="${label}" aria-pressed="${person.id===ST.pSel}" onclick="peopleSelect(${person.id})">
   ${peoplePicture(person.rel)}<span>${label}</span></button>`;
 }
+function peopleSelfPortrait(x,y,cabin=false){
+ const label=peopleWord('أنا','Me');
+ const age=ageNow(),character=feelMirrorCharacter;
+ return `<figure class="people-tree-person people-tree-self${cabin?' people-cabin-self':''}"
+ style="--tree-x:${x}%;--tree-y:${y}%" aria-label="${label}">
+ <img src="health-art/map-${age}-${character}-portrait.webp" width="130" height="130" alt="">
+ <figcaption><span>${label}</span></figcaption></figure>`;
+}
 function peopleTree(){
  const occupants=peopleOutside().map((person,index)=>peopleScenePortrait(person,PEOPLE_TREE_SPOTS[index])).join('');
  return `<div class="people-tree" role="group" aria-label="${peopleWord('أحبّتي في بيت الشجرة','My people in the treehouse')}">
   <img class="people-tree-art" src="people-art/treehouse.webp" width="1200" height="900" alt="">
-  <div class="people-tree-person people-tree-self" style="--tree-x:50%;--tree-y:33%">${peoplePicture('self')}<span>${t('p_me')}</span></div>
+  ${peopleSelfPortrait(50,33)}
   ${occupants}
   <button type="button" id="people-enter-cabin" class="people-cabin-door" onclick="peopleShowCabin(true)">${peopleWord('ادخل الكوخ','Enter the cabin')}</button>
  </div>`;
@@ -132,7 +143,7 @@ function peopleCabinEntries(){
  const outside=peopleOutside();
  return [...D.fam.filter(person=>!outside.includes(person)),...outside];
 }
-const PEOPLE_CABIN_SETTINGS={
+const PEOPLE_CABIN_OPTIONS={
  season:[['summer','الصيف','Summer'],['winter','الشتاء','Winter']],
  light:[['day','النهار','Day'],['night','الليل','Night']]
 };
@@ -152,18 +163,51 @@ function peopleCabinMood(date=new Date()){
 }
 function peopleSetMood(kind,value){
  if(kind==='auto'){ST.peopleSeason=null;ST.peopleLight=null}
- else if(kind==='season'&&PEOPLE_CABIN_SETTINGS.season.some(option=>option[0]===value))ST.peopleSeason=value;
- else if(kind==='light'&&PEOPLE_CABIN_SETTINGS.light.some(option=>option[0]===value))ST.peopleLight=value;
+ else if(kind==='season'&&PEOPLE_CABIN_OPTIONS.season.some(option=>option[0]===value))ST.peopleSeason=value;
+ else if(kind==='light'&&PEOPLE_CABIN_OPTIONS.light.some(option=>option[0]===value))ST.peopleLight=value;
+ deviceSaveChild();
  R();
  peopleFocus('people-mood-'+(kind==='auto'?'auto':value));
 }
-function peopleMoodControls({season,light}){
- const choices=(kind,selected,label)=>`<div role="group" aria-label="${label}">${PEOPLE_CABIN_SETTINGS[kind].map(([key,ar,en])=>
+function peopleMoodIsAutomatic(){
+ return !ST.peopleSeason&&!ST.peopleLight;
+}
+function peopleMoodStatus({season,light}){
+ const label=(options,value)=>{
+  const [,ar,en]=options.find(([key])=>key===value);
+  return peopleWord(ar,en);
+ };
+ const currentSeason=label(PEOPLE_CABIN_OPTIONS.season,season);
+ const currentLight=label(PEOPLE_CABIN_OPTIONS.light,light);
+ return peopleWord(
+  `حسب التاريخ والوقت على جهازك · ${currentSeason}، ${currentLight}`,
+  `Based on your device’s date and time · ${currentSeason}, ${currentLight}`
+ );
+}
+function peopleCabinArt({season,light}){
+ return `people-art/cabin-${season}-${light}.webp`;
+}
+function peopleRefreshAutoMood(){
+ const cabin=document.querySelector('.people-cabin[data-automatic="true"]');
+ if(!cabin||document.hidden)return;
+ const mood=peopleCabinMood();
+ if(cabin.dataset.season===mood.season&&cabin.dataset.light===mood.light)return;
+ cabin.dataset.season=mood.season;
+ cabin.dataset.light=mood.light;
+ cabin.querySelector('.people-cabin-art').src=peopleCabinArt(mood);
+ cabin.querySelector('#people-mood-status').textContent=peopleMoodStatus(mood);
+}
+document.addEventListener('visibilitychange',peopleRefreshAutoMood);
+setInterval(peopleRefreshAutoMood,30_000);
+function peopleMoodControls(mood){
+ const automatic=peopleMoodIsAutomatic();
+ const choices=(kind,selected,label)=>`<div role="group" aria-label="${label}">${PEOPLE_CABIN_OPTIONS[kind].map(([key,ar,en])=>
   `<button type="button" id="people-mood-${key}" aria-pressed="${selected===key}" onclick="peopleSetMood('${kind}','${key}')">${peopleWord(ar,en)}</button>`).join('')}</div>`;
  return `<div class="people-mood">
- ${choices('season',season,peopleWord('الفصل','Season'))}
- ${choices('light',light,peopleWord('الوقت','Time'))}
- <button type="button" id="people-mood-auto" aria-pressed="${!ST.peopleSeason&&!ST.peopleLight}" onclick="peopleSetMood('auto')">${peopleWord('تلقائي','Automatic')}</button></div>`;
+ ${choices('season',ST.peopleSeason,peopleWord('الفصل','Season'))}
+ ${choices('light',ST.peopleLight,peopleWord('الوقت','Time'))}
+ <button type="button" id="people-mood-auto" aria-pressed="${automatic}" onclick="peopleSetMood('auto')">${peopleWord('تلقائي','Automatic')}</button></div>
+ <p class="people-mood-status" id="people-mood-status" role="status"${automatic?'':' hidden'}>${automatic?peopleMoodStatus(mood):''}</p>`;
 }
 function peopleAlbumPage(page){
  ST.peopleAlbumPage=page;
@@ -182,17 +226,19 @@ function peopleCabin(){
  const selected=people.find(person=>person.id===ST.pSel);
  const occupants=people.map((person,index)=>peopleScenePortrait(person,PEOPLE_CABIN_SPOTS[index])).join('');
  const number=new Intl.NumberFormat(ST.lang==='ar'?'ar-u-nu-arab':'en');
- return `<section class="people-cabin" data-light="${mood.light}" aria-labelledby="people-cabin-heading">
+ return `<section class="people-cabin" data-season="${mood.season}" data-light="${mood.light}" data-automatic="${peopleMoodIsAutomatic()}" aria-labelledby="people-cabin-heading">
  <div class="people-section-line"><h2 id="people-cabin-heading" tabindex="-1">${peopleWord('داخل الكوخ','Inside the cabin')}</h2>
  ${siteBack('peopleShowCabin(false)',peopleWord('بيت الشجرة','Treehouse'),'people-link')}</div>
  <section class="people-cabin-album" aria-labelledby="people-cabin-album-heading">
  <div class="people-section-line"><h3 id="people-cabin-album-heading" tabindex="-1">${peopleWord('أحبّتي في الكوخ','My people in the cabin')}</h3>
  <button type="button" class="people-solid" id="people-add" onclick="peopleAdd()">${peopleWord('أضف شخصًا','Add someone')}</button></div>
  <div class="people-cabin-scene" role="group" aria-label="${peopleWord('صور أحبّتي داخل الكوخ','Portraits inside the cabin')}">
-  <img class="people-cabin-art" src="people-art/cabin-${mood.season}-${mood.light}.webp" width="720" height="540" alt="">
+  <img class="people-cabin-art" src="${peopleCabinArt(mood)}" width="720" height="540" alt="">
+  ${peopleSelfPortrait(50,49,true)}
   ${occupants}
  </div>
  ${peopleMoodControls(mood)}
+ <button type="button" class="people-link people-cabin-more" onclick="peopleShowCabin(false)">${peopleWord('شاهد كل أحبّتك خارج الكوخ','See everyone outside the cabin')}</button>
  ${people.length?'':`<p class="people-cabin-empty">${peopleWord('أضف شخصًا لتظهر صورته هنا داخل الكوخ.','Add someone to see their portrait inside the cabin.')}</p>`}
  ${totalPages>1?`<div class="people-album-pages">
   <button type="button" ${page===0?'disabled':''} onclick="peopleAlbumPage(${page-1})">${peopleWord('صور سابقة','Previous portraits')}</button>

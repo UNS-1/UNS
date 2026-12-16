@@ -49,7 +49,7 @@ const feelMirrorArt = (key,character=feelMirrorCharacter) =>
 function feelSaveMirrorCharacter(character){
  if(!Object.hasOwn(FEEL_MIRROR_CHARACTERS,character))return false;
  feelMirrorCharacter=character;
- try { sessionStorage.setItem('uns_mirror_character',character); } catch(error) {}
+ deviceSaveChild();
  return true;
 }
 
