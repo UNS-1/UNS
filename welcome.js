@@ -47,7 +47,7 @@ function welcomeView(){
    </div>
    ${selectedComp?`<div class="welcome-world-stage">${homeHopButton(selectedComp,{welcome:true})}</div>`:
     `<picture class="welcome-art">
-     <source media="(max-width:720px)" srcset="welcome-art/gateway-mobile.webp">
+     <source media="(max-width:680px)" srcset="welcome-art/gateway-mobile.webp">
      <img src="welcome-art/gateway.webp" width="1280" height="854" alt="" fetchpriority="high">
     </picture>`}
   </section>
