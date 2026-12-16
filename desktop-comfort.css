@@ -1,0 +1,201 @@
+.site-theme-toggle { display: none; }
+@media (min-width: 1050px) {
+  #site-header {
+    position: relative;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto;
+    padding: 10px max(24px, calc((100vw - 1640px) / 2));
+    gap: 9px clamp(12px, 1.6vw, 30px);
+  }
+  #site-header button.garden-brand {
+    font-size: clamp(1.85rem, 2.9vw, 2.55rem);
+    line-height: 1.15;
+  }
+  #site-header #top { gap: clamp(6px, .75vw, 13px); }
+  #site-header :is(#top, .site-tools) button {
+    min-block-size: 51px;
+    padding: 8px clamp(8px, 1.02vw, 18px);
+    font-size: clamp(1.05rem, 1.65vw, 1.24rem);
+    font-weight: 850;
+  }
+  #site-header .site-tools { gap: 7px; }
+  #site-header .site-tools button { font-size: clamp(1rem, 1.55vw, 1.15rem); }
+  #site-header .site-theme-toggle:not([hidden]) { display: inline-flex; }
+  #site-header .site-theme-toggle[aria-expanded="true"] { background: var(--garden-wash); }
+  #site-header #th { display: none; }
+  #site-header:has(.site-theme-toggle[aria-expanded="true"]) #th:not([hidden]) {
+    position: absolute;
+    inset-block-start: calc(100% - 2px);
+    inset-inline-end: max(24px, calc((100vw - 1640px) / 2));
+    z-index: 2;
+    display: grid;
+    inline-size: 235px;
+    padding: 9px;
+    gap: 4px;
+    border: 1px solid var(--garden-line);
+    border-radius: 15px;
+    background: #fffdf8;
+    box-shadow: 0 12px 32px #30253b33;
+  }
+  #site-header #th button.dot {
+    display: grid;
+    grid-template-columns: 27px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    inline-size: 100%;
+    height: auto;
+    min-block-size: 44px;
+    padding: 6px 9px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: var(--garden-ink);
+    background: transparent;
+    text-align: start;
+    font-size: .95rem;
+  }
+  #site-header #th button.dot::before {
+    content: "";
+    aspect-ratio: 1;
+    border: 1px solid #ffffffb0;
+    border-radius: 8px;
+    background: var(--th-swatch);
+  }
+  #site-header #th button.dot::after { content: attr(aria-label); }
+  #site-header #th button.dot:is(:hover,[aria-pressed="true"]) {
+    outline: none;
+    border-color: var(--garden-accent);
+    background: var(--garden-wash);
+  }
+  #site-header #th button.dot:focus-visible { outline: 2px solid var(--garden-accent); outline-offset: 1px; }
+
+  #app:has(> :is(.home-garden, .kid-settings, .daily-garden, .people-room, .wish-post, .ph-pets, .journey-heading)) {
+    --desktop-gap: clamp(16px, 1.65vw, 32px);
+    --desktop-pad: clamp(18px, 2.2vw, 38px);
+    inline-size: calc(100% - clamp(44px, 6vw, 144px));
+    max-inline-size: clamp(1240px, 89vw, 1860px);
+    padding: clamp(19px, 3.1vh, 36px) 0 38px;
+  }
+  #app > :is(.daily-garden, .people-room, .wish-post, .ph-pets, .journey-heading, .stk-album),
+  #app:has(> .journey-heading) > .game-nav { max-inline-size: none; }
+  #app > .wish-post { inline-size: 100%; }
+
+  #app:has(> :is(.home-garden, .kid-settings)) { max-inline-size: min(93vw, 1900px); }
+
+  .home-garden { gap: var(--desktop-gap); }
+  .garden-welcome { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); min-block-size: clamp(370px, 46svh, 520px); }
+  .garden-intro .garden-lede { font-size: clamp(1.35rem, 2.4vw, 1.8rem); }
+  .garden-greeting,.home-garden .garden-suggestion p { font-size: clamp(1.05rem, 1.55vw, 1.25rem); }
+  .home-garden .garden-action, .home-garden .garden-suggestion-actions button { min-block-size: 50px; font-size: 1.04rem; }
+  .garden-world-hop .home-hop-label,.garden-companion-name { font-size: .95rem; }
+  .garden-path-grid { gap: clamp(11px, 1.25vw, 22px); }
+  .garden-room img { block-size: clamp(105px, 13svh, 160px); }
+  .garden-room-copy { padding: 13px 14px 15px; padding-inline-end: 31px; }
+  .garden-room strong { font-size: clamp(1.18rem, 1.85vw, 1.48rem); }
+  .garden-room small { font-size: clamp(.97rem, 1.28vw, 1.12rem); line-height: 1.35; }
+
+  #app > .kid-settings { gap: var(--desktop-gap); }
+  .kid-studio-room { min-block-size: clamp(315px, 40svh, 445px); }
+  .kid-studio-copy p { font-size: clamp(1.2rem, 1.85vw, 1.55rem); }
+  .kid-studio-buddy > strong,.kid-studio-buddy .home-hop-label { font-size: .98rem; }
+  .kid-studio-buddy .home-companion-hop { inline-size: clamp(144px, 16vw, 210px); }
+  .kid-settings-choices,.kid-settings-panel { gap: var(--desktop-gap); }
+  .kid-settings .kid-choice { min-block-size: clamp(125px, 15svh, 178px); font-size: clamp(1.08rem, 1.7vw, 1.36rem); }
+  .kid-settings .kid-choice img { block-size: clamp(68px, 9svh, 100px); }
+  .kid-settings .kid-settings-panel .work-panel { padding: var(--desktop-pad); gap: 15px; }
+  .kid-settings .work-panel h2 { font-size: clamp(1.35rem, 2.15vw, 1.7rem); }
+  .kid-settings .work-muted { font-size: 1.05rem; line-height: 1.5; }
+  .kid-settings-panel :is(button,input,summary),.kid-studio-copy .pri { font-size: 1.04rem; }
+  .kid-settings :is(.kid-age-grid,.kid-theme-grid,.work-option-grid) { gap: 9px; }
+  .kid-settings :is(.kid-age-grid,.kid-theme-grid) button { min-block-size: 83px; font-size: 1rem; }
+  .kid-settings .kid-age-grid img { block-size: 56px; }
+
+  .welcome-onboarding .onb-panel { inline-size: min(100%, 760px); padding: clamp(24px, 3vw, 56px); }
+  .welcome-onboarding .onb-form { gap: 18px; }
+  .welcome-onboarding .onb-form h1 {
+    font-size: clamp(2.55rem, 4.05vw, 3.45rem);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  .welcome-onboarding .onb-form :is(#onb-name,#onb-buddy-name) {
+    min-block-size: 64px; font-size: clamp(1.3rem, 1.95vw, 1.62rem); font-weight: 700;
+  }
+  .welcome-onboarding :is(.onb-note,.onb-optional summary,.onb-look label) {
+    color: var(--onb-ink);
+    font-size: clamp(1.05rem, 1.55vw, 1.25rem);
+    font-weight: 750;
+  }
+  .welcome-onboarding .onb-buttons :is(button,button.site-back) { min-block-size: 54px; font-size: 1.2rem; }
+  #app .onb-buttons button.site-back { min-block-size: 54px; max-block-size: 54px; font-size: 1.2rem; }
+  .welcome-onboarding :is(.onb-ages,.onb-cast,.onb-themes,.onb-favorites) button {
+    min-block-size: 77px; font-size: clamp(.98rem, 1.4vw, 1.17rem); padding: 7px 3px; overflow-wrap: anywhere;
+  }
+  .welcome-onboarding .onb-themes strong { font-size: inherit; }
+  .welcome-onboarding .onb-steps i { block-size: 7px; }
+
+  #dt.daily-garden {
+    display: grid; gap: var(--desktop-gap);
+    grid-template-columns: minmax(0, 1fr) minmax(300px, .42fr);
+    grid-template-areas: "nav nav" "hero progress" "board board" "reward reward" "finished finished";
+  }
+  #dt > .dg-top { grid-area: nav; margin: 0; }
+  #dt > .dg-hero { grid-area: hero; min-block-size: clamp(260px, 36svh, 395px); }
+  #dt > .dg-progress { grid-area: progress; margin: 0; grid-template-columns: minmax(0,1fr); align-content: stretch; }
+  #dt > .dg-board { grid-area: board; }
+  #dt > .dg-reward { grid-area: reward; margin: 0; }
+  #dt > .dg-finished { grid-area: finished; margin: 0; }
+  .dg-hero-copy { padding: var(--desktop-pad); }
+  #dt .dg-hero-copy > p { font-size: 1.1rem; }
+  #dt .dg-hero h1 { font-size: clamp(2.6rem, 5.25vw, 4.05rem); }
+  .dg-progress > :is(.dg-sticker-progress,.dg-trail-progress) { padding: clamp(13px, 2vw, 29px); gap: 13px; }
+  .dg-progress > .dg-sticker-progress { border-inline-start: 0; border-block-start: 1px solid var(--dg-line); }
+  .dg-stat-heading { flex-wrap: wrap; }
+  .dg-stat-heading :is(h2,b) { font-size: 1.04rem; }
+  .dg-steps > span { block-size: 22px; }
+  .dg-cards { gap: var(--desktop-gap); }
+  .dg-card { grid-template-columns: minmax(97px, .34fr) minmax(0, 1fr); }
+  .dg-card-content { gap: 10px; padding: clamp(15px, 1.8vw, 27px); }
+  .dg-card-content h3,.dg-family-card-heading h3 { font-size: clamp(1.22rem, 1.9vw, 1.52rem); }
+  .dg-card-content :is(p,p.dg-note),.dg-reward p,.dg-family-item b { font-size: 1.07rem; }
+  .dg-card-content > .dg-actions { margin-block-start: auto; padding-block-start: 8px; }
+  .daily-garden .dg-actions button,.dg-status,.dg-level,.dg-family-state,.dg-locked { font-size: .97rem; }
+  .dg-status { inset-inline: 6px auto; }
+  .dg-cover img { max-block-size: 131px; }
+
+  .people-room .people-intro h1 { font-size: clamp(2.4rem, 4.45vw, 3.3rem); }
+  .people-room .people-tabs { max-inline-size: 650px; }
+  .people-room .people-tabs button { min-block-size: 52px; font-size: 1.1rem; }
+  .people-room[data-people-tab] .people-panel { padding: var(--desktop-pad); gap: var(--desktop-gap); }
+  .people-journal :is(h2,p) { line-height: 1.45; }
+  .people-room .people-journal h2 { font-size: clamp(1.4rem, 2.3vw, 1.85rem); }
+  .people-room .people-journal :is(p,button) { font-size: 1.1rem; }
+  .people-room .people-journal small { font-size: .96rem; }
+
+  .wish-post[data-wish-step="stamps"] .wp-hero h1 { font-size: clamp(2.45rem, 4.8vw, 3.65rem); }
+  .wish-post .wp-hero p,.wish-post .wp-nav button,.wish-post .wp-history-item :is(p,blockquote) { font-size: 1.12rem; }
+  .wish-post .wp-workbench { padding: var(--desktop-pad); }
+  .wish-post:not([data-wish-step="stamps"]) .wp-workbench { max-inline-size: 1120px; }
+  .wp-stamps h2,.wp-compose h2,.wp-history h2 { font-size: clamp(1.35rem, 2.2vw, 1.65rem); }
+  .wp-stamp-grid { gap: 11px; }
+  .wish-post .wp-stamp-grid button { min-block-size: 125px; font-size: 1.06rem; }
+  .wp-stamp-grid button img { inline-size: min(100%,95px); }
+  .wish-post :is(.wp-privacy summary,.wp-field .wp-draft-note,.wp-field bdi) { font-size: 1rem; }
+
+  .ph-pets h1 { font-size: clamp(2.25rem, 4.7vw, 3.6rem); }
+  .ph-pets h2 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); }
+  .ph-intro p,.ph-note,.ph-card-caption small,.ph-status,.ph-friendship { font-size: 1.1rem; }
+  .ph-pet-grid,.ph-room-grid,.ph-adopt-layout { gap: var(--desktop-gap); }
+  .ph-card-caption { padding: 13px 16px; font-size: 1.3rem; }
+  .ph-pets :is(.ph-tabs,.ph-slot-picker) button { min-block-size: 55px; font-size: 1.05rem; }
+  .ph-pets .ph-room-quick,.ph-pets .ph-item b { font-size: 1.06rem; }
+  .ph-pets .ph-item small { font-size: .95rem; }
+  .ph-cabinet { padding: clamp(14px,1.35vw,25px); }
+
+  #app > .journey-heading { font-size: clamp(2.08rem, 3.25vw, 3rem); }
+  .stk-hero { padding: var(--desktop-pad); }
+  .stk-hero h2 { font-size: clamp(1.55rem, 2.6vw, 2.1rem); }
+  .stk-hero :is(p,.stk-meter),.stk-group-head span { font-size: 1.08rem; }
+  .stk-group { padding: clamp(13px, 1.5vw, 23px); margin-block-start: var(--desktop-gap); }
+  .stk-group-head h3 { font-size: 1.25rem; }
+  .stk-grid { grid-template-columns: repeat(auto-fill, minmax(145px,1fr)); gap: 10px; }
+  .stk :is(small,.stk-pending) { font-size: 1rem; }
+}

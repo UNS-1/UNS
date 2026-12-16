@@ -1,10 +1,10 @@
 /* Cache the welcome shell first. Other pages and art are cached only when used. */
-const V='uns-visual-identity-v7';
+const V='uns-visual-identity-v8';
 const CORE=[
  './index.html','./welcome.js?build=clarity1','./welcome.css?build=clarity1','./welcome-art/gateway-mobile.webp',
- './welcome-art/gateway.webp','./site-back.css','./site-back.js','./theme.css?build=clarity1','./theme.js',
+ './welcome-art/gateway.webp','./site-back.css','./site-back.js','./theme.css?build=theme-menu1','./theme.js?build=theme-menu1',
  './home-garden.css?build=20261216b','./home-garden.js?build=20261216b','./fonts/fonts.css','./onboarding.js?build=clarity1','./onboarding.css?build=20261216b',
- './site-navigation.js?build=20261216b','./site-navigation.css?build=20261216b','./wide-layout.css?build=clarity1','./readable-site.css?build=clarity1',
+ './site-navigation.js?build=20261216b','./site-navigation.css?build=20261216b','./wide-layout.css?build=clarity1','./readable-site.css?build=clarity1','./desktop-comfort.css?build=theme-menu1',
  './device-progress.js?build=cabin1','./people-room.js?build=cabinlayout1','./people-room.css?build=clarity1',
  './daily-garden.js?build=20261216b','./family-daily.js?build=20261216b','./catalog.js?build=20261216b'
 ];

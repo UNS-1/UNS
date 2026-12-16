@@ -1027,7 +1027,7 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:1rem}
 }
 @media(max-width:350px){.paint-swatches{grid-template-columns:repeat(5,minmax(44px,1fr))}}
 </style>
-<link rel="stylesheet" href="theme.css?build=clarity1">
+<link rel="stylesheet" href="theme.css?build=theme-menu1">
 <link rel="stylesheet" href="personalize.css?build=clarity1"><link rel="stylesheet" href="soft.css?build=clarity1"><link rel="stylesheet" href="pet-homes.css"><link rel="stylesheet" href="pet-room-motion.css"><link rel="stylesheet" href="habitat.css"><link rel="stylesheet" href="reactions.css"><link rel="stylesheet" href="bedtime.css"><link rel="stylesheet" href="care-polish.css"><link rel="stylesheet" href="bowl-shower.css"><link rel="stylesheet" href="play-meal.css"><link rel="stylesheet" href="feel-mirror.css?build=clarity1"><link rel="stylesheet" href="feel-breathing.css"><link rel="stylesheet" href="feel-needs.css"><link rel="stylesheet" href="health-journal.css?build=clarity1">
 <script src="health-journal.js?v=2&amp;build=20261216b"></script>
 <link rel="stylesheet" href="wish-post.css?build=clarity1">
@@ -1067,11 +1067,12 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:1rem}
 <link rel="stylesheet" href="site-navigation.css?build=20261216b">
 <link rel="stylesheet" href="wide-layout.css?build=clarity1">
 <link rel="stylesheet" href="readable-site.css?build=clarity1">
+<link rel="stylesheet" href="desktop-comfort.css?build=theme-menu1">
 </head><body>
-<header class="site-header" id="site-header"><button type="button" class="garden-brand" id="garden-brand" onclick="welcomeFirst()" aria-controls="app" title="بداية الموقع"><i aria-hidden="true">✦</i><span id="garden-site-name">أُنس</span></button><nav id="top"></nav><span id="th" role="group" aria-label="Theme"></span><div class="site-tools"><button type="button" onclick="L()" id="lg"></button><button type="button" onclick="RM()" id="rm" aria-pressed="false"></button></div></header>
+<header class="site-header" id="site-header"><button type="button" class="garden-brand" id="garden-brand" onclick="welcomeFirst()" aria-controls="app" title="بداية الموقع"><i aria-hidden="true">✦</i><span id="garden-site-name">أُنس</span></button><nav id="top"></nav><span id="th" role="group" aria-label="Theme"></span><div class="site-tools"><button type="button" onclick="L()" id="lg"></button><button type="button" onclick="RM()" id="rm" aria-pressed="false"></button><button type="button" id="site-theme-toggle" class="site-theme-toggle" aria-expanded="false" aria-controls="th" hidden></button></div></header>
 <main id="app" aria-live="polite"></main>
 <footer id="ft" tabindex="-1"></footer>
-<script src="theme.js"></script>
+<script src="theme.js?build=theme-menu1"></script>
 
 
 <script src="catalog.js?build=20261216b"></script>
@@ -1237,8 +1238,50 @@ function nav(){
   `<button type="button" ${ST.view===route?'class="on" aria-current="page"':''} onclick="go('${route}')">${label}</button>`
  ).join('');
 }
-function setTh(k){ST.theme=k;R()}
-function renderTh(){{const ad=ST.view==='nurse'||ST.view==='care'||ST.view==='landing',e=document.documentElement;if(ad)e.removeAttribute('data-age');else e.setAttribute('data-age',ageNow())}thSave(ST.theme);thRender(ST.theme,ST.view==='nurse'||ST.view==='care',k=>t('th_'+k),'setTh');if(['onb','landing'].includes(ST.view))document.getElementById('th').hidden=true}
+const siteThemeToggle=document.getElementById('site-theme-toggle');
+const siteThemeChoices=document.getElementById('th');
+const siteThemeDesktop=matchMedia('(min-width: 1050px)');
+function siteThemeOpen(){return siteThemeToggle.getAttribute('aria-expanded')==='true'}
+function siteThemeClose(focus=false){
+ siteThemeToggle.setAttribute('aria-expanded','false');
+ if(focus&&!siteThemeToggle.hidden&&siteThemeDesktop.matches)siteThemeToggle.focus({preventScroll:true});
+}
+siteThemeToggle.addEventListener('click',()=>{
+ if(siteThemeOpen()){siteThemeClose();return}
+ siteThemeToggle.setAttribute('aria-expanded','true');
+ (siteThemeChoices.querySelector('[aria-pressed="true"]')||siteThemeChoices.querySelector('button'))?.focus({preventScroll:true});
+});
+document.addEventListener('pointerdown',event=>{
+ if(siteThemeOpen()&&!event.target.closest('#site-theme-toggle,#th'))siteThemeClose();
+});
+document.addEventListener('focusin',event=>{
+ if(siteThemeOpen()&&!event.target.closest('#site-theme-toggle,#th'))siteThemeClose();
+});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&siteThemeOpen()){event.preventDefault();siteThemeClose(true)}
+});
+siteThemeDesktop.addEventListener('change',()=>siteThemeClose());
+function setTh(k){
+ const fromMenu=siteThemeOpen();
+ ST.theme=k;
+ siteThemeClose();
+ R();
+ if(fromMenu)siteThemeToggle.focus({preventScroll:true});
+}
+function renderTh(){
+ const adult=ST.view==='nurse'||ST.view==='care';
+ const introductory=ST.view==='onb'||ST.view==='landing';
+ if(adult||ST.view==='landing')document.documentElement.removeAttribute('data-age');
+ else document.documentElement.setAttribute('data-age',ageNow());
+ thSave(ST.theme);
+ thRender(ST.theme,adult,k=>t('th_'+k),'setTh');
+ siteThemeChoices.hidden=adult||introductory;
+ siteThemeToggle.hidden=siteThemeChoices.hidden;
+ const label=studioWords('ألوان الموقع','Site colours');
+ siteThemeToggle.textContent=label;
+ siteThemeChoices.setAttribute('aria-label',label);
+ if(siteThemeChoices.hidden)siteThemeClose();
+}
 ST.theme=thLoad(ST.theme);
 function R(){deviceLoadChild();renderTh();$('#garden-site-name').textContent=ST.lang==='ar'?'أُنس':'UNS';$('#garden-brand').title=studioWords('بداية الموقع','Site welcome');document.documentElement.lang=ST.lang;document.documentElement.dir=ST.lang==='ar'?'rtl':'ltr';$('#lg').textContent=t('lang');$('#rm').textContent=t('rm');$('#rm').setAttribute('aria-pressed',ST.rm);$('#top').innerHTML=nav();$('#ft').textContent=['nurse','care','onb','landing'].includes(ST.view)
  ? studioWords('أُنس رفيق تعليمي وداعم، ولا يحلّ محلّ الفريق الصحي.','Uns is an educational companion and does not replace your care team.')
@@ -3944,11 +3987,15 @@ const GAME_NAV_VIEWS=new Set(['mem','match','puzzle','pzplay','draw','album','co
 function gameNav(){
  if(!GAME_NAV_VIEWS.has(ST.view))return '';
  const ui=stickerUi();
+ if(ST.view==='jour')return `<nav class="game-nav" aria-label="${ui.navigation}">
+  ${siteBack("go('home')",studioWords('الرئيسية','Home'),'game-back')}
+  <button type="button" onclick="go('star')">${ui.fly}</button>
+ </nav>`;
  if(feelHasGameReturn())return `<nav class="game-nav" aria-label="${ui.navigation}">
   ${siteBack('feelReturnToMirror()',feelWords('مشاعري','My Feelings'),'game-back')}
   ${feelReturnDraft.fromActivities?`<button type="button" onclick="feelSwapActivityRoute('feel-activities')">${feelWords('اختيار نشاط آخر','Choose another activity')}</button>`:''}
  </nav>`;
- return `<nav class="game-nav" aria-label="${ui.navigation}">${siteBack("go('happy')",ui.back,'game-back')}${ST.view==='jour'?'<button type="button" onclick="go(\'star\')">'+ui.fly+'</button>':'<button class="game-jour" type="button" onclick="go(\'jour\')">'+ui.journey+'</button>'}</nav>`;
+ return `<nav class="game-nav" aria-label="${ui.navigation}">${siteBack("go('happy')",ui.back,'game-back')}<button class="game-jour" type="button" onclick="go('jour')">${ui.journey}</button></nav>`;
 }
 function stkAdd(st,src,show=true){
  const own=stkLoad(),id=st[0],old=own[id]||0;
