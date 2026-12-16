@@ -1065,6 +1065,7 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:16px}
 <script src="welcome.js?build=cabinrelease2"></script>
 <script src="site-navigation.js?build=20261216b"></script>
 <link rel="stylesheet" href="site-navigation.css?build=20261216b">
+<link rel="stylesheet" href="wide-layout.css?build=desktop2">
 </head><body>
 <header class="site-header" id="site-header"><button type="button" class="garden-brand" id="garden-brand" onclick="welcomeFirst()" aria-controls="app" title="بداية الموقع"><i aria-hidden="true">✦</i><span id="garden-site-name">أُنس</span></button><nav id="top"></nav><span id="th" role="group" aria-label="Theme"></span><div class="site-tools"><button type="button" onclick="L()" id="lg"></button><button type="button" onclick="RM()" id="rm" aria-pressed="false"></button></div></header>
 <main id="app" aria-live="polite"></main>
@@ -3079,12 +3080,12 @@ const BUB_STAGE_LABELS=[['المركبات','Vehicles'],['الأزهار','Flowe
 const BUB_NB=[3,4,5,6],BUB_PRIZES=BUB_STAGES.flatMap(stage=>stage.items.slice(0,3).map(item=>({stage,item})));
 const BUB_IMG_W=900,BUB_IMG_H=600;
 Object.assign(T.ar,{
- gm2:'عدسة أُنس',bb_map:'المراحل',bb_back:'مكاني السعيد',bb_pic:'اضغط على الفقاعة التي تُظهر الجزء داخل الدائرة.',bb_word:'اضغط على الفقاعة التي فيها هذا الغرض.',bb_detail:'طابق التفصيل الصغير مع الفقاعة التي يظهر فيها.',bb_group:'اضغط على ثلاث فقاعات من هذه المجموعة.',bb_guide:'الدائرة',bb_glow:'الدائرة تُريك مكان الغرض في اللوحة.',
+ gm2:'عدسة أُنس',bb_map:'المراحل',bb_back:'مكاني السعيد',bb_pic:'اختر الفقاعة التي تطابق الصورة الصغيرة.',bb_word:'اضغط على الفقاعة التي فيها هذا الغرض.',bb_detail:'طابق التفصيل الصغير مع الفقاعة التي يظهر فيها.',bb_group:'اضغط على ثلاث فقاعات من هذه المجموعة.',bb_guide:'الدائرة المساعدة',bb_glow:'الدائرة تُريك مكان الغرض في اللوحة.',
  bb_try:'جرّب فقاعة أخرى.',bb_more:'بقيت أجزاء من المجموعة.',bb_right:'وجدت المطابقة!',bb_done:'أكملت هذه المرحلة!',bb_chest:'افتح صندوق الاكتشاف',bb_new:'أضفت صورة إلى ألبومك!',bb_full:'جمعت كل صور الألبوم!',bb_aq:'ألبوم الاكتشاف',bb_next:'المطابقة التالية',bb_next_stage:'المرحلة التالية',bb_replay:'أعد المرحلة',bb_round:'المطابقة',bb_stages:'المراحل المكتملة',bb_of:'من',
  c_shade:'أغراض تقي من الشمس',c_water:'أغراض للعب في الماء',c_sand:'أغراض للعب بالرمل',c_snacks:'أطعمة النزهة',c_table:'أدوات المائدة',c_games:'أغراض للّعب'
 });
 Object.assign(T.en,{
- gm2:'Uns’s Magnifying Glass',bb_map:'Stages',bb_back:'My Happy Space',bb_pic:'Tap the bubble that shows the part inside the circle.',bb_word:'Tap the bubble with this object.',bb_detail:'Match the small detail to the bubble it comes from.',bb_group:'Tap three bubbles that belong to this group.',bb_guide:'Circle',bb_glow:'The circle shows where to look in the picture.',
+ gm2:'Uns’s Magnifying Glass',bb_map:'Stages',bb_back:'My Happy Space',bb_pic:'Choose the bubble that matches the small picture.',bb_word:'Tap the bubble with this object.',bb_detail:'Match the small detail to the bubble it comes from.',bb_group:'Tap three bubbles that belong to this group.',bb_guide:'Hint circle',bb_glow:'The circle shows where to look in the picture.',
  bb_try:'Try another bubble.',bb_more:'Keep looking for the rest of the group.',bb_right:'You found the match!',bb_done:'You finished this stage!',bb_chest:'Open the discovery chest',bb_new:'You added a picture to your album!',bb_full:'You found every picture in the album!',bb_aq:'Discovery album',bb_next:'Next match',bb_next_stage:'Next stage',bb_replay:'Replay stage',bb_round:'Match',bb_stages:'Stages finished',bb_of:'of',
  c_shade:'Sun protection',c_water:'Playing in the water',c_sand:'Playing in the sand',c_snacks:'Picnic food',c_table:'Tableware',c_games:'Playtime toys'
 });
@@ -3128,7 +3129,7 @@ function newMatch(level=lvl('match')){
  D.bubBoards[index]=1-variant;
  bubSave();
  ST.cb=null;
- Object.assign(G,{mlv:level,bbBoard:board,bbGuide:true,mr:buildBubbles(level,board),r:0,w:0,fc:0,rec:null,pp:[],cl:0,lp:-1,wj:-1,wm:0,chest:0});
+ Object.assign(G,{mlv:level,bbBoard:board,bbGuide:false,mr:buildBubbles(level,board),r:0,w:0,fc:0,rec:null,pp:[],cl:0,lp:-1,wj:-1,wm:0,chest:0});
 }
 function bubChooseStage(level){
  mmStop();
@@ -3197,7 +3198,7 @@ function bubCrop(stage,item,detail=false){
 }
 function bubScene(stage,round){
  const i=ST.lang==='ar'?0:1, found=round?G.pp.map(index=>round.bub[index]):[];
- const guide=round&&(round.kind==='pic'||G.bbGuide)?round.tgt.find(item=>!found.includes(item)):null;
+ const guide=round&&G.bbGuide?round.tgt.find(item=>!found.includes(item)):null;
  const ring=(item,highlight)=>{
   const [x,y,w,h]=item.box,cx=x+w/2,cy=y+h/2;
   const rx=Math.min(w*.54,cx-3,BUB_IMG_W-cx-3),ry=Math.min(h*.57,cy-3,BUB_IMG_H-cy-3);
@@ -3205,7 +3206,7 @@ function bubScene(stage,round){
   return highlight?`<ellipse class="bb-spot bb-spot-shadow" ${area}/><ellipse class="bb-spot bb-spot-halo" ${area}/><ellipse class="bb-spot bb-spot-focus" ${area}/>`:
    `<ellipse class="bb-spot bb-spot-found" ${area}/>`;
  };
- const marks=found.map(item=>ring(item,false)).join('')+(guide?ring(guide,true):'');
+ const marks=G.bbGuide?found.map(item=>ring(item,false)).join('')+(guide?ring(guide,true):''):'';
  return `<figure class="bb-hero"><h2 id="bb-stage-title" tabindex="-1">${stage.name[i]}</h2>
  <svg class="bb-scene" viewBox="0 0 ${BUB_IMG_W} ${BUB_IMG_H}" role="img" aria-label="${stage.name[i]}">${bubImage(stage)}${marks}</svg></figure>`;
 }
@@ -3222,11 +3223,11 @@ function bubFinish(){
 function bubPlay(stage,round){
  const item=round.tgt[0],kind=round.kind;
  const target=kind==='word'?`<b class="bb-wd">${bubName(item)}</b>`:kind==='group'?`<b class="bb-wd">${t('c_'+round.group)}</b>`:'';
- const detail=kind==='detail'?bubCrop(stage,item,true):'';
+ const sample=kind==='pic'||kind==='detail'?bubCrop(stage,item,kind==='detail'):'';
  const count=kind==='group'?` · ${bubNumber(G.pp.length)} ${t('bb_of')} ${bubNumber(round.need)}`:'';
  const hint=kind==='pic'||kind==='detail'?` aria-label="${t('bb_'+kind)} ${bubName(item)}"`:'';
- const helper=kind==='pic'?'':`<button type="button" id="bb-guide" class="bb-outline bb-guide" aria-pressed="${G.bbGuide}" onclick="bubToggleGuide()">${t('bb_guide')}</button>`;
- const hintLine=kind!=='pic'&&G.bbGuide&&!G.cl?`<span class="bb-guide-line"><i class="bb-guide-swatch" aria-hidden="true"></i>${t('bb_glow')}</span>`:'';
+ const helper=`<button type="button" id="bb-guide" class="bb-outline bb-guide" aria-pressed="${G.bbGuide}" onclick="bubToggleGuide()">${t('bb_guide')}</button>`;
+ const hintLine=G.bbGuide&&!G.cl?`<span class="bb-guide-line"><i class="bb-guide-swatch" aria-hidden="true"></i>${t('bb_glow')}</span>`:'';
  const choices=round.bub.map((object,j)=>{
   const art=`<span class="bbody" aria-hidden="true" style="animation-delay:${j*.24}s">${bubCrop(stage,object)}</span>`;
   if(G.pp.includes(j)){
@@ -3239,7 +3240,7 @@ function bubPlay(stage,round){
  const progress=`${t('bb_round')} ${bubNumber(G.r+1)} ${t('bb_of')} ${bubNumber(G.mr.length)}`;
  return `<section class="bb-stage" aria-label="${progress}">
   <div class="bb-toolbar"><span>${progress}</span><progress aria-label="${t('bb_round')}" max="${G.mr.length}" value="${G.r+(G.cl?1:0)}"></progress></div>
-  <div class="bb-ask"><div class="bb-q" id="bb-question" tabindex="-1"${hint}>${detail}<span class="bb-q-text">${target}<span>${t('bb_'+kind)}${count}</span>${hintLine}</span></div><div class="bb-ask-actions">${helper}</div></div>
+  <div class="bb-ask"><div class="bb-q" id="bb-question" tabindex="-1"${hint}>${sample}<span class="bb-q-text">${target}<span>${t('bb_'+kind)}${count}</span>${hintLine}</span></div><div class="bb-ask-actions">${helper}</div></div>
   <div class="bb-grid" data-cols="${round.bub.length===4?4:3}">${choices}</div>
   <p class="bb-feedback${G.cl?' bb-cel':G.wm?' bb-try':''}" role="status">${status?t(status):''}</p>
   ${G.cl?`<button type="button" class="bb-action bb-next" id="bb-next" onclick="bubNext()">${t('bb_next')}</button>`:''}</section>`;

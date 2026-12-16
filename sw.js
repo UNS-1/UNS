@@ -1,10 +1,10 @@
 /* Cache the welcome shell first. Other pages and art are cached only when used. */
-const V='uns-visual-identity-v5';
+const V='uns-visual-identity-v6';
 const CORE=[
  './index.html','./welcome.js?build=cabinrelease2','./welcome.css?build=20261216b','./welcome-art/gateway-mobile.webp',
  './welcome-art/gateway.webp','./site-back.css','./site-back.js','./theme.css','./theme.js',
  './home-garden.css?build=20261216b','./home-garden.js?build=20261216b','./fonts/fonts.css','./onboarding.js?build=20261216b','./onboarding.css?build=20261216b',
- './site-navigation.js?build=20261216b','./site-navigation.css?build=20261216b',
+ './site-navigation.js?build=20261216b','./site-navigation.css?build=20261216b','./wide-layout.css?build=desktop2',
  './device-progress.js?build=cabin1','./people-room.js?build=cabinlayout1','./people-room.css?build=cabinlayout1',
  './daily-garden.js?build=20261216b','./family-daily.js?build=20261216b','./catalog.js?build=20261216b'
 ];

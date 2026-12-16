@@ -1,0 +1,124 @@
+@media (min-width: 1050px) {
+  #app:has(> :is(.welcome-onboarding, .happy-island, .pz-room, .paint-room, .sty-library, .sty-reader, .bb)) {
+    --wide-gap: clamp(16px, 1.55vw, 28px);
+    --wide-padding: clamp(16px, 1.85vw, 34px);
+    inline-size: calc(100% - clamp(40px, 6vw, 144px));
+    max-inline-size: clamp(1240px, 88vw, 1840px);
+    padding: clamp(16px, 2.8vh, 32px) 0 clamp(24px, 3.8vh, 44px);
+  }
+
+  #app > :is(.pz-room, .paint-room, .bb, .happy-island) { max-inline-size: none; }
+  #app:has(> :is(.pz-room, .paint-room, .sty-library, .sty-reader, .bb)) > .game-nav {
+    max-inline-size: none;
+    margin-block-end: 14px;
+  }
+
+  /* Setup takes two balanced columns, with the form kept within a readable measure. */
+  #app > .welcome-onboarding {
+    inline-size: 100%;
+    min-block-size: clamp(480px, 67svh, 740px);
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    margin-block: 0;
+  }
+  .welcome-onboarding .onb-stage { min-block-size: 0; }
+  .welcome-onboarding .onb-panel {
+    inline-size: min(100%, 620px);
+    justify-self: center;
+    padding: clamp(24px, 3vw, 56px);
+    gap: 20px;
+  }
+  .onb-form h1 { font-size: clamp(32px, 2.9vw, 50px); }
+  .onb-steps { inline-size: min(65%, 310px); }
+  .onb-panel input#onb-name { min-block-size: 54px; font-size: 20px; }
+  .onb-panel .onb-buttons { gap: 10px; }
+  .onb-panel .onb-buttons :is(button, .site-back) { min-block-size: 48px; padding-inline: 15px; }
+  .onb-buddy { inline-size: min(54%, 340px); }
+
+  /* The activity hub uses three compact shelves below the illustrated banner. */
+  .happy-island-hero {
+    grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr);
+    min-block-size: clamp(260px, 31svh, 390px);
+  }
+  .happy-island-scenery {
+    max-block-size: clamp(260px, 32svh, 390px);
+    object-position: 60% 50%;
+  }
+  .happy-island-copy { padding: clamp(26px, 4vw, 64px); }
+  .happy-island-hero h1 { font-size: clamp(42px, 4.1vw, 70px); line-height: 1.08; }
+  .happy-island-hero p { font-size: clamp(17px, 1.35vw, 23px); }
+  .happy-island-groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--wide-gap);
+    margin-block-start: var(--wide-gap);
+    align-items: start;
+  }
+  .happy-island .happy-island-group .happy-island-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .happy-island .happy-island-group h2 { margin-block-end: 12px; }
+  .happy-island button.happy-island-card {
+    grid-template-columns: clamp(76px, 7.2vw, 119px) minmax(0, 1fr);
+    min-block-size: clamp(77px, 10svh, 116px);
+  }
+  .happy-island-art img { max-block-size: clamp(58px, 7.7svh, 90px); }
+  .happy-island-card-copy { padding-inline: clamp(12px, 1.4vw, 22px); }
+  .happy-island-card-copy strong { font-size: clamp(17px, 1.38vw, 22px); }
+  .happy-island-card-copy small { font-size: .9em; }
+
+  .pz-setup {
+    grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
+    gap: var(--wide-gap);
+    padding: var(--wide-padding);
+  }
+  .pz-feature { min-block-size: clamp(360px, 49svh, 560px); }
+  .pz-setup-panel { gap: 16px; padding: 0; }
+  .pz-scenes { gap: 9px; }
+  .pz-scenes button { padding: 5px; font-size: clamp(14px, 1.1vw, 17px); }
+  .pz-room .pz-field, .pz-room .pz-recommend { font-size: 16px; }
+  .pz-room .pz-primary { min-block-size: 50px; }
+  .pz-game {
+    grid-template-columns: minmax(0, 1.5fr) minmax(310px, 1fr);
+    gap: var(--wide-gap);
+    inline-size: min(100%, max(990px, 155svh));
+    margin-inline: auto;
+  }
+  .pz-game :is(.pz-board-panel, .pz-tray) { padding: clamp(12px, 1.35vw, 24px); }
+  .pz-pieces { gap: 8px; }
+  .pz-pieces button.pz-piece { block-size: clamp(76px, 10svh, 115px); }
+
+  #app:has(.paint-workspace) { --paint-width: min(100%, max(1000px, 136svh), 1550px); }
+  #app:has(.paint-workspace) > :is(.game-nav, .paint-room) { inline-size: var(--paint-width); }
+  .paint-workspace { grid-template-columns: minmax(0, 1.47fr) minmax(300px, 1fr); gap: var(--wide-gap); }
+  .paint-workspace :is(.paint-tools, .paint-paper) { padding: clamp(12px, 1.35vw, 23px); }
+  .paint-tools { gap: 12px; }
+  .paint-tools h2 { font-size: 23px; }
+  .paint-room .paint-instruction, .paint-room .paint-custom { font-size: 17px; }
+  .paint-swatches { gap: 8px; }
+  .paint-room button.paint-swatch { min-block-size: clamp(49px, 6.4svh, 68px); }
+  .paint-swatch i { inline-size: 35px; block-size: 35px; }
+  .paint-gallery { gap: 14px; }
+
+  #app > .sty-reader { max-inline-size: 1500px; }
+  #app:has(> .sty-reader) > .game-nav { max-inline-size: 1500px; }
+  .sty-reader .sty-t { font-size: clamp(30px, 2.6vw, 43px); }
+  .sty-reader .sty-book-frame { padding: 12px 12px 15px; }
+  .sty-reader .sty-stage { padding: clamp(14px, 1.5vw, 25px); }
+  .sty-reader .sty-prose { justify-content: center; gap: 14px; padding: var(--wide-padding); }
+  .sty-reader .sty-text { font-size: clamp(20px, 1.55vw, 27px); line-height: 1.6; }
+  .sty-reader.sty-a78 .sty-text { font-size: clamp(22px, 1.66vw, 29px); }
+  .sty-reader .sty-chs { gap: 9px; }
+  .sty-reader .sty-ch .mm-l { font-size: clamp(17px, 1.3vw, 21px); }
+  .sty-reader .sty-choice-title { font-size: 20px; }
+  .sty-reader .sty-turn-nav { margin-block-start: 4px; }
+  .sty-library .sty-covs { gap: var(--wide-gap); }
+
+  .bb-journey { gap: 10px; margin-block-end: var(--wide-gap); }
+  .bb-route { gap: 10px; }
+  .bb button.bb-stop { min-block-size: 51px; padding: 8px 12px; font-size: 17px; }
+  .bb-layout { grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); gap: var(--wide-gap); }
+  .bb-layout :is(.bb-hero, .bb-stage, .bb-finish) { padding: clamp(14px, 1.35vw, 24px); }
+  .bb-hero h2 { font-size: clamp(21px, 1.6vw, 27px); }
+  .bb-stage { gap: 12px; }
+  .bb-wd { font-size: clamp(23px, 1.9vw, 32px); }
+  .bb-q, .bb-guide-line, .bb-toolbar { font-size: 16px; }
+  .bb .bbody { max-inline-size: 124px; }
+  .bb-grid { gap: 10px; }
+}
