@@ -303,6 +303,8 @@ body:has(.health-journal) > header button {
  background:var(--hj-paper); color:var(--hj-deep); border:1px solid var(--hj-deep);
  box-shadow:0 0 0 3px color-mix(in srgb,var(--hj-paper) 64%,transparent);
 }
+.hj-zone-pin:not([aria-pressed="true"]) > span { border-width:2px }
+.hj-zone-pin:focus-visible > span { box-shadow:0 0 0 3px var(--hj-paper),0 0 0 5px var(--hj-deep) }
 .hj-zone-pin:not([aria-pressed="true"]) > span::before {
  content:""; display:block; width:7px; height:7px; border-radius:50%; background:var(--hj-ring);
 }
@@ -328,7 +330,7 @@ body:has(.health-journal) > header button {
  stroke:var(--hj-deep); stroke-width:2px; vector-effect:non-scaling-stroke;
  paint-order:stroke fill;
 }
-.hj-zone-art .hj-zone-highlight { stroke-width:1.4px; fill:color-mix(in srgb,var(--hj-wash) 37%,transparent) }
+.hj-zone-art .hj-zone-highlight { stroke-width:1.7px; fill:color-mix(in srgb,var(--hj-wash) 37%,transparent) }
 .hj-map-areas .hj-zone-symbol { display:grid; place-items:center; width:25px; height:25px; overflow:hidden; border-radius:5px }
 .hj-map-areas .hj-zone-symbol .hj-zone-highlight { stroke-width:1.25px }
 .hj-zone-option:nth-child(3n+2) .hj-zone-symbol { background:var(--hj-secondary) }

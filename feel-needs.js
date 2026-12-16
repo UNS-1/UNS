@@ -90,17 +90,10 @@ function feelActivityItems(){
  return FEEL_ACTIVITIES_BY_AGE[mmAge()]||FEEL_ACTIVITIES_BY_AGE['9-10'];
 }
 
-function feelSwapActivityRoute(route){
- enter(route);
- if(ST.view===route)history.replaceState(history.state,'','#'+route);
-}
-
 function feelOpenActivity(route){
  if(ST.view!=='feel-activities'||!feelActivityItems().includes(route))return;
- // Replace the chooser entry so browser Back also brings the child to their mirror.
- feelSwapActivityRoute(route);
+ go(route);
 }
-
 function feelHasGameReturn(){
  return Boolean(feelReturnDraft&&FEEL_GAME_CONTEXT.has(ST.view));
 }

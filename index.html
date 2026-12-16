@@ -1062,8 +1062,10 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:16px}
 <link rel="stylesheet" href="site-back.css">
 <link rel="stylesheet" href="welcome.css">
 <script src="welcome.js"></script>
+<script src="site-navigation.js"></script>
+<link rel="stylesheet" href="site-navigation.css">
 </head><body>
-<header class="site-header"><button type="button" class="garden-brand" id="garden-brand" onclick="gardenPageEnd()" aria-controls="ft" title="نهاية الصفحة"><i aria-hidden="true">✦</i><span id="garden-site-name">أُنس</span></button><nav id="top"></nav><span id="th" role="group" aria-label="Theme"></span><span><button onclick="L()" id="lg"></button> <button onclick="RM()" id="rm" aria-pressed="false"></button><button type="button" id="start-site" onclick="welcomeFirst()"></button></span></header>
+<header class="site-header" id="site-header"><button type="button" class="garden-brand" id="garden-brand" onclick="welcomeFirst()" aria-controls="app" title="بداية الموقع"><i aria-hidden="true">✦</i><span id="garden-site-name">أُنس</span></button><nav id="top"></nav><span id="th" role="group" aria-label="Theme"></span><div class="site-tools"><button type="button" onclick="L()" id="lg"></button><button type="button" onclick="RM()" id="rm" aria-pressed="false"></button></div></header>
 <main id="app" aria-live="polite"></main>
 <footer id="ft" tabindex="-1"></footer>
 <script src="theme.js"></script>
@@ -1204,11 +1206,9 @@ D.fam=[];D.pid=1;D.done=[];D.ncode='N7K4Q';D.codes=[];D.msgs=[{ar:'نحبك يا
 const t=k=>{const o=(AGEI[ST.ab]||{})[ST.lang];return(o&&o[k])||T[ST.lang][k]||k},$=s=>document.querySelector(s);
 const tg=(arr,v)=>{const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1)};
 function enter(v){if(v==='onb'&&ST.view!=='onb'){beginOnboarding(ST.onboardingFriend);ST.onboardingFriend=null}feelBeforeEnter(v);if(ST.view==='feel')feelBreathLeave();if(ST.view==='petcare'&&v!=='petcare')petRoomLeave();if(ST.view==='draw'&&v!=='draw')drawFinish();if((ST.view==='story'||ST.view==='match')&&v!==ST.view)mmStop();if(v==='skills')v='home';if(v==='color'&&!paintInfo())v='album';insVisit(v);if(v!=='star')spStop();if(v==='star'&&!G.sp)G.sp=spNew();if(v==='star'&&G.sp.st==='play')G.sp.pause=1;ST.view=v;if(ST.cb){if(ST.cb.keep)ST.cb.keep=0;else ST.cb=null}if(PS.k!==psKey()&&!PS.link)psLoad();if(v==='wish')wpReset();if(v==='people'){ST.peopleCabin=false;ST.peopleAlbumPage=0;ST.peopleRoomTab='circle';ST.pAdd=0;ST.pSel=0;ST.pDel=0;ST.pn='';ST.pr='';ST.pmsg=0;ST.pi=0}if(['pets','adopt','petcare'].includes(v)&&D.pk!==petKey())loadPets();if(v==='feel'){mmReset();feelRestoreMirror();}if(v==='health'){ST.step=0;ST.a=[];ST.pain=null;ST.q=null;ST.s=[];ST.h=[];ST.bm=newBm()}if(v==='acad'){ST.qz=null;ST.top=null;ST.qs=null}if(v==='mem')newMem();if(v==='story'){ST.sid='';ST.sn='s';ST.syp=[];ST.sugg='';ST.styAge=''}if(v==='match')newMatch();if(v==='puzzle')pzInitSetup();if(v==='settings')PS.confirm=0;if(v==='care'){plInit();ST.ct='start';ST.sklf='';ST.sklw=0;ST.gardenMessageSent=false}if(v==='acad')ST.lb=null;if(v==='companion'){ST.cs.sample=null;ST.companionStudioTab='cast'}{const id=actOfView();if(id)markTried(id)}if(v==='home')compHomeInit();R();scrollTo(0,0);if(v==='match'&&window.matchMedia?.('(max-width:650px)')?.matches)$('#bb-title')?.scrollIntoView({block:'start'});if(v==='color'&&window.matchMedia?.('(max-width:690px)')?.matches)$('#paint-title')?.scrollIntoView({block:'start'})}
-const NEEDS={color:()=>!!paintInfo(),petcare:()=>D.pets[ST.pi],pzplay:()=>G.pz,video:()=>!!acVid(ST.vid)},PARENT={color:'album',petcare:'pets',pzplay:'puzzle',video:'daily'};
+const NEEDS={familytask:()=>!!dgFamilyEntry(),color:()=>!!paintInfo(),petcare:()=>D.pets[ST.pi],pzplay:()=>G.pz,video:()=>!!acVid(ST.vid)},PARENT={familytask:'daily',color:'album',petcare:'pets',pzplay:'puzzle',video:'daily'};
 function routeOf(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}if(!h||h==='careMain'||!V[h])return'landing';return NEEDS[h]&&!NEEDS[h]()?PARENT[h]:h}
-let hsup=0;
-function go(v){if(v==='happy'&&feelHasGameReturn())return feelReturnToMirror();if(v==='skills')v='home';enter(v);if(location.hash!=='#'+v){hsup=1;location.hash=v}}
-addEventListener('hashchange',()=>{if(hsup){hsup=0;return}enter(routeOf())});
+function go(v,options){if(v==='happy'&&feelHasGameReturn())return feelReturnToMirror();siteHistoryGo(v==='skills'?'home':v,options)}
 function L(){if(ST.view==='story')mmStop();ST.lang=ST.lang==='ar'?'en':'ar';R()}
 function RM(){ST.rm=!ST.rm;document.body.classList.toggle('rm',ST.rm);R()}
 const chip=(on,fn,txt,cls='')=>`<button class="${on?'on':''} ${cls}" aria-pressed="${on}" onclick="${fn}">${txt}</button>`;
@@ -1232,10 +1232,10 @@ function nav(){
 function setTh(k){ST.theme=k;R()}
 function renderTh(){{const ad=ST.view==='nurse'||ST.view==='care'||ST.view==='landing',e=document.documentElement;if(ad)e.removeAttribute('data-age');else e.setAttribute('data-age',ageNow())}thSave(ST.theme);thRender(ST.theme,ST.view==='nurse'||ST.view==='care',k=>t('th_'+k),'setTh');if(['onb','landing'].includes(ST.view))document.getElementById('th').hidden=true}
 ST.theme=thLoad(ST.theme);
-function R(){renderTh();$('#garden-site-name').textContent=ST.lang==='ar'?'أُنس':'UNS';$('#garden-brand').title=studioWords('نهاية الصفحة','End of page');document.documentElement.lang=ST.lang;document.documentElement.dir=ST.lang==='ar'?'rtl':'ltr';$('#lg').textContent=t('lang');$('#rm').textContent=t('rm');$('#start-site').textContent=studioWords('بداية الموقع','Site welcome');$('#rm').setAttribute('aria-pressed',ST.rm);$('#top').innerHTML=nav();$('#ft').textContent=['nurse','care','onb','landing'].includes(ST.view)
+function R(){renderTh();$('#garden-site-name').textContent=ST.lang==='ar'?'أُنس':'UNS';$('#garden-brand').title=studioWords('بداية الموقع','Site welcome');document.documentElement.lang=ST.lang;document.documentElement.dir=ST.lang==='ar'?'rtl':'ltr';$('#lg').textContent=t('lang');$('#rm').textContent=t('rm');$('#rm').setAttribute('aria-pressed',ST.rm);$('#top').innerHTML=nav();$('#ft').textContent=['nurse','care','onb','landing'].includes(ST.view)
  ? studioWords('أُنس رفيق تعليمي وداعم، ولا يحلّ محلّ الفريق الصحي.','Uns is an educational companion and does not replace your care team.')
  : t('about');
-const mainView=['match','mem','puzzle','pzplay','album','color','star','wish','people','happy'].includes(ST.view)?V[ST.view]()+compBubble():compBubble()+V[ST.view]();$('#app').innerHTML=feelReturnBanner()+gameNav()+mainView+skillStrip()+taskBar();hospitalMediaMount();if(ST.view==='puzzle')$('#pz-scenes').scrollLeft=G.pc.galleryScroll||0;dtSync();if(ST.view==='star')spInit();revShow();if(ST.view==='draw')initCanvas();if(ST.view==='color')paintMount();if(ST.view==='health'&&ST.step===1)initBody();if(ST.view==='petcare')petRoomMount();if(ST.view==='feel'&&feelBreathSession)feelBreathMount()}
+const mainView=['match','mem','puzzle','pzplay','album','color','star','wish','people','happy'].includes(ST.view)?V[ST.view]()+compBubble():compBubble()+V[ST.view]();$('#app').innerHTML=feelReturnBanner()+gameNav()+mainView+skillStrip()+taskBar();hospitalMediaMount();if(ST.view==='puzzle')$('#pz-scenes').scrollLeft=G.pc.galleryScroll||0;dtSync();if(ST.view==='star')spInit();revShow();if(ST.view==='draw')initCanvas();if(ST.view==='color')paintMount();if(ST.view==='health'&&ST.step===1)initBody();if(ST.view==='petcare')petRoomMount();if(ST.view==='feel'&&feelBreathSession)feelBreathMount();siteHistoryRender()}
 const back=(to='home')=>`<p class="site-back-row">${siteBack("go('"+to+"')")}</p>`;
 const V={
 'feel-activities':()=>feelActivitiesView(),
@@ -1244,6 +1244,7 @@ landing:()=>welcomeView(),
 onb:()=>onbView(),
 home:()=>homeGardenView(),
 daily:()=>dailyGardenView(),
+familytask:()=>dgFamilyTaskView(),
 video:()=>{const v=acVid(ST.vid);if(!v)return back('daily')+`<p class="card c4">${t('empty')}</p>`;return back(ST.cok?'care':'daily')+`<h2>🎬 ${esc(v.title)}</h2><div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?rel=0&amp;modestbranding=1&amp;playsinline=1" title="${esc(v.title)}" sandbox="allow-scripts allow-same-origin allow-presentation" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div><p class="hospital-media-actions"><a href="https://www.youtube.com/watch?v=${v.yt}" target="_blank" rel="noopener">${studioWords('فتح الفيديو على YouTube','Open on YouTube')}</a></p>`},
 feel:()=>mmView(),
 health:()=>healthJournalView(),
@@ -1345,7 +1346,7 @@ function mmMsg(){if(ST.mskip||!ST.f.length)return t('mm_ok');return t('mm_m_'+(S
 function mmHear(){const s=ST.step,lab=[];if(s===0)feelEmotions().forEach(x=>lab.push(t('f_'+x)));if(s===1)mmCs().forEach(x=>lab.push(t('mm_c_'+x)));if(s===2)mmWs().forEach(x=>lab.push(t('mm_w_'+x)));if(s===3)lab.push(t('mm_nurse'),t('mm_care'),t('mm_priv'));mmSay([mmStepText(),...lab].join('. '))}
 function mmAudT(){ST.maud=!ST.maud;ST.maudSet=1;if(ST.maud)mmHear();else mmStop();R()}
 function mmR(){const a=document.activeElement,k=a&&a.dataset&&a.dataset.mk;R();if(k){const e=document.querySelector('[data-mk="'+k+'"]');if(e)try{e.focus({preventScroll:true})}catch(x){}}}
-function mmGo(n){ST.step=n;mmStop();R();try{scrollTo(0,0)}catch(e){}if(ST.maud)setTimeout(mmHear,60)}
+function mmGo(n){siteHistorySave();ST.step=n;mmStop();R();try{scrollTo(0,0)}catch(e){}if(ST.maud)setTimeout(mmHear,60)}
 function mmBack(){mmGo(Math.max(0,ST.step-1))}
 function mmPick(x){const a=ST.f,i=a.indexOf(x);if(i>=0)a.splice(i,1);else{if(x==='dk')a.length=0;else{const j=a.indexOf('dk');if(j>=0)a.splice(j,1)}a.push(x);while(a.length>mmMax())a.shift()}mmR();if(ST.maud&&i<0)mmSay(t('f_'+x))}
 function mmCause(x){const a=ST.mc,i=a.indexOf(x);if(i>=0)a.splice(i,1);else{if(x==='dk')a.length=0;else{const j=a.indexOf('dk');if(j>=0)a.splice(j,1)}a.push(x);while(a.length>3)a.shift()}mmR();if(ST.maud&&i<0)mmSay(t('mm_c_'+x))}
@@ -1467,7 +1468,7 @@ function mmView(){
   <img class="feel-card-art" src="feel-art/support-${feelSupportArt(key)}.webp" width="72" height="72" alt="" decoding="async">
   <span class="mm-l">${t('mm_w_'+key)}</span><span class="feel-need-arrow" aria-hidden="true">${ar?'←':'→'}</span>
  </button>`;
- const act=(main,skip)=>`<div class="mm-act">${main}${skip||''}</div>`;
+ const act=(main,skip)=>`<div class="mm-act">${s>0?`<button type="button" class="step-previous" onclick="mmBack()">${words('السابق','Previous')}</button>`:''}${main}${skip||''}</div>`;
  let b='';
  if(s===0)b=`<h2>${t('hf')}</h2><p class="mm-hint">${t('mm_tap')}</p><div class="mm-grid feel-emotions">${feelEmotions().map(x=>{const on=em.includes(x);return`<button class="mm-card mm-e${on?' on':''}" data-mk="e:${x}" style="--tint:${MM_TINT[x]}" aria-pressed="${on}" onclick="mmPick('${x}')"><img class="feel-face" src="${feelMirrorArt(x)}" alt="" width="96" height="96" decoding="async"><span class="mm-l">${t('f_'+x)}</span>${on?'<b class="mm-ck" aria-hidden="true">✔</b>':''}</button>`}).join('')}</div>`+act(`<button class="pri" ${em.length?'':'disabled'} onclick="mmGo(1)">${t('next')}</button>`,`<button onclick="mmNotNow()">${t('mm_notnow')}</button>`);
  if(s===1){
@@ -1903,7 +1904,7 @@ Object.assign(T.ar,{sl_t:'مهارات طفلي',sl_intro:'اختاروا ما �
 Object.assign(T.en,{sl_t:'My child’s skills',sl_intro:'Pick what you would like to nurture in your child, then add a gentle activity to their day with one tap.',sl_focus:'What would you like to focus on?',sl_focush:'Pick one or two (optional).',sl_sug:'Ideas that suit your child’s age',sl_add:'➕ Add to my child’s day',sl_added:'✔ Added for today',sl_try:'Try it with them',sl_week:'✨ A simple plan for this week',sl_weekh:'Adds 3 activities on 3 days to the planner. You can edit or remove them.',sl_weekd:'✔ Activities added to the planner.',sl_all:'All activities for their age',sl_note:'Activities are for play and bonding only — not treatment or an assessment of your child. Every child has their own pace.',sl_kid:'Your child sees it in “Challenge of the day” as a challenge from the family.',sl_plan:'Open the planner'});
 const sklPool=()=>{
  const lowEffort=['rest','quiet'].includes(dailyCareContext().movement);
- return ACT.filter(activity=>activity.ages.includes(ageNow())&&!SKL_EX.includes(activity.id)&&
+ return ACT.filter(activity=>activity.ages.includes(ageNow())&&activity.type!=='learn'&&!SKL_EX.includes(activity.id)&&
   (!lowEffort||!activity.dims.includes('phy')));
 },sklHas=(id,iso)=>D.pl.tasks.some(k=>!k.off&&k.sk===id&&k.date===iso);
 function sklPick(n){const f=D.focus||[],pool=sklPool(),day=Math.floor(Date.now()/864e5)+(ST.sklr||0),dims=f.length?f:DIMS.map(d=>d[0]),out=[];for(let k=0;out.length<n&&k<60;k++){const d=dims[k%dims.length],c=pool.filter(a=>a.dims.includes(d)&&!out.includes(a));if(c.length)out.push(c[(day+Math.floor(k/dims.length))%c.length])}return out}
@@ -2624,7 +2625,7 @@ const hlCards=(list,on,fn,ic,lab)=>`<div class="chips hl-grid">${list.map(x=>chi
 /* مقياس الألم: مصدر واحد لـ «صحتي» (أزرار) ومقال المكتبة (عرض فقط): نفس الوجوه والأرقام والألوان */
 function painRow(sel,btn){return`<div class="chips faces pain-row">${[0,1,2,3,4,5].map(i=>btn?chip(sel===i*2,`ST.pain=${i*2};R()`,face(i)+`<span class="hl-num" aria-label="${i*2}">${i*2}</span>`,''):`<div class="pf">${face(i)}<span class="hl-num">${i*2}</span></div>`).join('')}</div><div class="hl-scale" aria-hidden="true"></div>`}
 function hlWrap(s,inner,bar){const age=ageNow();return`<div class="hl hl-a${age.replace('-','')}"><div class="mm-top">${siteBack(s>0?'hlPrev()':"go('home')")}<b class="mm-ttl">🩹 ${t('n_h')}</b>${mmCan()?`<button class="mm-aud${ST.maud?' on':''}" aria-pressed="${!!ST.maud}" aria-label="${t('mm_audon')}" onclick="hlAudT()"><span aria-hidden="true">${ST.maud?'🔊':'🔇'}</span></button>`:''}<span class="mm-dots" aria-hidden="true">${[0,1,2,3,4,5].map(i=>`<i class="${i<s?'d':i===s?'on':''}"></i>`).join('')}</span><span class="sr">${s+1}/6</span></div><div class="hl-in">${inner}</div>${bar?`<div class="hl-bar">${bar}</div>`:''}</div>`}
-function hlGo(n){ST.step=n;mmStop();R();try{scrollTo(0,0)}catch(e){}if(ST.maud)setTimeout(hlHear,60)}
+function hlGo(n){siteHistorySave();ST.step=n;mmStop();R();try{scrollTo(0,0)}catch(e){}if(ST.maud)setTimeout(hlHear,60)}
 function hlNoPain(){ST.a=[];ST.pain=0;ST.q=null;ST.s=[];hlGo(5)}
 function hlHear(){const s=ST.step,L=(l,f)=>l.map(f).join('. ');let x='';if(s===0)x=t('body')+'. '+L(E.a,a=>t('a_'+a));else if(s===1)x=t('bm_t')+'. '+t('bm_how');else if(s===2)x=t('hm')+'. '+t('fpsr')+'. 0, 2, 4, 6, 8, 10';else if(s===3)x=t('q')+'. '+L(E.q,a=>t('q_'+a));else if(s===4)x=t('os')+'. '+L(E.s,a=>t('s_'+a));else if(s===5)x=t('wl')+'. '+L(E.h,a=>t('h_'+a));else x=t('thx')+'. '+t('saved');mmSay(x)}
 function hlAudT(){ST.maud=!ST.maud;ST.maudSet=1;if(ST.maud)hlHear();else mmStop();R()}
@@ -3657,7 +3658,7 @@ function dtTog(){dtShow=!dtShow;R()}
 function dtFmt(ms){ms=Math.max(0,ms);const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3),z=n=>String(n).padStart(2,'0');return z(h)+':'+z(m)+':'+z(s)}
 function dtTick(){const r=dtEnsure();if(r){ST.tk=null;R();return}const e=document.getElementById('dtc');if(e)e.textContent=dtFmt(D.dt.s+DT_MS-Date.now())}
 function dtSync(){const on=!!document.getElementById('dtc');if(on&&!dtTimer)dtTimer=setInterval(dtTick,1000);if(!on&&dtTimer){clearInterval(dtTimer);dtTimer=null}}
-function dtLaunch(id){if(id==='planner')return;ST.tk=id;if(acX(id)){acOpen(id);return}if(CH_IDS.includes(id)){dtEnsure();const v=dailyChallengeDetails(id).route;if(v)go(v);return}launch(id)}
+function dtLaunch(id){if(id==='planner')return;ST.dgTaskId=null;ST.tk=id;if(acX(id)){acOpen(id);return}if(CH_IDS.includes(id)){dtEnsure();const v=dailyChallengeDetails(id).route;if(v)go(v);return}launch(id)}
 /* ===== الأكاديمية تحت تحكّم الأهل: مواضيع جاهزة وفيديو (YouTube بوضع الخصوصية) تظهر للطفل ضمن تحديات اليوم (حتى 3) ===== */
 function acKey(){return'uns_acd_'+psKey().slice(7)}
 function acLoad(){let x=null;try{x=JSON.parse(localStorage.getItem(acKey())||'null')}catch(e){}const o={l:[],v:[]};if(!x||typeof x!=='object')return o;
@@ -3665,7 +3666,7 @@ function acLoad(){let x=null;try{x=JSON.parse(localStorage.getItem(acKey())||'nu
  if(Array.isArray(x.v))x.v.slice(0,10).forEach(v=>{if(v&&/^v[a-z0-9]{3,12}$/.test(v.id)&&typeof v.title==='string'&&/^[A-Za-z0-9_-]{11}$/.test(v.yt)&&!o.v.some(q=>q.id===v.id))o.v.push({id:v.id,title:v.title.slice(0,60),yt:v.yt,on:!!v.on})});return o}
 function acEnsure(){if(D.ack!==acKey()){D.ac=acLoad();D.ack=acKey()}}
 function acSave(){try{localStorage.setItem(acKey(),JSON.stringify(D.ac))}catch(e){}}
-function acActive(){acEnsure();return D.ac.l.map(k=>'lib:'+k).concat(D.ac.v.filter(v=>v.on).map(v=>'v:'+v.id)).slice(0,3)}
+function acActive(){acEnsure();return D.ac.v.filter(v=>v.on).map(v=>'v:'+v.id).slice(0,3)}
 const acX=id=>/^(lib:[a-z0-9]{2,20}|v:v[a-z0-9]{3,12})$/.test(String(id));
 function acVid(id){acEnsure();return D.ac.v.find(v=>v.id===id)||null}
 function acSync(){if(!D.dt)return;const ids=D.dt.ids.filter(i=>!acX(i)).concat(acActive());if(ids.join()===D.dt.ids.join())return;D.dailyApproval=null;D.dt.ids=ids;D.dt.d=D.dt.d.filter(i=>ids.includes(i));D.dt.c=D.dt.c.filter(i=>ids.includes(i));dtSave()}
@@ -3680,9 +3681,22 @@ function acTogL(k){if(!ST.cok||!LIB.some(a=>a.i===k))return;acEnsure();const t2=
 function acDelV(id){if(!ST.cok)return;acEnsure();D.ac.v=D.ac.v.filter(v=>v.id!==id);ST.acdel=null;acSave();dtEnsure();R()}
 function acPrevV(id){ST.tk=null;ST.vid=id;go('video')}
 function acPrevL(k){ST.tk=null;go('acad');libOpen(k,'care')}
-function taskBar(){const id=ST.tk;if(!id)return'';dtEnsure();const route=CH_IDS.includes(id)?dailyChallengeDetails(id).route:null;
+function taskBar(){
+ const familyTask=dgFamilyEntry(),activity=familyTask&&dgPlanActivity(familyTask.k);
+ if(activity&&activity.acad==null&&actOfView()===activity.id){
+  return `<aside class="daily-garden dg-task-return">${siteBack('dgFamilyResume()',dgText('المهمة','Task'))}<strong>${dgPlanTitle(familyTask.k,activity)}</strong></aside>`;
+ }
+ const id=ST.tk;
+ if(!id)return'';
+ dtEnsure();
+ const route=CH_IDS.includes(id)?dailyChallengeDetails(id).route:null;
  const taskView=ST.view==='color'?'album':ST.view==='pzplay'?'puzzle':ST.view;
- if(!id||(acX(id)?acHere():route===taskView?id:CH_IDS.includes(id)?null:actOfView())!==id)return'';dtEnsure();if(!D.dt.ids.includes(id))return'';const dn=D.dt.d.includes(id);return`<div class="card c2" style="margin-top:14px">📋 ${dn?'✅ '+t('dt_done'):`<button class="pri" onclick="dtMark('${id}',1);ST.tk=null;go('daily')">${t('dt_ok')}</button>`} <button onclick="ST.tk=null;go('home')">${t('home')}</button></div>`}
+ if((acX(id)?acHere():route===taskView?id:CH_IDS.includes(id)?null:actOfView())!==id||!D.dt.ids.includes(id))return'';
+ const done=D.dt.d.includes(id);
+ return `<aside class="daily-garden dg-task-return">${siteBack("ST.tk=null;go('daily')",t('dt_t'))}
+  ${done?`<strong>${dgIcon('check')} ${t('dt_done')}</strong>`:`<button type="button" class="dg-complete" onclick="dtMark('${id}',1);ST.tk=null;go('daily')">${dgIcon('check')}${t('dt_ok')}</button>`}
+ </aside>`;
+}
 /* Star Rocket: an action game with no game-over, no scores shown as grades. A bump only slows the rocket down. */
 const SP_P=[['🌙','القمر','the Moon'],['🔴','المريخ','Mars'],['🪐','زحل','Saturn'],['🌈','سديم قوس قزح','the Rainbow Nebula'],['🏰','قلعة النجوم','the Star Castle']],
  SP_W=360,SP_H=540,SP_LX=[.2,.5,.8].map(x=>x*SP_W),SP_PY=SP_H-100,SP_BG=[['#1b2a5c','#4a5fa8'],['#4a1f2e','#c45a4a'],['#2a2350','#8a6bc4'],['#1d3a5c','#5ac8c4'],['#3a2260','#e07ab8']];
@@ -4207,7 +4221,7 @@ const plNow=()=>new Date(Date.now()),plPad=n=>String(n).padStart(2,'0'),plISO=d=
 const plParse=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');if(!m)return null;const d=new Date(+m[1],+m[2]-1,+m[3]);return d.getMonth()===+m[2]-1&&d.getDate()===+m[3]?d:null};
 const plAdd=(iso,n)=>{const d=plParse(iso);d.setDate(d.getDate()+n);return plISO(d)},plWs=iso=>plAdd(iso,-plParse(iso).getDay());
 const plFmt=(d,o)=>new Intl.DateTimeFormat(ST.lang==='ar'?'ar-JO':'en-GB',o).format(d),plLast=(y,m)=>new Date(y,m+1,0).getDate();
-const plMine=k=>!PLCK[k.cat][3],plPar=()=>ST.view==='care'&&!!ST.cok,plCanMark=k=>plMine(k)&&!plPar(),plTitle=k=>k.tk?t(k.tk):esc(k.title),plRaw=k=>k.tk?t(k.tk):k.title,plSlots=k=>k.times.length?k.times:['*'],dtAct=id=>id==='planner'?PLA:ACT.find(x=>x.id===id);
+const plMine=k=>!PLCK[k.cat][3]&&!dgPlanIsLesson(k),plPar=()=>ST.view==='care'&&!!ST.cok,plCanMark=k=>plMine(k)&&!plPar(),plTitle=k=>k.tk?t(k.tk):esc(k.title),plRaw=k=>k.tk?t(k.tk):k.title,plSlots=k=>k.times.length?k.times:['*'],dtAct=id=>id==='planner'?PLA:ACT.find(x=>x.id===id);
 D.pl={tasks:[],nid:1,fired:{},ti:0};
 (()=>{const td=plISO(plNow());[['med','d_med','daily',td,['08:00','12:00','16:00','20:00']],['appt','d_appt','once',plAdd(td,2),['10:30']],['cons','d_cons','once',plAdd(td,3),[]]].forEach(x=>D.pl.tasks.push({id:D.pl.nid++,by:'parent',demo:1,tk:x[1],title:'',cat:x[0],rep:x[2],date:x[3],times:x[4],days:[],end:'',rem:-1,done:{},off:0}))})();
 function plOcc(k,iso){if(k.off)return false;const d=plParse(iso),s=plParse(k.date);if(!d||!s||iso<k.date||(k.end&&iso>k.end))return false;const r=k.rep;
@@ -4285,10 +4299,12 @@ function plNotifBox(){const s=ST.plnt||(typeof Notification!=='undefined'?Notifi
 function plDayCard(){dtEnsure();const s=plDayStat(plISO(plNow()));return`<div class="card c1"><h3>🏅 ${t('pl_pdc')}</h3><p>${s.n?t('pl_pday').replace('{a}',s.d).replace('{b}',s.n):t('pl_pnone')}</p></div>`}
 /* Planner: task + date (with year) + time, nothing else on the page. */
 function plQuick(){if(!plPar())return;const t0=String($('#pqt').value||'').replace(/\s+/g,' ').trim().slice(0,60),dv=$('#pqd').value,tv=$('#pqh').value;
- ST.pq={t:t0,d:dv,h:tv};let e=0;if(!t0)e=1;else if(!plParse(dv)||dv<plISO(plNow()))e=2;else if(!PLTM.test(tv))e=3;
+ const suggested=$('#pqt').dataset.activity;
+ const activity=ACT.some(item=>item.id===suggested)?suggested:'';
+ ST.pq={t:t0,d:dv,h:tv,activity};let e=0;if(!t0)e=1;else if(!plParse(dv)||dv<plISO(plNow()))e=2;else if(!PLTM.test(tv))e=3;else if(dgPlanIsLesson({title:t0,activity}))e=4;
  if(e){ST.pqe=e;ST.pqok=0;return R()}
  D.dailyApproval=null;
- D.pl.tasks.push({id:D.pl.nid++,by:'parent',title:t0,cat:'act',date:dv,times:[tv],rep:'once',days:[],end:'',rem:-1,done:{},off:0});
+ D.pl.tasks.push({id:D.pl.nid++,by:'parent',title:t0,activity,cat:'act',date:dv,times:[tv],rep:'once',days:[],end:'',rem:-1,done:{},off:0});
  ST.pq={t:'',d:dv,h:tv};ST.pqe=0;ST.pqok=1;plSyncDay();R()}
 /* ===== Parents area: child activity summary. Play/learning activity only; the private areas (feelings, health, wishes, my people, messages) are never logged. ===== */
 const INS_V={draw:'draw',color:'draw',story:'story',puzzle:'game',pzplay:'game',mem:'game',match:'game',star:'game',acad:'acad',pets:'pets',adopt:'pets',petcare:'pets',jour:'jour'};
@@ -4356,4 +4372,5 @@ dtEnsure();
 addEventListener('focus',()=>{if(dtEnsure()){ST.tk=null;R()}});
 enter(routeOf());
 linkInit().then(()=>R());
-</script></body></html>
+</script>
+</body></html>

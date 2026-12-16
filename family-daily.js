@@ -64,7 +64,7 @@ function dailyReviewRows(){
  });
  const today=plISO(plNow());
  for(const {k,full} of plDay(today).filter(item=>plMine(item.k))){
-  rows.push({id:'plan-'+k.id,title:plTitle(k),done:full,version:plRaw(k)+'|'+plSlots(k).join(','),art:'planner'});
+  rows.push({id:'plan-'+k.id,title:dgPlanTitle(k),done:full,version:plRaw(k)+'|'+plSlots(k).join(','),image:dgPlanArtwork(k)});
  }
  return rows;
 }
@@ -88,17 +88,43 @@ function familySetJourney(open){
  R();
  document.getElementById('family-journey-toggle')?.focus({preventScroll:true});
 }
-function dailyFamilySuggestions(){
- const index=ST.lang==='ar'?0:1,context=dailyCareContext();
- const ideas=[dailyTaskVariant('ch_move',context).title[index]];
- if(context.wish)ideas.push(studioWords('لحظة لنشاط يحبه طفلكم','A moment for a favorite activity'));
- else if(context.worried)ideas.push(studioWords('وقت هادئ مع شخص قريب','Quiet time with someone close'));
- return ideas;
+function familyPlanSuggestions(){
+ const options=sklPool().filter(activity=>activity.type==='creative'),day=plISO(plNow());
+ const used=new Set(plDay(day).map(({k})=>dgPlanActivity(k)?.id));
+ const fresh=options.filter(activity=>!used.has(activity.id));
+ return fresh.length?fresh:options;
 }
-function familyUseSuggestion(index){
- if(ST.view!=='care'||!linkedFamilyPatient()?.live)return;
- const field=document.getElementById('pqt'),text=dailyFamilySuggestions()[index];
- if(field&&text){field.value=text;field.focus()}
+function familyPlanSuggestion(){
+ const choices=familyPlanSuggestions();
+ const dayNumber=Math.floor(plNow().getTime()/DT_MS);
+ return choices[(dayNumber+(ST.familyIdeaIndex||0))%choices.length];
+}
+function familyPlanSuggestionView(){
+ const activity=familyPlanSuggestion();
+ if(!activity)return '';
+ const x=studioWords,i=ST.lang==='ar'?0:1;
+ return `<section class="family-sheet family-plan-idea" id="family-plan-idea" aria-labelledby="family-plan-idea-title">
+  <div class="family-plan-idea-art">${dgTaskImage(dgActivityArtwork(activity))}</div>
+  <div class="family-plan-idea-copy"><h3 id="family-plan-idea-title">${x('اقتراح اليوم','Today’s suggestion')}</h3>
+   <div aria-live="polite"><h4>${esc(actTitle(activity))}</h4><p>${esc(activity.how[i])}</p></div>
+   <div class="family-buttons"><button type="button" onclick="familyUsePlanIdea()">${x('استخدموا الاقتراح','Use this suggestion')}</button>
+   ${familyPlanSuggestions().length>1?`<button type="button" data-family-next-idea onclick="familyNextPlanIdea()">${x('اقتراح آخر','Another suggestion')}</button>`:''}</div>
+  </div>
+ </section>`;
+}
+function familyNextPlanIdea(){
+ const current=document.getElementById('family-plan-idea');
+ if(!current)return;
+ ST.familyIdeaIndex=(ST.familyIdeaIndex||0)+1;
+ current.outerHTML=familyPlanSuggestionView();
+ document.querySelector('[data-family-next-idea]')?.focus({preventScroll:true});
+}
+function familyUsePlanIdea(){
+ const activity=familyPlanSuggestion(),title=document.getElementById('pqt');
+ if(!activity||!title)return;
+ title.value=actTitle(activity);
+ title.dataset.activity=activity.id;
+ title.focus();
 }
 function familyApproveStars(form){
  const patient=linkedFamilyPatient();
@@ -115,7 +141,7 @@ function familyDailyReview(){
  const rows=dailyReviewRows(),completed=rows.filter(item=>item.done),remaining=rows.filter(item=>!item.done);
  const done=completed.length,ready=dailyReady(rows),reviewed=dailyReviewed(rows),open=reviewed&&!D.dailyApproval.closed;
  const renderItems=(items,allowChecks)=>`<ul class="family-list family-review-list">${items.map(item=>`<li class="family-item">
-  <div>${dgArt(item.art)}<strong>${item.title}</strong></div>
+  <div>${item.image?dgTaskImage(item.image):dgArt(item.art)}<strong>${item.title}</strong></div>
   ${allowChecks?`<label><input type="checkbox" name="verified" value="${item.id}" required>${x('تحقّقتُ من الإنجاز','I verified this')}</label>`:''}</li>`).join('')}</ul>`;
  return `<div class="family-review-progress">
   <p>${x(`أنجز طفلي <b>${dgNum(done)}</b> من أصل <b>${dgNum(rows.length)}</b>. تبقّى <b>${dgNum(remaining.length)}</b>.`,

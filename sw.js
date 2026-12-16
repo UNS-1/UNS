@@ -1,9 +1,10 @@
 /* Cache the welcome shell first. Other pages and art are cached only when used. */
-const V='uns-visual-identity-v1';
+const V='uns-visual-identity-v2';
 const CORE=[
  './index.html','./welcome.js','./welcome.css','./welcome-art/gateway-mobile.webp',
  './welcome-art/gateway.webp','./site-back.css','./site-back.js','./theme.css','./theme.js',
- './home-garden.css','./home-garden.js','./fonts/fonts.css','./onboarding.js','./onboarding.css'
+ './home-garden.css','./home-garden.js','./fonts/fonts.css','./onboarding.js','./onboarding.css',
+ './site-navigation.js','./site-navigation.css'
 ];
 const scope=new URL(self.registration.scope);
 const welcome=new URL('index.html',scope).href;

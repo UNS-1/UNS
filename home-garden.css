@@ -68,20 +68,25 @@ main:has(>.home-garden) { max-width:1220px; padding:clamp(11px,2.1vw,25px); }
  color:var(--garden-accent); background:var(--garden-paper); border-color:var(--garden-line);
 }
 .garden-world { grid-area:1/2; position:relative; isolation:isolate; min-width:0; min-height:340px; background:#9a94ca }
-.garden-world-art { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 57% }
-.garden-companion {
- position:absolute; inset-inline:0; bottom:10%; display:grid; justify-items:center; gap:0; pointer-events:none;
+.home-garden .garden-world-hop {
+ position:absolute; inset:0; display:block; width:100%; height:100%; padding:0; margin:0;
+ border:0; border-radius:0; background:transparent; box-shadow:none; transform:none;
 }
-.garden-companion .home-companion-hop {
- position:relative; display:grid; justify-items:center; gap:1px; width:clamp(106px,18vw,172px);
- min-height:44px; padding:0; margin:0; pointer-events:auto;
- border:0; border-radius:17px; background:none!important; box-shadow:none!important; transform:none!important;
+.home-garden .garden-world-hop:focus-visible { outline:3px solid white; outline-offset:-6px }
+.garden-world-hop .home-hop-portrait.buddy-world { width:100%; height:100%; aspect-ratio:auto; border:0; border-radius:0 }
+.garden-world-hop .home-hop-portrait.buddy-world .home-companion-art {
+ inset-inline:15%; bottom:10%; width:70%; height:72%; object-position:center bottom;
+ filter:drop-shadow(0 8px 10px #1424374d);
 }
-.garden-companion .home-hop-shadow { background:#3b2952; filter:blur(4px) }
-.garden-companion .home-hop-label { padding:3px 8px; color:#4b355f; background:#fff6e8; box-shadow:0 2px 7px #4434523d }
+.garden-world-hop .home-hop-shadow { bottom:12%; height:9px }
+.garden-world-hop .home-hop-label,.garden-companion-name {
+ position:absolute; z-index:1; max-width:80%; padding:4px 10px; border-radius:9px;
+ background:#fffefaeb; color:#263e35; font-size:.78rem; line-height:1.45; font-weight:800;
+}
+.garden-world-hop .home-hop-label { inset-inline-start:12px; inset-block-end:12px }
 .garden-companion-name {
- order:-1; z-index:2; position:relative; inset-block-end:-3px; max-width:80%; overflow:hidden; text-overflow:ellipsis;
- padding:2px 11px; background:#392949db; border-radius:8px; color:#fff6df; font-size:.82rem; line-height:1.45;
+ inset-inline-end:12px; inset-block-start:12px; pointer-events:none;
+ overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
 }
 .garden-paths { display:grid; gap:11px }
 .garden-path-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px }
@@ -151,8 +156,6 @@ main:has(>.home-garden) { max-width:1220px; padding:clamp(11px,2.1vw,25px); }
   transform:rotate(45deg);
  }
  [dir=rtl] .garden-suggestion::before { transform:rotate(-45deg) }
- .garden-world-art { object-position:center 57% }
- .garden-companion { bottom:10% }
  .garden-path-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
  .garden-room-copy { padding-inline-start:8px }
  .home-garden .garden-room { border-radius:13px; }
@@ -163,3 +166,15 @@ main:has(>.home-garden) { max-width:1220px; padding:clamp(11px,2.1vw,25px); }
 }
 .rm .home-garden .garden-room { transition:none }
 .rm .home-garden .garden-room:hover { transform:none }
+
+@media (max-width:380px) {
+ .site-header #top { grid-area:2 / 1 / 3 / -1; justify-content:center }
+ .site-header #top:empty { display:none }
+ .site-header #th { grid-area:3 / 1 / 4 / -1 }
+}
+
+@media (max-width:860px) {
+ :root body > header.site-header #top button {
+  min-inline-size:0; min-block-size:44px; white-space:normal; line-height:1.2; text-wrap:balance;
+ }
+}

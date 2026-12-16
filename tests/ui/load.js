@@ -2,8 +2,11 @@
 const { JSDOM } = require('jsdom'), fs = require('fs'), path = require('path'), assert = require('assert');
 const root = path.join(__dirname, '..', '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
-function load(file, { mock, seed } = {}) {
-  const html = read(file)
+function load(file, { mock, seed, fullScripts = false } = {}) {
+  const source = read(file);
+  const html = fullScripts ? source.replace(/<script src="([\w./-]+)(?:\?[^"]*)?"><\/script>/g, (_, name) =>
+    name === 'supabase.js' || (!mock && name === 'config.js') ? '' : '<script>' + read(name) + '</script>'
+  ) : source
     .replace('<script src="theme.js"></script>', () => '<script>' + read('theme.js') + '</script>')
     .replace('<script src="bodymap.js"></script>', () => '<script>' + read('bodymap.js') + '</script>')
     .replace('<script src="personalize.js"></script>', () => '<script>' + read('personalize.js') + '</script>')

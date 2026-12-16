@@ -136,7 +136,7 @@ function onbView(){
  const render=[onbName,onbAges,onbCompanions,onbColors][step];
  return `<section class="welcome-onboarding" style="--onb-wash:${colors[0]};--onb-accent:${colors[1]}" aria-labelledby="onb-title">
   <div class="onb-stage">
-   <img class="onb-scene" src="onboarding-art/doorway.webp" width="960" height="720" alt="" fetchpriority="high">
+   <span class="onb-scene buddy-world" data-buddy="${draft.comp.t}" aria-hidden="true"></span>
    <button class="onb-buddy" type="button" onclick="onbBounce()" aria-label="${x('حرّك رفيقك','Make your buddy hop')}">
     ${studioImage(draft.comp,'onb-model',240)}
    </button>

@@ -183,3 +183,19 @@
 .family-review-form { display:grid; gap:12px; }
 .family-sheet.family-unlock { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; }
 .family-unlock .family-star-review { border:0; padding:0; }
+
+.family-planner { align-items:start }
+.family-plan-idea {
+ padding:0; overflow:hidden; gap:0; grid-template-columns:clamp(94px,30%,148px) minmax(0,1fr);
+}
+.family-plan-idea-art {
+ display:grid; place-items:center; min-width:0; padding:clamp(8px,2vw,17px);
+ background:radial-gradient(ellipse at center,var(--family-paper),var(--family-ground));
+}
+.family-plan-idea-art img { display:block; width:100%; max-width:140px; height:auto }
+.family-plan-idea-copy { display:grid; gap:8px; padding:clamp(10px,2.2vw,20px); min-width:0 }
+.family-plan-idea-copy h3 { font-size:.84rem; color:var(--family-muted) }
+.family-plan-idea-copy h4 { margin:0 0 3px; font-size:clamp(1.03rem,2.3vw,1.28rem); color:var(--family-accent); line-height:1.3 }
+.family-plan-idea-copy p { color:var(--family-muted); line-height:1.55; overflow-wrap:anywhere }
+.family-plan-idea-copy .family-buttons { align-items:stretch }
+.family-plan-idea-copy button { padding-inline:8px }

@@ -65,11 +65,8 @@ function homeGardenView(){
     </div>
    </div>
    <div class="garden-world">
-    <img class="garden-world-art" src="home-garden-art/garden.webp" width="1350" height="900" alt="" fetchpriority="high">
-    <div class="garden-companion">
-     ${homeHopButton(compOf())}
-     <strong class="garden-companion-name">${esc(compCName())}</strong>
-    </div>
+    ${homeHopButton(compOf(),{fullScene:true})}
+    <strong class="garden-companion-name">${esc(compCName())}</strong>
    </div>
    ${homeGardenSuggestion()}
   </section>

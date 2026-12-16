@@ -110,13 +110,48 @@ body:has(.daily-garden)>header button { color:var(--dg-forest); border-color:var
 .daily-garden .dg-complete:hover { background:color-mix(in srgb,var(--dg-main) 85%,#111); color:#fff }
 .daily-garden .dg-undo { color:var(--dg-dim); background:var(--dg-wash) }
 .dg-actions svg { width:17px; height:17px }
-.dg-family-item { border-top:1px solid var(--dg-line); padding-block-start:6px; min-width:0 }
-.dg-family-item b { font-size:.93em; overflow-wrap:anywhere }
-.dg-family-total { font-variant-numeric:tabular-nums; font-weight:800 }
-.dg-slots { margin-top:6px; display:flex; flex-wrap:wrap; gap:4px }
-.daily-garden .dg-slots button { font-size:.84em; padding:5px 7px }
-.dg-slots button[aria-pressed="true"] { background:var(--dg-main); color:#fff }
-.dg-slots button[aria-pressed="true"]:hover { color:var(--dg-main) }
+.daily-garden .dg-family-card[data-daily-card="planner"] {
+ grid-column:1 / -1; grid-template-columns:minmax(0,1fr); padding:clamp(8px,2vw,13px);
+ gap:9px;
+}
+.dg-family-card-heading {
+ display:flex; justify-content:space-between; align-items:center; gap:8px; padding:3px 4px;
+}
+.dg-family-card-heading h3 { font-size:1.08rem; color:var(--dg-main) }
+.dg-family-list { display:grid; gap:7px; list-style:none; margin:0; padding:0 }
+.dg-family-item {
+ display:grid; grid-template-columns:clamp(74px,16vw,116px) minmax(0,1fr);
+ min-width:0; border:1px solid var(--dg-line); border-radius:15px; overflow:hidden;
+ background:var(--dg-paper);
+}
+.dg-family-item-art {
+ display:grid; place-items:center; min-width:0; padding:7px;
+ background:radial-gradient(ellipse at center,var(--dg-paper),var(--dg-wash));
+}
+.task-illustration { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:contain }
+.task-illustration-photo { object-fit:cover; border-radius:10px }
+.dg-family-item-copy { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:5px 10px; padding:8px 10px; min-width:0 }
+.dg-family-item-copy > div { min-width:0; flex:1 1 130px }
+.dg-family-item b { display:block; font-size:.98em; color:var(--dg-main); overflow-wrap:anywhere }
+.dg-family-state { font-size:.82em; color:var(--dg-dim) }
+.dg-family-state[data-done="true"] { color:var(--dg-main); font-weight:800 }
+.dg-family-total { font-variant-numeric:tabular-nums; font-weight:800; background:var(--dg-wash); border-radius:8px; padding:3px 8px; white-space:nowrap }
+.daily-garden .dg-open { border-color:var(--dg-main); color:var(--dg-main); background:var(--dg-paper) }
+.dg-family-page {
+ display:grid; grid-template-columns:minmax(130px,1fr) minmax(0,2fr); overflow:hidden;
+ border:1px solid var(--dg-line); border-radius:20px; background:var(--dg-paper);
+}
+.dg-family-page-art {
+ display:grid; place-items:center; padding:clamp(12px,4vw,40px);
+ background:radial-gradient(ellipse,var(--dg-paper),var(--dg-tint));
+}
+.dg-family-page-art img { width:min(100%,160px); height:auto }
+.dg-family-page-copy { display:grid; align-content:start; justify-items:start; gap:12px; min-width:0; padding:clamp(15px,4vw,32px) }
+.dg-family-page-copy h1 { font-size:clamp(1.42rem,3.3vw,2.42rem); color:var(--dg-main); line-height:1.25; overflow-wrap:anywhere }
+.dg-family-page-copy > p { line-height:1.68; max-width:64ch }
+.dg-family-finish,.dg-task-return { display:flex; align-items:center; flex-wrap:wrap; gap:7px }
+.dg-family-finish { padding-block-start:6px }
+.dg-task-return { margin-block-start:16px; padding:9px 12px; border-radius:12px; background:var(--dg-wash); border:1px solid var(--dg-line) }
 .dg-reward {
  display:grid; grid-template-columns:65px minmax(0,1fr) auto; align-items:center; gap:11px;
  margin-block-start:16px; padding:12px 14px; border-radius:15px; border:1px solid var(--dg-line);
@@ -159,4 +194,13 @@ body:has(.daily-garden)>header button { color:var(--dg-forest); border-color:var
  .dg-card[data-daily-card="planner"] { grid-column:1/-1; grid-template-columns:129px minmax(0,1fr) }
  .dg-card[data-daily-card="planner"] .dg-cover { padding:10px }
  .dg-card[data-daily-card="planner"] .dg-cover img { max-height:80px }
+}
+
+@media(max-width:540px) {
+ .dg-card[data-daily-card="planner"] { grid-template-columns:minmax(0,1fr) }
+ .dg-card[data-daily-card="planner"] .dg-cover { display:none }
+ .dg-family-page { grid-template-columns:minmax(0,1fr) }
+ .dg-family-page-art { padding:14px }
+ .dg-family-page-art img { width:82px }
+ .dg-family-item button { padding-inline:7px }
 }

@@ -10,7 +10,9 @@ assert(new Set(AGES.map(a => heads[a + 'front'])).size === 3 && new Set(AGES.map
 assert(B.FIGP['7-8'].hr > B.FIGP['9-10'].hr && B.FIGP['9-10'].hr > B.FIGP['11-12'].hr, 'younger figure: bigger head, rounder proportions');
 assert(B.FIGP['7-8'].pen > B.FIGP['9-10'].pen && B.FIGP['9-10'].pen > B.FIGP['11-12'].pen && B.FIGP['7-8'].tool === 'dot' && B.FIGP['11-12'].tool === 'draw', 'bigger marker and dot-first for the youngest, finer pen for the oldest');
 for (const a of AGES) { const g = B.figGeo(a); assert(g.s > 0 && (8 + g.bottom * g.s) <= 400 && g.s * 90 > 20, a + ' fits the 200x400 canvas'); assert(/<circle[^>]*r="[\d.]+"[^>]*\/><circle|<path d="M [\d.]+ [\d.]+ A/.test(heads[a + 'front']));
-  assert(heads[a + 'front'].includes('Q ') && !heads[a + 'back'].includes('Q '), 'front shows a face, back shows hair only'); }
+  const eyes = 'ellipse[stroke="none"]:not([fill-opacity])';
+  assert.strictEqual(xml(heads[a + 'front']).querySelectorAll(eyes).length, 2, 'front has two eyes');
+  assert.strictEqual(xml(heads[a + 'back']).querySelectorAll(eyes).length, 0, 'back has no eyes'); }
 pass('three well-formed, different figures (front and back) that fit the canvas; face only on the front');
 // --- zones
 for (const a of AGES) { const c = z => B.zoneCenter(a, 'front', z);

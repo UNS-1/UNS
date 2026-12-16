@@ -82,3 +82,5 @@
  .onb-cast,.onb-themes { gap:4px; }
  .onb-panel .onb-cast button { min-height:60px; font-size:.7rem; }
 }
+
+.onb-stage .onb-scene.buddy-world { display:block }

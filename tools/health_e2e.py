@@ -1,87 +1,154 @@
-"""End-to-end check for My Health (real Chromium). Same usage as mirror_e2e.py."""
-import asyncio,os,re,sys
-from playwright.async_api import async_playwright
-URL=os.environ.get('UNS_URL','http://localhost:8765/index.html'); ok=0
-def check(c,m):
-    global ok
-    if not c: print('FAIL',m); sys.exit(1)
-    ok+=1
-async def ev(pg,js): return await pg.evaluate(js)
-async def fresh(pg,age,lang):
-    await pg.goto(URL); await pg.wait_for_timeout(250)
-    await ev(pg,f"ST.ab='{age}';ST.lang='{lang}';go('health')"); await pg.wait_for_timeout(60)
-async def txt(pg): return await ev(pg,"document.querySelector('#app').innerText")
-async def layout(pg,T):
-    w=await ev(pg,"[document.documentElement.scrollWidth,innerWidth]"); check(w[0]<=w[1]+1,f'{T} overflow {w}')
-    bad=await ev(pg,"[...document.querySelectorAll('#app button')].filter(b=>b.offsetParent&&(b.getBoundingClientRect().height<44||b.getBoundingClientRect().width<44)).map(b=>b.textContent.trim().slice(0,10))"); check(not bad,f'{T} small targets {bad}')
-async def main():
-    async with async_playwright() as p:
-        kw={'args':['--no-sandbox']}
-        if os.environ.get('PW_CHROME'): kw['executable_path']=os.environ['PW_CHROME']
-        b=await p.chromium.launch(**kw)
-        for (W,H,tag) in [(390,844,'mobile'),(1100,800,'desktop')]:
-            pg=await b.new_page(viewport={'width':W,'height':H}); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))
-            for age in ['7-8','9-10','11-12']:
-                for lang in ['ar','en']:
-                    T=f'{tag}/{age}/{lang}'; await fresh(pg,age,lang)
-                    check(await pg.locator('.hl-card').count()==7,T+' seven places'); check('⚠️' in await txt(pg) and await pg.locator('.card.c3').count()>=1,T+' safety box on step 0')
-                    check(await pg.locator('.mm-dots i').count()==6,T+' progress'); await layout(pg,T+' s0')
-                    await pg.click('.hl-card >> nth=2'); check(await ev(pg,"ST.a")==['stomach'],T+' choose stomach'); check(await pg.locator('.hl-card.on').count()==1,T+' selected state')
-                    await pg.click('.hl-card >> nth=3'); check(await ev(pg,"ST.a")==['stomach','back'],T+' multi-select')
-                    await pg.click('.hl-bar .pri'); check(await ev(pg,"ST.step")==1 and await pg.locator('#bmsvg').count()==1,T+' body map step'); check(await pg.locator('.card.c3').count()>=1,T+' safety box on the map step'); await layout(pg,T+' s1')
-                    # draw a dot and a line
-                    bb=await pg.locator('#bmsvg').bounding_box(); await pg.locator('#bmsvg').click(position={'x':bb['width']*.5,'y':bb['height']*.45})
-                    check(await ev(pg,"ST.bm.front.length")==1,T+' dot drawn')
-                    await pg.click('text='+('Skip drawing' if lang=='en' else 'تخطَّ الرسم')); check(await ev(pg,"ST.step")==2,T+' skip drawing')
-                    check(await pg.locator('.faces button').count()==6,T+' six faces'); check(('Point to the face' in await txt(pg)) or ('أشر إلى الوجه' in await txt(pg)),T+' pain wording unchanged'); await layout(pg,T+' s2')
-                    r=await ev(pg,"[...document.querySelectorAll('.faces button')].map(b=>b.getBoundingClientRect().left)"); check(len(set(round(x) for x in r))==6,T+' faces in one row')
-                    nums=await ev(pg,"[...document.querySelectorAll('.faces .hl-num')].map(e=>e.textContent)"); check(nums==['0','2','4','6','8','10'],T+f' numbers under faces {nums}')
-                    check(await ev(pg,"new Set([...document.querySelectorAll('.faces svg')].map(s=>s.innerHTML)).size")==6,T+' six distinct faces')
-                    check(await ev(pg,"(()=>{const b=document.querySelectorAll('.faces button');return b[0].getBoundingClientRect().left<b[5].getBoundingClientRect().left})()"),T+' scale runs 0 to 10 left to right')
-                    check(await pg.locator('.hl-pick').count()==0,T+' no preview before choosing')
-                    await pg.click('.faces button >> nth=2'); check(await ev(pg,"ST.pain")==4,T+' pain 4'); check('4' in await pg.locator('.hl-pick').inner_text(),T+' big preview of the choice'); await pg.click('.hl-bar .pri')
-                    check(await ev(pg,"ST.step")==3 and await pg.locator('.hl-card').count()==6,T+' pain types'); await pg.click('.hl-card >> nth=2'); check(await ev(pg,"ST.q")=='ache',T+' type chosen'); await layout(pg,T+' s3')
-                    await pg.click('.hl-bar button:not(.pri)'); check(await ev(pg,"ST.step")==4 and await pg.locator('.hl-card').count()==7,T+' skip to symptoms')
-                    await pg.click('.hl-card >> nth=0'); await pg.click('.hl-bar .pri'); check(await ev(pg,"ST.step")==5,T+' wishes'); await pg.click('.hl-card >> nth=0'); await pg.click('.hl-card >> nth=3')
-                    check(await pg.locator('.hl-sum').count()==1,T+' summary shown'); await layout(pg,T+' s5')
-                    n0=await ev(pg,"D.reports.length"); await pg.click('.hl-bar .pri')
-                    r=await ev(pg,"D.reports[D.reports.length-1]"); check(await ev(pg,"D.reports.length")==n0+1 and r['k']=='sym' and r['a']==['stomach','back'] and r['pain']==4 and r['q']=='ache' and r['s']==['nausea'] and r['h']==['nurse','rest'] and r['bm'] and len(r['bm']['front'])==1,T+' report content')
-                    check(await ev(pg,"ST.step")==6,T+' thanks step'); check('⚠️' in await txt(pg),T+' safety on the last step'); check(await pg.locator('.hl-sum').count()==1,T+' summary on thanks'); await layout(pg,T+' s6')
-                    bad=re.findall(r'\b[a-z]{1,4}_[a-z0-9_]+\b|undefined',await txt(pg)); check(not bad,T+f' raw keys {bad}')
-                    check(not errs,T+f' errors {errs}')
-            # the body figure: valid SVG, a different figure per age, highlights only for zones on that side, unique gradient ids, marks still drawn
-            r=await ev(pg,"""(()=>{const out={ok:true,heads:new Set(),ids:0};for(const a of ['7-8','9-10','11-12'])for(const v of ['front','back']){const s=bodySvg(a,v,[],{label:'x',areas:['head','chest','stomach','back','arms','legs']});if(new DOMParser().parseFromString(s,'image/svg+xml').querySelector('parsererror'))out.ok=false;if(v==='front')out.heads.add(s.replace(/bmg\\d+/g,''))}
-              const f=bodySvg('9-10','front',[],{areas:['back','chest']}),b=bodySvg('9-10','back',[],{areas:['back','chest']});out.dash=[(f.match(/stroke-dasharray/g)||[]).length,(b.match(/stroke-dasharray/g)||[]).length];
-              out.same=bodySvg('9-10','front',[],{})!==bodySvg('9-10','front',[],{});out.heads=out.heads.size;out.noDash=(bodySvg('9-10','front',[],{}).match(/stroke-dasharray/g)||[]).length;out.dot=strokesSvg([[[500,500]]],FIGP['9-10']).includes('<circle');return out})()""")
-            check(r['ok'],'every figure is well-formed SVG'); check(r['heads']==3,'a different figure for each age'); check(r['dash']==[1,1],'only zones on this side are highlighted'); check(r['same'],'gradient ids are unique per figure'); check(r['noDash']==0,'no highlight without areas'); check(r['dot'],'marks still drawn')
-            # one pain scale everywhere: the library article uses the very same faces, numbers and colours as My Health
-            await fresh(pg,'9-10','en'); await ev(pg,"ST.step=2;R()"); h=await ev(pg,"[...document.querySelectorAll('.faces svg')].map(s=>s.outerHTML)"); hn=await ev(pg,"[...document.querySelectorAll('.faces .hl-num')].map(e=>e.textContent)")
-            await ev(pg,"go('acad');libOpen('pain')"); l=await ev(pg,"[...document.querySelectorAll('.pain-lib .pf svg')].map(s=>s.outerHTML)"); ln=await ev(pg,"[...document.querySelectorAll('.pain-lib .pf .hl-num')].map(e=>e.textContent)")
-            check(len(h)==6 and h==l and hn==ln==['0','2','4','6','8','10'],'the library scale is the same as the My Health scale (faces, numbers 0 to 10)'); check(await ev(pg,"document.querySelectorAll('.pain-lib .hl-scale').length")==1,'same colour bar')
-            lt=await ev(pg,"document.querySelector('.pain-lib').innerText"); check(not re.search(r'None|A little|A lot|Very bad|No pain|Worst',lt),'no extra verbal labels that the other scale lacks')
-            w=await ev(pg,"[document.documentElement.scrollWidth,innerWidth]"); check(w[0]<=w[1]+1,'library scale fits the screen')
-            await ev(pg,"ST.nok=1;ST.nt=2;go('nurse')"); check('FPS' not in await ev(pg,"document.querySelector('#app').innerText"),'we no longer claim the licensed FPS-R name')
-            # back navigation through every step
-            await fresh(pg,'9-10','en')
-            for k in range(1,5): await pg.click('.hl-bar .pri') if k!=1 else await pg.click('.hl-bar .pri')
-            check(await ev(pg,"ST.step")>=2,'advanced')
-            while await ev(pg,"ST.step")>0: await pg.click('.mm-top button >> nth=0')
-            check(await ev(pg,"ST.step")==0,'back reaches the first step'); await pg.click('.mm-top button >> nth=0'); check(await ev(pg,"ST.view")=='home','back from step 0 goes home')
-            # one-tap "no pain today" shortcut jumps to the last step and saves pain 0 with no places
-            await fresh(pg,'9-10','ar'); await pg.click('.hl-ok'); check(await ev(pg,"ST.step")==5 and await ev(pg,"ST.pain")==0 and await ev(pg,"ST.a.length")==0,'no-pain shortcut'); await pg.click('.hl-bar .pri')
-            r=await ev(pg,"D.reports[D.reports.length-1]"); check(r['k']=='sym' and r['pain']==0 and r['a']==[],'no-pain report'); await ev(pg,"ST.nok=1;ST.nt=1;go('nurse')"); check(await pg.locator('.mm-mini svg').count()>=1,'nurse row shows the face')
-            # audio: button present, toggles
-            await fresh(pg,'7-8','en'); check(await pg.locator('.mm-aud').count()==1,'audio button'); await pg.click('.mm-aud'); check(await ev(pg,"ST.maud")==True,'audio on'); await pg.click('.hl-bar .pri'); check(await ev(pg,"ST.step")==1,'moves on with audio on')
-            # nurse sees the report; skipping everything still works
-            await fresh(pg,'9-10','en')
-            for k in range(5): await pg.click('.hl-bar .pri')
-            await pg.click('.hl-bar .pri'); check(await ev(pg,"ST.step")==6,'sending with nothing chosen is allowed')
-            await ev(pg,"ST.nok=1;ST.nt=2;go('nurse')"); check(len(await txt(pg))>20,'nurse view renders with the new report')
-            # reduced motion
-            await fresh(pg,'7-8','en'); await pg.click('#rm'); check(await ev(pg,"getComputedStyle(document.querySelector('.hl-in')).animationName")=='none','in-app reduce motion')
-            await pg.close()
-            pg=await b.new_page(viewport={'width':W,'height':H},reduced_motion='reduce'); await fresh(pg,'7-8','en'); check(await ev(pg,"getComputedStyle(document.querySelector('.hl-in')).animationName")=='none','OS reduce motion')
-            await pg.focus('.hl-card >> nth=1'); await pg.keyboard.press('Enter'); check(await ev(pg,"ST.a")==['chest'],'keyboard select'); await pg.close()
-        await b.close()
-    print('ALL HEALTH E2E CHECKS PASSED:',ok)
-asyncio.run(main())
+"""Check My Health with Chromium. Serve the site and set UNS_URL to its index.html."""
+import os
+
+from playwright.sync_api import expect, sync_playwright
+
+URL = os.environ.get('UNS_URL', 'http://localhost:8765/index.html')
+AGES = ('7-8', '9-10', '11-12')
+CHARACTERS = ('boy', 'girl')
+FRONT = {'head': 1, 'chest': 1, 'stomach': 1, 'arms': 2, 'legs': 2}
+BACK = {'head': 1, 'back': 1, 'arms': 2, 'legs': 2}
+# Garment waist boundaries read independently from the front illustrations, in the 200 × 400 canvas.
+WAIST = {'7-8': {'boy': 215, 'girl': 190}, '9-10': {'boy': 217, 'girl': 187},
+         '11-12': {'boy': 213, 'girl': 155}}
+
+
+def target(page, key):
+    return page.locator(f'.health-journal [data-hj-focus="{key}"]')
+
+
+def tap(page, locator, mobile):
+    locator.tap() if mobile else locator.click()
+
+
+def check_art(page, age, character, side, zones):
+    image = page.locator('.hj-zone-art image').first
+    expect(image).to_have_attribute('href', f'health-art/map-{age}-{character}-{side}.webp')
+    expect(page.locator('.hj-zone-art .hj-figure-clothes')).to_have_attribute(
+        'href', f'health-art/map-{age}-{character}-{side}-clothes.webp')
+    counts = page.locator('.hj-zone-figure [data-zone]').evaluate_all(
+        """pins => pins.reduce((counts, pin) => {
+          counts[pin.dataset.zone] = (counts[pin.dataset.zone] || 0) + 1;
+          return counts;
+        }, {})""")
+    assert counts == zones, counts
+    # Assert that every pin is on an opaque part of this actual artwork.
+    assert page.locator('.hj-zone-figure').evaluate("""async figure => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 200; canvas.height = 400;
+      const ctx = canvas.getContext('2d');
+      for (const artwork of figure.querySelectorAll('image')) {
+        const img = new Image();
+        img.src = artwork.getAttribute('href');
+        await img.decode();
+        ctx.drawImage(img, 0, 0, 200, 400);
+      }
+      return [...figure.querySelectorAll('[data-zone]')].every(pin => {
+        const x = parseFloat(pin.style.getPropertyValue('--pin-x')) * 2;
+        const y = parseFloat(pin.style.getPropertyValue('--pin-y')) * 4;
+        return ctx.getImageData(x, y, 1, 1).data[3] > 220;
+      });
+    }""")
+    if side == 'front':
+        def y(area):
+            return target(page, f'zone-pin-{area}-0').evaluate(
+                "pin => parseFloat(pin.style.getPropertyValue('--pin-y')) * 4")
+        assert y('head') < y('chest') < y('stomach') < y('legs')
+        assert y('chest') + 25 <= y('stomach') < WAIST[age][character]
+
+
+def verify_overlap(page, mobile):
+    # The selected abdomen button is stacked over its neighbour's touch area.
+    # Tap the overlap on the chest side of the midpoint.
+    stomach = target(page, 'zone-pin-stomach-0')
+    stomach.scroll_into_view_if_needed()
+    chest_rect = target(page, 'zone-pin-chest-0').bounding_box()
+    belly_rect = stomach.bounding_box()
+    x = chest_rect['x'] + chest_rect['width'] / 2
+    y = (chest_rect['y'] + belly_rect['y']) / 2 + chest_rect['height'] / 2 - 1
+    if belly_rect['y'] < y < chest_rect['y'] + chest_rect['height']:
+        assert page.evaluate("([x,y]) => document.elementFromPoint(x,y).closest('[data-zone]').dataset.zone", [x,y]) == 'stomach'
+        if mobile:
+            page.touchscreen.tap(x, y)
+        else:
+            page.mouse.click(x, y)
+    else:
+        tap(page, target(page, 'zone-pin-chest-0'), mobile)
+    expect(target(page, 'chest')).to_have_attribute('aria-pressed', 'true')
+    expect(target(page, 'stomach')).to_have_attribute('aria-pressed', 'true')
+
+
+def check_case(browser, width, lang, mobile, age, character):
+    with browser.new_page(
+        viewport={'width': width, 'height': 860}, has_touch=mobile, reduced_motion='reduce',
+        service_workers='block',
+    ) as page:
+        errors = []
+        page.on('pageerror', lambda err: errors.append(str(err)))
+        page.goto(URL + '#health')
+        page.evaluate('([age, lang]) => { ST.ab=age; ST.lang=lang; R(); }', [age,lang])
+        tap(page, target(page, f'hj-character-{character}'), mobile)
+        expect(page.locator('.hj-zone-option')).to_have_count(7)
+        expect(page.locator('.hj-zone-privacy')).to_be_visible()
+        expect(page.locator('.hj-safety')).to_be_visible()
+        check_art(page, age, character, 'front', FRONT)
+        tap(page, target(page, 'zone-pin-stomach-0'), mobile)
+        expect(target(page, 'stomach')).to_have_attribute('aria-pressed','true')
+        verify_overlap(page, mobile)
+        for area in ('head','arms','legs'):
+            tap(page, target(page, f'zone-pin-{area}-{FRONT[area]-1}'), mobile)
+            expect(target(page, area)).to_have_attribute('aria-pressed','true')
+        tap(page, target(page, 'zone-back'), mobile)
+        check_art(page, age, character, 'back', BACK)
+        expect(page.locator('.hj-zone-art .hj-zone-highlight')).to_have_count(5)
+        tap(page, target(page, 'zone-pin-back-0'), mobile)
+        expect(target(page, 'back')).to_have_attribute('aria-pressed','true')
+        target(page, 'other').press('Enter')
+        expect(target(page, 'other')).to_have_attribute('aria-pressed','true')
+        tap(page, target(page, 'stomach'), mobile)
+        expect(target(page, 'zone-front')).to_have_attribute('aria-pressed','true')
+        expect(target(page, 'stomach')).to_have_attribute('aria-pressed','false')
+        tap(page, target(page, 'stomach'), mobile)
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+
+        tap(page, page.locator('.hj-actions .hj-primary'), mobile)
+        expect(page.locator('.health-journal')).to_have_attribute('data-health-step','1')
+        expect(page.locator('.hj-map-areas li')).to_have_count(7)
+        expect(page.locator('#bmsvg .hj-area-ring')).to_have_count(7)
+        tap(page, target(page,'dot'), mobile)
+        for side, area in (('front','stomach'),('back','back')):
+            tap(page, target(page, side), mobile)
+            figure = page.locator('#bmsvg')
+            expect(figure.locator('image').first).to_have_attribute('href', f'health-art/map-{age}-{character}-{side}.webp')
+            x,y = page.evaluate('([age,side,area,character]) => hjZonePoints(age,side,area,character)[0]',[age,side,area,character])
+            bounds = figure.bounding_box()
+            options = {'position': {'x':bounds['width']*x/200, 'y':bounds['height']*y/400}}
+            figure.tap(**options) if mobile else figure.click(**options)
+            mark = page.evaluate('side => ST.bm[side][0][0]',side)
+            assert abs(mark[0]-x*5)<=11 and abs(mark[1]-y*2.5)<=11, (side, mark)
+        for step in range(1,6):
+            expect(page.locator('.health-journal')).to_have_attribute('data-health-step',str(step))
+            if step==2:
+                tap(page,target(page,'pain4'),mobile)
+            if step==5:
+                expect(page.locator('.hj-review .hj-figure')).to_have_count(2)
+            tap(page,page.locator('.hj-actions .hj-primary'),mobile)
+        expect(page.locator('.health-journal')).to_have_attribute('data-health-step','6')
+        report=page.evaluate('D.reports.at(-1)')
+        assert set(report['a'])==set(FRONT)|{'back','other'}
+        assert report['mapAge']==age and report['mapCharacter']==character
+        assert report['pain']==4 and len(report['bm']['front'])==len(report['bm']['back'])==1
+        assert not errors,errors
+
+
+with sync_playwright() as playwright:
+    options={'args':['--no-sandbox']}
+    if os.environ.get('PW_CHROME'):
+        options['executable_path']=os.environ['PW_CHROME']
+    browser=playwright.chromium.launch(**options)
+    for width,lang,mobile in ((320,'ar',True),(1100,'en',False)):
+        for age in AGES:
+            for character in CHARACTERS:
+                check_case(browser,width,lang,mobile,age,character)
+                print('PASS',width,lang,age,character,flush=True)
+    browser.close()

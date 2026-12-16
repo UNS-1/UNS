@@ -1,0 +1,37 @@
+/* Shared navigation chrome, independent of the section rendered inside main. */
+#site-header {
+ position:static; display:grid; grid-template-columns:auto minmax(0,1fr) auto; grid-template-rows:auto auto;
+ align-items:center; gap:6px 16px; padding:8px max(12px,calc((100vw - 1150px)/2));
+ background:#fffdf8; color:var(--garden-ink); border:0; border-bottom:1px solid var(--garden-line);
+ border-radius:0; box-shadow:none; backdrop-filter:none; min-inline-size:0;
+}
+#site-header .garden-brand { grid-area:1/1; align-self:center; margin:0; }
+#site-header #top {
+ grid-area:1/2; display:grid; grid-template-columns:repeat(4,minmax(0,max-content));
+ justify-content:center; align-items:stretch; gap:5px; min-inline-size:0; margin:0;
+}
+#site-header #top:empty,#site-header #th[hidden] { display:none }
+#site-header .site-tools {
+ grid-area:1/3; display:flex; flex-wrap:wrap; justify-content:end; gap:4px;
+ align-items:center; padding-inline-start:8px; border-inline-start:1px solid var(--garden-line);
+}
+#site-header #th { grid-area:2/1/3/-1; display:flex; justify-content:center; gap:7px; margin:0; flex-wrap:wrap }
+#site-header :is(#top,.site-tools) button {
+ min-width:0; min-height:44px; margin:0; padding:5px 10px; white-space:normal; text-wrap:balance;
+ border:1px solid var(--garden-line); border-radius:9px; color:var(--garden-accent); background:#fff;
+ font-family:inherit; font-size:.87rem; font-weight:800; line-height:1.22; box-shadow:none; transform:none;
+}
+#site-header #top button:hover,#site-header #top button[aria-current="page"] { background:var(--garden-wash); border-color:var(--garden-accent) }
+#site-header .site-tools button { background:#f7f5f0; font-size:.75rem }
+#site-header #th .dot { min-width:28px; min-height:28px; width:28px; height:28px }
+#site-header button:focus-visible { outline:3px solid var(--garden-accent); outline-offset:2px }
+@media(max-width:900px) {
+ #site-header { grid-template-columns:minmax(0,1fr) auto; gap:7px 10px }
+ #site-header .site-tools { grid-area:1/2 }
+ #site-header #top { grid-area:2/1/3/-1; grid-template-columns:repeat(4,minmax(0,1fr)) }
+ #site-header #th { grid-area:3/1/4/-1 }
+}
+@media(max-width:350px) {
+ #site-header #top { grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px }
+ #site-header :is(#top,.site-tools) button { padding-inline:6px }
+}

@@ -29,7 +29,7 @@ main:has(>.uns-welcome) { max-width:1190px; padding:clamp(11px,2.1vw,22px); }
 .welcome-lead button.welcome-start { padding:9px 23px; min-height:51px; color:#fff; background:var(--start-accent); border-color:var(--start-accent); }
 .welcome-lead button.welcome-start:hover { background:#1a4d40; }
 .uns-welcome h2 { font-size:clamp(1.3rem,3vw,1.85rem); font-weight:900; }
-.welcome-friends,.welcome-overview,.welcome-adults { display:grid; gap:10px; }
+.welcome-friends,.welcome-adults { display:grid; gap:10px; }
 .welcome-section-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:7px; min-height:43px; }
 .welcome-cast { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:8px; }
 .welcome-cast button.welcome-buddy {
@@ -39,13 +39,6 @@ main:has(>.uns-welcome) { max-width:1190px; padding:clamp(11px,2.1vw,22px); }
 .welcome-cast .welcome-buddy[aria-pressed="true"] { border-color:#559580; box-shadow:inset 0 0 0 1px #559580; background:#e8f4ed; }
 .welcome-buddy img { width:min(100%,86px); height:auto; object-fit:contain; }
 .welcome-buddy strong { font-size:.85rem; line-height:1.25; overflow-wrap:anywhere; text-align:center; }
-.welcome-room-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
-.uns-welcome button.welcome-room { display:grid; text-align:start; font-weight:700; grid-template-columns:minmax(65px,.65fr) minmax(0,1fr); align-items:center; gap:9px; min-width:0;
- padding:9px; background:#fffefa; border:1px solid var(--start-line); border-radius:17px; }
-.uns-welcome button.welcome-room:hover { background:#f2f8ef; border-color:#9abcae; }
-.welcome-room img { display:block; width:100%; max-height:105px; object-fit:contain; background:#f0f3e6; border-radius:12px; }
-.welcome-room h3 { font-size:1.02rem; margin-bottom:4px; }
-.welcome-room p { font-size:.87rem; color:var(--start-muted); line-height:1.45; }
 .welcome-adults { padding:13px; border:1px solid var(--start-line); border-radius:16px; background:#fbfaf0; }
 .welcome-adult-actions { display:flex; flex-wrap:wrap; gap:7px; }
 .welcome-adult-actions :is(button,a) { display:inline-flex; align-items:center; gap:4px; }
@@ -59,26 +52,45 @@ main:has(>.uns-welcome) { max-width:1190px; padding:clamp(11px,2.1vw,22px); }
  .welcome-art img { object-position:center 54%; }
  .welcome-lead { grid-column:1; grid-row:2; padding:14px 15px 17px; background:#fbf1dd; }
  .welcome-lead h1 { max-width:100%; font-size:clamp(1.7rem,7vw,2.5rem); }
- .welcome-room-grid { grid-template-columns:minmax(0,1fr); }
- .uns-welcome button.welcome-room { grid-template-columns:75px minmax(0,1fr); }
- .welcome-room img { height:53px; }
  .welcome-cast { gap:4px; }
  .welcome-buddy strong { font-size:.73rem; }
 }
-.welcome-hero-buddy {
  position:absolute; display:grid; place-items:end center; z-index:-1; pointer-events:none;
  inset-inline-start:45%; inset-inline-end:10%; inset-block-start:25%; inset-block-end:9%;
 }
-.welcome-hero-buddy img { display:block; inline-size:min(82%,345px); block-size:auto; max-block-size:100%; object-fit:contain; filter:drop-shadow(0 9px 8px #51452436); }
-.welcome-adult-actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.welcome-adult-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
 .uns-welcome .welcome-adult-card { text-align:start; gap:8px; min-width:0; }
 .welcome-adult-card img { flex:none; width:55px; height:52px; }
 .welcome-adult-card span { display:grid; gap:2px; }
 .welcome-adult-card small { font-weight:650; color:var(--start-muted); line-height:1.3; }
-#start-site { white-space:nowrap; }
 @media(max-width:720px){
  .welcome-adult-actions { grid-template-columns:minmax(0,1fr); }
- .welcome-hero-buddy { inset-inline-start:5%; inset-inline-end:40%; inset-block-start:0; inset-block-end:auto; height:clamp(143px,55vw,273px); }
- .welcome-hero-buddy img { inline-size:min(78%,160px); max-block-size:86%; }
 }
-@media(max-width:380px){ body>header #start-site { font-size:.68rem; padding-inline:4px; }}
+
+.welcome-hero.has-world .welcome-lead { background:#fbf3e4 }
+.welcome-world-stage { grid-column:2; grid-row:1; position:relative; min-width:0; min-height:0 }
+.uns-welcome .welcome-world-hop {
+ position:absolute; inset:0; display:block; width:100%; height:100%; padding:0;
+ background:#e6eee0; border:0; border-radius:0; cursor:pointer;
+}
+.uns-welcome .welcome-world-hop:focus-visible { outline-offset:-5px }
+.welcome-world-hop .home-hop-portrait { width:100%; height:100%; aspect-ratio:auto; border:0; border-radius:0 }
+.welcome-world-hop .home-hop-portrait .home-companion-art {
+ inset-inline:18%; width:64%; height:65%; bottom:10%; object-position:center bottom;
+ filter:drop-shadow(0 8px 10px #1424374d);
+}
+.welcome-world-hop .home-hop-label {
+ position:absolute; inset-inline-start:13px; inset-block-end:13px; z-index:1;
+ color:var(--start-accent); background:#fffffff0; padding:5px 11px; border-radius:10px;
+}
+.welcome-world-hop .home-hop-shadow { height:10px; bottom:13% }
+.welcome-card-world {
+ display:grid; place-items:center; width:100%; max-width:81px; aspect-ratio:1; border-radius:11px;
+ margin-block-end:3px;
+}
+.welcome-card-world .welcome-card-character { width:83%; height:auto; max-height:86%; object-fit:contain; filter:drop-shadow(0 2px 3px #172a4050) }
+@media(max-width:680px) {
+ .welcome-world-stage { grid-column:1; grid-row:1; height:clamp(187px,61vw,285px) }
+ .welcome-world-hop .home-hop-portrait .home-companion-art { bottom:12%; height:70% }
+ .welcome-world-hop .home-hop-label { inset-inline-start:8px; inset-block-end:7px; font-size:.77rem }
+}

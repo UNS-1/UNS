@@ -14,6 +14,29 @@ function dgNum(value){return new Intl.NumberFormat(ST.lang==='ar'?'ar-u-nu-arab'
 function dgArt(key){
  return `<img src="daily-art/${key}.webp" width="128" height="128" alt="" decoding="async">`;
 }
+const DG_ACTIVITY_ART={
+ memory:'happy-art/memory.webp',match:'happy-art/bubbles.webp',puzzle:'daily-art/puzzle.webp',
+ coloring:'happy-art/colour.webp',drawing:'happy-art/easel.webp',story:'daily-art/book.webp',
+ feelings:'daily-art/mirror.webp',health:'home-garden-art/health.webp',wishes:'home-garden-art/wish.webp',
+ people:'daily-art/talk.webp',pets:'home-garden-art/pets.webp',journey:'home-garden-art/jour.webp'
+};
+function dgActivityArtwork(activity){
+ return DG_ACTIVITY_ART[activity?.id]||'daily-art/planner.webp';
+}
+function dgPlanArtwork(task,activity=dgPlanActivity(task)){
+ if(activity)return dgActivityArtwork(activity);
+ const title=dgPlanTitleKey(plRaw(task));
+ if(/تلوين|coloring|colouring/.test(title))return DG_ACTIVITY_ART.coloring;
+ if(/رسم|drawing/.test(title))return DG_ACTIVITY_ART.drawing;
+ if(/بازل|puzzle/.test(title))return DG_ACTIVITY_ART.puzzle;
+ if(/قصة|قراءة|story|reading/.test(title))return DG_ACTIVITY_ART.story;
+ if(/مشي|walking|stretch/.test(title))return 'daily-art/move.webp';
+ return dgActivityArtwork();
+}
+function dgTaskImage(src){
+ const framed=/^(hospital-art\/|nurse-art\/desk\.webp$)/.test(src);
+ return `<img class="task-illustration${framed?' task-illustration-photo':''}" src="${src}" width="180" height="180" alt="" decoding="async">`;
+}
 function dgRefreshFocus(key){
  document.querySelector(`[data-daily-focus="${CSS.escape(key)}"]`)?.focus({preventScroll:true});
 }
@@ -37,15 +60,91 @@ function dgChallenge(id,finished){
  const i=ST.lang==='ar'?0:1,details=dailyChallengeDetails(id);
  return dgCard(id,{title:details.title[i],body:`<p>${details.body[i]}</p>`,finished,actions:dgActions(id,finished,!!details.route)});
 }
+function dgPlanTitleKey(value){
+ return value.normalize('NFKD').replace(/[ً-ٰٟ]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+}
+function dgPlanActivity(task){
+ const id=task.activity||task.sk;
+ if(id)return ACT.find(item=>item.id===id);
+ const title=dgPlanTitleKey(plRaw(task));
+ return title?ACT.find(item=>item.t.some(label=>dgPlanTitleKey(label)===title)):undefined;
+}
+function dgPlanIsLesson(task){return dgPlanActivity(task)?.type==='learn'}
+function dgPlanTitle(task,activity=dgPlanActivity(task)){
+ const title=dgPlanTitleKey(plRaw(task));
+ return activity?.t.some(label=>dgPlanTitleKey(label)===title)?esc(actTitle(activity)):plTitle(task);
+}
+function dgFamilyEntry(id=ST.dgTaskId){
+ if(!Number.isInteger(id))return;
+ return plDay(plISO(plNow())).find(({k})=>k.id===id&&plMine(k));
+}
+function dgFamilyResume(){
+ go(dgFamilyEntry()?'familytask':'daily');
+ document.getElementById('dg-family-task-title')?.focus({preventScroll:true});
+}
+function dgFamilyOpen(id){
+ if(!dgFamilyEntry(id))return;
+ ST.tk=null;
+ ST.dgTaskId=id;
+ dgFamilyResume();
+}
+function dgFamilyBack(){
+ const key='family-open-'+ST.dgTaskId;
+ ST.dgTaskId=null;
+ go('daily');
+ document.querySelector(`[data-daily-focus="${key}"]`)?.focus();
+}
+function dgFamilyLaunch(){
+ const entry=dgFamilyEntry(),activity=entry&&dgPlanActivity(entry.k);
+ if(activity){
+  ST.tk=null;
+  launch(activity.id);
+ }
+}
+function dgFamilyMark(id,slot,on){
+ const entry=dgFamilyEntry(id);
+ if(ST.view!=='familytask'||entry?.k.id!==ST.dgTaskId)return;
+ plMark(id,entry.iso,slot,on);
+ dgRefreshFocus('family-done-'+slot);
+}
+function dgFamilyTaskView(){
+ const entry=dgFamilyEntry();
+ if(!entry)return dailyGardenView();
+ const {k,sl,full}=entry,activity=dgPlanActivity(k),i=ST.lang==='ar'?0:1;
+ const taskBody=activity?`<p>${activity.how[i]}</p><button type="button" class="dg-open" onclick="dgFamilyLaunch()">${dgText('ابدأ النشاط','Start the activity')}</button>`:
+  `<p>${dgText('افعل ما طلبه منك أهلك، ويمكنك طلب مساعدتهم إذا احتجت.','Do the task your family asked for. You can ask them to help.')}</p>`;
+ return `<section class="daily-garden dg-family-task" aria-labelledby="dg-family-task-title">
+ <div class="dg-top">${siteBack('dgFamilyBack()',t('dt_t'))}</div>
+ <article class="dg-family-page">
+  <div class="dg-family-page-art">${dgTaskImage(dgPlanArtwork(k,activity))}</div>
+  <div class="dg-family-page-copy"><h1 id="dg-family-task-title" tabindex="-1">${dgPlanTitle(k,activity)}</h1>
+   ${taskBody}
+   <div class="dg-family-finish">${full?`<p role="status">${dgIcon('check')} ${dgText('أُنجزت المهمة','Task complete')}</p>`:''}
+   ${sl.map(({ok,s})=>`<button type="button" class="${ok?'dg-undo':'dg-complete'}" aria-pressed="${ok}" data-daily-focus="family-done-${s}" onclick="dgFamilyMark(${k.id},'${s}',${ok?0:1})">
+   ${dgIcon(ok?'undo':'check')}${ok?dgText('تراجع عن الإنجاز','Undo completion'):dgText('أنجزت المهمة','I finished the task')}${s==='*'?'':` <bdi>${s}</bdi>`}</button>`).join('')}</div>
+  </div>
+ </article></section>`;
+}
 function dgFamilyPlan(finished){
- const day=plISO(plNow());
- const entries=plDay(day).filter(item=>plMine(item.k));
- const status=plDayStat(day);
- const tasks=entries.map(({k,sl})=>`<div class="dg-family-item"><b>${plTitle(k)}</b>
- <div class="dg-slots" role="group" aria-label="${esc(plRaw(k))}">${sl.map(({ok,s})=>`<button type="button" aria-pressed="${ok}" data-daily-focus="planner-${k.id}-${s}" onclick="plMark(${k.id},'${day}','${s}',${ok?0:1});dgRefreshFocus('planner-${k.id}-${s}')">
- ${ok?dgIcon('check'):''}${s==='*'?t('pl_done'):`<bdi dir="ltr">${s}</bdi>`}</button>`).join('')}</div></div>`).join('');
- const body=entries.length?`<p>${t('pl_fam1')}</p><p class="dg-family-total">${dgNum(status.d)} ${t('dt_of')} ${dgNum(status.n)}</p>${tasks}`:`<p>${dgText('لا توجد مهام من أهلك اليوم. استمتع بيومك.','There are no family tasks today. Enjoy your day.')}</p>`;
- return dgCard('planner',{title:PLA.t[ST.lang==='ar'?0:1],body,finished:finished&&entries.length>0});
+ const entries=plDay(plISO(plNow())).filter(({k})=>plMine(k));
+ const status=plDayStat(plISO(plNow()));
+ const title=PLA.t[ST.lang==='ar'?0:1];
+ if(!entries.length)return dgCard('planner',{title,body:`<p>${dgText('لا توجد مهام من أهلك اليوم. استمتع بيومك.','There are no family tasks today. Enjoy your day.')}</p>`});
+ const tasks=entries.map(({k,full})=>{
+  const activity=dgPlanActivity(k);
+  return `<li class="dg-family-item">
+   <span class="dg-family-item-art">${dgTaskImage(dgPlanArtwork(k,activity))}</span>
+   <div class="dg-family-item-copy"><div><b>${dgPlanTitle(k,activity)}</b>
+    <span class="dg-family-state" data-done="${full}">${full?dgText('مكتملة','Done'):dgText('بانتظارك','To do')}</span></div>
+    <button class="dg-open" type="button" data-daily-focus="family-open-${k.id}" onclick="dgFamilyOpen(${k.id})">${dgText('افتح المهمة','Open task')}</button>
+   </div>
+  </li>`;
+ }).join('');
+ return `<section class="dg-card dg-family-card" data-daily-card="planner" data-done="${finished}" aria-labelledby="dg-family-title">
+  <div class="dg-family-card-heading"><h3 id="dg-family-title">${title}</h3>
+   <span class="dg-family-total">${dgNum(status.d)} ${t('dt_of')} ${dgNum(status.n)}</span></div>
+  <ul class="dg-family-list">${tasks}</ul>
+ </section>`;
 }
 function dgDailyActivity(id,finished){
  if(acX(id))return dgCard(id,{title:acInfo(id).t,body:`<p class="dg-note">${dgText('من أهلي','From my family')}</p>`,finished,actions:dgActions(id,finished,true)});

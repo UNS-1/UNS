@@ -68,22 +68,22 @@ function hjChooseArea(area,focus){
 // Positions in the 200 × 400 artwork, measured against each character's clothes and pose.
 const HJ_BODY_LANDMARKS={
  '7-8':{
-  boy: {head:54,chest:141,stomach:183,back:151,arms:[51,178],legs:[78,308]},
-  girl:{head:55,chest:139,stomach:176,back:150,arms:[54,176],legs:[78,303]}
+  boy: {head:45,chest:141,stomach:181,back:151,arms:[51,178],legs:[78,308]},
+  girl:{head:45,chest:139,stomach:175,back:150,arms:[54,176],legs:[78,303]}
  },
  '9-10':{
-  boy: {head:54,chest:136,stomach:181,back:149,arms:[55,180],legs:[81,308]},
-  girl:{head:54,chest:122,stomach:169,back:146,arms:[52,168],legs:[78,306]}
+  boy: {head:44,chest:136,stomach:180,back:149,arms:[55,180],legs:[81,308]},
+  girl:{head:44,chest:122,stomach:166,back:146,arms:[52,168],legs:[78,306]}
  },
  '11-12':{
-  boy: {head:48,chest:126,stomach:175,back:145,arms:[57,171],legs:[85,306]},
-  girl:{head:46,chest:112,stomach:147,back:128,arms:[61,156],legs:[80,305]}
+  boy: {head:39,chest:126,stomach:173,back:145,arms:[57,171],legs:[85,306]},
+  girl:{head:38,chest:110,stomach:144,back:128,arms:[61,156],legs:[80,305]}
  }
 };
 const HJ_ZONE_ART={
- head:[50,9,100,30,34],
- chest:[38,93,124,22,12],
- stomach:[38,93,124,21,12],
+ head:[50,6,100,29,23],
+ chest:[64,0,72,22,11],
+ stomach:[65,0,70,19,10],
  back:[15,14,170,25,18],
  arms:[23,103,154,9,21],
  legs:[18,232,164,10,25]
@@ -104,8 +104,24 @@ function hjZoneHighlights(age,side,area,character=feelMirrorCharacter){
 function hjZoneThumbnail(age,area,character=feelMirrorCharacter){
  if(area==='other')return hjIcon('other');
  const side=area==='back'?'back':'front';
- const [x,y,size]=HJ_ZONE_ART[area];
+ const [x,cropY,size]=HJ_ZONE_ART[area];
+ const y=area==='chest'||area==='stomach'?hjZonePoints(age,side,area,character)[0][1]-size/2:cropY;
  return `<svg class="hj-zone-thumb" viewBox="${x} ${y} ${size} ${size}" aria-hidden="true">${hjFigureImages(age,side,character)}${hjZoneHighlights(age,side,area,character)}</svg>`;
+}
+function hjChoosePin(event){
+ const clicked=event.currentTarget;
+ let pin=clicked;
+ // Two generous touch targets can overlap on small screens. Use the closest visible
+ // centre for a pointer activation; a keyboard activation uses its focused button.
+ if(event.detail>0){
+  let closest=Infinity;
+  for(const candidate of clicked.parentElement.querySelectorAll('.hj-zone-pin')){
+   const rect=candidate.getBoundingClientRect();
+   const distance=Math.hypot(event.clientX-rect.left-rect.width/2,event.clientY-rect.top-rect.height/2);
+   if(distance<closest){closest=distance;pin=candidate}
+  }
+ }
+ hjChooseArea(pin.dataset.zone,pin.dataset.hjFocus);
 }
 function hjZonePicker(){
  const age=ageNow(), side=ST.bm.view;
@@ -114,7 +130,7 @@ function hjZonePicker(){
   hjZonePoints(age,side,area).map(([x,y],i)=>{
    const key='zone-pin-'+area+'-'+i;
    const on=ST.a.includes(area);
-   return '<button type="button" class="hj-zone-pin" data-hj-focus="'+key+'" aria-label="'+t('a_'+area)+'" aria-pressed="'+on+'" style="--pin-x:'+x/2+'%;--pin-y:'+y/4+'%" onclick="hjChooseArea(\''+area+'\',\''+key+'\')"><span>'+
+   return '<button type="button" class="hj-zone-pin" data-hj-focus="'+key+'" data-zone="'+area+'" aria-label="'+t('a_'+area)+'" aria-pressed="'+on+'" style="--pin-x:'+x/2+'%;--pin-y:'+y/4+'%" onclick="hjChoosePin(event)"><span>'+
     (on?hjIcon('check'):'')+'</span></button>';
   })
  ).join('');
@@ -195,7 +211,7 @@ function healthJournalView(){
   hjText('أشِر إلى المكان','Show us the spot'), ...['hm','q','os','wl'].map(t)
  ];
  const descriptions=[
-  hjText('المس الرسم أو اختر مكانًا من القائمة.','Tap the picture or pick a place from the list.'),
+  hjText('المس دائرة على الرسم أو اختر مكانًا من القائمة.','Tap a circle on the picture or pick a place from the list.'),
   hjText('ضع نقطة أو ارسم خطًّا على المكان.','Put a dot or draw a line where it hurts.'),t('fpsr'),
   hjText('اختر الوصف الأقرب لما تشعر به.','Choose what sounds closest to how it feels.'),
   hjText('يمكنك اختيار أكثر من عرض.','You can choose more than one symptom.'),
@@ -234,6 +250,7 @@ function healthJournalView(){
    content=hjReview();
    actions=hjButton(t('home'),"go('home')",'hj-primary')+hjButton(t('n_f'),"go('feel')",'hj-soft');
  }
+ if(step>0&&!final)actions=hjButton(hjText('السابق','Previous'),"hjGo("+(step-1)+")",'hj-soft step-previous')+actions;
  const progress=HJ_TABS.map(([ar,en],i)=>
   '<li class="'+(i<step?'done':i===step?'current':'')+'" '+(i===step?'aria-current="step"':'')+'><span>'+(i<step?hjIcon('check'):i+1)+'</span><b>'+hjText(ar,en)+'</b></li>'
  ).join('');

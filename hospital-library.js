@@ -86,12 +86,10 @@ function hospitalShelf(parent=false){
    </div>
   </div>
   <div class="hospital-grid">${HOSPITAL_MOVIES.filter(movie=>age==='all'||movie.ages.includes(age)).map(movie=>{
-   const selected=parent&&D.ac.l.includes(movie.id);
    return `<article class="hospital-tile" data-hospital-movie="${movie.id}">
     <button type="button" class="hospital-cover" aria-label="${x('شاهد','Play')} ${x(...movie.title)}" onclick="${parent?'acPrevL':'libOpen'}('${movie.id}')">
      ${hospitalCover(movie)}<span aria-hidden="true">▶</span>
-    </button><div><h3>${x(...movie.title)}</h3>
-    ${parent?`<button type="button" class="hospital-assign" aria-pressed="${selected}" onclick="acTogL('${movie.id}')">${selected?x('ضمن مهام اليوم','In today’s tasks'):x('أضيفي إلى المهام','Add to tasks')}</button>`:''}</div>
+    </button><div><h3>${x(...movie.title)}</h3></div>
    </article>`;
   }).join('')}</div>
  </section>`;
