@@ -67,8 +67,8 @@ body {
  .health-journal .hj-choice { min-block-size:120px; font-size:1.08rem; }
  .health-journal .hj-map-portrait #bmsvg { inline-size:min(58%,240px); }
 
- .people-room .people-tree { max-inline-size:clamp(930px,108vh,1100px); }
- .people-room .people-circle > .people-section-line { max-inline-size:clamp(930px,108vh,1100px); margin-inline:auto; }
+ .people-room .people-tree { max-inline-size:clamp(970px,122vh,1200px); }
+ .people-room .people-circle > .people-section-line { max-inline-size:clamp(970px,122vh,1200px); margin-inline:auto; }
  .people-room .people-circle > .people-section-line h2,.people-room .people-cabin h2 { font-size:1.42rem; }
  .people-room .people-cabin { inline-size:min(100%,1060px); }
  .people-cabin .people-cabin-scene { inline-size:min(100%,clamp(760px,97vh,950px)); }

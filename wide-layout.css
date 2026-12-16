@@ -1,5 +1,5 @@
 @media (min-width: 1050px) {
-  #app:has(> :is(.welcome-onboarding, .happy-island, .pz-room, .paint-room, .sty-library, .sty-reader, .bb)) {
+  #app:has(> :is(.welcome-onboarding, .happy-island, .pz-room, .paint-room, .sty-library, .sty-reader, .bb, .mem-room, .ds-room, .sp-room)) {
     --wide-gap: clamp(16px, 1.55vw, 28px);
     --wide-padding: clamp(16px, 1.85vw, 34px);
     inline-size: calc(100% - clamp(40px, 6vw, 144px));
@@ -7,8 +7,8 @@
     padding: clamp(16px, 2.8vh, 32px) 0 clamp(24px, 3.8vh, 44px);
   }
 
-  #app > :is(.pz-room, .paint-room, .bb, .happy-island) { max-inline-size: none; }
-  #app:has(> :is(.pz-room, .paint-room, .sty-library, .sty-reader, .bb)) > .game-nav {
+  #app > :is(.pz-room, .paint-room, .bb, .happy-island, .mem-room, .ds-room, .sp-room) { max-inline-size: none; }
+  #app:has(> :is(.pz-room, .paint-room, .sty-library, .sty-reader, .bb, .mem-room, .ds-room, .sp-room)) > .game-nav {
     max-inline-size: none;
     margin-block-end: 14px;
   }
@@ -84,9 +84,9 @@
   .pz-pieces { gap: 8px; }
   .pz-pieces button.pz-piece { block-size: clamp(76px, 10svh, 115px); }
 
-  #app:has(.paint-workspace) { --paint-width: min(100%, max(1000px, 136svh), 1550px); }
+  #app:has(.paint-workspace) { --paint-width: min(100%, max(1040px, 146svh), 1630px); }
   #app:has(.paint-workspace) > :is(.game-nav, .paint-room) { inline-size: var(--paint-width); }
-  .paint-workspace { grid-template-columns: minmax(0, 1.47fr) minmax(300px, 1fr); gap: var(--wide-gap); }
+  .paint-workspace { grid-template-columns: minmax(0, 1.72fr) minmax(300px, 1fr); gap: var(--wide-gap); }
   .paint-workspace :is(.paint-tools, .paint-paper) { padding: clamp(12px, 1.35vw, 23px); }
   .paint-tools { gap: 12px; }
   .paint-tools h2 { font-size: 23px; }
@@ -121,4 +121,47 @@
   .bb-q, .bb-guide-line, .bb-toolbar { font-size: 1rem; }
   .bb .bbody { max-inline-size: 124px; }
   .bb-grid { gap: 10px; }
+
+  .mem-hero { min-block-size:clamp(162px,21vh,218px); padding:var(--wide-padding); }
+  .mem-hero h1,.ds-hero h1 { font-size:clamp(2rem,3.6vw,2.85rem); }
+  .mem-hero p { font-size:1.12rem; max-inline-size:46ch; }
+  .mem-top .mem-soft,.mem-room button.mem-level,.mem-controls .activity-age-options :is(b,span) { font-size:1.02rem; }
+  .mem-layout { grid-template-columns:minmax(265px,.48fr) minmax(0,1fr); gap:var(--wide-gap); align-items:start; }
+  .mem-controls,.mem-board-panel { padding:clamp(14px,1.5vw,25px); }
+  .mem-controls h2 { font-size:1.23rem; }
+  .mem-controls .activity-age-options { grid-template-columns:1fr; margin-block-end:13px; }
+  .mem-controls .activity-age-options button { min-block-size:53px; }
+  .mem-grid { gap:clamp(7px,1vw,15px); }
+  .mem-grid[data-mem-band="0"] { --mem-card-size:clamp(158px,22vh,204px); }
+  .mem-grid[data-mem-band="1"] { --mem-card-size:clamp(125px,16vh,162px); }
+  .mem-grid[data-mem-band="2"] { --mem-card-size:clamp(107px,13vh,132px); }
+  .mem-meta,.mem-room .mem-feedback { font-size:1.04rem; }
+
+  .paint-workspace .paint-sheet canvas { max-inline-size: none; }
+  .paint-workspace .paint-actions button,.paint-tools button.paint-secondary { font-size:1.02rem; min-block-size:50px; }
+  .paint-tones button { flex-basis:75px; }
+  .paint-tools .paint-autosave,.paint-tools .paint-message { font-size:.95rem; }
+
+  .ds-hero { min-block-size:76px; padding:8px var(--wide-padding); }
+  .ds-hero img { inline-size:94px; block-size:65px; }
+  .ds-layout { grid-template-columns:minmax(0,1fr) minmax(300px,.43fr); gap:var(--wide-gap); }
+  .ds-sheet,.ds-panel { padding:clamp(13px,1.5vw,24px); }
+  .ds-panel { gap:12px; }
+  .ds-tools { gap:7px; }
+  .ds-room button.ds-pick { max-inline-size:76px; min-inline-size:54px; min-block-size:55px; }
+  .ds-wheel { inline-size:min(100%,308px); }
+  .ds-size input { min-block-size:52px; }
+  .ds-room button.ds-action,.ds-room .ds-idea { font-size:1.04rem; }
+  .ds-room button.ds-history { font-size:1.24rem; }
+
+  .sp-room .sp-hero { min-block-size:clamp(318px,48vh,510px); padding:var(--wide-padding); }
+  .sp-room .sp-hero h1 { font-size:clamp(2.45rem,5.1vw,4rem); }
+  .sp-room .sp-hero p { font-size:clamp(1.05rem,1.55vw,1.3rem); }
+  .sp-hero-ship { inline-size:min(85%,340px); }
+  .sp-room :is(button.sp-soft,button.sp-go) { min-block-size:50px; font-size:1.04rem; }
+  .sp-room .sp-difficulty h2,.sp-room .sp-map h2 { font-size:1.3rem; }
+  .sp-room :is(.sp-difficulty p,.sp-launch p,.sp-help,.sp-dash-message) { font-size:1rem; }
+  .sp-world { min-block-size:clamp(95px,10vh,124px); }
+  .sp-flight { max-inline-size:1100px; grid-template-columns:minmax(0,clamp(360px,49svh,510px)) minmax(0,1fr); gap:var(--wide-gap); }
+  .sp-pilot { max-inline-size:none; }
 }
