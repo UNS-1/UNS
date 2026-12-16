@@ -34,13 +34,8 @@ function dgCard(id,{title,body,meta='',finished=false,actions=''}){
  <div class="dg-card-content"><h3>${title}</h3>${body}${meta}${actions}</div></article>`;
 }
 function dgChallenge(id,finished){
- const challenge=CH[id],i=ST.lang==='ar'?0:1;
- const level=D.dt.lv[id]||chLvl(id);
- const age=challenge.q[ageNow()]?ageNow():'9-10';
- const [ar,en]=chPool(id,age,level)[D.dt.vr[id]||0];
- const meta=`<div class="dg-level"><span>${dgText('المستوى','Level')} ${dgNum(level)} ${t('dt_of')} ${dgNum(3)}</span><span>${dgText('مرات الإنجاز','Times completed')} ${dgNum(chLoad()[id])}</span></div>`;
- const note=id==='ch_move'?`<p class="dg-note">${CHM[i]}</p>`:'';
- return dgCard(id,{title:challenge.t[i],body:`<p>${dgText(ar,en)}</p>${note}`,meta,finished,actions:dgActions(id,finished,!!challenge.v)});
+ const i=ST.lang==='ar'?0:1,details=dailyChallengeDetails(id);
+ return dgCard(id,{title:details.title[i],body:`<p>${details.body[i]}</p>`,finished,actions:dgActions(id,finished,!!details.route)});
 }
 function dgFamilyPlan(finished){
  const day=plISO(plNow());
@@ -61,7 +56,8 @@ function dailyGardenView(){
  dtEnsure();
  plSyncDay();
  const {ids,d:finished}=D.dt;
- const percent=dtPct();
+ const review=dailyReviewRows(),done=review.filter(item=>item.done).length;
+ const percent=Math.round(done*100/review.length);
  const complete=dtUnlocked();
  const sticker=progLoad().tasks%25;
  const rows=ids.map(id=>id==='planner'?dgFamilyPlan(finished.includes(id)):
@@ -76,9 +72,9 @@ function dailyGardenView(){
  <div class="dg-hero-art"><img src="daily-art/garden.webp" width="1200" height="800" alt=""></div>
  </div>
  <section class="dg-progress" aria-label="${t('dt_p')}">
- <div class="dg-trail-progress"><div class="dg-stat-heading"><h2>${dgText('خطوات اليوم','Today’s steps')}</h2><b>${dgNum(finished.length)} ${t('dt_of')} ${dgNum(ids.length)}</b></div>
+ <div class="dg-trail-progress"><div class="dg-stat-heading"><h2>${dgText('خطوات اليوم','Today’s steps')}</h2><b>${dgNum(done)} ${t('dt_of')} ${dgNum(review.length)}</b></div>
  <div class="dg-steps" aria-label="${t('dt_p')}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}">
- ${ids.map((_,index)=>`<span class="${index<finished.length?'dg-step-done':''}" aria-hidden="true">${index<finished.length?dgIcon('check'):''}</span>`).join('')}</div></div>
+ ${review.map((_,index)=>`<span class="${index<done?'dg-step-done':''}" aria-hidden="true">${index<done?dgIcon('check'):''}</span>`).join('')}</div></div>
  <div class="dg-sticker-progress"><div class="dg-stat-heading"><h2>${t('pg_t1')}</h2><b>${dgNum(sticker)} ${t('dt_of')} ${dgNum(25)}</b></div>
  <progress value="${sticker}" max="25" aria-label="${t('pg_t1')}"></progress></div>
  </section>
@@ -88,7 +84,7 @@ function dailyGardenView(){
  <section class="dg-reward" aria-labelledby="dg-reward-title">
  <img src="star-art/sprite-rocket.webp" width="100" height="100" alt="">
  <div><h2 id="dg-reward-title">${dgText('رحلة النجوم','Star journey')}</h2>
- <p>${complete?t('dt_unl'):t('dt_lockn')}</p></div>
+ <p>${complete?t('dt_unl'):dgText('بعد إكمال المهام، يراجعها وليّ أمرك ويفتح الرحلة لك.','Once you finish the tasks, your parent checks them and unlocks the journey.')}</p></div>
  ${complete?`<button type="button" class="dg-complete" onclick="go('star')">${t('dt_play')}</button>`:
  `<span class="dg-locked">${dgIcon('lock')}${dgText('مغلقة','Locked')}</span>`}</section>
  ${percent===100?`<p class="dg-finished" role="status">${dgText('أحسنت! أكملت تحدّيات اليوم.','Well done! You finished today’s challenges.')}</p>`:''}

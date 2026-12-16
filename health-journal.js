@@ -53,8 +53,8 @@ function hjCharacterPicker(age){
 function hjChooseCharacter(character){
  if(feelSaveMirrorCharacter(character))hjRefresh('hj-character-'+character);
 }
-function hjFigureImages(age,side){
- const base='health-art/map-'+age+'-'+feelMirrorCharacter+'-'+side;
+function hjFigureImages(age,side,character=feelMirrorCharacter){
+ const base='health-art/map-'+age+'-'+character+'-'+side;
  return '<image href="'+base+'.webp" width="200" height="400"/><image class="hj-figure-clothes" href="'+base+'-clothes.webp" width="200" height="400"/>';
 }
 function hjChooseArea(area,focus){
@@ -88,24 +88,24 @@ const HJ_ZONE_ART={
  arms:[23,103,154,9,21],
  legs:[18,232,164,10,25]
 };
-function hjZonePoints(age,side,area){
+function hjZonePoints(age,side,area,character=feelMirrorCharacter){
  if(!BM_ZONES[side].includes(area))return [];
- const landmark=HJ_BODY_LANDMARKS[age][feelMirrorCharacter][area];
+ const landmark=HJ_BODY_LANDMARKS[age][character][area];
  if(typeof landmark==='number')return [[100,landmark]];
  const [x,y]=landmark;
  return [[x,y],[200-x,y]];
 }
-function hjZoneHighlights(age,side,area){
+function hjZoneHighlights(age,side,area,character=feelMirrorCharacter){
  const [,,,rx,ry]=HJ_ZONE_ART[area];
- return hjZonePoints(age,side,area).map(([cx,cy])=>
+ return hjZonePoints(age,side,area,character).map(([cx,cy])=>
   `<ellipse class="hj-zone-highlight" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`
  ).join('');
 }
-function hjZoneThumbnail(age,area){
+function hjZoneThumbnail(age,area,character=feelMirrorCharacter){
  if(area==='other')return hjIcon('other');
  const side=area==='back'?'back':'front';
  const [x,y,size]=HJ_ZONE_ART[area];
- return `<svg class="hj-zone-thumb" viewBox="${x} ${y} ${size} ${size}" aria-hidden="true">${hjFigureImages(age,side)}${hjZoneHighlights(age,side,area)}</svg>`;
+ return `<svg class="hj-zone-thumb" viewBox="${x} ${y} ${size} ${size}" aria-hidden="true">${hjFigureImages(age,side,character)}${hjZoneHighlights(age,side,area,character)}</svg>`;
 }
 function hjZonePicker(){
  const age=ageNow(), side=ST.bm.view;
@@ -132,13 +132,13 @@ function hjZonePicker(){
   '<p class="hj-zone-count" role="status">'+(count?hjIcon('check')+hjText('عدد الأماكن المختارة','Places selected')+' <b>'+formattedCount+'</b>':hjText('يمكنك اختيار أكثر من مكان.','You can pick more than one place.'))+'</p></section></div>'+
   '<aside class="hj-zone-privacy">'+hjIcon('lock')+'<div><b>'+hjText('خصوصيتك مهمة','Your privacy matters')+'</b><p>'+t('bm_priv')+'</p></div></aside>';
 }
-function hjBodyFigure(age,side,strokes,{mini=false,areas=[]}={}){
+function hjBodyFigure(age,side,strokes,{mini=false,areas=[],character=feelMirrorCharacter}={}){
  const label=bmEsc(t('bm_fig')+' · '+t('bm_'+side));
- const markers=areas.flatMap(area=>hjZonePoints(age,side,area).map(([x,y])=>
+ const markers=areas.flatMap(area=>hjZonePoints(age,side,area,character).map(([x,y])=>
   `<circle class="hj-area-halo" cx="${x}" cy="${y}" r="13"/><circle class="hj-area-ring" cx="${x}" cy="${y}" r="7"/>`
  )).join('');
  return '<svg '+(mini?'':'id="bmsvg" tabindex="0" focusable="true"')+' class="hj-figure" viewBox="0 0 200 400" role="img" aria-label="'+label+'">'+
-  hjFigureImages(age,side)+'<g aria-hidden="true">'+markers+'</g><g '+(mini?'':'id="bmst"')+'>'+strokesSvg(strokes,FIGP[age],'var(--hj-mark)')+'</g>'+
+  hjFigureImages(age,side,character)+'<g aria-hidden="true">'+markers+'</g><g '+(mini?'':'id="bmst"')+'>'+strokesSvg(strokes,FIGP[age],'var(--hj-mark)')+'</g>'+
   (mini?'':'<circle id="bmcur" cx="100" cy="200" r="5" fill="none" stroke="var(--hj-deep)" stroke-width="1.5" style="display:none"/>')+'</svg>';
 }
 function hjMarkCount(bm){

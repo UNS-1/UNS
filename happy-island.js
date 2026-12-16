@@ -12,7 +12,7 @@ const HAPPY_ISLAND_GROUPS=[
 function happyIslandWord(ar,en){return ST.lang==='ar'?ar:en}
 function happyIslandCard([route,art,label]){
  const name=label?t(label):spUi().title;
- const practice=route==='star'&&!dtUnlocked()?spUi().practice:'';
+ const practice=route==='star'&&!dtUnlocked()?dgText('مغلقة بانتظار مراجعة الأهل','Locked pending parent review'):'';
  return `<button class="happy-island-card" data-happy-route="${route}" type="button" onclick="go('${route}')">
  <span class="happy-island-art"><img src="happy-art/${art}.webp" width="180" height="180" alt="" decoding="async"></span>
  <span class="happy-island-card-copy"><strong>${name}</strong>${practice?`<small>${practice}</small>`:''}</span>
