@@ -37,7 +37,7 @@ body:has(.health-journal) {
  padding:clamp(12px,2.2vw,26px);
  max-width:1160px;
  margin:0 auto;
- font-size:16px;
+ font-size:1rem;
 }
 .health-journal svg { width:1.5em;height:1.5em; flex:none; vertical-align:middle }
 .health-journal button {
@@ -57,7 +57,7 @@ body:has(.health-journal) {
 [dir="rtl"] .hj-back svg { transform:scaleX(-1) }
 .hj-progress { list-style:none; margin:0 0 18px; padding:8px; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:5px; background:var(--hj-soft); border-radius:14px }
 .hj-progress li { display:flex; justify-content:center; align-items:center; gap:5px; min-width:0; color:var(--hj-muted); padding:5px; min-height:34px; font-size:.82em; border-radius:9px; line-height:1.18 }
-.hj-progress li span { display:grid; flex:none; place-items:center; width:23px; height:23px; border-radius:50%; background:var(--hj-paper); font-size:12px; font-weight:800 }
+.hj-progress li span { display:grid; flex:none; place-items:center; width:23px; height:23px; border-radius:50%; background:var(--hj-paper); font-size:0.8125rem; font-weight:800 }
 .hj-progress li svg { width:19px; height:19px }
 .hj-progress li.current { background:var(--hj-deep); color:white }
 .hj-progress li.current span { color:var(--hj-deep) }

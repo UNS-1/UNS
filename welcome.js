@@ -57,7 +57,7 @@ function welcomeView(){
    </div>
    <div class="welcome-cast" role="group" aria-label="${x('اختر رفيقك','Pick your buddy')}">${COMP_TYPES.map(type=>`
     <button type="button" class="welcome-buddy" id="welcome-buddy-${type}" aria-pressed="${selected===type}" onclick="welcomeChoose('${type}')">
-     <span class="welcome-card-world buddy-world" data-buddy="${type}">${studioImage(current.t===type?current:{t:type,c:COMP_DEF[type]},'welcome-card-character',108)}</span><strong>${studioLabel(COMP_NAMES[type])}</strong></button>`).join('')}</div>
+     <span class="welcome-card-world buddy-world" data-buddy="${type}">${studioImage({t:type,c:COMP_DEF[type]},'welcome-card-character',108)}</span><strong>${studioLabel(COMP_NAMES[type])}</strong></button>`).join('')}</div>
   </section>
   <section class="welcome-adults" aria-labelledby="welcome-adults-title">
    <h2 id="welcome-adults-title">${x('للأهل وفريق التمريض','For families and nursing teams')}</h2>

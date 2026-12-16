@@ -32,7 +32,7 @@ body:has(.happy-island)>header button { background:transparent; border-color:tra
 body:has(.happy-island)>header #th .dot { border-color:var(--island-paper) }
 .happy-island {
  max-width:960px; min-width:0; margin:0 auto;
- color:var(--island-ink); font-size:16px;
+ color:var(--island-ink); font-size:1rem;
 }
 .happy-island :is(h1,h2,p) { margin:0; letter-spacing:normal }
 .happy-island button {
@@ -103,7 +103,7 @@ body:has(.happy-island)>header #th .dot { border-color:var(--island-paper) }
  body:has(.happy-island)>header #top { grid-column:1/-1; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2px }
  :root body:has(.happy-island)>header #top button { min-width:0; line-height:1.3; padding:3px 2px }
  body:has(.happy-island)>header #th .dot { min-width:30px; min-height:30px; height:30px }
- .happy-island { font-size:15px }
+ .happy-island { font-size:0.9375rem }
  .happy-island-hero { min-height:0; display:flex; flex-direction:column; border-radius:15px }
  .happy-island-scenery { order:-1; height:clamp(151px,42vw,221px); object-position:62% 48% }
  .happy-island-copy { padding:12px 14px; gap:5px }

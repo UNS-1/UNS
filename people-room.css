@@ -28,7 +28,7 @@ body:has(.people-room)>header {
 }
 body:has(.people-room)>header button { background:transparent; border-color:transparent; box-shadow:none; color:var(--people-accent) }
 body:has(.people-room)>header #th .dot { border-color:var(--people-paper) }
-.people-room { max-width:930px; min-width:0; margin:0 auto; font-size:16px; color:var(--people-ink) }
+.people-room { max-width:930px; min-width:0; margin:0 auto; font-size:1rem; color:var(--people-ink) }
 .people-room :is(h1,h2,h3,p,figure) { margin:0; letter-spacing:normal }
 .people-room h2 { font-size:1.24em; color:var(--people-accent); line-height:1.35 }
 .people-room h3 { font-size:1.02em; line-height:1.4 }
@@ -133,7 +133,7 @@ body:has(.people-room)>header #th .dot { border-color:var(--people-paper) }
  body:has(.people-room)>header #top { grid-column:1/-1; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2px }
  :root body:has(.people-room)>header #top button { min-width:0; line-height:1.3; padding:3px 2px }
  body:has(.people-room)>header #th .dot { min-width:30px; min-height:30px; height:30px }
- .people-room { font-size:15px }
+ .people-room { font-size:0.9375rem }
  .people-tabs { margin-block:8px }
  .people-relations { grid-template-columns:repeat(3,minmax(0,1fr)) }
  .people-profile-top { grid-template-columns:46px minmax(0,1fr) auto }

@@ -72,7 +72,7 @@
   .pz-setup-panel { gap: 16px; padding: 0; }
   .pz-scenes { gap: 9px; }
   .pz-scenes button { padding: 5px; font-size: clamp(14px, 1.1vw, 17px); }
-  .pz-room .pz-field, .pz-room .pz-recommend { font-size: 16px; }
+  .pz-room .pz-field, .pz-room .pz-recommend { font-size: 1rem; }
   .pz-room .pz-primary { min-block-size: 50px; }
   .pz-game {
     grid-template-columns: minmax(0, 1.5fr) minmax(310px, 1fr);
@@ -90,7 +90,7 @@
   .paint-workspace :is(.paint-tools, .paint-paper) { padding: clamp(12px, 1.35vw, 23px); }
   .paint-tools { gap: 12px; }
   .paint-tools h2 { font-size: 23px; }
-  .paint-room .paint-instruction, .paint-room .paint-custom { font-size: 17px; }
+  .paint-room .paint-instruction, .paint-room .paint-custom { font-size: 1.0625rem; }
   .paint-swatches { gap: 8px; }
   .paint-room button.paint-swatch { min-block-size: clamp(49px, 6.4svh, 68px); }
   .paint-swatch i { inline-size: 35px; block-size: 35px; }
@@ -112,13 +112,13 @@
 
   .bb-journey { gap: 10px; margin-block-end: var(--wide-gap); }
   .bb-route { gap: 10px; }
-  .bb button.bb-stop { min-block-size: 51px; padding: 8px 12px; font-size: 17px; }
+  .bb button.bb-stop { min-block-size: 51px; padding: 8px 12px; font-size: 1.0625rem; }
   .bb-layout { grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); gap: var(--wide-gap); }
   .bb-layout :is(.bb-hero, .bb-stage, .bb-finish) { padding: clamp(14px, 1.35vw, 24px); }
   .bb-hero h2 { font-size: clamp(21px, 1.6vw, 27px); }
   .bb-stage { gap: 12px; }
   .bb-wd { font-size: clamp(23px, 1.9vw, 32px); }
-  .bb-q, .bb-guide-line, .bb-toolbar { font-size: 16px; }
+  .bb-q, .bb-guide-line, .bb-toolbar { font-size: 1rem; }
   .bb .bbody { max-inline-size: 124px; }
   .bb-grid { gap: 10px; }
 }

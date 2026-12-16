@@ -1,0 +1,89 @@
+:root { font-size:112.5%; }
+body { font-size:1.0625rem; line-height:1.65; }
+
+#site-header button.garden-brand { font-size:clamp(1.28rem,2.35vw,1.8rem); }
+#site-header :is(#top,.site-tools) button { font-size:.83rem; padding:6px 10px; }
+#site-header #top button { font-weight:850; }
+#site-header .site-tools button { font-size:.8rem; }
+#app .site-back { font-size:.92rem; }
+#ft { font-size:.82rem; }
+#app :where(.nurse-desk,.family-garden) :is(input,textarea,select) { font-size:1rem; }
+#app :where(.nurse-desk,.family-garden) :is(button,a.nurse-account-button,a.family-secondary,summary,label) {
+ font-size:max(.94rem,16px);
+}
+#app :where(.nurse-desk,.family-garden) :is(.nurse-demo-entry p,.nurse-desk-header p,.nurse-directory-heading p,.nurse-file-heading p,.nurse-record-body,.nurse-record p,.family-action-card small,.family-item p,.family-caption,.family-empty,.family-child dt) {
+ font-size:.9rem;
+}
+#app :where(.nurse-file-tabs,.family-action-card,.nurse-entry-options) {
+ min-inline-size:0;
+ overflow-wrap:anywhere;
+}
+
+/* Related destinations share one row at everyday phone and desktop widths. */
+.uns-welcome .welcome-adults {
+ padding:clamp(10px,2.4vw,30px);
+ gap:clamp(9px,1.4vw,19px);
+}
+.uns-welcome .welcome-adult-actions {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ align-items:stretch;
+ gap:clamp(7px,1.55vw,22px);
+}
+.uns-welcome button.welcome-adult-card {
+ display:grid; grid-template-columns:clamp(66px,10vw,145px) minmax(0,1fr); align-items:center;
+ gap:clamp(6px,1.65vw,25px); min-block-size:clamp(112px,15vw,180px);
+ border-color:#c7d9ca; border-radius:17px; padding:clamp(8px,1.7vw,24px);
+ background:#fffef9; line-height:1.34;
+}
+.uns-welcome button.welcome-adult-card:nth-child(2) { border-color:#cfdae9; background:#fbfdff; }
+.uns-welcome button.welcome-adult-card:hover { border-color:var(--start-accent); background:#f0f6ee; }
+.welcome-adult-card img { width:100%; height:auto; max-block-size:134px; object-fit:contain; }
+.welcome-adult-card span { min-inline-size:0; gap:4px; }
+.welcome-adult-card strong { font-size:clamp(1rem,2.35vw,1.65rem); }
+.welcome-adult-card small { font-size:clamp(.86rem,1.35vw,1.05rem); line-height:1.45; }
+.welcome-cast .welcome-buddy strong { font-size:.86rem; }
+
+@media (min-width:1050px) {
+ :root { font-size:125%; }
+ #app:has(> :is(.nurse-desk,.family-garden,.care-workspace)) {
+   --care-gap:clamp(16px,1.5vw,27px);
+   inline-size:calc(100% - clamp(40px,6vw,144px));
+   max-inline-size:clamp(1240px,88vw,1840px);
+   padding:clamp(19px,3.2vh,36px) 0 38px;
+ }
+ #app > :is(.nurse-desk,.family-garden,.care-workspace) { inline-size:100%; max-inline-size:none; gap:var(--care-gap); }
+ .nurse-desk.nurse-desk-gate { grid-template-columns:minmax(0,1fr) minmax(0,1.16fr); }
+ .nurse-gate-art { min-block-size:clamp(395px,54svh,580px); }
+ .nurse-gate-copy,.family-cover > div { padding:clamp(28px,4vw,68px); gap:17px; }
+ .family-cover > img { min-block-size:clamp(300px,40svh,450px); max-block-size:450px; }
+ .nurse-desk .nurse-card,.family-garden .family-sheet { padding:clamp(18px,2.1vw,35px); gap:16px; }
+ .nurse-patient-row { grid-template-columns:minmax(0,1fr) minmax(155px,20%) auto; padding:14px; }
+ .nurse-patient-identity img,.nurse-file-heading img { inline-size:57px; block-size:57px; }
+ .nurse-desk .nurse-desk-header,.nurse-desk .nurse-file-heading { padding:clamp(15px,1.8vw,28px); }
+ .nurse-file-tabs { gap:8px; padding:6px; }
+ .nurse-desk .nurse-file-tabs button { min-block-size:55px; }
+ .nurse-record-list { gap:11px; }
+ .nurse-desk .nurse-record { padding:clamp(14px,1.6vw,24px); }
+ .family-garden .family-action-grid,.family-garden .family-gate-fields,.family-garden .family-section-grid { gap:var(--care-gap); }
+ .family-garden button.family-action-card {
+   grid-template-columns:clamp(80px,7.15vw,126px) minmax(0,1fr) auto;
+   min-block-size:clamp(108px,13vh,150px); gap:clamp(12px,1.4vw,22px); padding:12px 17px;
+ }
+ .family-action-card img { width:min(100%,108px); height:auto; }
+ .family-action-card strong { font-size:1.09rem; }
+}
+@media (max-width:750px) {
+ #site-header :is(#top,.site-tools) button { padding:5px 4px; }
+ .nurse-desk .nurse-file-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:520px) {
+ .uns-welcome button.welcome-adult-card {
+   grid-template-columns:minmax(0,1fr); justify-items:start; align-content:start;
+   min-block-size:144px; gap:5px;
+ }
+ .welcome-adult-card img { inline-size:59px; }
+}
+@media (max-width:380px) {
+ .welcome-cast { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}

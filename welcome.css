@@ -55,17 +55,10 @@ main:has(>.uns-welcome) { max-width:1190px; padding:clamp(11px,2.1vw,22px); }
  .welcome-cast { gap:4px; }
  .welcome-buddy strong { font-size:.73rem; }
 }
- position:absolute; display:grid; place-items:end center; z-index:-1; pointer-events:none;
- inset-inline-start:45%; inset-inline-end:10%; inset-block-start:25%; inset-block-end:9%;
-}
-.welcome-adult-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
 .uns-welcome .welcome-adult-card { text-align:start; gap:8px; min-width:0; }
 .welcome-adult-card img { flex:none; width:55px; height:52px; }
 .welcome-adult-card span { display:grid; gap:2px; }
 .welcome-adult-card small { font-weight:650; color:var(--start-muted); line-height:1.3; }
-@media(max-width:720px){
- .welcome-adult-actions { grid-template-columns:minmax(0,1fr); }
-}
 
 .welcome-hero.has-world .welcome-lead { background:#fbf3e4 }
 .welcome-world-stage { grid-column:2; grid-row:1; position:relative; min-width:0; min-height:0 }

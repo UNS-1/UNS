@@ -99,7 +99,7 @@ function onbCompanions(draft){
  const x=studioWords,comp=draft.comp,colors=studioColors(comp.t);
  const looks=[[x('بدون لبسة','No outfit')],...STUDIO_WARDROBE[comp.t].outfits.map(labels=>[studioLabel(labels)])];
  return `<div class="onb-cast" role="group" aria-label="${x('الرفاق','Buddies')}">${COMP_TYPES.map(type=>`<button type="button" id="onb-friend-${type}" aria-pressed="${comp.t===type}"
-  onclick="onbSelect('friend','${type}')">${studioImage(comp.t===type?comp:{t:type,c:COMP_DEF[type]},'onb-cast-art',82)}
+  onclick="onbSelect('friend','${type}')">${studioImage({t:type,c:COMP_DEF[type]},'onb-cast-art',82)}
   <strong>${studioLabel(COMP_NAMES[type])}</strong></button>`).join('')}</div>
   <details class="onb-optional" ${draft.wardrobe?'open':''}>
    <summary onclick="ST.onboarding.wardrobe=!this.parentElement.open">${x('اللون واللبسة','Color and outfit')}</summary>
