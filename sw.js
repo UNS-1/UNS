@@ -1,10 +1,11 @@
 /* Cache the welcome shell first. Other pages and art are cached only when used. */
-const V='uns-visual-identity-v2';
+const V='uns-visual-identity-v3';
 const CORE=[
- './index.html','./welcome.js','./welcome.css','./welcome-art/gateway-mobile.webp',
+ './index.html','./welcome.js?build=20261216b','./welcome.css?build=20261216b','./welcome-art/gateway-mobile.webp',
  './welcome-art/gateway.webp','./site-back.css','./site-back.js','./theme.css','./theme.js',
- './home-garden.css','./home-garden.js','./fonts/fonts.css','./onboarding.js','./onboarding.css',
- './site-navigation.js','./site-navigation.css'
+ './home-garden.css?build=20261216b','./home-garden.js?build=20261216b','./fonts/fonts.css','./onboarding.js?build=20261216b','./onboarding.css?build=20261216b',
+ './site-navigation.js?build=20261216b','./site-navigation.css?build=20261216b',
+ './daily-garden.js?build=20261216b','./family-daily.js?build=20261216b','./catalog.js?build=20261216b'
 ];
 const scope=new URL(self.registration.scope);
 const welcome=new URL('index.html',scope).href;
@@ -24,7 +25,8 @@ self.addEventListener('fetch',event=>{
   relative==='app.html'||relative==='config.js'||relative.startsWith('auth/')||relative.startsWith('rest/'))return;
  event.respondWith(caches.open(V).then(async cache=>{
   try{
-   const response=await fetch(request);
+   const revalidate=request.mode==='navigate'||(/\.(?:js|css)$/.test(url.pathname)&&!url.searchParams.has('build'));
+   const response=await fetch(request,revalidate?{cache:'no-cache'}:undefined);
    if(response.status===200){
     event.waitUntil(cache.put(request,response.clone()).catch(()=>{}));
    }
