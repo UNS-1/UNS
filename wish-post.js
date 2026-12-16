@@ -149,7 +149,7 @@ function wishPostView(){
  const backAction=ST.wpArchive?'wpShowArchive(false)':picking||ST.wpDelivery?"go('home')":ST.wmsg===1?'wpRestart()':'wpChangeStamp()';
  return `<section class="wish-post" data-wish-step="${picking?'stamps':ST.wpArchive?'archive':'envelope'}" aria-labelledby="wp-title">
  <div class="wp-nav">
- <button type="button" onclick="${backAction}">${t('back')}</button>
+ ${siteBack(backAction)}
  ${entries.length&&!ST.wpArchive&&!ST.wpDelivery?`<button type="button" onclick="wpShowArchive(true)">${wpText('الأمنيات المُرسلة','Sent wishes')}</button>`:''}
  </div>
  <div class="wp-hero"><h1 id="wp-title" tabindex="-1">${wpText('بريد الأمنيات','Wish Post')}</h1>

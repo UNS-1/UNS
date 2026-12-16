@@ -11,7 +11,7 @@ function familyGardenGate(){
  const x=studioWords;
  return `<section class="family-garden family-gate" aria-labelledby="work-title">
   <div class="family-cover">
-   <div><h1 id="work-title">${gardenAreaLabels().care}</h1><p>${x('كل ما يساعدكم على مرافقة طفلكم في يومه، في مكان واحد.','Everything you need to be part of your child’s day, in one place.')}</p></div>
+   <div>${siteBack('welcomeFirst()')}<h1 id="work-title">${gardenAreaLabels().care}</h1><p>${x('كل ما يساعدكم على مرافقة طفلكم في يومه، في مكان واحد.','Everything you need to be part of your child’s day, in one place.')}</p></div>
    <img src="family-art/window.webp" width="900" height="600" alt="" fetchpriority="high">
   </div>
   <div class="family-gate-fields">
@@ -33,7 +33,7 @@ function familyGardenGate(){
    <aside class="family-sheet family-account">
     ${familySymbol('lock')}<h2>${x('حساب ولي الأمر','Parent account')}</h2>
     <p>${x('ادخلوا إلى حسابكم أو أنشئوا حسابًا جديدًا.','Sign in to your account or create a new one.')}</p>
-    <a class="family-secondary" href="https://uns-1.github.io/UNS/app.html">${x('الانتقال إلى الحساب','Go to account')}</a>
+    <a class="family-secondary" href="app.html">${x('الانتقال إلى الحساب','Go to account')}</a>
    </aside>
   </div>
  </section>`;
@@ -134,18 +134,15 @@ function familyLearningItem({title,shown,toggle,open,videoId}){
 }
 function acParent(){
  acEnsure();
- const x=studioWords,active=acActive().length,category=LSEC.some(s=>s[0]===ST.acs)?ST.acs:'body';
+ const x=studioWords,active=acActive().length;
  return `<div id="acp">
   <div class="family-learning-summary">
    <p>${x('اختاروا حتى 3 مواد لتظهر في تحديات اليوم.','Choose up to three items for today’s challenges.')}</p>
    <span class="family-state" data-on="true"><bdi>${active} / 3</bdi></span>
   </div>
   ${ST.acmsg?`<p class="family-status" role="status">${acMsgTxt()}</p>`:''}
-  <div class="family-section-grid">
-   <section class="family-sheet"><h3>${x('مكتبة القصص العلمية','Science story library')}</h3>
-    <div class="family-buttons" role="group" aria-label="${x('أقسام المكتبة','Library sections')}">${LSEC.map(s=>`<button type="button" aria-pressed="${category===s[0]}" onclick="ST.acs='${s[0]}';R()">${x(s[2],s[3])}</button>`).join('')}</div>
-    <ul class="family-list">${LIB.filter(article=>article.s===category).map(article=>familyLearningItem({title:lL(article.t),shown:D.ac.l.includes(article.i),toggle:`acTogL('${article.i}')`,open:`acPrevL('${article.i}')`})).join('')}</ul>
-   </section>
+  ${hospitalShelf(true)}
+  <div class="family-section-grid hospital-custom">
    <section class="family-sheet"><h3>${x('فيديوهات تختارونها','Videos you choose')}</h3>
     <form class="family-form" onsubmit="acAddV();return false">
      <label for="acvt">${x('عنوان الفيديو','Video title')}</label>
@@ -194,7 +191,7 @@ function familyGardenView(){
     <div><dt>${x('ملف الطفل','Child file')}</dt><dd>${ptName(current)}</dd></div>
     <div><dt>${x('الممرض/ة','Nurse')}</dt><dd>${current.nurseName?esc(current.nurseName):x('لم يُحدّد بعد','Not assigned yet')}</dd></div>
    </dl></div>
-   <div class="family-buttons"><button type="button" onclick="go('home')">${x('العودة للرئيسية','Back to home')}</button>
+   <div class="family-buttons">${siteBack("welcomeAdultHome('care')",x('الرئيسية','Home'))}
     <button type="button" onclick="clearFamilySession();go('home')">${x('تسجيل الخروج','Sign out')}</button></div></div>
    <img src="family-art/window.webp" width="900" height="600" alt="" fetchpriority="high">
   </div>
@@ -202,7 +199,7 @@ function familyGardenView(){
  </section>`;
  const {label,image}=FAMILY_ACTIONS[tab];
  return `<section class="family-garden family-page" aria-labelledby="family-section-title">
-  <button class="family-back" type="button" onclick="familyGardenOpen('start')"><i class="family-chevron" aria-hidden="true"></i>${x('منطقة الأهل','Parents area')}</button>
+  ${siteBack("familyGardenOpen('start')",x('منطقة الأهل','Parents area'),'family-back')}
   <header class="family-page-head"><img src="${image}" width="82" height="70" alt=""><h1 id="family-section-title" tabindex="-1">${x(...label)}</h1></header>
   ${views[tab]()}
  </section>`;

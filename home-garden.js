@@ -55,7 +55,8 @@ function homeGardenView(){
  return `<div class="home-garden">
   <section class="garden-welcome" aria-labelledby="garden-title">
    <div class="garden-intro">
-    <h1 id="garden-title">${welcome}</h1>
+    ${siteBack("go('landing')")}
+    <h1 id="garden-title" tabindex="-1">${welcome}</h1>
     <p class="garden-lede">${studioWords('ماذا تحب أن تفعل اليوم؟','What would you like to do today?')}</p>
     ${greeting?`<p class="garden-greeting">${esc(greeting)}</p>`:''}
     <div class="garden-actions">

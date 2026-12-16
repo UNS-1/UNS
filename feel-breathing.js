@@ -195,7 +195,7 @@ function feelBreathView() {
   <strong class="feel-breath-countdown" data-breath-countdown role="status" aria-live="polite" aria-atomic="true" hidden></strong>`;
  return `<section class="feel-mirror feel-breathe" data-breath-kind="${guide.kind}" aria-labelledby="feel-breath-title">
   <div class="feel-breath-top">
-   <button type="button" onclick="feelBreathClose()">${copy.back}</button>
+   ${siteBack('feelBreathClose()',copy.back)}
    <h1 id="feel-breath-title" tabindex="-1">${copy.title}</h1>
   </div>
   <div class="feel-breath-layout">

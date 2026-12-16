@@ -69,7 +69,7 @@ function gardenSettingsView(){
  const comp=compOf();
  return `<section class="care-workspace work-settings kid-settings" aria-labelledby="work-title">
   <div class="kid-studio">
-   <div class="kid-studio-copy"><h1 id="work-title">${t('n_set')}</h1>
+   <div class="kid-studio-copy">${siteBack("go('home')")}<h1 id="work-title">${t('n_set')}</h1>
     <p>${studioWords('اجعل عالمك يشبهك.','Make your world your own.')}</p>
     <button type="button" class="pri" onclick="go('companion')">${t('cp_meet')}</button>
    </div>

@@ -108,7 +108,7 @@ function feelHasGameReturn(){
 function feelActivitiesView(){
  return `<section class="feel-mirror feel-activity-page" aria-labelledby="feel-activities-title">
   <div class="feel-room-heading">
-   <button type="button" class="feel-activity-back" onclick="feelReturnToMirror()">${feelWords('العودة إلى مشاعري','Back to My Feelings')}</button>
+   ${siteBack('feelReturnToMirror()',feelWords('مشاعري','My Feelings'),'feel-activity-back')}
    <h1 id="feel-activities-title">${feelWords('ألعاب وأنشطة لك','Games and activities for you')}</h1>
   </div>
   <p class="feel-activity-intro">${feelWords('اختر ما ترغب في تجربته الآن، أو ارجع إلى مشاعري لاختيار شيء آخر.','Choose anything you’d like to try, or go back to My Feelings for something different.')}</p>
@@ -145,7 +145,7 @@ function feelRestoreMirror(){
 
 function feelReturnBanner(){
  if(!feelReturnDraft||ST.view==='feel'||ST.view.startsWith('feel-')||feelHasGameReturn())return '';
- return `<div class="feel-return-banner"><button type="button" onclick="feelReturnToMirror()">${feelWords('العودة إلى مشاعري','Back to My Feelings')}</button></div>`;
+ return `<div class="feel-return-banner">${siteBack('feelReturnToMirror()',feelWords('مشاعري','My Feelings'))}</div>`;
 }
 
 function feelForgetSupport(key){
@@ -271,7 +271,7 @@ function feelSupportView(key){
  const natureArt=playing?.group==='nature'?playing.id:'soft-rain';
  const roomArt=key==='music'&&room.audioGroup==='nature'?`feel-art/audio-${natureArt}.webp`:`feel-art/support-${feelSupportArt(key)}.webp`;
  return `<section class="feel-mirror feel-support-room feel-room-${key}" aria-labelledby="feel-support-title">
- <div class="feel-room-heading"><button type="button" onclick="feelReturnToMirror()">${feelWords('العودة إلى مشاعري','Back to My Feelings')}</button><h1 id="feel-support-title">${feelWords(titleAr,titleEn)}</h1></div>
+ <div class="feel-room-heading">${siteBack('feelReturnToMirror()',feelWords('مشاعري','My Feelings'))}<h1 id="feel-support-title">${feelWords(titleAr,titleEn)}</h1></div>
  <div class="feel-room-layout">
  <div class="feel-room-picture ${room.warmed?'warmed':''}" aria-hidden="true"><img src="${roomArt}" alt="" width="176" height="176"></div>
  <div class="feel-room-panel"><p>${feelWords(textAr,textEn)}</p>${controls}</div>

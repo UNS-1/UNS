@@ -1,6 +1,7 @@
 function nurseDeskGate(){
  return `<section class="nurse-desk nurse-desk-gate" aria-labelledby="nurse-desk-title">
   <div class="nurse-gate-copy">
+   ${siteBack('welcomeFirst()')}
    <h1 id="nurse-desk-title">${gardenAreaLabels().nurse}</h1>
    <p class="nurse-lede">${studioWords('افتح ملفات المرضى وراجع التقارير من مكان واحد.','Open patient files and review their reports in one place.')}</p>
    <div class="nurse-entry-options">
@@ -8,7 +9,7 @@ function nurseDeskGate(){
      <button class="nurse-primary" type="button" onclick="nurseDemoSignIn()">${studioWords('جرّب اللوحة','Try the dashboard')}</button>
     </div>
     <div class="nurse-demo-entry">
-     <a class="nurse-account-button" href="https://uns-1.github.io/UNS/app.html">${studioWords('حساب التمريض','Nursing account')}</a>
+     <a class="nurse-account-button" href="app.html">${studioWords('حساب التمريض','Nursing account')}</a>
      <p>${studioWords('دخول أو إنشاء حساب.','Sign in or create an account.')}</p>
     </div>
    </div>
@@ -447,7 +448,7 @@ function nurseDeskFile(patient){
  ];
  const selected=tabs.find(([key])=>key===ST.nurseDeskTab)||tabs[0];
  return `<div class="nurse-file">
-  <button class="nurse-back" type="button" onclick="nurseDeskBack()">${x('العودة إلى ملفات المرضى','Back to patient files')}</button>
+  ${siteBack('nurseDeskBack()',x('ملفات المرضى','Patient files'),'nurse-back')}
   <div class="nurse-file-heading">${ptAv(patient)}<div><h2 id="nurse-file-title" tabindex="-1">${patient.live&&!ST.nick?x('ملف أُنس','Uns sample'):ptName(patient)}</h2>
    ${ptAb(patient)?`<p><bdi>${ptAb(patient).replace('-','–')}</bdi></p>`:''}</div></div>
   <nav class="nurse-file-tabs" aria-label="${x('أقسام الملف','Patient file sections')}">
@@ -463,6 +464,6 @@ function nurseDeskView(){
   <div class="nurse-desk-header"><div><h1 id="nurse-desk-title" tabindex="-1">${gardenAreaLabels().nurse}</h1>
    </div>
    <button type="button" onclick="nurseLock()">${studioWords('قفل لوحة التمريض','Lock dashboard')}</button></div>
-  ${ptCur()?nurseDeskFile(ptCur()):nurseDeskList()}
+  ${ptCur()?nurseDeskFile(ptCur()):siteBack('welcomeFirst()')+nurseDeskList()}
  </section>`;
 }

@@ -63,7 +63,7 @@ function dailyGardenView(){
  const rows=ids.map(id=>id==='planner'?dgFamilyPlan(finished.includes(id)):
   CH_IDS.includes(id)?dgChallenge(id,finished.includes(id)):dgDailyActivity(id,finished.includes(id)));
  return `<section class="daily-garden" id="dt" aria-labelledby="dtT">
- <div class="dg-top"><button type="button" class="dg-nav" onclick="go('home')">${dgIcon('back')}${t('back')}</button>
+ <div class="dg-top">${siteBack("go('home')")}
  <button type="button" class="dg-nav" data-daily-focus="timer" aria-pressed="${!!dtShow}" onclick="dtTog();dgRefreshFocus('timer')">${dgIcon('clock')}${dgText('وقت التجديد','Renewal timer')}</button></div>
  <div class="dg-hero">
  <div class="dg-hero-copy"><h1 id="dtT">${t('dt_t')}</h1>

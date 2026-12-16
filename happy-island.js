@@ -21,7 +21,7 @@ function happyIslandCard([route,art,label]){
 function happyIslandView(){
  return `<section class="happy-island" aria-labelledby="happy-island-title">
  <div class="happy-island-nav">
-  <button type="button" onclick="go('home')">${t('back')}</button>
+  ${siteBack("go('home')")}
   <button type="button" onclick="go('jour')">${t('jour')}</button>
  </div>
  <section class="happy-island-hero" aria-labelledby="happy-island-title">

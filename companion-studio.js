@@ -155,7 +155,7 @@ function companionStudioView(){
  const tab=ST.companionStudioTab||'cast';
  return `<section class="companion-studio" aria-labelledby="studio-title">
  <div class="studio-heading"><h1 id="studio-title">${studioWords('رفيقي','My companion')}</h1>
- <button class="studio-back" type="button" onclick="go('home')">${t('back')}</button></div>
+ ${siteBack("go('home')",'','studio-back')}</div>
  <div class="studio-layout">
  <div class="studio-stage">
  <img class="studio-room-art" src="buddy-art/studio.webp" width="1200" height="800" alt="">

@@ -1,50 +1,54 @@
-.garden-brand { display:none }
-body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden)) {
+body {
  --garden-paper:#fffcf5;
  --garden-ink:#292442;
  --garden-accent:#594084;
  --garden-line:#e6ddef;
  --garden-wash:#f6f0fa;
  --garden-ink-subtle:#615973;
+}
+body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden,.welcome-onboarding,.hospital-shelf,.hospital-watch,.uns-welcome)) {
  background:linear-gradient(180deg,#fffcf7 7rem,var(--garden-wash) 37rem,#fffcf7 68rem);
  color:var(--garden-ink);
 }
-:root[data-th="gar"] body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden)) { --garden-accent:#3e634b; --garden-line:#dce7db; --garden-wash:#edf5e8 }
-:root[data-th="sea"] body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden)) { --garden-accent:#2d6281; --garden-line:#d7e7ee; --garden-wash:#eaf5fa }
-:root[data-th="cl"] body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden)) { --garden-accent:#84496c; --garden-line:#eddae7; --garden-wash:#f9eef5 }
-:root[data-th="sun"] body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden)) { --garden-accent:#835a2e; --garden-line:#eddfca; --garden-wash:#faf0da }
-body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header {
+:root[data-th="gar"] body { --garden-accent:#3e634b; --garden-line:#dce7db; --garden-wash:#edf5e8 }
+:root[data-th="sea"] body { --garden-accent:#2d6281; --garden-line:#d7e7ee; --garden-wash:#eaf5fa }
+:root[data-th="cl"] body { --garden-accent:#84496c; --garden-line:#eddae7; --garden-wash:#f9eef5 }
+:root[data-th="sun"] body { --garden-accent:#835a2e; --garden-line:#eddfca; --garden-wash:#faf0da }
+.site-header {
  position:static; display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:center;
  gap:10px clamp(9px,2.1vw,28px); padding:10px max(16px,calc((100vw - 1170px)/2));
  background:#fffcf7; border-radius:0; border-bottom:1px solid var(--garden-line); box-shadow:none;
 }
-body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header b { overflow:hidden; line-height:1.25 }
-body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header .original-brand { display:none }
-body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header .garden-brand {
- display:flex; gap:7px; align-items:center; color:var(--garden-accent); font-family:Tajawal,Nunito,sans-serif;
- font-size:clamp(20px,3.2vw,30px); font-weight:1000;
+body > header button.garden-brand {
+ display:inline-flex; gap:7px; align-items:center; justify-self:start; min-height:42px;
+ padding:3px 8px; color:var(--garden-accent,var(--tx)); font-family:Tajawal,Nunito,sans-serif;
+ font-size:clamp(20px,3.2vw,30px); font-weight:900; line-height:1.25;
+ border:0; border-radius:10px; background:transparent; box-shadow:none; white-space:nowrap;
 }
 .garden-brand i { color:#9e6e34; font-style:normal; font-size:.75em }
-body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header #top { display:flex; justify-content:center; gap:6px; margin:0; flex-wrap:nowrap }
-body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header button {
+body > header button.garden-brand:hover { background:var(--garden-wash,#f3edf8); color:var(--garden-accent,#594084); }
+body > header button.garden-brand:focus-visible { outline:3px solid currentColor; outline-offset:2px; }
+#ft:focus-visible { outline:2px solid currentColor; outline-offset:-4px; }
+.site-header #top { display:flex; justify-content:center; gap:6px; margin:0; flex-wrap:nowrap }
+.site-header button:not(.garden-brand) {
  color:var(--garden-accent); background:transparent; border:0; border-radius:9px; box-shadow:none;
  min-height:42px; padding:5px 10px; font-size:.84rem; white-space:nowrap;
 }
-body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header #top button[aria-current="page"] {
+.site-header #top button[aria-current="page"] {
  background:var(--garden-wash); box-shadow:inset 0 0 0 1px var(--garden-line);
 }
-body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header #th { display:flex; gap:6px; justify-content:center; flex-wrap:nowrap; margin:0 }
-body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header #th .dot { min-height:25px; min-width:25px; width:25px; height:25px; padding:0; border:1px solid #fff }
-body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header #th .dot[aria-pressed="true"] { outline:2px solid var(--garden-accent); outline-offset:2px }
-body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header>span:last-child { display:flex; justify-content:end; gap:1px }
-body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>footer { color:var(--garden-ink-subtle); background:transparent }
+.site-header #th { display:flex; gap:6px; justify-content:center; flex-wrap:nowrap; margin:0 }
+.site-header #th .dot { min-height:25px; min-width:25px; width:25px; height:25px; padding:0; border:1px solid #fff }
+.site-header #th .dot[aria-pressed="true"] { outline:2px solid var(--garden-accent); outline-offset:2px }
+.site-header>span:last-child { display:flex; justify-content:end; gap:1px }
+body > #ft { color:var(--garden-ink-subtle); background:transparent }
 main:has(>.home-garden) { max-width:1220px; padding:clamp(11px,2.1vw,25px); }
 .home-garden { color:var(--garden-ink); display:grid; gap:25px }
 .home-garden :is(h1,h2,p) { margin:0; line-height:1.35 }
 .home-garden h2 { font-size:clamp(1.28rem,2.3vw,1.83rem); color:var(--garden-ink) }
 .home-garden button { font-family:inherit; }
 .home-garden button:focus-visible,
-body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header button:focus-visible { outline:3px solid var(--garden-accent); outline-offset:3px }
+.site-header button:focus-visible { outline:3px solid var(--garden-accent); outline-offset:3px }
 .garden-welcome {
  display:grid; grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr); min-height:360px;
  background:var(--garden-paper); border:1px solid var(--garden-line); border-radius:24px; overflow:hidden;
@@ -128,13 +132,13 @@ body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header bu
 .garden-suggestion p { font-size:.91rem; font-weight:750; line-height:1.5; }
 .home-garden .garden-suggestion-actions button { min-height:44px; font-size:.82rem; }
 @media(max-width:690px){
- body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header { grid-template-columns:1fr auto; gap:4px 7px; padding:7px 11px; }
- body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header b { grid-area:1/1; }
- body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header>span:last-child { grid-area:1/2; }
- body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header #top { grid-area:2/1; justify-content:start; gap:1px }
- body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header #th { grid-area:2/2; gap:5px }
- body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header #th .dot { min-height:22px; min-width:22px; width:22px; height:22px }
- body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header button { padding:5px 6px; font-size:.74rem }
+ .site-header { grid-template-columns:1fr auto; gap:4px 7px; padding:7px 11px; }
+ .site-header .garden-brand { grid-area:1/1; }
+ .site-header>span:last-child { grid-area:1/2; }
+ .site-header #top { grid-area:2/1; justify-content:start; flex-wrap:wrap; gap:1px }
+ .site-header #th { grid-area:2/2; gap:5px }
+ .site-header #th .dot { min-height:22px; min-width:22px; width:22px; height:22px }
+ .site-header button:not(.garden-brand) { padding:5px 6px; font-size:.74rem }
  .home-garden { gap:19px }
  .garden-welcome { grid-template-columns:minmax(0,1fr); min-height:0; border-radius:19px }
  .garden-intro { grid-area:auto; padding:18px 15px 15px; gap:6px }

@@ -1,0 +1,57 @@
+.hospital-shelf,.hospital-watch {
+ --hp:#203f44; --hp-paper:#fffefa; --hp-edge:#cfe0da; --hp-accent:#225e55;
+ color:var(--hp); display:grid; gap:13px; width:min(100%,1010px); margin-inline:auto;
+}
+.hospital-heading,.hospital-ages { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.hospital-heading { justify-content:space-between; }
+.hospital-shelf :is(h1,h2,h3,p),.hospital-watch :is(h1,p) { margin:0; color:inherit; }
+.hospital-shelf button,.hospital-watch button {
+ appearance:none; color:#234640; background:#fffefa; border:1px solid #b8cec4; min-height:44px;
+ border-radius:11px; font:inherit; font-weight:800; padding:6px 12px;
+}
+.hospital-shelf button[aria-pressed="true"] { background:#dceee7; border-color:#8aafa1; }
+.hospital-shelf button:focus-visible,.hospital-watch button:focus-visible { outline:3px solid #b26739; outline-offset:3px; }
+.hospital-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.hospital-tile {
+ background:var(--hp-paper); border:1px solid var(--hp-edge); border-radius:16px; overflow:hidden; min-width:0;
+}
+.hospital-tile button.hospital-cover { position:relative; display:block; width:100%; border:0; padding:0; border-radius:0; }
+.hospital-cover img { width:100%; height:auto; aspect-ratio:1.25; object-fit:cover; display:block; }
+.hospital-cover span { position:absolute; right:9px; bottom:9px; display:grid; place-items:center; width:43px; height:43px; border-radius:50%; color:#fff; background:#22534cf0; }
+.hospital-tile>div { display:grid; gap:7px; padding:10px; }
+.hospital-tile h3 { font-size:1rem; }
+.hospital-custom { margin-top:14px; }
+.hospital-watch button { justify-self:start; }
+.hospital-watch video { display:block; width:min(100%,67vh); height:auto; aspect-ratio:1; justify-self:center; border-radius:15px; background:#203d40; }
+.hospital-watch details { padding:8px 11px; border:1px solid var(--hp-edge); border-radius:12px; }
+.hospital-watch summary { cursor:pointer; font-weight:850; }
+.hospital-watch details p { margin-block:6px; }
+@media(max-width:650px) {
+ .hospital-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+}
+
+.hospital-player { display:grid; justify-items:center; gap:8px; }
+.hospital-load-status { text-align:center; font-size:.9rem; color:#3d574d; padding:5px 9px; }
+.hospital-media-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:6px 12px; align-items:center; }
+.hospital-media-actions a { display:inline-flex; min-height:44px; align-items:center; padding:5px 9px; font-size:.86rem; color:#265e52; }
+.hospital-media-actions button { font-size:.86rem; }
+.hospital-chapter {
+ display:flex; justify-content:space-between; align-items:center; gap:8px; width:min(100%,67vh);
+ padding:7px 11px; background:#e9f2e7; border:1px solid #c9dfd1; border-radius:10px; color:#274b40;
+}
+.hospital-chapter span { display:flex; gap:3px; }
+.hospital-chapter i { width:12px; height:4px; border-radius:6px; background:#b6cbb7; }
+.hospital-chapter i[data-current="true"] { background:#306750; }
+.hospital-vertical :is(video,.hospital-chapter) { width:min(100%,46vh); }
+.hospital-vertical video { aspect-ratio:54/79; }
+.hospital-frame { width:min(100%,67vh); position:relative; }
+.hospital-vertical .hospital-frame { width:min(100%,46vh); }
+.hospital-watch .hospital-frame video { width:100%; }
+.blood-legend { display:none; position:absolute; inset:0; pointer-events:none; }
+.hospital-player[data-chapter="1"] .blood-legend { display:block; }
+.blood-legend span {
+ position:absolute; inset-inline-start:6%; top:21%; padding:2px 5px; border-radius:5px;
+ background:#fffaf0; color:#453650; font-size:clamp(.62rem,2.5vw,.83rem); font-weight:800;
+}
+.blood-legend span:nth-child(2) { top:40%; }
+.blood-legend span:nth-child(3) { top:58%; }

@@ -184,7 +184,7 @@ function peopleCabin(){
  const number=new Intl.NumberFormat(ST.lang==='ar'?'ar-u-nu-arab':'en');
  return `<section class="people-cabin" data-light="${mood.light}" aria-labelledby="people-cabin-heading">
  <div class="people-section-line"><h2 id="people-cabin-heading" tabindex="-1">${peopleWord('داخل الكوخ','Inside the cabin')}</h2>
- <button type="button" class="people-link" onclick="peopleShowCabin(false)">${peopleWord('العودة للشجرة','Back to the tree')}</button></div>
+ ${siteBack('peopleShowCabin(false)',peopleWord('بيت الشجرة','Treehouse'),'people-link')}</div>
  <section class="people-cabin-album" aria-labelledby="people-cabin-album-heading">
  <div class="people-section-line"><h3 id="people-cabin-album-heading" tabindex="-1">${peopleWord('أحبّتي في الكوخ','My people in the cabin')}</h3>
  <button type="button" class="people-solid" id="people-add" onclick="peopleAdd()">${peopleWord('أضف شخصًا','Add someone')}</button></div>
@@ -236,7 +236,7 @@ function peopleRoomView(){
  const tab=ST.peopleRoomTab||'circle';
  const content=tab==='messages'?peopleMessages():tab==='memories'?peopleMemories():peopleCircle();
  return `<section class="people-room" data-people-tab="${tab}" aria-labelledby="people-title">
- <div class="people-bar"><button class="people-link" type="button" onclick="go('home')">${t('back')}</button></div>
+ <div class="people-bar">${siteBack("go('home')",'','people-link')}</div>
  <div class="people-intro"><h1 id="people-title">${t('n_p')}</h1></div>
  <div class="people-tabs" role="group" aria-label="${peopleWord('أقسام ناسي','My people sections')}">
  ${PEOPLE_ROOM_TABS.map(([key,ar,en])=>`<button type="button" id="people-tab-${key}" aria-pressed="${tab===key}" onclick="peopleTab('${key}')">${peopleWord(ar,en)}</button>`).join('')}

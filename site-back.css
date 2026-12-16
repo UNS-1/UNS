@@ -1,0 +1,13 @@
+#app .site-back,header a.site-back {
+ box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+ inline-size:108px; min-inline-size:108px; max-inline-size:108px;
+ block-size:44px; min-block-size:44px; max-block-size:44px; flex:none;
+ vertical-align:middle; padding:0 9px; margin:0; border:1px solid #c5d9cf; border-radius:12px;
+ background:#fffdf7; color:#284c41; box-shadow:none; text-decoration:none; text-align:center;
+ font:inherit; font-size:.87rem; font-weight:850; line-height:1; white-space:nowrap;
+}
+#app .site-back:hover,header a.site-back:hover { background:#eaf4ed; border-color:#8fb8a6; }
+#app .site-back:focus-visible,header a.site-back:focus-visible { outline:3px solid #457b69; outline-offset:2px; }
+#app .site-back svg,header a.site-back svg { display:block; flex:none; inline-size:18px; block-size:18px; }
+.site-back:dir(rtl) svg { transform:scaleX(-1); }
+.site-back-row { margin:0 0 10px; }

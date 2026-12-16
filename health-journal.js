@@ -239,7 +239,7 @@ function healthJournalView(){
  ).join('');
  const safety='<aside class="hj-safety">'+hjIcon('alert')+'<div><b>'+hjText('إذا كنت تحتاج مساعدة الآن','If you need help now')+'</b><p>'+t('safe')+'</p></div></aside>';
  return '<section class="health-journal" data-health-step="'+step+'" data-health-age="'+ageNow()+'"><div class="hj-top">'+
-  hjButton(hjIcon('arrow')+t('back'),step>0?(final?"go('home')":"hjGo("+(step-1)+")"):"go('home')",'hj-back')+
+  siteBack(step>0?(final?"go('home')":"hjGo("+(step-1)+")"):"go('home')",'','hj-back')+
   '<span class="hj-brand">'+hjIcon('note')+t('n_h')+'</span>'+
   (mmCan()?'<button type="button" class="hj-button hj-audio" aria-pressed="'+!!ST.maud+'" aria-label="'+t('mm_audon')+'" onclick="hlAudT()">'+hjIcon('audio')+'</button>':'<span aria-hidden="true"></span>')+
   '</div><ol class="hj-progress" aria-label="'+hjText('خطوات صحتي','My Health steps')+'">'+progress+'</ol>'+

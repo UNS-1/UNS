@@ -1,5 +1,5 @@
-body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header #th[hidden] { display:none }
-body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header #top button { padding-inline:7px }
+body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden,.welcome-onboarding,.hospital-shelf,.hospital-watch,.uns-welcome))>header #th[hidden] { display:none }
+body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden,.welcome-onboarding,.hospital-shelf,.hospital-watch,.uns-welcome))>header #top button { padding-inline:7px }
 body:has(.care-workspace)>header { position:static; }
 main:has(>.care-workspace) { max-width:1110px; padding:clamp(13px,2.4vw,25px) }
 .care-workspace {
@@ -117,17 +117,17 @@ main:has(>.care-workspace) { max-width:1110px; padding:clamp(13px,2.4vw,25px) }
 .work-patient-bar { padding:10px 12px; background:var(--work-tint); border:1px solid var(--work-edge); border-radius:12px; }
 .work-content .flag { border-inline-start:4px solid #af5567; }
 @media (max-width:760px){
- body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header {
+ body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden,.welcome-onboarding,.hospital-shelf,.hospital-watch,.uns-welcome))>header {
   grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto auto; gap:3px 6px; padding:6px 10px;
  }
- body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header b { grid-column:1; grid-row:1 }
- body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header>span:last-child { grid-column:2; grid-row:1 }
- body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header #th { grid-column:1/-1; grid-row:2 }
- body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header #top {
+ body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden,.welcome-onboarding,.hospital-shelf,.hospital-watch,.uns-welcome))>header b { grid-column:1; grid-row:1 }
+ body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden,.welcome-onboarding,.hospital-shelf,.hospital-watch,.uns-welcome))>header>span:last-child { grid-column:2; grid-row:1 }
+ body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden,.welcome-onboarding,.hospital-shelf,.hospital-watch,.uns-welcome))>header #th { grid-column:1/-1; grid-row:2 }
+ body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden,.welcome-onboarding,.hospital-shelf,.hospital-watch,.uns-welcome))>header #top {
   display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2px; grid-column:1/-1; grid-row:3;
  }
- body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header:has(#th[hidden]) #top { grid-row:2 }
- body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden))>header #top button {
+ body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden,.welcome-onboarding,.hospital-shelf,.hospital-watch,.uns-welcome))>header:has(#th[hidden]) #top { grid-row:2 }
+ body:has(:is(.home-garden,.care-workspace,.nurse-desk,.family-garden,.welcome-onboarding,.hospital-shelf,.hospital-watch,.uns-welcome))>header #top button {
   padding:3px 2px; min-width:0; white-space:normal; line-height:1.18; min-height:44px; font-size:.73rem;
  }
 }
