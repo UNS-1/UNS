@@ -321,3 +321,76 @@ body:has(#app>.duo[data-wide="true"])>footer,
  clip-path:polygon(50% 0%,63% 33%,99% 36%,72% 60%,80% 96%,50% 78%,20% 96%,28% 60%,1% 36%,37% 33%);
 }
 .duo-disc::after { border-color:#fff1cea3; }
+
+/* The game board uses the same light wood lip and green inset as the chess set. */
+.duo-five-frame {
+ border:1px solid #93754c;
+ background:repeating-linear-gradient(3deg,#9b73352a 0 1px,transparent 2px 5px),linear-gradient(135deg,#e6c891,#a8794a);
+ box-shadow:0 6px 0 #775532,0 13px 27px #563b2444,inset 0 1px 4px #fff1ce;
+}
+.duo-five {
+ padding:clamp(3px,.6vw,9px);
+ border:1px solid #62836a;
+ border-radius:clamp(6px,1vw,13px);
+ background:repeating-linear-gradient(14deg,#384b3817 0 1px,transparent 2px 5px),linear-gradient(135deg,#b4c69d,#70917f);
+ box-shadow:inset 0 1px 2px #f8f4d9d4;
+}
+.duo-pocket {
+ outline:1px solid #4f6f60;
+ background:radial-gradient(ellipse at 58% 82%,#638573,#2c5144 85%);
+ box-shadow:inset 0 3px 5px #1b382b94,inset 0 -1px 2px #f2eace40;
+}
+.duo .duo-column { color:#18372c; }
+.duo .duo-column:not([aria-disabled="true"]):hover,.duo .duo-column:focus-visible {
+ color:#fff8e6; background:#4b7260; border-color:#e5ddb6;
+}
+.duo-pocket[data-win="true"] { outline:2px solid #fff4c8; }
+.duo-disc { box-shadow:inset 0 0 0 2px #fff5dc42,inset 0 -3px 4px #71302847,0 2px 3px #153d327c; }
+
+.duo [data-victory-tone="white"] {
+ --win-light:#fffdfa; --win-dark:#f0ebe0; --win-ink:#332d29; --win-edge:#968579;
+ --win-spark:#9d7547; --win-spark-alt:#b69b70;
+}
+.duo [data-victory-tone="black"] {
+ --win-light:#3c3a43; --win-dark:#171920; --win-ink:#fff9eb; --win-edge:#656171;
+ --win-spark:#ffdfa6; --win-spark-alt:#cfc4f4;
+}
+.duo [data-victory-tone="red"] {
+ --win-light:#a24651; --win-dark:#762635; --win-ink:#fff8ee; --win-edge:#782738;
+ --win-spark:#ffd79f; --win-spark-alt:#ffc5b3;
+}
+.duo [data-victory-tone="yellow"] {
+ --win-light:#fff0ab; --win-dark:#f6cc68; --win-ink:#563711; --win-edge:#b47e2a;
+ --win-spark:#9a541f; --win-spark-alt:#ad731f;
+}
+.duo .duo-status:is([data-state="win"],[data-state="mate"]),
+.duo .duo-player[data-winner="true"] {
+ isolation:isolate;
+ background:linear-gradient(130deg,var(--win-light),var(--win-dark));
+ color:var(--win-ink);
+ border-color:var(--win-edge);
+}
+.duo-status .duo-victory-star { color:var(--win-spark); }
+.duo-status:is([data-state="win"],[data-state="mate"]) strong { text-wrap:balance; }
+.duo-fireworks { position:absolute; inset:0; overflow:hidden; z-index:-1; pointer-events:none; }
+.duo-burst { position:absolute; inset-inline-end:11%; top:56%; }
+.duo-burst:nth-child(2) { inset-inline-end:27%; top:25%; --spark-delay:.22s; }
+.duo-burst:nth-child(3) { inset-inline-end:5%; top:19%; --spark-delay:.38s; }
+.duo-burst i {
+ position:absolute;
+ border-radius:50%;
+ width:5px;
+ height:5px;
+ background:var(--win-spark);
+ opacity:0;
+ animation:duo-firework 1.25s cubic-bezier(.12,.64,.31,1) var(--spark-delay,0s) both;
+}
+.duo-burst i:nth-child(even) { background:var(--win-spark-alt); width:4px; height:4px; }
+@keyframes duo-firework {
+ 0% { opacity:0; transform:rotate(var(--spark-angle)) translateX(0) scale(.5); }
+ 18% { opacity:.9; }
+ 70% { opacity:.65; }
+ 100% { opacity:0; transform:rotate(var(--spark-angle)) translateX(var(--spark-travel)) scale(.55); }
+}
+body.rm .duo-fireworks { display:none; }
+@media(prefers-reduced-motion:reduce) { .duo-fireworks { display:none; } }

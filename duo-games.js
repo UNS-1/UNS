@@ -70,7 +70,7 @@ const unsDuo = (() => {
  const asset=path=>typeof unsDuoInlineAssets!=='undefined' ? unsDuoInlineAssets[path] : path;
  const chessTitle=()=>word('شطرنج أُنس','UNS Chess');
  const fiveTitle=()=>word('خمسة على خط','Five in a Row');
- const colorName=color=>color==='w'?word('العاجي','Ivory'):word('الأخضر','Forest green');
+ const colorName=color=>color==='w'?word('الأبيض','White'):word('الأسود','Black');
  const discName=value=>value===1?word('الأحمر','Red'):word('الأصفر','Yellow');
  const button=(label,action,value='',attr='')=>
   `<button type="button" data-duo="${action}" data-value="${value}" ${attr}>${label}</button>`;
@@ -156,7 +156,7 @@ const unsDuo = (() => {
     const win=winner===tone;
     const label=isChess?colorName(tone):discName(tone);
     const status=win?word('فاز','Winner'):active?word('دوره الآن','Up next'):'';
-    return `<div class="duo-player" data-active="${active}" data-winner="${win}">
+    return `<div class="duo-player" data-active="${active}" data-winner="${win}" data-victory-tone="${win?victoryTone(tone):''}">
      ${isChess?piece('k',tone):disc(tone)}
      <div class="duo-player-name"><strong>${label}</strong>${status?`<small>${status}</small>`:''}</div>
      ${!isChess&&!moves.length?button(word('يبدأ','Starts'),'starter',tone,
@@ -164,6 +164,34 @@ const unsDuo = (() => {
     </div>`;
    }).join('')}
   </div>`;
+ }
+ function roundWinner() {
+  if(mode==='chess')return chess.isCheckmate()?(chess.turn()==='w'?'b':'w'):null;
+  return five.line.length?five.turn:null;
+ }
+ function victoryTone(winner) {
+  if(winner==='w')return 'white';
+  if(winner==='b')return 'black';
+  return winner===1?'red':'yellow';
+ }
+ function playFireworks(banner) {
+  if(!banner||document.body.classList.contains('rm')||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const fireworks=document.createElement('span');
+  fireworks.className='duo-fireworks';
+  fireworks.setAttribute('aria-hidden','true');
+  for(let burst=0;burst<3;burst++){
+   const sparkGroup=document.createElement('span');
+   sparkGroup.className='duo-burst';
+   for(let index=0;index<12;index++){
+    const spark=document.createElement('i');
+    spark.style.setProperty('--spark-angle',`${index*30+burst*14}deg`);
+    spark.style.setProperty('--spark-travel',index%2===0?'2.3rem':'1.65rem');
+    sparkGroup.append(spark);
+   }
+   fireworks.append(sparkGroup);
+  }
+  banner.append(fireworks);
+  window.setTimeout(()=>fireworks.remove(),2000);
  }
  function render(type=mode) {
   mode=type;
@@ -174,13 +202,13 @@ const unsDuo = (() => {
   const done=isChess?chess.isGameOver():five.line.length>0||moves.length===rows*columns;
   const mate=isChess&&chess.isCheckmate();
   const check=isChess&&chess.inCheck();
-  const winner=isChess?(mate?(turn==='w'?'b':'w'):null):(five.line.length?turn:null);
+  const winner=roundWinner();
   const state=mate?'mate':winner?'win':done?'draw':check?'check':'turn';
   const art=isChess?'duo-art/chess.webp':'duo-art/five-line.webp';
   const winnerLabel=winner?(isChess?colorName(winner):discName(winner)):'';
   const winArt=winner?(isChess?piece('k',winner):disc(winner)):'';
   const statusBody=winner
-   ? `<span class="duo-victory-piece">${winArt}</span><span><strong>${word('فاز ','Winner: ')+winnerLabel}</strong><small>${isChess?word('كش مات','Checkmate'):word('خمس قطع متتالية على خط','Five pieces in a row')}</small></span><span class="duo-victory-star" aria-hidden="true">✦</span>`
+   ? `<span class="duo-victory-piece">${winArt}</span><span><strong>${word('الفائز: اللاعب ','Winner: ')+winnerLabel}</strong><small>${isChess?word('كش مات','Checkmate'):word('خمس قطع متتالية على خط','Five pieces in a row')}</small></span><span class="duo-victory-star" aria-hidden="true">✦</span>`
    : status;
   return `<section class="duo" data-game="${mode}" data-wide="${wideView}" aria-labelledby="duo-title">
    ${nav()}
@@ -201,7 +229,7 @@ const unsDuo = (() => {
    </div>
    <div class="duo-table">
     ${players(isChess,turn,winner,done)}
-    <p class="duo-status" data-state="${state}" role="status" aria-live="polite" tabindex="-1">${statusBody}</p>
+    <p class="duo-status" data-state="${state}" data-victory-tone="${winner?victoryTone(winner):''}" role="status" aria-live="polite" tabindex="-1">${statusBody}</p>
     <div class="duo-play">${isChess?chessBoard(check):fiveBoard()}${isChess&&promotion?chooser():''}</div>
    </div>
    ${unsDuoBooklets.render(isChess)}
@@ -263,12 +291,15 @@ const unsDuo = (() => {
   if(!control||control.getAttribute('aria-disabled')==='true')return;
   const action=control.dataset.duo;
   if(!Object.hasOwn(handlers,action))return;
+  const priorWinner=roundWinner();
   handlers[action](control.dataset.value);
   draw();
+  const newWinner=!priorWinner&&!!roundWinner();
+  if(newWinner)playFireworks(document.querySelector('.duo-status'));
   if(action==='wide')window.scrollTo(0,0);
   const changedStatus=action==='square'&&mode==='chess'&&chess.inCheck()&&!chessFrom;
   const focus=action==='starter'?`[data-duo="starter"][data-value="${firstDisc}"]`:
-   changedStatus?'.duo-status':promotion&&mode==='chess'?'[data-duo="promote"]':
+   changedStatus||newWinner?'.duo-status':promotion&&mode==='chess'?'[data-duo="promote"]':
    action==='square'||action==='promote'||action==='cancel-promotion'?`[data-duo="square"][data-value="${chessFocus}"]`:
    action==='drop'?`[data-duo="drop"][data-value="${dropFocus}"]`:
    action==='reset'||action==='undo'?'.duo-status':`[data-duo="${action}"]`;

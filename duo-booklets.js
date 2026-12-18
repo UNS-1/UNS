@@ -35,7 +35,7 @@ const unsDuoBooklets = (() => {
  }
  const chessPages=[
   [()=>word('أول نقلة','First move'),()=>list([
-   ['اللاعب العاجي ببدأ، وبعدين كل لاعب إله نقلة بالدور.','The ivory side goes first. Then each player takes one turn.'],
+   ['اللاعب الأبيض ببدأ، وبعدين كل لاعب إله نقلة بالدور.','White goes first. Then each player takes one turn.'],
    ['اختار قطعة من لونك. النقاط على الرقعة بتبين المربعات اللي ممكن تروح إلها.','Select a piece of your color. Dots show the squares it can move to.'],
    ['إذا المربع فيه قطعة للخصم ومسموح تتحرك إله، قطعتك بتاخد مكانها.','If a legal square holds an opponent’s piece, your piece takes its place.']
   ])],
