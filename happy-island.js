@@ -5,16 +5,21 @@ const HAPPY_ISLAND_GROUPS=[
  ['play','العب واكتشف','Play and explore',[
   ['puzzle','pieces','pz'],['mem','memory','gm1'],['match','bubbles','gm2']
  ]],
+ ['duo','نلعب مع بعض','Play together',[
+  ['chess','book','chess'],['five-line','bubbles','five-line']
+ ]],
  ['imagine','حكايات ونجوم','Stories and stars',[
   ['story','book','gm4'],['star','rocket',null]
  ]]
 ];
 function happyIslandWord(ar,en){return ST.lang==='ar'?ar:en}
 function happyIslandCard([route,art,label]){
- const name=label?t(label):spUi().title;
- const practice=route==='star'&&!dtUnlocked()?dgText('مغلقة بانتظار مراجعة الأهل','Locked pending parent review'):'';
+ const duo=route==='chess'||route==='five-line';
+ const duoLabel=route==='chess'?happyIslandWord('شطرنج أُنس','UNS Chess'):happyIslandWord('خمسة على خط','Five in a Row');
+ const name=duo?duoLabel:label?t(label):spUi().title;
+ const practice=duo?happyIslandWord('لاعبان على نفس الجهاز','Two players on this device'):route==='star'&&!dtUnlocked()?dgText('مغلقة بانتظار مراجعة الأهل','Locked pending parent review'):'';
  return `<button class="happy-island-card" data-happy-route="${route}" type="button" onclick="go('${route}')">
- <span class="happy-island-art"><img src="${'happy-art/'+art+'.webp'}" width="180" height="180" alt="" decoding="async"></span>
+ <span class="happy-island-art"><img src="${duo?('duo-art/'+route+'.webp'):'happy-art/'+art+'.webp'}" width="180" height="180" alt="" decoding="async"></span>
  <span class="happy-island-card-copy"><strong>${name}</strong>${practice?`<small>${practice}</small>`:''}</span>
  </button>`;
 }
