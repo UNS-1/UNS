@@ -4,7 +4,7 @@ const FAMILY_ACTIONS={
  msg:{label:['رسالة لطفلي','A message for my child'],image:'nurse-art/wishes.webp'},
  sum:{label:['ملخّص النشاط','Activity summary'],image:'daily-art/book.webp'},
  skl:{label:['المهارات','Skills'],image:'daily-art/puzzle.webp'},
- acd:{label:['الأكاديمية','Academy'],image:'nurse-art/notes.webp'}
+ acd:{label:['الفيديوهات والمكتبة','Videos and library'],image:'nurse-art/notes.webp'}
 };
 
 function familyGardenGate(){
@@ -116,7 +116,7 @@ function familyLearningItem({title,shown,toggle,open,videoId}){
  </div></li>`;
 }
 function acParent(){
- acEnsure();
+ dtEnsure();
  const x=studioWords,active=acActive().length;
  return `<div id="acp">
   <div class="family-learning-summary">
@@ -124,9 +124,8 @@ function acParent(){
    <span class="family-state" data-on="true"><bdi>${active} / 3</bdi></span>
   </div>
   ${ST.acmsg?`<p class="family-status" role="status">${acMsgTxt()}</p>`:''}
-  ${hospitalShelf(true)}
   <div class="family-section-grid hospital-custom">
-   <section class="family-sheet"><h3>${x('فيديوهات تختارونها','Videos you choose')}</h3>
+   <section class="family-sheet"><h3>${x('أضِف فيديو لطفلك من YouTube','Add a YouTube video for your child')}</h3>
     <form class="family-form" onsubmit="acAddV();return false">
      <label for="acvt">${x('عنوان الفيديو','Video title')}</label>
      <input id="acvt" required maxlength="60" value="${esc(ST.acvt||'')}" oninput="ST.acvt=this.value">
@@ -137,7 +136,9 @@ function acParent(){
     <p class="family-caption">${x('شاهدوا الفيديو أولًا. قد يعرض YouTube اقتراحات من القناة نفسها بعد انتهائه.','Preview videos first. YouTube may show suggestions from the same channel after playback.')}</p>
     ${D.ac.v.length?`<ul class="family-list">${D.ac.v.map(video=>familyLearningItem({title:esc(video.title),shown:video.on,toggle:`acTogV('${video.id}')`,open:`acPrevV('${video.id}')`,videoId:video.id})).join('')}</ul>`:''}
    </section>
-  </div></div>`;
+  </div>
+  ${hospitalShelf(true)}
+ </div>`;
 }
 function insParent(){
  const x=studioWords,i=ST.lang==='ar'?0:1,patient=linkedFamilyPatient();

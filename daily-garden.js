@@ -51,9 +51,10 @@ function dgActions(id,finished,canOpen){
  </div>`;
 }
 function dgCard(id,{title,body,meta='',finished=false,actions=''}){
+ const movie=id.startsWith('lib:')&&hospitalMovie(id.slice(4));
  const art=DG_ART[id]||DG_ART.family;
  return `<article class="dg-card" data-daily-card="${id}" data-daily-art="${art}" data-done="${finished}">
- <div class="dg-cover">${dgArt(art)}${finished?`<span class="dg-status">${dgIcon('check')}${dgText('مكتمل','Done')}</span>`:''}</div>
+ <div class="dg-cover">${movie?dgTaskImage(hospitalPoster(movie)):dgArt(art)}${finished?`<span class="dg-status">${dgIcon('check')}${dgText('مكتمل','Done')}</span>`:''}</div>
  <div class="dg-card-content"><h3>${title}</h3>${body}${meta}${actions}</div></article>`;
 }
 function dgChallenge(id,finished){
@@ -147,7 +148,9 @@ function dgFamilyPlan(finished){
  </section>`;
 }
 function dgDailyActivity(id,finished){
- if(acX(id))return dgCard(id,{title:acInfo(id).t,body:`<p class="dg-note">${dgText('من أهلي','From my family')}</p>`,finished,actions:dgActions(id,finished,true)});
+ if(id.startsWith('lib:'))return dgCard(id,{title:acInfo(id).t,body:'<p>'+dgText('فيديو من أهلي','A video from my family')+'</p>',finished,
+  actions:`<div class="dg-actions"><button type="button" class="dg-open" onclick="dtLaunch('${id}')">${finished?dgText('شاهد مجددًا','Watch again'):dgText('شغّل الفيديو','Play video')}</button></div>`});
+ if(acX(id))return dgCard(id,{title:acInfo(id).t,body:`<p class="dg-note">${dgText('فيديو من أهلي','Video from my family')}</p>`,finished,actions:dgActions(id,finished,true).replace(t('dt_go'),dgText('شغّل الفيديو','Play video'))});
  const activity=dtAct(id);
  return dgCard(id,{title:actTitle(activity),body:'',finished,actions:dgActions(activity.id,finished,true)});
 }

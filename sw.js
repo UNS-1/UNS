@@ -1,5 +1,5 @@
 /* Cache the welcome shell first. Other pages and art are cached only when used. */
-const V='uns-visual-identity-v10';
+const V='uns-visual-identity-v34';
 const CORE=[
  './index.html','./welcome.js?build=clarity1','./welcome.css?build=clarity1','./welcome-art/gateway-mobile.webp',
  './welcome-art/gateway.webp','./site-back.css','./site-back.js','./theme.css?build=theme-menu1','./theme.js?build=theme-menu1',

@@ -1,57 +1,230 @@
-.hospital-shelf,.hospital-watch {
- --hp:#203f44; --hp-paper:#fffefa; --hp-edge:#cfe0da; --hp-accent:#225e55;
- color:var(--hp); display:grid; gap:13px; width:min(100%,1010px); margin-inline:auto;
+.hospital-shelf,.hospital-watch{
+ --hp:#203f44;--hp-paper:#fffefa;--hp-edge:#c6d9d1;--hp-accent:#225e55;
+ color:var(--hp);display:grid;gap:clamp(16px,2vw,26px);width:min(100%,1180px);margin-inline:auto;
 }
-.hospital-heading,.hospital-ages { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-.hospital-heading { justify-content:space-between; }
-.hospital-shelf :is(h1,h2,h3,p),.hospital-watch :is(h1,p) { margin:0; color:inherit; }
-.hospital-shelf button,.hospital-watch button {
- appearance:none; color:#234640; background:#fffefa; border:1px solid #b8cec4; min-height:44px;
- border-radius:11px; font:inherit; font-weight:800; padding:6px 12px;
+.hospital-shelf :is(h2,h3,p),.hospital-watch :is(h1,p){margin:0;color:inherit;}
+.hospital-heading,.hospital-ages{display:flex;flex-wrap:wrap;align-items:center;gap:10px;}
+.hospital-heading{justify-content:space-between;gap:14px;}
+.hospital-heading h2,.hospital-watch h1{font-size:clamp(1.65rem,3vw,2.9rem);line-height:1.28;}
+.hospital-collection{display:grid;gap:10px;}
+.hospital-collection>h3{font-size:clamp(1.2rem,2vw,1.65rem);}
+.hospital-ages button,.hospital-tile-copy button{
+ color:var(--hp-accent);background:var(--hp-paper);border:1px solid #a6c6b9;min-height:44px;
+ border-radius:12px;font:inherit;font-weight:750;padding:5px 12px;
 }
-.hospital-shelf button[aria-pressed="true"] { background:#dceee7; border-color:#8aafa1; }
-.hospital-shelf button:focus-visible,.hospital-watch button:focus-visible { outline:3px solid #b26739; outline-offset:3px; }
-.hospital-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
-.hospital-tile {
- background:var(--hp-paper); border:1px solid var(--hp-edge); border-radius:16px; overflow:hidden; min-width:0;
+.hospital-shelf button[aria-pressed="true"]{background:#d9eee4;border-color:#739b8b;}
+.hospital-shelf button:focus-visible,.hospital-watch :is(button,a):focus-visible{outline:3px solid #a75b30;outline-offset:3px;}
+.hospital-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(9px,1.25vw,15px);}
+.hospital-tile{background:var(--hp-paper);border:1px solid var(--hp-edge);border-radius:17px;overflow:hidden;min-width:0;display:flex;flex-direction:column;}
+.hospital-tile .hospital-cover{position:relative;display:block;width:100%;border:0;padding:0;border-radius:0;background:#253f3c;}
+.hospital-cover img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;}
+.hospital-cover span,.hospital-start span{display:grid;place-items:center;color:#fff;background:#22534c;border:1px solid #fbf2d6;border-radius:50%;}
+.hospital-cover span{position:absolute;inset-inline-end:9px;bottom:9px;width:42px;height:42px;}
+.hospital-cover svg,.hospital-start svg{width:55%;height:55%;}
+.hospital-tile .hospital-tile-copy{display:grid;align-content:space-between;gap:9px;padding:clamp(9px,1.4vw,15px);flex:1;}
+.hospital-tile h3{font-size:clamp(.92rem,1.32vw,1.22rem);line-height:1.43;}
+.hospital-tile-copy button{justify-self:start;font-size:.91rem;}
+.hospital-player{display:grid;gap:12px;justify-items:center;width:min(100%,1280px,max(650px,104svh));margin-inline:auto;}
+.hospital-frame{position:relative;width:100%;aspect-ratio:32/23;}
+.hospital-watch video{display:block;width:100%;height:100%;border-radius:18px;background:#203936;}
+.hospital-watch .hospital-start{
+ position:absolute;inset:0;display:grid;place-items:center;width:100%;height:100%;border:0;
+ border-radius:18px;background:transparent;cursor:pointer;
 }
-.hospital-tile button.hospital-cover { position:relative; display:block; width:100%; border:0; padding:0; border-radius:0; }
-.hospital-cover img { width:100%; height:auto; aspect-ratio:1.25; object-fit:cover; display:block; }
-.hospital-cover span { position:absolute; right:9px; bottom:9px; display:grid; place-items:center; width:43px; height:43px; border-radius:50%; color:#fff; background:#22534cf0; }
-.hospital-tile>div { display:grid; gap:7px; padding:10px; }
-.hospital-tile h3 { font-size:1rem; }
-.hospital-custom { margin-top:14px; }
-.hospital-watch button { justify-self:start; }
-.hospital-watch video { display:block; width:min(100%,67vh); height:auto; aspect-ratio:1; justify-self:center; border-radius:15px; background:#203d40; }
-.hospital-watch details { padding:8px 11px; border:1px solid var(--hp-edge); border-radius:12px; }
-.hospital-watch summary { cursor:pointer; font-weight:850; }
-.hospital-watch details p { margin-block:6px; }
-@media(max-width:650px) {
- .hospital-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.hospital-watch .hospital-start[hidden]{display:none;}
+.hospital-start span{width:clamp(54px,9vw,84px);height:clamp(54px,9vw,84px);box-shadow:0 4px 24px #17312ad0;}
+.hospital-load-status{width:100%;text-align:center;}
+.hospital-custom{margin-top:24px;}
+@media(max-width:700px){
+ .hospital-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .hospital-ages button{padding-inline:9px;}
+}
+@media(max-width:359px){
+ .hospital-grid{grid-template-columns:1fr;}
 }
 
-.hospital-player { display:grid; justify-items:center; gap:8px; }
-.hospital-load-status { text-align:center; font-size:.9rem; color:#3d574d; padding:5px 9px; }
-.hospital-media-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:6px 12px; align-items:center; }
-.hospital-media-actions a { display:inline-flex; min-height:44px; align-items:center; padding:5px 9px; font-size:.86rem; color:#265e52; }
-.hospital-media-actions button { font-size:.86rem; }
-.hospital-chapter {
- display:flex; justify-content:space-between; align-items:center; gap:8px; width:min(100%,67vh);
- padding:7px 11px; background:#e9f2e7; border:1px solid #c9dfd1; border-radius:10px; color:#274b40;
+/* Science shelf */
+#app:has(> .hospital-shelf), #app:has(> .hospital-watch){width:94%;max-width:1360px;}
+#app>.hospital-shelf,#app>.hospital-watch{width:100%}
+.science-intro{display:grid;grid-template-columns:1.4fr 1fr;background:#fff1c9;border-radius:26px;overflow:hidden;position:relative;isolation:isolate;box-shadow:0 5px 14px #4633190c;}
+.science-intro>div{padding:clamp(20px,3vw,45px);position:relative;z-index:1}
+.science-intro img{position:absolute;inset-inline-end:0;top:0;width:47%;height:100%;object-fit:cover;object-position:50% 50%;mask-image:linear-gradient(to right,black 66%,transparent)}
+[dir=ltr] .science-intro img{mask-image:linear-gradient(to left,black 66%,transparent)}
+.science-intro h2{font-size:clamp(1.8rem,3.1vw,3.1rem);line-height:1.45}
+.science-intro p{font-size:clamp(1.06rem,1.65vw,1.42rem);padding-block:7px 17px}
+.science-intro button,.science-jump button{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font:inherit;font-weight:750;border-radius:15px;min-height:46px;padding:7px 16px}
+.science-intro button{background:#185a53;color:white;border:0}
+.science-intro svg{width:22px;height:22px}
+.science-jump{display:flex;flex-wrap:wrap;gap:8px;}
+.science-jump button{border:1px solid #b5cfc4;background:#fffdf6;color:#17423c;padding-inline:12px}
+.science-jump b{background:#d5ece3;min-width:1.72em;border-radius:50%;font-size:.85em}
+.science-jump button:nth-child(2) b{background:#ffdfcb}
+.science-jump button:last-child b{background:#e8e2f6}
+.hospital-collection>h3{scroll-margin-top:110px}
+.hospital-tile .film-time{position:absolute;bottom:11px;inset-inline-start:auto;right:12px;background:#163c39ed;color:white;padding:3px 9px;border-radius:9px;font:700 16px/1.4 system-ui;pointer-events:none}
+[dir=ltr] .hospital-tile .film-time{left:12px;right:auto}
+.hospital-tile h3{font-size:clamp(1rem,1.5vw,1.38rem)}
+.hospital-tile:focus-within,.hospital-tile:hover{box-shadow:0 6px 20px #213b3921;border-color:#4f8379}
+@media(min-width:1120px){
+ .hospital-grid:has(>:nth-child(4):last-child),.hospital-grid:has(>:nth-child(7):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-.hospital-chapter span { display:flex; gap:3px; }
-.hospital-chapter i { width:12px; height:4px; border-radius:6px; background:#b6cbb7; }
-.hospital-chapter i[data-current="true"] { background:#306750; }
-.hospital-vertical :is(video,.hospital-chapter) { width:min(100%,46vh); }
-.hospital-vertical video { aspect-ratio:54/79; }
-.hospital-frame { width:min(100%,67vh); position:relative; }
-.hospital-vertical .hospital-frame { width:min(100%,46vh); }
-.hospital-watch .hospital-frame video { width:100%; }
-.blood-legend { display:none; position:absolute; inset:0; pointer-events:none; }
-.hospital-player[data-chapter="1"] .blood-legend { display:block; }
-.blood-legend span {
- position:absolute; inset-inline-start:6%; top:21%; padding:2px 5px; border-radius:5px;
- background:#fffaf0; color:#453650; font-size:clamp(.62rem,2.5vw,.83rem); font-weight:800;
+@media(max-width:700px){
+ .science-intro{grid-template-columns:1.65fr 1fr}
+ .science-intro>div{padding:16px 10px}
+ .science-intro h2{font-size:1.36rem}
+ .science-intro p{font-size:1rem;padding-bottom:10px}
+ .science-intro button{padding:5px 9px;font-size:.95rem}
+ .science-intro img{width:45%}
+ .science-jump{display:grid;grid-template-columns:repeat(2,1fr);width:100%}
+ .science-jump button{font-size:.92rem;padding:6px 4px;line-height:1.45}
+ .science-jump b{display:none}
+ .hospital-tile .film-time{bottom:6px;right:6px;font-size:13px}
+ .hospital-cover span{width:33px;height:33px;bottom:5px;inset-inline-end:5px}
 }
-.blood-legend span:nth-child(2) { top:40%; }
-.blood-legend span:nth-child(3) { top:58%; }
+@media(min-width:701px){
+ .science-intro{background:linear-gradient(105deg,#f6dfa9,#fff3d0 55%,#ffedbf);min-height:clamp(240px,22vw,320px);align-items:center}
+ .science-intro img{width:auto;height:100%;aspect-ratio:1;inset-inline-end:10%;mask-image:linear-gradient(90deg,transparent,black 17%,black 83%,transparent)}
+ .science-intro::before,.science-intro::after{content:"✦";position:absolute;color:#be7625;inset-inline-end:6%;top:30%;font-size:2rem}
+ .science-intro::after{inset-inline-end:42%;top:65%;font-size:1.2rem}
+}
+@media(max-width:700px){
+ .hospital-shelf .hospital-ages{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:7px}
+ .hospital-shelf .hospital-ages button{font-size:1rem;padding-inline:4px}
+}
+
+.science-jump button:last-child b{background:#fde2e6}
+.hospital-collection:has(#hospital-comfort) .hospital-tile{border-color:#edcebd}
+.film-guide{width:100%;background:#fffaf0;border:1px solid #d8cdb7;border-radius:17px;overflow:hidden}
+.film-guide summary{font-weight:bold;padding:14px;cursor:pointer}
+.film-guide button{background:transparent;text-align:start;display:flex;width:100%;align-items:center;gap:15px;padding:12px 16px;border:0;border-top:1px solid #e8ddca;border-radius:0;box-shadow:none;color:#263e43;font:inherit}
+.film-guide button:hover,.film-guide button:focus-visible{background:#e3f0e7}
+.film-guide strong{display:block;color:#145d50}
+.film-guide bdi{font-weight:bold}
+@media(min-width:1050px){.hospital-heading:has(.science-jump){align-items:center;justify-content:center}}
+
+.hospital-player .adventure-next[hidden]{display:none}
+.hospital-player .adventure-next{
+ background:#17584e;color:#fff;padding:14px 24px;min-height:52px;
+ border:0;border-radius:16px;font:inherit;font-weight:750;
+ max-width:100%;white-space:normal;cursor:pointer
+}
+.hospital-player .adventure-next:hover{background:#10423b}
+.hospital-player .adventure-next:focus-visible{outline:3px solid #94520b;outline-offset:3px}
+.phrase-panel{width:100%;background:#fff9ed;color:#25453e;padding:clamp(12px,2vw,25px);border-radius:20px;text-align:center}
+.phrase-panel h2{font-size:clamp(1.7rem,3.3vw,3.1rem);line-height:1.55}
+.phrase-panel button{display:flex;margin:10px auto 0;align-items:center;gap:14px;font:inherit;font-weight:bold;min-height:48px;padding:10px 15px;border-radius:15px;color:#184e48;background:white;border:1px solid #8daf9d;white-space:normal}
+.phrase-panel button:not(.phrase-close){width:min(100%,610px);text-align:start}
+.phrase-panel button:hover,.phrase-panel button:focus-visible{background:#dff4e8}
+.phrase-panel img{flex-shrink:0;object-fit:contain}
+.science-intro img[src*="films/train.webp"]{object-position:4% center}
+
+/* Library navigation and family actions */
+.hospital-shelf .hospital-heading{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;container-type:inline-size}
+.hospital-heading .science-jump{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.hospital-heading .science-jump button{justify-content:space-between;padding:12px;line-height:1.45;font-size:clamp(16px,1.36cqi,21px);text-align:start;gap:6px;box-shadow:0 3px 0 #225e5510}
+.hospital-heading .science-jump b{display:grid;place-items:center;min-width:1.8em;height:1.8em;flex:none;line-height:1;color:#203f44}
+.hospital-heading .science-jump button:hover{border-color:#225e55;background:#f3fcf7}
+.film-age-row{display:flex;align-items:center;justify-content:center;gap:16px}
+.film-age-row .hospital-ages{display:grid;grid-template-columns:repeat(4,1fr);padding:5px;border-radius:17px;background:#fffefa;border:1px solid #bfd7ce;gap:4px}
+.hospital-shelf .film-age-row button{border:none;font-size:clamp(16px,1.35cqi,20px);min-height:44px;padding:6px 16px}
+.hospital-shelf .film-age-row button[aria-pressed=true]{color:white;background:#225e55}
+.hospital-tile{position:relative}
+.film-options{position:absolute;inset-block-start:8px;inset-inline-end:8px;z-index:2;max-width:calc(100% - 16px)}
+.film-options summary{margin-inline-start:auto;display:grid;place-items:center;list-style:none;cursor:pointer;background:#fffefa;color:#164e48;box-shadow:0 1px 6px #143b4150;border-radius:50%;width:44px;height:44px;font:bold 18px Arial;letter-spacing:1px}
+.film-options summary::-webkit-details-marker{display:none}
+.film-options[open] summary,.film-options summary:hover{background:#205d55;color:white}
+.film-options>div{margin-top:4px;padding:5px;border-radius:13px;background:#fffefa;border:1px solid #bbd5cb;box-shadow:0 4px 16px #10363433;max-width:235px}
+.hospital-shelf .film-options button{display:block;text-align:start;color:#164740;background:transparent;border:0;font:inherit;font-weight:700;font-size:16px;padding:7px 12px;min-height:44px;width:100%;border-radius:9px}
+.film-options button:hover,.film-options button:focus-visible{background:#d9eee4}
+.film-options small:not(:empty){display:block;font-size:15px;line-height:1.35;color:#81331b;padding:4px}
+.film-assigned{position:absolute;inset-inline-start:8px;top:9px;background:#164e48;color:white;padding:4px 9px;border-radius:12px;font-size:14px;font-weight:700}
+.hospital-tile:has(.film-options[open]){overflow:visible;z-index:3}
+.hospital-tile:has(.film-options[open]) .hospital-cover{overflow:hidden;border-radius:16px 16px 0 0}
+.dg-card[data-daily-card^="lib:"] .dg-cover img{width:100%;height:auto;object-fit:contain}
+@container(max-width:980px){
+ .hospital-heading .science-jump{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hospital-heading .science-jump button:first-child:nth-last-child(odd){grid-column:1/-1}
+ .hospital-heading .science-jump button{padding:8px 10px}
+}
+@container(max-width:640px){
+ .film-age-row{display:grid;gap:5px}
+ .film-age-row .hospital-ages{grid-template-columns:1fr 1fr}
+ .hospital-shelf .film-age-row button{padding:5px}
+ .hospital-heading .science-jump{gap:6px}
+ .hospital-heading .science-jump button{padding:6px;font-size:15px}
+}
+.film-age-row{width:100%}
+@container(max-width:640px){
+ .film-age-row{grid-template-columns:minmax(0,1fr);text-align:start}
+ .film-age-row strong{padding-inline:4px}
+}
+.hospital-tile{container-type:inline-size}
+@container(max-width:240px){
+ .film-assigned{position:static;align-self:start;margin:0 8px 8px}
+ .film-options>div{max-width:100%}
+}
+#acp .hospital-custom{grid-template-columns:1fr;margin:14px 0 30px}
+#acp .hospital-custom .family-form{display:grid;gap:8px;min-width:0}
+#acp .hospital-custom input{width:100%;min-width:0}
+@media(min-width:900px){
+ #acp .hospital-custom .family-form{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) auto;align-items:center;column-gap:16px}
+ #acp .hospital-custom .family-form label{grid-row:1}
+ #acp .hospital-custom .family-form input,#acp .hospital-custom .family-form button{grid-row:2}
+}
+.dg-card:is([data-daily-card^="lib:"],[data-daily-card^="v:"]){position:relative}
+.dg-card:is([data-daily-card^="lib:"],[data-daily-card^="v:"]) .dg-open::after{content:'';position:absolute;inset:0;cursor:pointer}
+.dg-card[data-daily-card^="v:"] :is(.dg-complete,.dg-undo){position:relative;z-index:1}
+#acp .family-learning-summary .family-state{white-space:nowrap;flex-shrink:0}
+
+.hospital-player .scan-links{display:grid;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.hospital-player .scan-links button{border:1px solid #8abbb0;border-radius:16px;min-height:48px;background:#e7f6ee;color:#164d48;font:inherit;font-weight:800;padding:6px;cursor:pointer}
+.hospital-player .scan-links button:hover,.hospital-player .scan-links button:focus-visible{background:#155e56;color:white}
+@media(max-width:600px){.hospital-player .scan-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.hospital-player .scan-links button[aria-current=step]{background:#155e56;color:#fff;box-shadow:inset 0 -4px #f3bd61}
+.hospital-player .scan-links button{line-height:1.45;overflow-wrap:anywhere}
+
+.hospital-locked {
+ padding: clamp(16px, 3vw, 30px);
+ border: 1px solid var(--hp-edge);
+ border-radius: 24px;
+ background: var(--hp-paper);
+}
+.hospital-lock-label {
+ display: inline-flex;
+ align-items: center;
+ gap: 8px;
+ padding: 6px 12px;
+ border-radius: 999px;
+ color: #69451d;
+ background: #f6e9cc;
+ font-weight: 750;
+}
+.hospital-lock-label svg {
+ width: 21px;
+ height: 21px;
+ flex: none;
+}
+.hospital-locked-previews {
+ display: grid;
+ grid-template-columns: repeat(auto-fit,minmax(min(100%,160px),1fr));
+ gap: 12px;
+}
+.hospital-locked-previews figure {
+ margin: 0;
+ overflow: hidden;
+ border: 1px solid var(--hp-edge);
+ border-radius: 14px;
+ background: #f1f6f3;
+}
+.hospital-locked-previews img {
+ width: 100%;
+ height: auto;
+ aspect-ratio: 16/9;
+ display: block;
+ object-fit: cover;
+}
+.hospital-locked-previews figcaption {
+ padding: 8px 12px;
+ font-weight: 700;
+}

@@ -1,204 +1,1407 @@
-const HOSPITAL_AGES=['7-8','9-10','11-12'];
-const HOSPITAL_MOVIES=[
- {id:'blood',title:['رحلة قطرة دم','A Drop of Blood on a Journey'],ages:HOSPITAL_AGES,
-  clips:[
-   ['يسافر الدم داخل الأوعية. تحمل الخلايا الحمراء الأكسجين إلى أجزاء الجسم.','Blood travels through vessels. Red cells carry oxygen to different parts of the body.'],
-   ['تساعد الخلايا البيضاء في الدفاع عن الجسم، وتساعد الصفائح في وقف النزيف عند حدوث جرح صغير.','White cells help defend the body, and platelets help stop bleeding after a small cut.'],
-   ['يضخ القلب الدم نحو الجسم. ويعود الدم إلى القلب لتستمر الرحلة.','The heart pumps blood around the body. Blood returns to the heart and the journey continues.']
-  ]},
- {id:'needle', title:['لماذا نحتاج أحيانًا إلى إبرة؟','Why might we need a needle?'],ages:HOSPITAL_AGES,
-  clips:[
-   ['أحيانًا يحتاج الفريق إلى عيّنة دم صغيرة ليفهم كيف يعمل الجسم.','A small blood sample can help the team learn how the body is doing.'],
-   ['وفي أحيان أخرى تساعد الإبرة على إعطاء لقاح أو إيصال دواء. لكل واحدة سبب مختلف.','At other times a needle can give a vaccine or medicine. The reasons differ.'],
-   ['يمكنك أن تسأل الممرض «شو رح يصير؟» وأن تطلب وجود شخص تثق به قربك.','You can ask, “What will happen?” and have someone you trust close by.']
-  ]},
- {id:'iv',title:['رحلة قطرة في المغذّي','A Drop on an IV Journey'],ages:['9-10','11-12'],
-  clips:[
-   ['المغذّي هو اسم يطلقه بعض الناس على السوائل التي تصل إلى الجسم عبر الوريد.','An IV can deliver fluid that travels into the body through a vein.'],
-   ['تسير السوائل من الكيس عبر أنبوب رفيع. قد تكون سوائل أو دواء يختاره الفريق لك.','Fluid runs from a bag through a small tube. It may carry fluid or medicine chosen for you.'],
-   ['يتابع فريق الرعاية المغذّي. إذا أزعجك شيء أو دق الجهاز، نادِ الممرض.','Your care team checks the IV. If something bothers you or a machine sounds, tell your nurse.']
-  ]},
- {id:'scan',title:['كيف نلتقط صورة من الداخل؟','How do we take a picture from inside?'],ages:HOSPITAL_AGES,
-  clips:[
-   ['التصوير الطبي يساعد الفريق على رؤية أجزاء من جسمك، مثل العظام أو الأعضاء.','Medical imaging helps the team see parts inside your body, like bones or organs.'],
-   ['تختلف الأجهزة. الأشعة السينية قد تظهر العظام، والرنين المغناطيسي يصوّر أجزاء أخرى باستخدام مغناطيس قوي.','Machines differ. An X-ray can show bones. MRI uses a strong magnet to picture other parts.'],
-   ['يخبرك مختص التصوير كيف تستعد. بعض الأجهزة تصدر أصواتًا، ويمكنك أن تسأل عمّا ستسمعه.','Your imaging specialist explains how to prepare. Some machines make sounds. You can ask what to expect.']
-  ]},
- {id:'team',title:['من يرافقني في المستشفى؟','Who is with me at the hospital?'],ages:HOSPITAL_AGES,
-  clips:[
-   ['الطبيب يسمع منك ويفحصك، ويتعاون مع الفريق ليضع خطة الرعاية.','Your doctor listens, checks how you are, and works with the team on your care plan.'],
-   ['الممرض يتابع راحتك ويساعدك على فهم ما سيحدث، ويخبر الفريق بما تحتاج.','Your nurse checks your comfort, explains what happens next, and tells the team what you need.'],
-   ['قد تقابل مختص التصوير أو فني المختبر. ولك أن تسأل كل شخص عن اسمه ودوره.','You may meet an imaging specialist or a lab technician. You can ask anyone their name and job.']
-  ]},
- {id:'muscles',title:['ماذا يحدث حين أثني ذراعي؟','What happens when I bend my arm?'],ages:HOSPITAL_AGES,
-  clips:[
-   ['تساعدك العضلات على الحركة. عندما تشدّ عضلة نفسها تصبح أقصر وتسحب العظم.','Muscles help you move. When a muscle tightens, it shortens and pulls on a bone.'],
-   ['عندما تثني ذراعك تعمل عضلة في مقدّمة الذراع. وعند فردها تعمل عضلة في الخلف.','A muscle at the front helps bend your arm. A muscle at the back helps straighten it.'],
-   ['تعمل العضلات مع العظام والمفاصل. يمكنك أن تتابع الرسم بعينيك وترى دور كل جزء.','Muscles work with bones and joints. Follow the picture with your eyes to see each part’s job.']
-  ]},
- {id:'lungs',title:['كيف يدخل الهواء إلى رئتي؟','How does air enter my lungs?'],ages:HOSPITAL_AGES,
-  clips:[
-   ['حين يدخل الهواء، يمرّ من الأنف أو الفم ثم عبر مجرى الهواء إلى الرئتين.','Air enters through your nose or mouth, then travels down the airway to your lungs.'],
-   ['عضلة تحت الرئتين اسمها الحجاب الحاجز تساعد الصدر على التوسّع عند الشهيق.','A muscle below the lungs, the diaphragm, helps your chest expand when you breathe in.'],
-   ['ينتقل الأكسجين من الرئتين إلى الدم. وعند الزفير يخرج الهواء مرة أخرى.','Oxygen passes from the lungs into the blood. When you breathe out, air leaves again.']
-  ]}
-];
-
-const HOSPITAL_CHAPTERS={
- blood:[['الخلايا الحمراء','Red blood cells'],['الخلايا البيضاء والصفائح','White cells and platelets'],['القلب يضخّ الدم','The heart pumps blood']],
- needle:[['عيّنة الدم','A blood sample'],['لقاح أو دواء','A vaccine or medicine'],['اسأل الممرض','Ask your nurse']],
- iv:[['كيس السوائل','The fluid bag'],['من الكيس إلى الوريد','From the bag to the vein'],['الممرض يتابع','The nurse looks after it']],
- scan:[['صورة من الداخل','A picture from inside'],['أنواع التصوير','Types of scan'],['كيف أستعدّ؟','How do I get ready?']],
- team:[['الطبيب','The doctor'],['الممرض','The nurse'],['فريق يساعدني','The team helping me']],
- muscles:[['العضلة تشدّ','A muscle tightens'],['أثني وأفرد','Bending and straightening'],['العضلات والمفاصل','Muscles and joints']],
- lungs:[['يدخل الهواء','Air comes in'],['يتوسّع الصدر','The chest expands'],['الأكسجين في الدم','Oxygen in the blood']]
+const quickScenes={
+ "blood": [
+  [
+   0,
+   "نبضة القلب",
+   "Heartbeat"
+  ],
+  [
+   10,
+   "الأكسجين",
+   "Oxygen"
+  ],
+  [
+   20,
+   "مقاومة العدوى",
+   "Fighting germs"
+  ],
+  [
+   25,
+   "الصفائح",
+   "Platelets"
+  ]
+ ],
+ "bones": [
+  [
+   0,
+   "عظامي",
+   "My bones"
+  ],
+  [
+   5,
+   "المرفق",
+   "Elbow"
+  ],
+  [
+   15,
+   "الوتر",
+   "Tendon"
+  ],
+  [
+   20,
+   "العضلة",
+   "Muscle"
+  ]
+ ],
+ "brain": [
+  [
+   0,
+   "التفاحة",
+   "Apple"
+  ],
+  [
+   5,
+   "رسالة العين",
+   "Eye signal"
+  ],
+  [
+   10,
+   "الدماغ",
+   "Brain"
+  ],
+  [
+   20,
+   "حركة اليد",
+   "Hand motion"
+  ]
+ ],
+ "cough": [
+  [
+   0,
+   "العطسة",
+   "Sneeze"
+  ],
+  [
+   5,
+   "المنديل",
+   "Tissue"
+  ],
+  [
+   10,
+   "السلّة",
+   "Bin"
+  ],
+  [
+   15,
+   "المرفق",
+   "Elbow"
+  ]
+ ],
+ "drip": [
+  [
+   0,
+   "الكيس",
+   "Bag"
+  ],
+  [
+   10,
+   "المضخّة",
+   "Pump"
+  ],
+  [
+   15,
+   "يدي",
+   "Hand"
+  ],
+  [
+   25,
+   "الوريد",
+   "Vein"
+  ]
+ ],
+ "kidney": [
+  [
+   0,
+   "الكليتان",
+   "Kidneys"
+  ],
+  [
+   10,
+   "التصفية",
+   "Filter"
+  ],
+  [
+   20,
+   "عودة الماء",
+   "Water returns"
+  ],
+  [
+   25,
+   "المثانة",
+   "Bladder"
+  ]
+ ],
+ "lungs": [
+  [
+   0,
+   "الشهيق",
+   "Breathing in"
+  ],
+  [
+   10,
+   "الحُويصلة",
+   "Air sac"
+  ],
+  [
+   15,
+   "الأكسجين",
+   "Oxygen"
+  ],
+  [
+   20,
+   "ثاني أكسيد الكربون",
+   "Carbon dioxide"
+  ]
+ ],
+ "move": [
+  [
+   5,
+   "أصابعي",
+   "Fingers"
+  ],
+  [
+   10,
+   "التمدّد",
+   "Stretch"
+  ],
+  [
+   15,
+   "المشي",
+   "Walking"
+  ],
+  [
+   20,
+   "استراحة",
+   "Rest"
+  ]
+ ],
+ "pain": [
+  [
+   0,
+   "أطلب المساعدة",
+   "Ask for help"
+  ],
+  [
+   5,
+   "المكان",
+   "Where it hurts"
+  ],
+  [
+   10,
+   "نوع الألم",
+   "How it feels"
+  ],
+  [
+   20,
+   "ما تغيّر",
+   "Changes"
+  ]
+ ],
+ "plate": [
+  [
+   5,
+   "الأرزّ",
+   "Rice"
+  ],
+  [
+   10,
+   "الدجاج",
+   "Chicken"
+  ],
+  [
+   15,
+   "الخضار",
+   "Vegetables"
+  ],
+  [
+   20,
+   "شبعت",
+   "Feeling full"
+  ]
+ ],
+ "prevent": [
+  [
+   5,
+   "كوبي",
+   "My cup"
+  ],
+  [
+   10,
+   "قبل الأكل",
+   "Before food"
+  ],
+  [
+   15,
+   "السعال",
+   "Coughing"
+  ],
+  [
+   20,
+   "أخبر أهلي",
+   "Tell family"
+  ]
+ ],
+ "skin": [
+  [
+   0,
+   "الجلد",
+   "Skin"
+  ],
+  [
+   10,
+   "غدّة العرق",
+   "Sweat gland"
+  ],
+  [
+   20,
+   "المسام",
+   "Pores"
+  ],
+  [
+   25,
+   "التبخّر",
+   "Evaporation"
+  ]
+ ],
+ "sleep": [
+  [
+   5,
+   "الشاشة",
+   "Screen"
+  ],
+  [
+   10,
+   "القصّة",
+   "Story"
+  ],
+  [
+   15,
+   "الضوء",
+   "Lights"
+  ],
+  [
+   20,
+   "أحتاج مساعدة",
+   "I need help"
+  ]
+ ],
+ "sugar": [
+  [
+   0,
+   "خطّتي",
+   "My plan"
+  ],
+  [
+   5,
+   "خياراتي",
+   "Choices"
+  ],
+  [
+   10,
+   "القوام",
+   "Texture"
+  ],
+  [
+   15,
+   "صعوبة البلع",
+   "Swallowing"
+  ]
+ ],
+ "team": [
+  [
+   5,
+   "الممرّضة",
+   "Nurse"
+  ],
+  [
+   10,
+   "الطبيب",
+   "Doctor"
+  ],
+  [
+   15,
+   "فنّي التصوير",
+   "Technologist"
+  ],
+  [
+   20,
+   "دوري",
+   "My part"
+  ]
+ ],
+ "tummy": [
+  [
+   0,
+   "المضغ",
+   "Chewing"
+  ],
+  [
+   10,
+   "المعدة",
+   "Stomach"
+  ],
+  [
+   20,
+   "الامتصاص",
+   "Absorption"
+  ],
+  [
+   25,
+   "ما يبقى",
+   "What is left"
+  ]
+ ],
+ "wash": [
+  [
+   0,
+   "الماء والصابون",
+   "Wet and soap"
+  ],
+  [
+   10,
+   "الفرك",
+   "Scrub"
+  ],
+  [
+   30,
+   "الشطف",
+   "Rinse"
+  ],
+  [
+   35,
+   "التجفيف",
+   "Dry"
+  ]
+ ],
+ "water": [
+  [
+   0,
+   "فائدة الماء",
+   "Why water"
+  ],
+  [
+   5,
+   "خطّتي",
+   "My plan"
+  ],
+  [
+   10,
+   "التذكير",
+   "Reminder"
+  ],
+  [
+   20,
+   "العطش",
+   "Thirst"
+  ]
+ ],
+ "when": [
+  [
+   5,
+   "قبل الأكل",
+   "Before meals"
+  ],
+  [
+   10,
+   "بعد الحمّام",
+   "Toilet"
+  ],
+  [
+   15,
+   "بعد العطس",
+   "Sneezing"
+  ],
+  [
+   20,
+   "بعد اللعب",
+   "Pets"
+  ]
+ ],
+ "xray": [
+  [
+   5,
+   "الأشعّة",
+   "X-ray"
+  ],
+  [
+   15,
+   "السونار",
+   "Ultrasound"
+  ],
+  [
+   25,
+   "الطبقي",
+   "CT"
+  ],
+  [
+   35,
+   "الرنين",
+   "MRI"
+  ]
+ ],
+ "factory": [
+  [
+   6,
+   "الفرح",
+   "Joy"
+  ],
+  [
+   12,
+   "الحزن",
+   "Sadness"
+  ],
+  [
+   18,
+   "الغضب",
+   "Anger"
+  ],
+  [
+   36,
+   "لوحتي",
+   "My colours"
+  ]
+ ],
+ "letters": [
+  [
+   0,
+   "رسالتي",
+   "My letter"
+  ],
+  [
+   6,
+   "القلب",
+   "Heart"
+  ],
+  [
+   12,
+   "الطائر",
+   "Bird"
+  ],
+  [
+   36,
+   "لِمَن؟",
+   "Who for?"
+  ]
+ ],
+ "fort": [
+  [
+   0,
+   "ركني",
+   "My corner"
+  ],
+  [
+   6,
+   "السقف",
+   "Roof"
+  ],
+  [
+   18,
+   "النافذة",
+   "Window"
+  ],
+  [
+   30,
+   "الضوء",
+   "Light"
+  ]
+ ],
+ "song": [
+  [
+   0,
+   "الحفل",
+   "Concert"
+  ],
+  [
+   6,
+   "التعب",
+   "Feeling tired"
+  ],
+  [
+   18,
+   "أحكي للبومة",
+   "Talking to Owl"
+  ],
+  [
+   30,
+   "خطّة جديدة",
+   "New plan"
+  ]
+ ],
+ "train": [
+  [
+   0,
+   "السكّة",
+   "Track"
+  ],
+  [
+   6,
+   "الاشتياق",
+   "Missing her"
+  ],
+  [
+   24,
+   "ردّ أختي",
+   "Her reply"
+  ],
+  [
+   36,
+   "المحطّة",
+   "Station"
+  ]
+ ],
+ "ask": [
+  [
+   0,
+   "حديثهم",
+   "Their talk"
+  ],
+  [
+   12,
+   "سؤالي",
+   "My question"
+  ],
+  [
+   18,
+   "الضّماد",
+   "Dressing"
+  ],
+  [
+   36,
+   "ما يساعدني",
+   "What helps"
+  ]
+ ],
+ "photo": [
+  [
+   0,
+   "الزيارة",
+   "Visit"
+  ],
+  [
+   6,
+   "الصورة",
+   "Photo"
+  ],
+  [
+   24,
+   "قراري",
+   "My choice"
+  ],
+  [
+   30,
+   "الرسم",
+   "Drawing"
+  ]
+ ],
+ "waiting": [
+  [
+   0,
+   "النتيجة",
+   "Results"
+  ],
+  [
+   12,
+   "القلق",
+   "Worry"
+  ],
+  [
+   24,
+   "سؤالي",
+   "My question"
+  ],
+  [
+   36,
+   "اللّغز",
+   "Puzzle"
+  ]
+ ],
+ "school": [
+  [
+   0,
+   "المجلّة",
+   "Magazine"
+  ],
+  [
+   6,
+   "تعبت",
+   "I’m tired"
+  ],
+  [
+   18,
+   "أطلب وقتًا",
+   "Asking for time"
+  ],
+  [
+   36,
+   "الغلاف",
+   "Cover"
+  ]
+ ],
+ "weight": [
+  [
+   0,
+   "أمّي",
+   "Mum"
+  ],
+  [
+   18,
+   "سؤالي",
+   "My question"
+  ],
+  [
+   24,
+   "جواب أمّي",
+   "Her answer"
+  ],
+  [
+   36,
+   "خالتي",
+   "My aunt"
+  ]
+ ],
+ "signal": [
+  [
+   0,
+   "أخبر أبي",
+   "Tell Dad"
+  ],
+  [
+   6,
+   "المكان",
+   "Location"
+  ],
+  [
+   12,
+   "وصف الألم",
+   "Describing it"
+  ],
+  [
+   42,
+   "طلب المساعدة",
+   "Get help"
+  ]
+ ],
+ "identity": [
+  [
+   0,
+   "أصدقائي",
+   "Friends"
+  ],
+  [
+   12,
+   "هوايتي",
+   "My hobby"
+  ],
+  [
+   24,
+   "الإذاعة",
+   "Radio"
+  ],
+  [
+   36,
+   "اسم الحلقة",
+   "Episode title"
+  ]
+ ]
 };
-function hospitalUpdateChapter(player){
- const movie=hospitalMovie(player.dataset.movie);
- const chapter=Math.min(movie.clips.length-1,Math.floor(player.currentTime/8));
- const panel=document.getElementById('hospital-chapter');
- if(!panel||Number(panel.dataset.current)===chapter)return;
- panel.dataset.current=chapter;
- player.closest('.hospital-player').dataset.chapter=chapter;
- panel.querySelector('strong').textContent=studioWords(...HOSPITAL_CHAPTERS[movie.id][chapter]);
- panel.querySelectorAll('i').forEach((dot,index)=>{dot.dataset.current=String(index===chapter)});
+const filmSources={
+  "blood": [
+    [
+      "NHLBI",
+      "https://www.nhlbi.nih.gov/health/heart/blood-flow"
+    ],
+    [
+      "MedlinePlus",
+      "https://medlineplus.gov/blood.html"
+    ]
+  ],
+  "bones": [
+    [
+      "MedlinePlus",
+      "https://medlineplus.gov/ency/imagepages/19089.htm"
+    ],
+    [
+      "NCI · SEER",
+      "https://training.seer.cancer.gov/anatomy/muscular/groups/upper.html"
+    ]
+  ],
+  "brain": [
+    [
+      "NICHD",
+      "https://www.nichd.nih.gov/health/topics/neuro/conditioninfo/parts"
+    ],
+    [
+      "NEI",
+      "https://www.nei.nih.gov/learn-about-eye-health/healthy-vision/how-eyes-work"
+    ]
+  ],
+  "kidney": [
+    [
+      "NIDDK",
+      "https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work"
+    ]
+  ],
+  "lungs": [
+    [
+      "NHLBI",
+      "https://www.nhlbi.nih.gov/health/lungs/respiratory-system"
+    ]
+  ],
+  "skin": [
+    [
+      "NCI · SEER",
+      "https://training.seer.cancer.gov/melanoma/anatomy/layers.html"
+    ],
+    [
+      "MedlinePlus",
+      "https://medlineplus.gov/ency/anatomyvideos/000127.htm"
+    ]
+  ],
+  "tummy": [
+    [
+      "NIDDK",
+      "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works"
+    ],
+    [
+      "MedlinePlus",
+      "https://medlineplus.gov/ency/imagepages/19221.htm"
+    ]
+  ],
+  "xray": [
+    [
+      "X-ray",
+      "https://www.radiologyinfo.org/en/info/bonerad"
+    ],
+    [
+      "Ultrasound",
+      "https://www.radiologyinfo.org/en/info/abdominus"
+    ],
+    [
+      "CT",
+      "https://www.radiologyinfo.org/en/info/pedia-ct"
+    ],
+    [
+      "MRI",
+      "https://www.radiologyinfo.org/en/info/pediatric-mri"
+    ]
+  ],
+  "drip": [
+    [
+      "FDA · Pumps",
+      "https://www.fda.gov/medical-devices/general-hospital-devices-and-supplies/infusion-pumps"
+    ],
+    [
+      "RCH · IV",
+      "https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Peripheral_intravenous_IV_device_management/"
+    ],
+    [
+      "RCH · IV site",
+      "https://www.rch.org.au/clinicalguide/guideline_index/Peripheral_extravasation_injuries__Initial_management_and_washout_procedure/"
+    ]
+  ],
+  "wash": [
+    [
+      "CDC",
+      "https://www.cdc.gov/clean-hands/about/index.html"
+    ]
+  ],
+  "cough": [
+    [
+      "CDC",
+      "https://www.cdc.gov/hygiene/about/coughing-and-sneezing.html"
+    ]
+  ],
+  "sleep": [
+    [
+      "CDC",
+      "https://www.cdc.gov/sleep/about/index.html"
+    ]
+  ],
+  "move": [
+    [
+      "CDC",
+      "https://www.cdc.gov/physical-activity-basics/guidelines/children.html"
+    ]
+  ],
+  "water": [
+    [
+      "CDC",
+      "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html"
+    ]
+  ],
+  "plate": [
+    [
+      "NHS",
+      "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/"
+    ]
+  ],
+  "pain": [
+    [
+      "RCH",
+      "https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Pain_assessment_and_measurement/"
+    ]
+  ],
+  "team": [
+    [
+      "Better Health Channel",
+      "https://www.betterhealth.vic.gov.au/health/servicesandsupport/hospital-staff-roles"
+    ]
+  ],
+  "sugar": [
+    [
+      "NHS",
+      "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/"
+    ]
+  ],
+  "when": [
+    [
+      "CDC",
+      "https://www.cdc.gov/clean-hands/about/index.html"
+    ]
+  ],
+  "prevent": [
+    [
+      "CDC",
+      "https://www.cdc.gov/clean-hands/about/index.html"
+    ],
+    [
+      "CDC · Coughs",
+      "https://www.cdc.gov/hygiene/about/coughing-and-sneezing.html"
+    ]
+  ]
+};
+const hospitalSeconds={
+  "blood": 30,
+  "bones": 30,
+  "brain": 30,
+  "cough": 25,
+  "drip": 35,
+  "kidney": 30,
+  "lungs": 30,
+  "move": 25,
+  "pain": 25,
+  "plate": 25,
+  "prevent": 25,
+  "skin": 30,
+  "sleep": 25,
+  "sugar": 25,
+  "team": 25,
+  "tummy": 30,
+  "wash": 40,
+  "water": 25,
+  "when": 25,
+  "xray": 50,
+  "factory": 48,
+  "letters": 48,
+  "fort": 48,
+  "song": 48,
+  "train": 48,
+  "ask": 48,
+  "photo": 48,
+  "waiting": 48,
+  "school": 48,
+  "weight": 48,
+  "signal": 48,
+  "identity": 48
+};
+const adventureActions={
+  "factory": [
+    "feel",
+    "اكتشف شعورك في المرآة",
+    "Explore your feelings in the mirror"
+  ],
+  "letters": [
+    "wish",
+    "افتح بريد الأمنيات",
+    "Open Wish Mail"
+  ],
+  "fort": [
+    "draw",
+    "ارسم مخبأك",
+    "Draw your fort"
+  ],
+  "song": [
+    "feel",
+    "عبّر عن شعورك",
+    "Share how you feel"
+  ],
+  "train": [
+    "cards",
+    "بطاقات الاشتياق",
+    "When I miss someone"
+  ],
+  "ask": [
+    "cards",
+    "بطاقات تساعدني أسأل",
+    "Help me ask"
+  ],
+  "photo": [
+    "cards",
+    "عبارات أقدر أستخدمها",
+    "Phrases I can use"
+  ],
+  "waiting": [
+    "cards",
+    "عبارات أقدر أستخدمها",
+    "Phrases I can use"
+  ],
+  "school": [
+    "cards",
+    "عبارات أقدر أستخدمها",
+    "Phrases I can use"
+  ],
+  "weight": [
+    "cards",
+    "عبارات أقدر أستخدمها",
+    "Phrases I can use"
+  ],
+  "signal": [
+    "cards",
+    "عبارات أقدر أستخدمها",
+    "Phrases I can use"
+  ],
+  "identity": [
+    "cards",
+    "عبارات أقدر أستخدمها",
+    "Phrases I can use"
+  ]
+};
+const HOSPITAL_AGES=['7-8','9-10','11-12'];
+const HOSPITAL_SECTIONS=[
+ ['older','بصوتي • ١١–١٢ سنة','In My Own Words • 11–12'],
+ ['comfort','مغامرات أُنس','Adventures with UNS'],
+ ['body','كيف يعمل جسمي؟','How my body works'],
+ ['hospital','رحلتي في المستشفى','My hospital journey'],
+ ['habits','عاداتي كل يوم','My everyday habits']
+];
+const HOSPITAL_PREVIOUS={iv:'drip',needle:'drip',scan:'xray',muscles:'bones'};
+function hospitalFilmPath(movie,light=false){
+ return `hospital-video/films/${movie.id}-${ST.lang==='ar'?'ar':'en'}${light?'-light':''}.mp4?v=${"motion21"}`;
 }
+// The library is on hold until its video files are approved for release.
+const hospitalLibraryLocked = true;
+
+function hospitalLockedShelf() {
+ const words = studioWords;
+ const lock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>';
+ const preview = ['lungs','xray','drip'].map(hospitalMovie);
+ return `<section class="hospital-shelf hospital-locked" aria-labelledby="hospital-title">
+  <header class="hospital-heading">
+   <h2 id="hospital-title">${words('مكتبة فيديوهات أُنس','UNS Video Library')}</h2>
+   <span class="hospital-lock-label">${lock}${words('مقفلة مؤقتًا','Temporarily locked')}</span>
+  </header>
+  <p>${words('تضم المكتبة ٣٢ فيديو. المشاهدة والإضافة إلى مهام طفلك غير متاحتين حاليًا.','The library contains 32 videos. Watching and assigning library videos is currently unavailable.')}</p>
+  <div class="hospital-locked-previews">
+   ${preview.map(movie=>`<figure><img src="${hospitalPoster(movie)}" width="768" height="432" alt="" loading="lazy" decoding="async"><figcaption>${esc(words(...movie.title))}</figcaption></figure>`).join('')}
+  </div>
+ </section>`;
+}
+
+const hospitalPoster=movie=>`hospital-art/films/${movie.id}.webp?v=${"motion21"}`;
+const hospitalPlayIcon=()=>'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 5 12 7-12 7Z" fill="currentColor"/></svg>';
+
 function hospitalMovie(id){
- return HOSPITAL_MOVIES.find(movie=>movie.id===id);
+ return HOSPITAL_MOVIES.find(movie=>movie.id===(Object.hasOwn(HOSPITAL_PREVIOUS,id)?HOSPITAL_PREVIOUS[id]:id));
 }
 function hospitalSetAge(age,parent){
  if(age!=='all'&&!HOSPITAL_AGES.includes(age))return;
- if(parent)ST.hospitalParentAge=age;
- else ST.hospitalAge=age;
+ ST[parent?'hospitalParentAge':'hospitalAge']=age;
  R();
  document.getElementById(`hospital-${parent?'parent':'child'}-${age}`)?.focus({preventScroll:true});
 }
-function hospitalCover(movie){
- return `<img src="hospital-art/${movie.id}.webp" width="384" height="384" alt="" decoding="async">`;
+function filmAction(id){
+ if(hospitalLibraryLocked)return;
+ if(ST.view!=='care'||ST.ct!=='acd'||!linkedFamilyPatient()?.live||!hospitalMovie(id))return;
+ dtEnsure();
+ const picked=acActive().includes('lib:'+id);
+  if(!picked&&acActive().length>=3){
+   const msg=document.querySelector('.film-options[open] [role=status]');
+   if(msg)msg.textContent=studioWords('لديك ٣ فيديوهات اليوم. أزِل واحدًا لإضافة غيره.','Three videos already assigned. Remove one first.');
+   return;
+  }
+  if(D.ac.movieDay!==D.dt.s){D.ac.movies=[];D.ac.movieDay=D.dt.s}
+  tg(D.ac.movies,id);
+ acSave();acSync();
+ const y=scrollY;R();window.scrollTo(0,y);
+ const tile=document.querySelector(`[data-hospital-movie="${id}"]`);
+ tile?.querySelector('summary')?.focus({preventScroll:true});
+}
+document.addEventListener('click',e=>{
+ document.querySelectorAll('.film-options[open]').forEach(el=>{if(!el.contains(e.target))el.open=false});
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')document.querySelectorAll('.film-options[open]').forEach(el=>{el.open=false;el.querySelector('summary').focus()});
+});
+function filmOptions(movie,title){
+ const w=studioWords,id=movie.id,assigned=acActive().includes('lib:'+id);
+ const demo=linkedFamilyPatient()&&!linkedFamilyPatient().live;
+ return `<details class="film-options">
+  <summary aria-label="${w('خيارات الفيديو','Video options')} · ${title}">•••</summary>
+  <div>${demo?w('هذا ملف تجريبي','Demo profile'):`<button type="button" onclick="filmAction('${id}')">${assigned?w('إزالة من مهام اليوم','Remove from today’s tasks'):w('أضِف لطفلي','Add for my child')}</button>`}
+   <small role="status"></small>
+  </div></details>
+  ${assigned?`<small class="film-assigned">✓ ${w('في مهام اليوم','In today’s tasks')}</small>`:''}`;
+}
+function hospitalTile(movie){
+ const words=studioWords,title=esc(words(...movie.title));
+ return `<article class="hospital-tile" data-hospital-movie="${movie.id}">
+  <button type="button" class="hospital-cover" aria-label="${words('شاهد','Watch')} ${title}" onclick="acPrevL('${movie.id}')">
+   <img src="${hospitalPoster(movie)}" width="768" height="432" alt="" loading="eager" decoding="async">
+   <span>${hospitalPlayIcon()}</span>
+   <bdi class="film-time" dir="ltr">0:${String(hospitalSeconds[movie.id]).padStart(2,'0')}</bdi>
+  </button>
+  <div class="hospital-tile-copy"><h3>${title}</h3>
+  </div>
+  ${filmOptions(movie,title)}
+ </article>`;
 }
 function hospitalShelf(parent=false){
- const x=studioWords,age=(parent?ST.hospitalParentAge:ST.hospitalAge)||'all';
+ if(!parent||ST.view!=='care'||ST.ct!=='acd'||!linkedFamilyPatient())return '';
+ if(hospitalLibraryLocked)return hospitalLockedShelf();
+ const words=studioWords,age=(parent?ST.hospitalParentAge:ST.hospitalAge)||'all';
+ dtEnsure();
+
+ const canSuggest=parent&&!!linkedFamilyPatient()?.live;
+ const visible=HOSPITAL_MOVIES.filter(movie=>age==='all'||movie.minAge<=parseInt(age,10));
+
+ const sections=HOSPITAL_SECTIONS.filter(([group])=>visible.some(m=>m.group===group)).map(([group,ar,en])=>{
+  const movies=visible.filter(movie=>movie.group===group);
+  if(!movies.length)return '';
+  return `<section class="hospital-collection" aria-labelledby="hospital-${group}">
+   <h3 id="hospital-${group}">${words(ar,en)}</h3>
+   <div class="hospital-grid">${movies.map(movie=>hospitalTile(movie)).join('')}</div>
+  </section>`;
+ }).join('');
  return `<section class="hospital-shelf" aria-labelledby="hospital-title">
-  ${parent?'':siteBack("go('home')")}
-  <div class="hospital-heading"><h2 id="hospital-title">${x('الجسم ورحلة المستشفى','The Body and a Hospital Journey')}</h2>
-   <div class="hospital-ages" role="group" aria-label="${x('اختاري فئة عمرية','Choose an age group')}">
-    ${['all',...HOSPITAL_AGES].map(key=>`<button id="hospital-${parent?'parent':'child'}-${key}" type="button" aria-pressed="${key===age}" onclick="hospitalSetAge('${key}',${parent})">${key==='all'?x('كل الأعمار','All ages'):`<bdi dir="ltr">${key.replace('-','–')}</bdi> ${x('سنوات','years')}`}</button>`).join('')}
-   </div>
+  <div class="hospital-heading">
+   ${parent?`<h2 id="hospital-title">${words('مكتبة أُنس العلمية','UNS Science Library')}</h2>`:''}
+   <nav class="science-jump"  aria-label="${words('أقسام المكتبة','Library sections')}">
+    ${HOSPITAL_SECTIONS.filter(([group])=>visible.some(m=>m.group===group)).map(([group,ar,en])=>`<button type="button" onclick="hospitalJump('${group}')"><span>${words(ar,en)}</span><b>${visible.filter(m=>m.group===group).length}</b></button>`).join('')}
+   </nav>
+   <div class="film-age-row"><strong>${words('العمر','Age')}</strong><div class="hospital-ages"  role="group" aria-label="${words('الفئة العمرية','Age group')}">
+    ${['all',...HOSPITAL_AGES].map(key=>`<button id="hospital-${parent?'parent':'child'}-${key}" type="button" aria-pressed="${key===age}" onclick="hospitalSetAge('${key}',${parent})">${key==='all'?words('كل الأعمار','All ages'):`<bdi dir="ltr">${key.replace('-','–')}</bdi> ${words('سنوات','years')}`}</button>`).join('')}
+   </div></div>
   </div>
-  <div class="hospital-grid">${HOSPITAL_MOVIES.filter(movie=>age==='all'||movie.ages.includes(age)).map(movie=>{
-   return `<article class="hospital-tile" data-hospital-movie="${movie.id}">
-    <button type="button" class="hospital-cover" aria-label="${x('شاهد','Play')} ${x(...movie.title)}" onclick="${parent?'acPrevL':'libOpen'}('${movie.id}')">
-     ${hospitalCover(movie)}<span aria-hidden="true">▶</span>
-    </button><div><h3>${x(...movie.title)}</h3></div>
-   </article>`;
-  }).join('')}</div>
+  ${canSuggest?`<p>${words('من قائمة ⋯ اختاروا «أضِف لطفلي» ليظهر الفيديو في مهام اليوم.','Choose “Add for my child” from ⋯ to assign a video for today.')}</p>`:''}
+  ${sections}
  </section>`;
 }
+function hospitalJump(group){
+ const title=document.getElementById('hospital-'+group);
+ if(!title)return;
+ title.tabIndex=-1;
+ title.focus({preventScroll:true});
+ title.scrollIntoView({block:'start'});
+}
+let libraryY=0,libraryOrigin;
 function libOpen(id,source='shelf'){
- if(!hospitalMovie(id))return;
- ST.lb=id;
+ if(hospitalLibraryLocked)return;
+ const movie=hospitalMovie(id);
+ if(!movie)return;
+ if(source==='shelf'&&!ST.lb){
+  libraryY=window.scrollY;
+  libraryOrigin=siteHistoryCurrent;
+ }
+ ST.lb=movie.id;
  ST.hospitalReturn=source;
  R();
+ if(source==='shelf'&&siteHistoryEntries.has(libraryOrigin))siteHistoryEntries.get(libraryOrigin).scroll=libraryY;
  document.getElementById('hospital-movie-title')?.focus({preventScroll:true});
  window.scrollTo(0,0);
 }
 function hospitalReturn(){
  const source=ST.hospitalReturn;
+ if(source==='shelf'&&libraryOrigin&&siteHistoryEntries.get(libraryOrigin)?.view==='acad'){
+  history.back();
+  return;
+ }
  ST.lb=null;
  if(source==='care'&&linkedFamilyPatient()){go('care');familyGardenOpen('acd')}
- else if(source==='daily')go('daily');
- else R();
+ else if(source==='daily'){ST.tk=null;go('daily')}
+ else {R();window.scrollTo(0,libraryY)}
+}
+function hospitalBand(){
+ const age=ST.hospitalReturn==='care'?ST.hospitalParentAge:ST.hospitalReturn==='daily'?ageNow():ST.hospitalAge;
+ return HOSPITAL_AGES.includes(age)?age:HOSPITAL_AGES.includes(ageNow())?ageNow():'9-10';
+}
+function adventureContinue(){
+ const player=document.getElementById('hospital-player');
+ const action=adventureActions[player?.dataset.movie];
+ if(!action)return;
+ if(action[0]==="cards")return showPhrase();
+
+ player.pause();
+ go(action[0]);
 }
 function hospitalVideo(movie){
- const x=studioWords,lang=ST.lang==='ar'?'ar':'en';
+ if(hospitalLibraryLocked)return '';
+ const action=adventureActions[movie.id];
+ const words=studioWords,title=esc(words(...movie.title));
+ const target=ST.hospitalReturn==='care'?words('منطقة الأهل','Family area'):
+  ST.hospitalReturn==='daily'?words('تحدّي اليوم','Today’s challenge'):words('المكتبة العلمية','Science Library');
  return `<section class="hospital-watch" aria-labelledby="hospital-movie-title">
-  ${siteBack('hospitalReturn()',ST.hospitalReturn==='daily'?x('مهام اليوم','Today’s tasks'):x('المكتبة','Library'))}
-  <h1 id="hospital-movie-title" tabindex="-1">${x(...movie.title)}</h1>
-  <div class="hospital-player ${movie.id==='blood'?'hospital-vertical':''}" data-chapter="0">
-   <div class="hospital-chapter" id="hospital-chapter" data-current="0">
-    <strong>${x(...HOSPITAL_CHAPTERS[movie.id][0])}</strong><span aria-hidden="true"><i data-current="true"></i><i></i><i></i></span>
-   </div>
+  ${siteBack('hospitalReturn()',target)}
+  <h1 id="hospital-movie-title" tabindex="-1">${title}</h1>
+  <div class="hospital-player">
    <div class="hospital-frame">
-   <video id="hospital-player" controls playsinline preload="auto" ${movie.id==='blood'?'width="540" height="790"':'width="640" height="640"'} poster="hospital-art/${movie.id}.webp"
-    data-movie="${movie.id}" ontimeupdate="hospitalUpdateChapter(this)" data-full="hospital-video/${movie.id}.mp4?v=2" data-light="hospital-video/${movie.id}-light.mp4?v=2" aria-label="${x(...movie.title)}">
-    <track kind="captions" label="${x('العربية','English')}" src="hospital-video/${movie.id}-${lang}.vtt" srclang="${lang}" default>
-   </video>
-   ${movie.id==='blood'?`<div class="blood-legend" aria-hidden="true"><span>${x('حمراء','Red cells')}</span><span>${x('بيضاء','White cells')}</span><span>${x('صفائح','Platelets')}</span></div>`:''}
+    <video id="hospital-player" data-movie="${movie.id}" width="1280" height="920" controls playsinline preload="none"
+     poster="${hospitalPoster(movie)}" data-full="${hospitalFilmPath(movie)}"
+     data-light="${hospitalFilmPath(movie,true)}" aria-label="${title}"></video>
+    <button type="button" class="hospital-start" aria-label="${words('شغّل الفيديو','Play video')}" onclick="hospitalStart()">
+     <span>${hospitalPlayIcon()}</span>
+    </button>
    </div>
-   <p class="hospital-load-status" role="status" hidden></p>
-   <div class="hospital-media-actions">
-    <button type="button" onclick="hospitalRetry()">${x('جرّبي النسخة الخفيفة','Try the lighter version')}</button>
-    <a href="hospital-video/${movie.id}-light.mp4?v=2" target="_blank" rel="noopener">${x('فتح الفيديو مباشرة','Open the video directly')}</a>
-   </div>
+   ${movie.id==='signal'?`<p class="film-help">${words('إذا كان لديك ألم جديد أو يزداد، أخبر شخصًا كبيرًا أو فريقك الآن. لا تنتظر انتهاء الفيديو.','Tell an adult or your team about new or worsening pain now. Don’t wait for the video to end.')}</p>`:''}
+   <p class="hospital-load-status"  role="status" hidden></p>
+   ${action?`<button class="adventure-next" type="button" onclick="adventureContinue()" ${action[0]==="cards"?"":"hidden"}>${esc(words(action[1],action[2]))}</button>`:''}
+   ${action?.[0]==='cards'?'<section class="phrase-panel" tabindex="-1" hidden></section>':''}
+   <nav class="scan-links" aria-label="${words('انتقل إلى مشهد','Jump to a scene')}">
+    ${quickScenes[movie.id].map(([s,a,b])=>`<button type="button" data-at="${s}" onclick="hospitalChapter(${s})">${esc(words(a,b))}</button>`).join('')}
+   </nav>
+   <details class="film-guide">
+    <summary>${words('اختر مشهدًا مع أُنس','Choose a scene with UNS')}</summary>
+    ${hospitalCues[movie.id].map(([sec,[ar,body,en,info]])=>`<button type="button" onclick="hospitalChapter(${sec})"><bdi dir="ltr">0:${String(Math.floor(sec)).padStart(2,'0')}</bdi><span><strong>${esc(words(ar,en))}</strong>${esc(words(body,info))}</span></button>`).join('')}
+   </details>
+   <details class="film-guide film-reflect">
+    <summary>${words('سؤال من أُنس إن أحببت','An optional question from UNS')}</summary>
+    <p style="margin:0;padding:0 16px 16px">${esc(words(...hospitalQuestions[movie.id][HOSPITAL_AGES.indexOf(hospitalBand())]))}</p>
+   </details>
+   ${ST.hospitalReturn==='care' && filmSources[movie.id]?`<details class="film-guide body-sources">
+    <summary>${words('المراجع العلمية للأهل','Science sources for families')}</summary>
+    <p style="margin:0;padding:0 16px">${words('الرسوم للتوضيح. قد تختلف الأجهزة والخطوات حسب الفحص. اتّبعوا تعليمات فريق طفلكم.','Illustrations are simplified. Equipment and steps may vary. Follow your child’s care plan.')}</p>
+    <div dir="ltr" style="display:flex;flex-wrap:wrap;gap:20px;padding:16px">${filmSources[movie.id].map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer" style="color:inherit;font-weight:800;text-decoration:underline">${name} ↗</a>`).join('')}</div>
+   </details>`:''}
   </div>
-  <details><summary>${x('اقرأ فكرة الفيديو','Read the video notes')}</summary>
-   ${movie.clips.map(line=>`<p>${x(...line)}</p>`).join('')}
-  </details>
  </section>`;
 }
-
-const hospitalClips=new Map();
-let hospitalMediaTask=null;
-
-function hospitalPlayState(player,message,busy=false){
- const status=player.closest('.hospital-player').querySelector('.hospital-load-status');
- status.textContent=message;
- status.hidden=!message;
- player.setAttribute('aria-busy',String(busy));
-}
-function hospitalMediaMount(){
- hospitalMediaTask?.abort();
- hospitalMediaTask=null;
+function hospitalChapter(sec){
  const player=document.getElementById('hospital-player');
- if(player)hospitalLoadClip(player,!!navigator.connection?.saveData);
-}
-async function hospitalLoadClip(player,preferLight){
- hospitalMediaTask?.abort();
- const controller=new AbortController();
- hospitalMediaTask=controller;
- const stillCurrent=()=>player.isConnected&&!controller.signal.aborted;
- const x=studioWords;
- hospitalPlayState(player,x('نجهّز الفيديو…','Getting your video ready…'),true);
- const paths=preferLight?[player.dataset.light]:[player.dataset.full,player.dataset.light];
- for(const path of paths){
-  try{
-   let local=hospitalClips.get(path);
-   if(!local){
-    const request=new AbortController();
-    const abort=()=>request.abort();
-    controller.signal.addEventListener('abort',abort,{once:true});
-    const timer=setTimeout(abort,preferLight||path===player.dataset.light?8000:5000);
-    let file;
-    try{
-     const response=await fetch(path,{credentials:'same-origin',signal:request.signal});
-     if(!response.ok||!response.headers.get('content-type')?.startsWith('video/'))throw new Error('Video unavailable');
-     file=await response.blob();
-    }finally{
-     clearTimeout(timer);
-     controller.signal.removeEventListener('abort',abort);
-    }
-    if(!file.size)throw new Error('Empty video');
-    if(!stillCurrent())return;
-    local=URL.createObjectURL(file);
-    hospitalClips.set(path,local);
-   }
-   if(!stillCurrent())return;
-   player.onloadedmetadata=()=>hospitalPlayState(player,'');
-   player.onerror=()=>{
-    if(!stillCurrent())return;
-    if(path!==player.dataset.light)hospitalLoadClip(player,true);
-    else hospitalPlayState(player,x('تعذّر تشغيل الفيديو. جرّبي إعادة التحميل أو افتحي الملف مباشرة.','The video could not play. Retry or open the file directly.'));
-   };
-   player.src=local;
-   player.load();
-   return;
-  }catch{
-   if(!stillCurrent())return;
-  }
+ if(!player)return;
+ if(!player.getAttribute('src')||player.error)hospitalStart(hospitalPrefersLight(),sec);
+ else{
+  player.currentTime=sec;
+  player.play().catch(()=>{});
  }
- hospitalPlayState(player,x('الفيديو تأخّر أكثر من المعتاد. جرّبي النسخة الخفيفة أو افتحي الفيديو مباشرة.','This is taking longer than usual. Try the lighter version or open the video directly.'));
+ player.scrollIntoView({block:'center'});
 }
-function hospitalRetry(){
+
+let hospitalMediaTimer;
+function hospitalMediaMount(){
+ clearTimeout(hospitalMediaTimer);
+}
+
+function hospitalPrefersLight(){
+ const network=navigator.connection;
+ return !!(network?.saveData||['slow-2g','2g','3g'].includes(network?.effectiveType));
+}
+
+function hospitalStart(light=hospitalPrefersLight(),seek=null){
+ if(hospitalLibraryLocked)return;
  const player=document.getElementById('hospital-player');
- if(player)hospitalLoadClip(player,true);
+ if(!player)return;
+ const box=player.closest('.hospital-player'),start=box.querySelector('.hospital-start');
+ const status=box.querySelector('.hospital-load-status'),words=studioWords;
+ clearTimeout(hospitalMediaTimer);
+ const show=message=>{
+  status.textContent=message;
+  status.hidden=!message;
+ };
+ const jumps=[...box.querySelectorAll('.scan-links button')];
+ const highlight=()=>{
+  const current=jumps.filter(btn=>+btn.dataset.at<=player.currentTime).pop();
+  for(const b of jumps)if(b===current)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+ };
+ player.ontimeupdate=highlight;
+ player.onseeked=highlight;
+ const path=light?player.dataset.light:player.dataset.full;
+ if(player.getAttribute('src')===path&&!player.error){
+  start.hidden=true;
+  player.play().catch(()=>{});
+  return;
+ }
+ const resumeAt=seek??(player.ended?0:player.currentTime);
+ const fail=()=>{
+  clearTimeout(hospitalMediaTimer);
+  if(!player.isConnected)return;
+  if(!light){hospitalStart(true,player.currentTime||resumeAt);return}
+  start.hidden=false;
+  show(words('تعذّر التشغيل. اضغط زر التشغيل للمحاولة مجددًا.','Could not play. Press play to try again.'));
+ };
+ const loaded=()=>{
+  clearTimeout(hospitalMediaTimer);
+  show('');
+ };
+ start.hidden=true;
+ show('');
+ player.onplaying=loaded;
+ player.onloadeddata=()=>show('');
+ player.onerror=fail;
+ const next=box.querySelector('.adventure-next');
+ player.onended=()=>{
+  if(player.isConnected&&ST.hospitalReturn==='daily'&&ST.lb===player.dataset.movie){
+   const task='lib:'+ST.lb;
+   dtEnsure();
+   if(D.dt.ids.includes(task)){
+    if(!D.dt.d.includes(task))dtMark(task,1,false);
+    show(words('✓ اكتملت مهمة الفيديو','✓ Video task complete'));
+   }
+  }
+  box.querySelector('.film-reflect').open=true;
+  if(next)next.hidden=false;
+ };
+ player.onloadedmetadata=()=>{
+  if(player.dataset.movie!=='wash')player.playbackRate=({'7-8':0.84,'9-10':0.94,'11-12':1})[hospitalBand()];
+  if(resumeAt>0&&resumeAt<player.duration)player.currentTime=resumeAt;
+ };
+ player.onwaiting=()=>{
+  if(light||player.paused||player.currentTime===0)return;
+  clearTimeout(hospitalMediaTimer);
+  hospitalMediaTimer=setTimeout(()=>{
+   if(player.isConnected&&!player.paused&&player.readyState<3)hospitalStart(true);
+  },3000);
+ };
+ hospitalMediaTimer=setTimeout(()=>{
+  if(player.isConnected&&!player.paused&&player.readyState<3)fail();
+ },7500);
+ player.src=path;
+ player.play().catch(error=>{
+  if(!player.isConnected||error.name==='AbortError')return;
+  if(error.name==='NotAllowedError'){
+   clearTimeout(hospitalMediaTimer);
+   show(words('اضغط زر التشغيل في المشغّل.','Press Play on the video player.'));
+  }else if(player.error==null)fail();
+ });
+}
+const childPhrases={
+ ...{
+  "photo": [
+    [
+      "quiet",
+      "أفضّل ألّا تصوّرني.",
+      "Please don’t take my picture."
+    ],
+    [
+      "draw",
+      "يمكننا أن نريهم الرسم فقط.",
+      "We could show just the drawing."
+    ],
+    [
+      "talk",
+      "اسألني قبل أن تشارك أيّ شيء عنّي.",
+      "Please ask before sharing anything about me."
+    ]
+  ],
+  "waiting": [
+    [
+      "talk",
+      "ما الذي نعرفه حتى الآن؟",
+      "What do we know so far?"
+    ],
+    [
+      "nurse",
+      "متى يمكننا السؤال عن النتيجة؟",
+      "When can we ask about the result?"
+    ],
+    [
+      "hug",
+      "أشعر بالقلق. هل تبقى معي؟",
+      "I feel worried. Could you stay with me?"
+    ]
+  ],
+  "school": [
+    [
+      "draw",
+      "أحتاج وقتًا إضافيًا.",
+      "I need more time."
+    ],
+    [
+      "talk",
+      "هل نقسّم المهمّة إلى أجزاء صغيرة؟",
+      "Can we split the task into smaller parts?"
+    ],
+    [
+      "quiet",
+      "أحتاج إلى الراحة اليوم.",
+      "I need to rest today."
+    ]
+  ],
+  "weight": [
+    [
+      "talk",
+      "أخاف أن أزعجكم عندما أطلب المساعدة.",
+      "I worry I’m bothering you when I ask for help."
+    ],
+    [
+      "fam",
+      "من سيكون معي عندما ترتاح؟",
+      "Who will stay with me while you rest?"
+    ],
+    [
+      "hug",
+      "أحتاج أن تسمعني قليلًا.",
+      "I need you to listen for a bit."
+    ]
+  ],
+  "signal": [
+    [
+      "nurse",
+      "أحتاج إلى المساعدة الآن. الألم يزداد.",
+      "I need help now. My pain is getting worse."
+    ],
+    [
+      "talk",
+      "يصعب عليّ وصفه. سأشير إلى المكان.",
+      "I can’t describe it easily. I’ll point to the spot."
+    ],
+    [
+      "fam",
+      "أرجو أن تنادي فريق الرعاية الآن.",
+      "Please get my care team now."
+    ]
+  ],
+  "identity": [
+    [
+      "music",
+      "أحبّ أن أحكي لك عن هوايتي.",
+      "I’d like to tell you about my hobby."
+    ],
+    [
+      "quiet",
+      "لا أرغب بالحديث عن علاجي الآن.",
+      "I don’t feel like discussing treatment right now."
+    ],
+    [
+      "play",
+      "ماذا نجرّب معًا اليوم؟",
+      "What could we try together today?"
+    ]
+  ]
+},
+ train:[
+  ['talk','اشتقت لشخص أحبّه. ممكن نحكي عنه؟','I miss someone. Can we talk about them?'],
+  ['fam','ممكن تساعدني أسمع صوته؟','Can you help me hear their voice?'],
+  ['play','نفسي نلعب معًا، حتى لو كل واحد بمكان.','I’d like us to play together, even from different places.']
+ ],
+ ask:[
+  ['talk','ممكن تشرحوا لي بكلمات أبسط؟','Can you explain that in simpler words?'],
+  ['teddy','ورّوني على الدب أولًا، لو ممكن.','Please show me on Teddy first, if you can.'],
+  ['hug','أريد شخصًا أثق به بجانبي.','I’d like someone I trust beside me.']
+ ]
+};
+function showPhrase(index){
+ const player=document.getElementById('hospital-player');
+ const box=document.querySelector('.phrase-panel');
+ if(!box||!player)return;
+ player.pause();
+ const words=studioWords,rows=childPhrases[player.dataset.movie],row=rows[index];
+ box.hidden=false;
+ box.innerHTML=row?
+ `<img alt="" width="90" height="90" src="feel-art/support-${row[0]}.webp"><h2>${esc(words(row[1],row[2]))}</h2>
+ <button onclick="showPhrase()">${words('اختر جملة أخرى','Choose another phrase')}</button>`:
+ `<h3>${words('اختر جملة لتُريها لمن معك','Pick a phrase to show someone with you')}</h3>
+ <p>${words('تظهر هنا فقط. لا تُرسل ولا تُحفظ.','Only shown here. Nothing is sent or saved.')}</p>
+ ${rows.map(([pic,ar,en],i)=>`<button onclick="showPhrase(${i})"><img alt="" width="57" height="57" src="feel-art/support-${pic}.webp">${esc(words(ar,en))}</button>`).join('')}`;
+ box.innerHTML+=`<button class="phrase-close" onclick="this.parentElement.hidden=true;document.querySelector('.adventure-next').focus()">${words('إغلاق','Close')}</button>`;
+ box.focus({preventScroll:true});
+ box.scrollIntoView({block:'center'});
 }

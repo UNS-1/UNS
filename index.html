@@ -1033,12 +1033,12 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:1rem}
 <link rel="stylesheet" href="wish-post.css?build=clarity1">
 <script src="wish-post.js"></script>
 <link rel="stylesheet" href="daily-garden.css?build=clarity1">
-<script src="daily-garden.js?build=20261216b"></script>
+<script src="daily-garden.js?build=family15"></script>
 <link rel="stylesheet" href="people-room.css?build=clarity1">
 <script src="device-progress.js?build=cabin1"></script>
 <script src="people-room.js?build=cabinlayout1"></script>
 <link rel="stylesheet" href="happy-island.css?build=clarity1">
-<script src="happy-island.js"></script>
+<script src="happy-island.js?build=family15"></script>
 <link rel="stylesheet" href="companion-studio.css?v=4&amp;build=clarity1">
 <script src="companion-studio.js?v=6"></script>
 <link rel="stylesheet" href="companion-hop.css?build=20261216b">
@@ -1053,10 +1053,11 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:1rem}
 <script src="report-answers.js"></script>
 <script src="nurse-desk.js?v=4"></script>
 <link rel="stylesheet" href="family-garden.css?build=20261216b">
-<script src="family-garden.js?build=cabin1"></script>
+<script src="family-garden.js?build=family15"></script>
 <script src="family-daily.js?build=20261216b"></script>
-<link rel="stylesheet" href="hospital-library.css">
-<script src="hospital-library.js?build=20261216b"></script>
+<link rel="stylesheet" href="hospital-library.css?build=locked22">
+<script src="hospital-films.js?build=line19"></script>
+<script src="hospital-library.js?build=locked22"></script>
 <link rel="stylesheet" href="onboarding.css?build=20261216b">
 <script src="onboarding.js?build=clarity1"></script>
 <script src="site-back.js"></script>
@@ -1297,7 +1298,7 @@ onb:()=>onbView(),
 home:()=>homeGardenView(),
 daily:()=>dailyGardenView(),
 familytask:()=>dgFamilyTaskView(),
-video:()=>{const v=acVid(ST.vid);if(!v)return back('daily')+`<p class="card c4">${t('empty')}</p>`;return back(ST.cok?'care':'daily')+`<h2>🎬 ${esc(v.title)}</h2><div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?rel=0&amp;modestbranding=1&amp;playsinline=1" title="${esc(v.title)}" sandbox="allow-scripts allow-same-origin allow-presentation" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div><p class="hospital-media-actions"><a href="https://www.youtube.com/watch?v=${v.yt}" target="_blank" rel="noopener">${studioWords('فتح الفيديو على YouTube','Open on YouTube')}</a></p>`},
+video:()=>{const v=acVid(ST.vid);const fromTask=ST.tk==='v:'+ST.vid;if(!v||(!fromTask&&!linkedFamilyPatient())||(fromTask&&!v.on))return back('daily')+`<p class="card c4">${t('empty')}</p>`;return back(fromTask?'daily':'care')+`<h2>🎬 ${esc(v.title)}</h2><div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?rel=0&amp;modestbranding=1&amp;playsinline=1${fromTask?'&amp;autoplay=1':''}" title="${esc(v.title)}" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="eager"></iframe></div><p class="hospital-media-actions"><a href="https://www.youtube.com/watch?v=${v.yt}" target="_blank" rel="noopener">${studioWords('فتح الفيديو على YouTube','Open on YouTube')}</a></p>`},
 feel:()=>mmView(),
 health:()=>healthJournalView(),
 acad:()=>{const i=ST.lang==='ar'?0:1;if(ST.top==null)return back()+`<h2>📚 ${t('lib')}</h2><div class="grid">${AC.map((a,k)=>`<button class="nav c${k%5}" onclick="ST.top=${k};ST.qz=null;ST.qs=null;R()"><span class="big">${a[1]}</span>${a[2+i]}<br><small>${t('cat'+a[0])}${D.done.includes(k)?' ✅':''}</small></button>`).join('')}</div>`;
@@ -2157,7 +2158,7 @@ function clearFamilySession(){
  Object.assign(ST,{cpt:null,cok:0,cerr:0,catt:0,ct:'start',familyMore:false,gardenMessageSent:false});
 }
 function careGate(){return familyGardenGate()}
-function redeem(){if(ST.view!=='care'||!$('#fcode'))return;if(ST.catt>=5){ST.cerr=1;return R()}const v=$('#fcode').value.toUpperCase().replace(/[^A-Z0-9]/g,''),c=D.pts.find(x=>!x.used&&x.code.replace('-','')===v);if(c){c.used=1;ST.cpt=c.id;ST.cok=1;ST.cerr=0;ST.catt=0}else{ST.cerr=1;ST.catt=(ST.catt||0)+1}R()}
+function redeem(){if(ST.view!=='care'||!$('#fcode'))return;if(ST.catt>=5){ST.cerr=1;return R()}const v=$('#fcode').value.toUpperCase().replace(/[^A-Z0-9]/g,''),c=D.pts.find(x=>!x.used&&x.code.replace('-','')===v);if(c){c.used=1;ST.cpt=c.id;ST.cok=1;ST.cerr=0;ST.catt=0;}else{ST.cerr=1;ST.catt=(ST.catt||0)+1}R()}
 const PZ_SCENES=[
  {id:'orchard',name:['بستان التفاح','Apple orchard']},
  {id:'lighthouse',name:['منارة الجزيرة','Island lighthouse']},
@@ -3705,7 +3706,7 @@ function dtEnsure(now){now=now||Date.now();let renewed=false;
  if(stale.length){D.dt.d=d.filter(id=>!stale.includes(id));D.dailyApproval=null;dtSave()}
  return renewed}
 const dtDone=()=>(dtEnsure(),D.dt.d.length),dtPct=()=>Math.round(dtDone()*100/D.dt.ids.length),dtBaseIds=()=>(dtEnsure(),D.dt.ids.filter(i=>!acX(i))),dtBaseDone=()=>dtBaseIds().filter(i=>D.dt.d.includes(i)).length;
-function dtMark(id,on){dtEnsure();const d=D.dt.d;if(on&&!d.includes(id)&&D.dt.ids.includes(id)){d.push(id);if(CH_IDS.includes(id))D.dt.versions[id]=dailyChallengeDetails(id).body[1];if(!D.dt.c.includes(id)){D.dt.c.push(id);dtSave();stkTask();if(CH_IDS.includes(id)){chBump(id);insDone(id)}}}if(!on&&d.includes(id)){D.dt.d=d.filter(x=>x!==id);D.dailyApproval=null}dtSave();R()}
+function dtMark(id,on,refresh=true){dtEnsure();const d=D.dt.d;if(on&&!d.includes(id)&&D.dt.ids.includes(id)){d.push(id);if(CH_IDS.includes(id))D.dt.versions[id]=dailyChallengeDetails(id).body[1];if(!D.dt.c.includes(id)){D.dt.c.push(id);dtSave();stkTask();if(CH_IDS.includes(id)){chBump(id);insDone(id)}}}if(!on&&d.includes(id)){D.dt.d=d.filter(x=>x!==id);D.dailyApproval=null}dtSave();if(refresh)R()}
 function dtTog(){dtShow=!dtShow;R()}
 function dtFmt(ms){ms=Math.max(0,ms);const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3),z=n=>String(n).padStart(2,'0');return z(h)+':'+z(m)+':'+z(s)}
 function dtTick(){const r=dtEnsure();if(r){ST.tk=null;R();return}const e=document.getElementById('dtc');if(e)e.textContent=dtFmt(D.dt.s+DT_MS-Date.now())}
@@ -3714,17 +3715,21 @@ function dtLaunch(id){if(id==='planner')return;ST.dgTaskId=null;ST.tk=id;if(acX(
 /* ===== الأكاديمية تحت تحكّم الأهل: مواضيع جاهزة وفيديو (YouTube بوضع الخصوصية) تظهر للطفل ضمن تحديات اليوم (حتى 3) ===== */
 function acKey(){return'uns_acd_'+psKey().slice(7)}
 function acLoad(){let x=null;try{x=JSON.parse(localStorage.getItem(acKey())||'null')}catch(e){}const o={l:[],v:[]};if(!x||typeof x!=='object')return o;
- if(Array.isArray(x.l))x.l.forEach(k=>{if(typeof k==='string'&&LIB.some(a=>a.i===k)&&!o.l.includes(k))o.l.push(k)});
+ if(Array.isArray(x.l))x.l.forEach(k=>{const id=typeof k==='string'&&hospitalMovie(k)?.id;if(id&&!o.l.includes(id))o.l.push(id)});
+ if(Array.isArray(x.movies)&&Number.isFinite(x.movieDay)){
+ o.movieDay=x.movieDay;o.movies=[...new Set(x.movies.filter(k=>hospitalMovie(k)?.id===k))].slice(0,3)
+ }
  if(Array.isArray(x.v))x.v.slice(0,10).forEach(v=>{if(v&&/^v[a-z0-9]{3,12}$/.test(v.id)&&typeof v.title==='string'&&/^[A-Za-z0-9_-]{11}$/.test(v.yt)&&!o.v.some(q=>q.id===v.id))o.v.push({id:v.id,title:v.title.slice(0,60),yt:v.yt,on:!!v.on})});return o}
 function acEnsure(){if(D.ack!==acKey()){D.ac=acLoad();D.ack=acKey()}}
 function acSave(){try{localStorage.setItem(acKey(),JSON.stringify(D.ac))}catch(e){}}
-function acActive(){acEnsure();return D.ac.v.filter(v=>v.on).map(v=>'v:'+v.id).slice(0,3)}
+function acActive(){acEnsure();const assigned=!hospitalLibraryLocked&&D.dt&&D.dtk===dtKey()&&D.ac.movieDay===D.dt.s?D.ac.movies||[]:[];
+ return D.ac.v.filter(v=>v.on).map(v=>'v:'+v.id).concat(assigned.map(k=>'lib:'+k)).slice(0,3)}
 const acX=id=>/^(lib:[a-z0-9]{2,20}|v:v[a-z0-9]{3,12})$/.test(String(id));
 function acVid(id){acEnsure();return D.ac.v.find(v=>v.id===id)||null}
 function acSync(){if(!D.dt)return;const ids=D.dt.ids.filter(i=>!acX(i)).concat(acActive());if(ids.join()===D.dt.ids.join())return;D.dailyApproval=null;D.dt.ids=ids;D.dt.d=D.dt.d.filter(i=>ids.includes(i));D.dt.c=D.dt.c.filter(i=>ids.includes(i));dtSave()}
 function acYt(u){u=String(u||'').trim().slice(0,200);const m=u.match(/^https?:\/\/(?:www\.|m\.)?(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#\s]*&)?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#\/].*)?$/);return m?m[1]:''}
-function acInfo(id){const i=ST.lang==='ar'?0:1;if(id.startsWith('lib:')){const a=LIB.find(x=>x.i===id.slice(4));return a?{ic:a.e,t:a.t[i]}:{ic:'🔬',t:'…'}}const v=acVid(id.slice(2));return{ic:'🎬',t:v?esc(v.title):'…'}}
-function acOpen(id){if(id.startsWith('lib:')){go('acad');libOpen(id.slice(4),'daily');return}const v=acVid(id.slice(2));if(v){ST.vid=v.id;go('video')}}
+function acInfo(id){const i=ST.lang==='ar'?0:1;if(id.startsWith('lib:')){const a=hospitalMovie(id.slice(4));return a?{ic:'🎬',t:esc(a.title[i])}:{ic:'🔬',t:'…'}}const v=acVid(id.slice(2));return{ic:'🎬',t:v?esc(v.title):'…'}}
+function acOpen(id){if(id.startsWith('lib:')){if(hospitalLibraryLocked)return;go('acad');libOpen(id.slice(4),'daily');hospitalStart();return}const v=acVid(id.slice(2));if(v){ST.vid=v.id;go('video')}}
 function acHere(){if(ST.view==='acad'&&ST.top==null&&ST.lb)return'lib:'+ST.lb;if(ST.view==='video'&&ST.vid)return'v:'+ST.vid;return null}
 function acMsgTxt(){const x=(a,b)=>ST.lang==='ar'?a:b;return{ok:x('أُضيف الفيديو وسيظهر للطفل ضمن تحديات اليوم.','Video added. It will show in the child\'s challenges today.'),okoff:x('أُضيف الفيديو لكنه مخفي، لأن الحد الأقصى 3 تحدّيات من الأهل. أخفوا واحدًا ثم فعّلوه.','Video added but hidden: the limit is 3 family challenges. Hide one, then turn this on.'),bad:x('الرابط غير صالح. الصقوا رابط فيديو من YouTube (مثل youtube.com/watch?v=… أو youtu.be/…).','That link is not valid. Paste a YouTube video link (youtube.com/watch?v=… or youtu.be/…).'),nt:x('اكتبوا عنوانًا قصيرًا للفيديو.','Please add a short title for the video.'),full:x('وصلتم الحد الأقصى: 10 فيديوهات. احذفوا واحدًا أولًا.','Limit reached: 10 videos. Delete one first.'),max:x('الحد الأقصى 3 تحدّيات من الأهل في اليوم. أخفوا واحدًا أولًا.','Maximum 3 family challenges per day. Hide one first.')}[ST.acmsg]||''}
 function acAddV(){if(!ST.cok)return;acEnsure();const ti=String(ST.acvt||'').replace(/\s+/g,' ').trim().slice(0,60),yt=acYt(ST.acvu),m=c=>{ST.acmsg=c;R()};if(!ti)return m('nt');if(!yt)return m('bad');if(D.ac.v.length>=10)return m('full');const on=acActive().length<3;D.ac.v.push({id:'v'+Math.random().toString(36).slice(2,9),title:ti,yt,on});acSave();ST.acvt='';ST.acvu='';dtEnsure();m(on?'ok':'okoff')}
@@ -3732,14 +3737,14 @@ function acTogV(id){const v=acVid(id);if(!ST.cok||!v)return;if(!v.on&&acActive()
 function acTogL(k){if(!ST.cok||!LIB.some(a=>a.i===k))return;acEnsure();const t2=D.ac.l,j=t2.indexOf(k);if(j<0){if(acActive().length>=3){ST.acmsg='max';return R()}t2.push(k)}else t2.splice(j,1);ST.acmsg='';acSave();dtEnsure();R()}
 function acDelV(id){if(!ST.cok)return;acEnsure();D.ac.v=D.ac.v.filter(v=>v.id!==id);ST.acdel=null;acSave();dtEnsure();R()}
 function acPrevV(id){ST.tk=null;ST.vid=id;go('video')}
-function acPrevL(k){ST.tk=null;go('acad');libOpen(k,'care')}
+function acPrevL(k){if(hospitalLibraryLocked)return;ST.tk=null;go('acad');libOpen(k,'care')}
 function taskBar(){
  const familyTask=dgFamilyEntry(),activity=familyTask&&dgPlanActivity(familyTask.k);
  if(activity&&activity.acad==null&&actOfView()===activity.id){
   return `<aside class="daily-garden dg-task-return">${siteBack('dgFamilyResume()',dgText('المهمة','Task'))}<strong>${dgPlanTitle(familyTask.k,activity)}</strong></aside>`;
  }
  const id=ST.tk;
- if(!id)return'';
+ if(!id||id.startsWith("lib:"))return'';
  dtEnsure();
  const route=CH_IDS.includes(id)?dailyChallengeDetails(id).route:null;
  const taskView=ST.view==='color'?'album':ST.view==='pzplay'?'puzzle':ST.view;
@@ -4416,13 +4421,16 @@ function insSug(L){const w14=insSum(L,14,0),w28=insSum(L,28,0),day=Math.floor(Da
  ['story','draw','game','comm'].forEach(k=>add(k,['فكرة بسيطة للبداية','A simple place to start']));
  return out}
 const LIB=HOSPITAL_MOVIES.map(movie=>({i:movie.id,t:movie.title,e:'▶'}));
-{const academyTopic=V.acad;
- V.acad=()=>{
-  if(ST.top!=null)return academyTopic();
-  const movie=hospitalMovie(ST.lb);
-  return movie?hospitalVideo(movie):hospitalShelf();
- };
-}
+V.acad=()=>{
+ if(hospitalLibraryLocked)return dailyGardenView();
+ const movie=hospitalMovie(ST.lb);
+ if(movie&&ST.hospitalReturn==='care'&&linkedFamilyPatient())return hospitalVideo(movie);
+ if(movie&&ST.hospitalReturn==='daily'){
+  dtEnsure();
+  if(D.dt.ids.includes('lib:'+movie.id))return hospitalVideo(movie);
+ }
+ return dailyGardenView();
+};
 const deviceProfile=deviceLastProfile();
 ST.nick=deviceProfile.name;
 ST.deviceLocalKey=deviceProfile.key;
