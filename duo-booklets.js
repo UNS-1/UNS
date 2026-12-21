@@ -45,6 +45,11 @@ const unsDuoBooklets = (() => {
    ['الكش مات يعني إن الملك مهدَّد وما في نقلة بتنقذه. اللاعب الثاني بيفوز.','Checkmate means no legal move can save the king from attack. The other player wins.'],
    ['إذا ما في أي نقلة قانونية والملك مش مهدَّد، النتيجة تعادل. ممكن كمان تنتهي الجولة بالتعادل بالتكرار أو بقواعد التعادل الثانية.','If the king is safe but its player has no legal moves, it is a stalemate and the game is drawn. Other draw rules, including repetition, also apply.']
   ])],
+  [()=>word('ساعة الشطرنج','The chess clock'),()=>list([
+   ['اختاروا مدة الجولة لكل لاعب. بتقدروا تبدأوا الساعة قبل أول نقلة، أو تبدأ تلقائيًا مع أول نقلة.','Choose each player’s time. Start the clock before the first move, or let it start automatically with the first move.'],
+   ['وقت اللاعب اللي عليه الدور هو اللي بنقص. بالخيارات اللي فيها ثواني إضافية، بتنضاف بعد كل نقلة مكتملة.','Only the active player’s time counts down. If you picked an increment, it is added after each completed move.'],
+   ['إذا خلص وقت لاعب قبل ما يكمل نقلته، بتوقف الجولة وبتظهر النتيجة فوق اللوح.','If a player runs out of time before completing a move, the game stops and the result appears above the board.']
+  ])],
   [()=>word('حركات خاصة','Special moves'),()=>list([
    ['التبييت. الملك بيتحرّك مربّعَين باتجاه القلعة، والقلعة بتعدّيه. لازم ما يكونوا تحركوا قبل، والطريق يكون فاضي. الملك ما بقدر يبدأ بالكش أو يمرّ بمربّع مهدَّد أو ينتهي فيه.','Castling moves the king two squares toward the rook, then places the rook just past it. Neither may have moved, the path must be clear, and the king cannot start in, cross, or end in check.'],
    ['الترقية. لما البيدق يوصل لآخر صف، اختار وزير أو قلعة أو فيل أو حصان.','Promotion. When a pawn reaches the last rank, choose a queen, rook, bishop, or knight.'],
