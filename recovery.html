@@ -10,12 +10,12 @@ img{width:76px;vertical-align:middle}strong{font-size:32px;color:#20655d}h1{font
 </style>
 <main><strong><img src="wish-art/uns-scarf.webp" alt=""> أُنس</strong>
 <h1 id="title">استعادة حسابك</h1>
-<p id="info" role="status">أدخل بريد حساب أُنس. ما في داعي تنشئ حسابًا جديدًا.</p>
+<p id="info" role="status">أدخل بريد حساب أُنس. افتح رابط الاستعادة في نفس المتصفح وعلى نفس الجهاز، خارج التصفح الخاص.</p>
 <p id="err" role="alert"></p>
 <form id="request"><label>البريد الإلكتروني<input type="email" dir="ltr" autocomplete="email" id="email" required></label><button>إرسال رسالة الاستعادة</button></form>
-<details id="alternative"><summary>وصلني رمز مؤقت في الرسالة</summary>
+<details id="alternative" hidden><summary>وصلني رمز مؤقت في الرسالة</summary>
 <form id="verify"><label>الرمز المؤقت من البريد<input id="otp" dir="ltr" autocomplete="one-time-code" inputmode="numeric" required maxlength="10"></label><button>تحقّق من الرمز</button></form></details>
 <form id="save" hidden><label>كلمة مرور جديدة من ١٢ حرفًا على الأقل<input id="pw" type="password" minlength="12" autocomplete="new-password" required></label>
 <label>تأكيد كلمة المرور<input type="password" id="confirmPw" autocomplete="new-password" required></label><button>حفظ كلمة المرور</button></form>
-<a id="back" href="app.html">العودة لتسجيل الدخول</a></main>
-<script src="mail-config.js"></script><script src="supabase.js"></script><script src="recovery.js"></script></html>
+<a id="back" href="app.html">العودة لتسجيل الدخول</a><br><a id="other" href="inbox.html">صندوق فريق أُنس</a></main>
+<script src="mail-config.js"></script><script src="supabase.js"></script><script src="recovery.js?v=2"></script></html>

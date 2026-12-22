@@ -5,7 +5,7 @@ history.replaceState(null,'',location.pathname);
 if(query.has('team'))sessionStorage.setItem('uns-recovery-target','inbox');
 else if(!code&&!failed)sessionStorage.removeItem('uns-recovery-target');
 if(sessionStorage.getItem('uns-recovery-target')==='inbox'){
- el('back').href='inbox.html';el('back').textContent='العودة لصندوق الفريق';
+ el('other').href='app.html';el('other').textContent='حسابات الأهل والتمريض';el('back').href='inbox.html';el('back').textContent='العودة لصندوق الفريق';
 }
 const config=window.UNS_MAIL_CONFIG;
 if(!config||!window.supabase){el('err').textContent='تعذّر تحميل خدمة الحسابات. أعد فتح الصفحة.';el('request').hidden=el('alternative').hidden=true;return}
@@ -21,7 +21,8 @@ async function run(fn){
  if(busy)return;busy=true;el('err').textContent='';
  const buttons=document.querySelectorAll('button');buttons.forEach(b=>b.disabled=true);
  try{await fn()}catch(e){
- el('err').textContent=e.status===429?'محاولات كثيرة. انتظر قبل طلب رسالة أخرى.':
+ el('err').textContent=e.code==='email_address_not_authorized'?'خدمة البريد الحالية لا تدعم إرسال الرسالة لهذا العنوان. تواصل مع فريق أُنس.':
+ e.code==='over_email_send_rate_limit'?'وصل الموقع إلى حد إرسال الرسائل. انتظر حتى ساعة قبل طلب رسالة أخرى.':e.status===429?'محاولات كثيرة. انتظر قبل طلب رسالة أخرى.':
  ['weak_password','same_password'].includes(e.code)?'اختر كلمة مرور أقوى ومختلفة.':
  e.code==='insufficient_aal'?'يلزم التحقّق بخطوتين. تواصل مع مسؤول الحسابات.':
  e.message==='link'?'تعذّر التحقق من الرابط. افتح أحدث رابط في المتصفح الذي طلبته منه، أو اطلب رسالة جديدة.':
@@ -36,9 +37,14 @@ function enter(result){
 }
 function submit(id,fn){el(id).onsubmit=e=>{e.preventDefault();run(fn)}}
 submit('request',async()=>{
+ const key='uns-reset-v1-code-verifier',previous=localStorage.getItem(key);
+ try{
  const {error}=await db.auth.resetPasswordForEmail(email(),{redirectTo:'https://uns-1.github.io/UNS/recovery.html'});
  if(error)throw error;
- el('info').textContent='إذا كان الحساب مسجّلًا، افتح أحدث رسالة في نفس المتصفح. لو فتح Gmail نافذة خفية، افتح الرابط في المتصفح الأصلي. إذا ظهر localhost فلا تكرر الطلب وأبلغ فريق أُنس.';
+ }catch(err){if(previous)localStorage.setItem(key,previous);throw err}
+ el('info').textContent='إذا كان الحساب مسجّلًا، افتح أحدث رسالة. إذا كنت تستخدم Gmail، اختر فتح الرابط في المتصفح الذي طلبته منه. لا تفتح الرابط في نافذة خاصة.';
+ const send=el('request').querySelector('button');send.hidden=true;
+ setTimeout(()=>{send.hidden=false;send.textContent='إعادة إرسال الرسالة'},60000);
 });
 submit('verify',async()=>{
  if(!el('email').reportValidity())return;
