@@ -1,0 +1,36 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>صندوق بريد أُنس</title><link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1140px;padding:3vw 4vw;min-height:100vh;background:linear-gradient(135deg,#fff4df,#f5edf8 52%,#dfefed);color:#433557;font:18px/1.5 Tajawal,sans-serif}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+a,button,input,select{color:inherit;font:inherit;border:1px solid #ded4dc;background:#fffdf9;border-radius:14px;padding:10px 16px;min-width:0}
+a,button{font-weight:bold;text-decoration:none;cursor:pointer}button:hover,a:hover{border-color:#725680}button:disabled{opacity:.6}
+strong img{width:48px;vertical-align:middle}main,form{background:#fffefa;border-radius:28px;box-shadow:0 12px 50px #58446712;overflow:hidden;margin:24px auto}
+form{display:grid;grid-template-columns:45% 55%;margin:7vh auto;max-width:900px}
+aside{background:#493960;color:#fff4da;display:flex;flex-direction:column;text-align:center}aside img{width:100%;object-fit:cover;flex:1;min-height:0}aside b{padding:20px;font-size:22px}section{padding:7%}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(27px,3vw,38px)}
+label{display:block;font-weight:bold;margin:14px 0}form input,form button{display:block;width:100%;margin-top:6px}input,select{max-width:100%}.primary{background:#20655d;color:white;border:none}
+main{padding:3%}small,time{font-size:16px;color:#665b72}nav{justify-content:start;margin:20px 0}nav input{flex:1;min-width:150px}
+#chart{display:flex;border-radius:15px;overflow:hidden;margin:12px 0;height:12px;background:#ece5ee}
+article{padding:18px 0;border-top:1px solid #ece3de}article p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:20px;margin:10px 0}article button{font-size:16px;padding:5px 12px}
+#empty{text-align:center;padding:25px}#empty img{width:140px}#error,#warn{color:#a12932}#notice{color:#186054;font-weight:bold}#demo{padding:9px;text-align:center;background:#fff1c5}
+[hidden]{display:none!important}
+@media(max-width:700px){form{display:block;margin:16px auto}aside{flex-direction:row;align-items:center}aside img{width:36%;height:105px;flex:none}aside b{font-size:18px}section{padding:20px}button,a,input,select{font-size:16px;padding:9px}main{padding:18px}nav input{flex-basis:100%}}
+</style>
+<link rel="stylesheet" href="mail.css?v=members7"><script src="mail-theme.js"></script><header><a id="back" data-go-back href="./#home">رجوع</a><button hidden id="out">تسجيل الخروج</button></header>
+<div hidden id="keypad"><img src="wish-art/uns-scarf.webp" alt=""><h1 id="lockTitle"></h1><p id="lockNote"></p><div id="dots" aria-live="polite"></div><div id="keys"></div><p role="alert" id="lockError"></p><button hidden id="cancelRequest">إلغاء الطلب</button><button id="lockBack"></button></div>
+<form hidden><aside><img src="people-art/reading-letter.webp" alt=""><b>مساحة خاصة لفريق أُنس</b></aside><section><h1>صندوق بريد أُنس</h1><p id="help">استخدم البريد وكلمة المرور لحساب أُنس المعتمد للفريق. بعد أول دخول يمكنك تفعيل رمز من ٧ أرقام على جهازك الشخصي.</p>
+<label id="emailRow">البريد الإلكتروني<input id="email" type="email" dir="ltr" autocomplete="username" required></label>
+<label><span id="pwText">كلمة المرور</span><input id="pw" type="password" dir="ltr" autocomplete="current-password" required></label>
+<button type="button" id="showPw" aria-pressed="false">إظهار كلمة المرور</button>
+<details id="joining"><summary>عندي دعوة للانضمام للفريق</summary><p>أدخل بيانات حساب أُنس المؤكّد أعلاه، وأضف اسمك ورمز الدعوة هنا لتطلب التفعيل.</p><label>اسم العضو<input id="handle" maxlength="31" autocomplete="off"></label><label>رمز الدعوة<input id="invite" dir="ltr" autocomplete="off" maxlength="24"></label></details><button class="primary" id="login">فتح صندوق الفريق</button><button type="button" id="forgot">نسيت كلمة المرور؟</button><p role="status" id="hint"></p><p role="alert" id="error"></p><small>على جهاز مشترك، سجّل الخروج بعد الانتهاء.</small></section></form>
+<main hidden>
+<div class="line"><h1>صندوق بريد أُنس</h1><button hidden id="trust">تفعيل رمز من ٧ أرقام</button><button hidden id="lock">قفل الصندوق</button><button id="refresh">تحديث</button><button id="export" class="primary">تنزيل لـ Excel</button></div>
+<details id="roster"><summary>فريق أُنس <span id="identity"></span></summary>
+<div id="people"></div>
+<div id="management" hidden><div class="line"><label>اسم العضو الجديد<input id="newName" maxlength="31" autocomplete="off"></label><button id="addMember" class="primary">إضافة عضو</button></div>
+<p id="policy"></p><div id="issued" hidden><p>انسخي الرمز الآن وشاركيه مع العضو على انفراد. يظهر مرة واحدة.</p><b id="issuedName"></b> <code id="issuedCode" dir="ltr"></code><button id="copyCode">نسخ الرمز</button><button id="dismissCode">إخفاء</button></div></div>
+<div role="status" id="teamStatus"></div></details>
+<div id="requests" aria-live="polite"></div><div id="accessState" role="status"></div><p role="status" id="notice"></p><p role="alert" id="warn"></p>
+<div id="chart"></div><div class="line" id="stats"></div>
+<button hidden id="pending"></button><nav><input type="search" id="search" placeholder="ابحث في الرسائل" aria-label="البحث"><select id="kind" aria-label="نوع الرسالة"><option value="all">كل الأنواع</option><option value="pending">بانتظار موافقة الفريق</option><option value="public">بريد المجتمع</option><option value="private">الخاص فقط</option><option value="idea">الأفكار</option><option value="issue">المشكلات</option><option value="thanks">الشكر</option><option value="">بدون تصنيف</option></select><button id="new">غير المقروءة فقط</button></nav>
+<div id="list"></div><div id="empty"><img src="wish-art/mailbox-color.webp" alt=""><h2 id="title"></h2></div></main>
+<script src="mail-config.js"></script><script src="supabase.js"></script><script src="team-lock.js?v=gate1"></script><script src="inbox.js?v=recovery1"></script><link rel="stylesheet" href="shared-bar.css"><script src="shared-bar.js"></script></html>

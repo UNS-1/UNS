@@ -1,0 +1,6 @@
+html.quiet-ui *,html.quiet-ui *::after,html.quiet-ui *::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body:has(#shared-nav){padding-top:0}
+#shared-nav{margin-inline:calc(50% - 49vw);max-width:none}
+[data-go-back]{display:inline-flex;align-items:center;padding:8px 20px;background:white;color:var(--tone);border:1px solid #ded7e7;border-radius:12px;font-size:18px;font-weight:bold;margin-bottom:10px;min-height:44px}
+body:has(#shared-nav) #wall header,body:has(#shared-nav) .primary{background:var(--tone)}
+body:has(#shared-nav) nav button[aria-pressed=true]{background:var(--tone)}

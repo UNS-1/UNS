@@ -1,5 +1,5 @@
 /* Cache the welcome shell first. Other pages and art are cached only when used. */
-const V='uns-visual-identity-v42';
+const V='uns-visual-identity-v42-auth1';
 const CORE=[
  './index.html','./welcome.js?build=clarity1','./welcome.css?build=clarity1','./welcome-art/gateway-mobile.webp',
  './welcome-art/gateway.webp','./site-back.css','./site-back.js','./theme.css?build=theme-menu1','./theme.js?build=theme-menu1',
@@ -23,7 +23,7 @@ self.addEventListener('fetch',event=>{
  if(request.method!=='GET'||url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;
  const relative=url.pathname.slice(scope.pathname.length);
  if(request.headers.has('Range')||relative.startsWith('hospital-video/')||
-  relative==='app.html'||relative==='config.js'||relative.startsWith('auth/')||relative.startsWith('rest/'))return;
+  ['app.html','recovery.html','inbox.html'].includes(relative)||relative==='config.js'||relative.startsWith('auth/')||relative.startsWith('rest/'))return;
  event.respondWith(caches.open(V).then(async cache=>{
   try{
    const revalidate=request.mode==='navigate'||(/\.(?:js|css)$/.test(url.pathname)&&!url.searchParams.has('build'));

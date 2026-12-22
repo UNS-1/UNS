@@ -34,11 +34,18 @@ small{opacity:.85}footer{text-align:center;font-size:0.875rem;padding:16px;opaci
 <script src="theme.js?build=theme-menu1"></script>
 <script src="pwa.js"></script><script src="supabase.js"></script><script src="config.js"></script>
 <script>
-const C=window.UNS_CONFIG,sb=supabase.createClient(C.url,C.key);
+const C=window.UNS_CONFIG||{},sb=C.url&&C.key?supabase.createClient(C.url,C.key):null;
+const sourceArea=new URLSearchParams(location.search).get('from');
+if(['care','nurse'].includes(sourceArea)){
+ const headerLink=document.getElementById('hm');
+ headerLink.href='index.html#'+sourceArea;
+ if(document.referrer && new URL(document.referrer).origin===location.origin && history.length>1)
+  headerLink.onclick=e=>{e.preventDefault();history.back()};
+}
 const S={want:'caregiver',lang:'ar',user:null,prof:null,mode:'in',msg:'',err:'',kids:[],cons:{},codes:{},rels:{},nok:false,nc:null};
 const CT=['data_collection','share_feelings_summary','share_health_summary','media_photos'];
 const T={ar:{lang:'English',so:'خروج',foot:'نموذج أولي تعليمي وداعم، وليس أداة تشخيص أو علاج أو طوارئ، وغير معتمد سريريًا ولا قانونيًا. لا تُدخل بيانات مرضى حقيقيين.',
- signin:'تسجيل الدخول',signup:'إنشاء حساب',iam:'أنا:',w_care:'👪 ولي أمر',w_nurse:'🩺 ممرض / ممرضة',note_c:'بعد التسجيل ستحتاج كود العائلة من ممرض طفلك لربط حسابك به.',nreq:'طلبك كممرض/ممرضة بانتظار تفعيل المسؤول. بعد التفعيل سجّل الخروج ثم الدخول من جديد.',chk_n:'تم إنشاء الحساب. أكّد بريدك، ثم انتظر تفعيل المسؤول لحسابك كممرض. بعد التفعيل تسجّل الدخول وتُعدّ التحقق بخطوتين.',mine_only:'كل ممرض يرى مرضاه المسجّلين عنده فقط، ولا يراهم ممرض آخر.',name:'الاسم',email:'البريد الإلكتروني',pw:'كلمة السر (8 أحرف على الأقل)',go:'دخول',mk:'إنشاء الحساب',
+ signin:'تسجيل الدخول',signup:'إنشاء حساب',iam:'أنا:',w_care:'👪 ولي أمر',w_nurse:'🩺 ممرض / ممرضة',note_c:'بعد التسجيل ستحتاج كود العائلة من ممرض طفلك لربط حسابك به.',nreq:'طلبك كممرض/ممرضة بانتظار تفعيل المسؤول. بعد التفعيل سجّل الخروج ثم الدخول من جديد.',chk_n:'إذا كان لديك حساب، اختر تسجيل الدخول ببياناتك الحالية. لطلب تمريض جديد، أكّد بريدك وانتظر تفعيل المسؤول، ثم سجّل الدخول وأعدّ التحقق بخطوتين.',mine_only:'كل ممرض يرى مرضاه المسجّلين عنده فقط، ولا يراهم ممرض آخر.',name:'الاسم',email:'البريد الإلكتروني',pw:'كلمة السر (8 أحرف على الأقل)',go:'دخول',mk:'إنشاء الحساب',
  note:'حساب الممرض: بعد إنشائه يفعّله المسؤول ليصير حساب ممرض. لكل ممرض حسابه الخاص ومرضاه الخاصون به.',chk:'تم إنشاء الحساب. افتح بريدك واضغط رابط التأكيد ثم سجّل الدخول.',
  hi:'مرحبًا، ',role_caregiver:'ولي أمر',role_nurse:'ممرض/ممرضة',role_admin:'مسؤول',role_child:'طفل',
  code:'أدخل كود العائلة الذي أعطاك إياه ممرض طفلك',cph:'XXXXX-XXXXX',enter:'ربط الحساب',linked:'تم الربط بطفلك بنجاح.',bad:'الكود غير صحيح أو استُخدم أو انتهى. اطلب كودًا جديدًا من الممرض.',lock:'محاولات خاطئة كثيرة. حاول بعد 15 دقيقة أو اطلب المساعدة من الممرض.',
@@ -49,7 +56,7 @@ const T={ar:{lang:'English',so:'خروج',foot:'نموذج أولي تعليمي
  fam:'الأهل المرتبطون',revoke:'إلغاء الارتباط',st_active:'فعّال',st_revoked:'ملغى',st_pending:'معلّق',
  adm:'أدوات المسؤول: تفعيل الممرضين وتعيين الأدوار تتم حاليًا عبر ملف 04 في SQL Editor.',chd:'حسابات الأطفال تُربط في المرحلة القادمة.',err:'حدث خطأ. حاول مرة أخرى.',bad_login:'البريد أو كلمة السر غير صحيحة.',short:'أكمل كل الحقول (كلمة السر 8 أحرف على الأقل).',unconf:'البريد غير مؤكَّد بعد. أكّده من الرابط في بريدك، أو اطلب من المسؤول تأكيده.',rate:'تم تجاوز حد رسائل البريد مؤقتًا. انتظر قليلًا ثم حاول، أو اطلب من المسؤول تأكيد الحساب.',home:'← الصفحة الرئيسية',th_sky:'سماء النجوم',th_gar:'حديقة سحرية',th_sea:'مغامرة المحيط',th_cl:'مملكة السحاب',th_sun:'نهار مشمس',dup:'هذا البريد مسجّل مسبقًا. جرّب تسجيل الدخول.',nosign:'التسجيل مغلق حاليًا.',offline:'تعذّر الاتصال بالخادم. تحقق من الإنترنت.',capbad:'فشل التحقق الأمني. حاول مرة أخرى.',mfa_t:'التحقق بخطوتين',mfa_need:'حسابات الممرضين والمسؤولين تتطلب تطبيق مصادقة (مثل Google Authenticator). اضغط للبدء.',mfa_start:'إعداد التحقق',mfa_scan:'امسح الرمز بتطبيق المصادقة، أو أدخل المفتاح يدويًا، ثم اكتب الرمز المكوّن من 6 أرقام.',mfa_enter:'اكتب الرمز المكوّن من 6 أرقام من تطبيق المصادقة.',mfa_code:'رمز التحقق',mfa_bad:'الرمز غير صحيح. حاول مرة أخرى.',ag_t:'الفئة العمرية',ag78:'اكتشاف',ag910:'مغامرة',ag1112:'استقلالية',ag_legacy:'الفئة المحفوظة قديمة (5–7 أو 8–10). اختر الفئة الجديدة لتفعيل التخصيص الأدق.',ag_open:'افتح عالم الطفل بهذه الإعدادات',ag_saved:'تم تحديث الفئة العمرية.',ag_err:'لا تملك صلاحية تغيير الفئة العمرية لهذا الطفل.'},
 en:{lang:'العربية',so:'Sign out',foot:'Educational and supportive prototype. Not a diagnostic, treatment or emergency tool, and not clinically approved or legally reviewed. Do not enter real patient data.',
- signin:'Sign in',signup:'Create account',iam:'I am:',w_care:'👪 Caregiver',w_nurse:'🩺 Nurse',note_c:'After signing up you will need the family code from your child’s nurse to link your account.',nreq:'Your nurse request is waiting for the administrator to enable it. After that, sign out and sign in again.',chk_n:'Account created. Confirm your email, then wait for the administrator to enable your nurse account. After that, sign in and set up two-step verification.',mine_only:'Each nurse sees only the patients registered under their own account; no other nurse can see them.',name:'Name',email:'Email',pw:'Password (at least 8 characters)',go:'Sign in',mk:'Create account',
+ signin:'Sign in',signup:'Create account',iam:'I am:',w_care:'👪 Caregiver',w_nurse:'🩺 Nurse',note_c:'After signing up you will need the family code from your child’s nurse to link your account.',nreq:'Your nurse request is waiting for the administrator to enable it. After that, sign out and sign in again.',chk_n:'Already registered? Sign in with your existing account. For a new nursing request, confirm your email, wait for administrator approval, then sign in and set up two-step verification.',mine_only:'Each nurse sees only the patients registered under their own account; no other nurse can see them.',name:'Name',email:'Email',pw:'Password (at least 8 characters)',go:'Sign in',mk:'Create account',
  note:'Nurse account: after you create it, the administrator enables it as a nurse account. Every nurse has their own account and their own patients.',chk:'Account created. Open your email, click the confirmation link, then sign in.',
  hi:'Hello, ',role_caregiver:'Caregiver',role_nurse:'Nurse',role_admin:'Administrator',role_child:'Child',
  code:'Enter the family code your child’s nurse gave you',cph:'XXXXX-XXXXX',enter:'Link my account',linked:'Linked to your child successfully.',bad:'The code is wrong, already used, or expired. Ask the nurse for a new one.',lock:'Too many wrong attempts. Try again in 15 minutes or ask the nurse for help.',
@@ -70,15 +77,19 @@ function capInit(){if(!CK)return;const b=$('#cap');if(!b||b.dataset.done)return;
 function capReset(){capTok='';try{window.turnstile&&window.turnstile.reset()}catch(e){}}
 function logOpen(id){if(S.logged.has(id))return;S.logged.add(id);sb.rpc('log_access',{c:id,act:'OPEN_PROFILE'}).then(()=>{},()=>{})}
 function L(){S.lang=S.lang==='ar'?'en':'ar';R()}
-function R(){renderTh();document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';$('#lg').textContent=t('lang');$('#hm').textContent=t('home');$('#ft').textContent=t('foot');
+function R(){renderTh();document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';$('#lg').textContent=t('lang');$('#hm').textContent=['care','nurse'].includes(sourceArea)?(S.lang==='ar'?'رجوع':'Back'):t('home');$('#ft').textContent=t('foot');
+ if(!sb){
+  $('#app').innerHTML='<div class="card"><p>'+(S.lang==='ar'?'تسجيل الدخول غير متاح في نسخة المعاينة. يمكنك مشاهدة الفيديو التعريفي من صفحة الدخول دون حساب.':'Account sign-in is unavailable in this preview. You can watch the guide without signing in.')+'</p><button type="button" onclick="document.getElementById(\'hm\').click()">'+$('#hm').textContent+'</button></div>';
+  return;
+ }
  $('#so').hidden=!S.user;$('#so').textContent=t('so');
  $('#app').innerHTML=(S.msg?`<p class="card ok" role="status">${esc(S.msg)}</p>`:'')+(S.err?`<p class="card err" role="alert">${esc(S.err)}</p>`:'')+(!S.user?authV():!S.prof?'':({caregiver:careV,nurse:nurseV,admin:()=>S.aal==='aal2'?`<div class="card">${t('adm')}</div>`:mfaV(),child:()=>`<div class="card">${t('chd')}</div>`}[S.prof.role]||careV)());if(!S.user)capInit()}
 function say(m,e){S.msg=m||'';S.err=e||'';R()}
 function authV(){const up=S.mode==='up';return`<div class="card"><div class="row"><button class="${up?'':'on'}" onclick="S.mode='in';say()">${t('signin')}</button><button class="${up?'on':''}" onclick="S.mode='up';say()">${t('signup')}</button></div>
 ${up?`<p><b>${t('iam')}</b></p><div class="row" role="group" aria-label="${t('iam')}"><button class="${S.want==='caregiver'?'on':''}" aria-pressed="${S.want==='caregiver'}" onclick="S.want='caregiver';say()">${t('w_care')}</button><button class="${S.want==='nurse'?'on':''}" aria-pressed="${S.want==='nurse'}" onclick="S.want='nurse';say()">${t('w_nurse')}</button></div><label>${t('name')}<input id="nm" maxlength="60" autocomplete="name"></label>`:''}<label>${t('email')}<input id="em" type="email" dir="ltr" autocomplete="email"></label><label>${t('pw')}<input id="pw" type="password" autocomplete="${up?'new-password':'current-password'}"></label>${CK?'<div id="cap"></div>':''}
-<button class="pri" onclick="${up?'signUp()':'signIn()'}">${up?t('mk'):t('go')}</button>${up?`<p><small>${t(S.want==='nurse'?'note':'note_c')}</small></p>`:''}</div>`}
+<button class="pri" onclick="${up?'signUp()':'signIn()'}">${up?t('mk'):t('go')}</button>${up?'':`<p><a href="recovery.html">${S.lang==='ar'?'نسيت كلمة المرور؟':'Forgot password?'}</a></p>`}${up?`<p><small>${t(S.want==='nurse'?'note':'note_c')}</small></p>`:''}</div>`}
 async function signUp(){const n=$('#nm').value.trim(),e=$('#em').value.trim(),p=$('#pw').value;if(!n||!e||p.length<8)return say('',t('short'));
- const{data,error}=await sb.auth.signUp({email:e,password:p,options:{data:{display_name:n,requested_role:S.want==='nurse'?'nurse':'caregiver'},captchaToken:capTok||undefined}});capReset();if(error)return say('',am(error));
+ const{data,error}=await sb.auth.signUp({email:e,password:p,options:{emailRedirectTo:'https://uns-1.github.io/UNS/app.html',data:{display_name:n,requested_role:S.want==='nurse'?'nurse':'caregiver'},captchaToken:capTok||undefined}});capReset();if(error)return say('',am(error));
  if(data.session){S.user=data.user;await loadAll();say()}else{S.mode='in';say(t(S.want==='nurse'?'chk_n':'chk'))}}
 async function signIn(){const{data,error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value,options:{captchaToken:capTok||undefined}});capReset();
  if(error)return say('',am(error));S.user=data.user;S.nok=false;await loadAll();say()}
@@ -123,5 +134,5 @@ async function enrollMfa(){const{data,error}=await sb.auth.mfa.enroll({factorTyp
 async function verifyMfa(){let fid=S.mf&&S.mf.id;if(!fid){const f=await sb.auth.mfa.listFactors();fid=f.data&&f.data.totp&&f.data.totp[0]&&f.data.totp[0].id}if(!fid)return say('',t('err'));
  const{error}=await sb.auth.mfa.challengeAndVerify({factorId:fid,code:($('#mc').value||'').trim()});if(error)return say('',t('mfa_bad'));S.mf=null;await loadAll();say()}
 // ---- start
-(async()=>{try{const{data}=await sb.auth.getSession();if(data.session){S.user=data.session.user;await loadAll()}}catch(e){}R()})();
+(async()=>{if(!sb)return R();try{const{data}=await sb.auth.getSession();if(data.session){S.user=data.session.user;await loadAll()}}catch(e){}R()})();
 </script></body></html>

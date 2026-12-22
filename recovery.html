@@ -1,0 +1,21 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://gfbmkaelbdekoqsoetyr.supabase.co; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>استعادة الحساب | أُنس</title><link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:linear-gradient(135deg,#fff4df,#f5edf8 52%,#dfefed);color:#413253;font:19px/1.6 Tajawal,sans-serif}
+main{width:min(92%,510px);margin:30px auto;padding:clamp(22px,5vw,42px);background:#fffefa;border-radius:28px;box-shadow:0 15px 55px #58446716}
+img{width:76px;vertical-align:middle}strong{font-size:32px;color:#20655d}h1{font-size:1.5em;margin:.5em 0}p:empty{display:none}input,button{font:inherit;padding:10px 14px;border:1px solid #bdb1c9;border-radius:14px;width:100%;margin:5px 0 14px}button{background:#20655d;color:white;font-weight:bold;cursor:pointer}button:disabled{opacity:.55}a,summary{color:#205b55;font-weight:bold;cursor:pointer}summary{margin-bottom:12px}[role=alert]{color:#983536}a{display:inline-block;padding-block:10px}
+</style>
+<main><strong><img src="wish-art/uns-scarf.webp" alt=""> أُنس</strong>
+<h1 id="title">استعادة حسابك</h1>
+<p id="info" role="status">أدخل بريد حساب أُنس. ما في داعي تنشئ حسابًا جديدًا.</p>
+<p id="err" role="alert"></p>
+<form id="request"><label>البريد الإلكتروني<input type="email" dir="ltr" autocomplete="email" id="email" required></label><button>إرسال رسالة الاستعادة</button></form>
+<details id="alternative"><summary>وصلني رمز مؤقت في الرسالة</summary>
+<form id="verify"><label>الرمز المؤقت من البريد<input id="otp" dir="ltr" autocomplete="one-time-code" inputmode="numeric" required maxlength="10"></label><button>تحقّق من الرمز</button></form></details>
+<form id="save" hidden><label>كلمة مرور جديدة من ١٢ حرفًا على الأقل<input id="pw" type="password" minlength="12" autocomplete="new-password" required></label>
+<label>تأكيد كلمة المرور<input type="password" id="confirmPw" autocomplete="new-password" required></label><button>حفظ كلمة المرور</button></form>
+<a id="back" href="app.html">العودة لتسجيل الدخول</a></main>
+<script src="mail-config.js"></script><script src="supabase.js"></script><script src="recovery.js"></script></html>
