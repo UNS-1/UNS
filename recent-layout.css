@@ -1,0 +1,22 @@
+/* Shared width and gutters for the newer rooms. */
+#app:has(> :is(.bk,.welcome-onboarding,.home-garden,.happy-island,.us-jar,.us-about,.duo,.family-garden,.nurse-desk)){
+ width:calc(100% - clamp(20px,5vw,64px));max-width:1160px;margin-inline:auto;
+}
+#app > :is(.bk,.welcome-onboarding,.home-garden,.happy-island,.us-jar,.us-about,.duo,.family-garden,.nurse-desk){
+ min-width:0;max-width:100%;
+}
+#unsSide > :is(.uns-menu-link,button){
+ display:block;width:100%;min-height:46px;margin:0;
+ color:var(--garden-accent);background:var(--garden-wash);border:1px solid var(--garden-line);
+ border-radius:13px;text-align:start;font:700 clamp(17px,2vw,20px)/1.5 Tajawal,sans-serif;
+ padding:10px 14px;text-decoration:none;
+}
+#unsSide>button,#unsSide>.uns-menu-link{margin-block:7px}
+#unsSide .uns-menu-link:hover{border-color:var(--garden-accent)}
+#unsSide{width:min(355px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+@media(max-width:760px){
+ #app:has(> :is(.bk,.welcome-onboarding,.home-garden,.happy-island,.us-jar,.us-about,.duo,.family-garden,.nurse-desk)){
+  width:calc(100% - 20px);padding-inline:0;
+ }
+ #app .bk-tabs button{min-height:50px}
+}

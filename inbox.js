@@ -53,20 +53,27 @@ async function api(task,args={}){
 function clearCode(){$('issuedCode').textContent='';$('issuedName').textContent='';$('issued').hidden=true}
 $('dismissCode').onclick=clearCode;
 $('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText($('issuedCode').textContent);$('teamStatus').textContent='تم النسخ'}catch{$('teamStatus').textContent='حدّد الرمز وانسخه يدويًا'}};
+$('team-open').onclick=()=>$('roster').showModal();
+$('team-close').onclick=()=>$('roster').close();
+$('roster').addEventListener('close',()=>{
+ $('newPassword').value=$('confirmNewPassword').value='';
+ $('management').open=false;
+});
 function showTeam(members){
- $('identity').textContent=owner?' · شهد · مالكة ومسؤولة':' · عضو · مراجعة التعليقات';
+ $('identity').textContent=owner?'شهد · مالكة الصندوق':'عضوة في الفريق';
  $('people').replaceChildren();$('management').hidden=!owner;
- $('roleNote').textContent=owner?'إدارة أعضاء الفريق والرسائل.':'إدارة الرسائل ومراجعة بطاقات المجتمع.';
- $('policy').textContent='يقدر فريق أُنس يعدّل الرسائل ويحذفها ويردّ على الرسائل الخاصة. إضافة الأعضاء وإزالتهم للإدارة.';
  for(const m of [{name:'شهد',status:'owner'},...members]){
   const line=el('div',$('people'),'');line.className='line member';
-  el('b',line,m.name).dir='auto';
-  el('span',line,({owner:'المالكة · Admin',active:'عضو',pending:'بانتظار الموافقة',invited:'دُعي للفريق',expired:'انتهت الدعوة'})[m.status]);
-  const profile=el('button',line,'ملف النشاط');profile.onclick=()=>memberProfile(m.name);
+  const info=el('div',line,'');info.className='member-info';
+  el('b',info,m.name).dir='auto';
+  el('small',info,({owner:'المالكة',active:'عضو',pending:'بانتظار الموافقة',invited:'دُعي للفريق',expired:'انتهت الدعوة'})[m.status]);
+  const actions=el('div',line,'');actions.className='member-actions';
+  const profile=el('button',actions,'ملف النشاط');profile.onclick=()=>memberProfile(m.name);
   if(!owner||m.status==='owner')continue;
-  if(memberIds.has(m.id))el('bdi',line,'ID '+memberIds.get(m.id));
+  if(memberIds.has(m.id))el('bdi',info,'ID '+memberIds.get(m.id));
   for(const op of m.status==='pending'?['approve','remove']:['remove']){
-   const btn=el('button',line,op==='approve'?'موافقة':'إزالة');
+   const btn=el('button',actions,op==='approve'?'موافقة':'إزالة');
+    if(op==='remove')btn.className='quiet-danger';
    btn.onclick=async()=>{
     if(!confirm((op==='approve'?'السماح بقراءة رسائل أُنس للحساب ':'إيقاف وصول هذا العضو فورًا · ')+(m.email||m.name)+'؟'))return;
     btn.disabled=true;
@@ -88,7 +95,7 @@ $('addMember').onclick=async()=>{
  try{
  await manage({task:'create',id,name,password});
  $('newName').value=$('newId').value='';
- await loadIds();await reloadTeam();status.textContent='تم تفعيل '+name+' · ID '+id;
+ await loadIds();await reloadTeam();$('management').open=false;status.textContent='تم تفعيل '+name+' · ID '+id;
  }catch{status.textContent='تعذّر تفعيل العضو. قد يكون الاسم أو المعرّف مستخدمًا. حدّثي القائمة قبل المحاولة مجددًا.'}
  finally{$('newPassword').value=$('confirmNewPassword').value='';$('addMember').disabled=false}
 };
@@ -154,10 +161,12 @@ function messageEditor(row, action){
 }
 function draw(){
  for(const button of $('mailboxes').children){const count=rows.filter(r=>button.dataset.mailbox==='public'?r.sharing:!r.sharing).length;button.textContent=(button.dataset.mailbox==='public'?'بريد المجتمع':'البريد الخاص')+' · '+count}
- const n=rows.filter(r=>r.review==='pending').length;
+ const boxRows=rows.filter(r=>mailbox==='public'?r.sharing:!r.sharing);
+ const n=boxRows.filter(r=>r.review==='pending').length;
+ for(const option of $('kind').options)option.hidden=mailbox==='public'?!['all','pending'].includes(option.value):option.value==='pending';
  $('pending').hidden=!n;$('pending').textContent='بانتظار موافقة الفريق · '+n;
  $('pending').onclick=()=>{$('kind').value='pending';only=false;$('search').value='';draw()};
- $('notice').textContent=rows.length+' رسالة  ·  '+rows.filter(r=>!r.opened).length+' غير مقروءة';
+ $('notice').textContent=boxRows.length+' رسالة  ·  '+boxRows.filter(r=>!r.opened).length+' غير مقروءة';
  $('stats').replaceChildren();$('chart').replaceChildren();
  const rated=rows.filter(r=>r.mood).length;
  for(const [k,c] of [['love','#247266'],['ok','#8563a6'],['hard','#b3503d']]){
@@ -188,8 +197,10 @@ function draw(){
  else if(r.review!=='declined')action(r.published?'إخفاء من المجتمع':'إعادة النشر للمجتمع',!r.published,r.review)
  }
  if(!r.sharing&&r.team_reply){const reply=el('p',a,'ردّ فريق أُنس · '+r.team_reply);reply.dir='auto'}
- const edit=el('button',a,'تعديل النص');edit.onclick=()=>messageEditor(r,'edit');
- const remove=el('button',a,'حذف');remove.onclick=()=>messageEditor(r,'delete');
+ const actions=el('details',a,'');actions.className='message-options';
+ el('summary',actions,'خيارات الرسالة');
+ const edit=el('button',actions,'تعديل النص');edit.onclick=()=>messageEditor(r,'edit');
+ const remove=el('button',actions,'حذف');remove.className='quiet-danger';remove.onclick=()=>messageEditor(r,'delete');
  if(!r.sharing){const reply=el('button',a,r.team_reply?'تعديل الرد':'ردّ خاص');reply.onclick=()=>messageEditor(r,'reply')}
  const mark=el('button',a,r.opened?'اجعلها غير مقروءة':'تمّت القراءة');
  mark.onclick=async()=>{mark.disabled=true;const opened=!r.opened;
@@ -201,7 +212,7 @@ $('export').onclick=()=>{
  const arr=[['التاريخ','النوع','التقييم','الرسالة','الحالة'],...filtered().map(r=>[date(r),r.sharing?'المجتمع':topics[r.topic],moods[r.mood],r.message,r.opened?'مقروءة':'جديدة'])];
  const csv=arr.map(row=>row.map(v=>'"'+(/^[\s\uFEFF]*[=+@-]/.test(v)?"'":'')+v.replaceAll('"','""')+'"').join(',')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));a.download='uns-feedback.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-function reset(msg){clearCode();$('roster').open=false;$('people').replaceChildren();$('identity').textContent='';$('management').hidden=true;memberIds.clear();$('ownPasswordForm').reset();$('passwordStatus').textContent='';owner=false;epoch++;active=false;rows=[];draw();main.hidden=$('out').hidden=true;form.hidden=false;$('error').textContent=msg;form.reset();$('search').value='';$('kind').value='all';only=false}
+function reset(msg){clearCode();$('roster').close();$('people').replaceChildren();$('identity').textContent='';$('management').hidden=true;memberIds.clear();$('ownPasswordForm').reset();$('passwordStatus').textContent='';owner=false;epoch++;active=false;rows=[];draw();main.hidden=$('out').hidden=true;form.hidden=false;$('error').textContent=msg;form.reset();$('search').value='';$('kind').value='all';only=false}
 async function refresh(){
  if(busy)return;busy=true;const e=epoch;
  try{

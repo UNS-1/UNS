@@ -1,0 +1,32 @@
+body{max-inline-size:1160px;padding:clamp(12px,3vw,32px)}
+main{padding:clamp(16px,3vw,38px)}
+.mail-heading,.team-heading,.mail-tools,.member-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mail-heading,.team-heading{justify-content:space-between}
+.mail-heading h1,.team-heading h2{margin:0}
+.mail-tools button,#team-close{min-height:44px}
+#roster{width:min(680px,calc(100% - 24px));max-width:none;padding:clamp(16px,4vw,30px)}
+.team-heading{padding-bottom:14px;border-bottom:1px solid #e8dfe9}
+#identity{display:block;margin-top:5px;color:#685a74;font-size:16px}
+#roster #people{display:grid;grid-template-columns:1fr;gap:0;margin:0 0 18px}
+#people .member{background:none;border:0;border-bottom:1px solid #e8dfe9;border-radius:0;padding:14px 0;gap:10px}
+.member-info{display:grid;gap:2px;min-width:100px;overflow-wrap:anywhere}
+.member-info b{font-size:22px}
+.member-info bdi{font-size:15px;color:#685a74}
+.member-actions button,.message-options button{min-height:44px}
+.quiet-danger{color:#8d344a;background:transparent}
+#management,.mail-ratings{margin-block:14px;background:#f7f3fa;border-radius:12px;padding:10px 14px}
+#management summary,.mail-ratings summary,#roster details summary,.message-options summary{cursor:pointer;font-weight:700;padding:7px 0}
+.member-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
+.member-fields label{margin:6px 0}
+.member-fields input{display:block;width:100%}
+.member-fields button{justify-self:start}
+#roster form{margin:10px 0;grid-template-columns:1fr;box-shadow:none}
+#notice{margin:10px 0 0;font-size:16px}
+#mailboxes button{font-size:clamp(16px,2.2vw,21px);padding:11px 7px}
+#mailboxes [aria-pressed=true]{background:var(--tone,#493960)}
+#list article{padding:clamp(13px,2.4vw,23px)}
+.message-options{display:inline-block;margin:6px 4px 0}
+.message-options[open]{display:block}
+.message-options button{margin:4px}
+#list time{font-size:14px}
+@media(max-width:480px){.member-fields{grid-template-columns:1fr}.mail-heading{align-items:start}.mail-tools{gap:6px}#roster .member-actions{gap:5px}.mail-ratings{font-size:15px}nav{margin:12px 0}}
