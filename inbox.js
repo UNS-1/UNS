@@ -213,7 +213,10 @@ function draw(){
  $('new').textContent=only?'عرض الجميع':'غير المقروءة فقط';
  for(const r of results){
  const a=el('article',$('list'),''),line=el('div',a,'');line.className='line';
- el('b',line,(r.opened?'':'✦ جديدة · ')+(r.sharing?'المجتمع':'خاص · '+topics[r.topic]+' · '+moods[r.mood]));el('time',line,date(r));
+ const label=el('div',line,'');label.className='message-heading';
+ if(!r.opened)el('span',label,'✦ جديدة').className='message-new';
+ el('b',label,r.sharing?'المجتمع':'خاص · '+topics[r.topic]+' · '+moods[r.mood]);
+ el('time',line,date(r));
  el('p',a,r.message||'تقييم بدون تعليق').dir='auto';
  if(r.reviewed_by)el('small',a,'تمت المراجعة من قبل '+r.reviewed_by+' · '+date({created_at:r.reviewed_at}));
  if(r.sharing){

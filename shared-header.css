@@ -41,3 +41,16 @@ dialog{font:700 20px/1.5 Tajawal,Nunito,sans-serif}
  header nav{grid-column:1/-1;grid-row:2;justify-content:center;gap:4px}
  header nav a{font-size:16px;min-height:44px;padding:5px 7px}
 }
+
+/* Match the main site's outlined navigation controls. */
+header nav a{
+ border:1px solid color-mix(in srgb,var(--tone,#594084) 30%,white);
+ background:white;border-radius:9px;font-size:14.94px;padding:6px 10px;min-height:44px;
+}
+header nav a:hover,header nav a[aria-current=page]{border-color:var(--tone);background:var(--tint)}
+@media(min-width:1050px){
+ header nav a{min-height:51px;font-size:clamp(20.16px,1.65vw,23.808px);padding:8px clamp(8px,1.02vw,18px)}
+}
+@media(max-width:760px){
+ header nav a{padding:5px 4px;line-height:1.2;white-space:normal}
+}

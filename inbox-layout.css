@@ -70,3 +70,29 @@ main{padding:clamp(16px,3vw,38px)}
 #team-open::after{content:"⌄";margin-inline-start:10px}
 #team-open[aria-expanded=true]::after{content:"⌃"}
 #team-open[aria-expanded=true]{border-color:var(--tone,#493960)}
+
+#team-login{
+ width:100%;max-width:1280px;margin:clamp(20px,4vh,42px) auto;
+ grid-template-columns:42% 58%;font-size:20px;
+}
+#team-login section{padding:clamp(24px,4vw,58px)}
+#team-login h1{font-size:clamp(30px,3.2vw,46px);line-height:1.4}
+#team-login input{padding:13px 16px;min-height:54px}
+#team-login label{margin:18px 0 10px}
+#team-login :is(input,button){font-size:20px}
+#team-login aside img{max-height:650px;object-fit:cover}
+.message-heading{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.message-new{
+ display:inline-block;padding:3px 10px;border-radius:7px;
+ background:#d6f4d8;color:#205a31;font-weight:800;font-size:16px;
+}
+@media(min-width:1050px){
+ body:has(#team-login){max-width:1860px;padding-inline:clamp(22px,5.5vw,90px)}
+}
+@media(max-width:700px){
+ #team-login{display:block;font-size:18px;margin-top:18px}
+ #team-login section{padding:22px 18px}
+ #team-login :is(input,button){font-size:18px}
+ #team-login aside img{height:140px;width:34%}
+ #team-login aside b{font-size:18px}
+}

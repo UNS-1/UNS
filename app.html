@@ -134,4 +134,4 @@ async function verifyMfa(){let fid=S.mf&&S.mf.id;if(!fid){const f=await sb.auth.
  const{error}=await sb.auth.mfa.challengeAndVerify({factorId:fid,code:($('#mc').value||'').trim()});if(error)return say('',t('mfa_bad'));S.mf=null;await loadAll();say()}
 // ---- start
 (async()=>{if(!sb)return R();try{const{data}=await sb.auth.getSession();if(data.session){S.user=data.session.user;await loadAll()}}catch(e){}R()})();
-</script><link rel="stylesheet" href="shared-bar.css"><script src="page-return.js?v=1"></script><script src="shared-bar.js?v=header8"></script><script>document.addEventListener("uns-language",()=>{S.lang=document.documentElement.lang;R()});</script></body></html>
+</script><link rel="stylesheet" href="shared-bar.css"><script src="page-return.js?v=1"></script><script src="shared-bar.js?v=header9"></script><script>document.addEventListener("uns-language",()=>{S.lang=document.documentElement.lang;R()});</script></body></html>
