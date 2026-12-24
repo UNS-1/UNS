@@ -96,3 +96,8 @@ main{padding:clamp(16px,3vw,38px)}
  #team-login aside img{height:140px;width:34%}
  #team-login aside b{font-size:18px}
 }
+
+#list .message-read[aria-pressed=true]{
+ background:#d6f4d8;color:#205a31;border-color:#9ccd9f;font-weight:800;
+}
+#list .message-read[aria-pressed=true]:hover{background:#bfe8c4}

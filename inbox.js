@@ -239,7 +239,10 @@ function draw(){
  const edit=el('button',actions,'تعديل النص');edit.onclick=()=>messageEditor(r,'edit');
  const remove=el('button',actions,'حذف');remove.className='quiet-danger';remove.onclick=()=>messageEditor(r,'delete');
  if(!r.sharing){const reply=el('button',a,r.team_reply?'تعديل الرد':'ردّ خاص');reply.onclick=()=>messageEditor(r,'reply')}
- const mark=el('button',a,r.opened?'اجعلها غير مقروءة':'تمّت القراءة');
+ const mark=el('button',a,r.opened?'✓ مقروءة':'تمّت القراءة');
+ mark.className='message-read';
+ mark.setAttribute('aria-pressed',String(r.opened));
+ if(r.opened)mark.title='اضغط لإعادتها إلى غير المقروءة';
  mark.onclick=async()=>{mark.disabled=true;const opened=!r.opened;
  {const {error}=await db.from('uns_feedback').update({opened}).eq('id',r.id).select('id').single();if(error){$('warn').textContent='تعذّر تغيير الحالة. حدّث الصندوق.';mark.disabled=false;return}}
  r.opened=opened;await refresh()}
