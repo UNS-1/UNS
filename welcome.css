@@ -87,3 +87,12 @@ main:has(>.uns-welcome) { max-width:1190px; padding:clamp(11px,2.1vw,22px); }
  .welcome-world-hop .home-hop-portrait .home-companion-art { bottom:12%; height:70% }
  .welcome-world-hop .home-hop-label { inset-inline-start:8px; inset-block-end:7px; font-size:.77rem }
 }
+
+/* Keep the book-reading star in the proportions of the welcome illustration. */
+@media(min-width:681px){
+ .welcome-hero:not(.has-world) .welcome-art{
+  inset:0 0 0 auto;width:85%;
+  mask-image:linear-gradient(to right,transparent,black 14%);
+ }
+ .welcome-hero:not(.has-world) .welcome-art img{object-position:right 66%}
+}
