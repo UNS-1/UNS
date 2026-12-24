@@ -57,3 +57,16 @@ main{padding:clamp(16px,3vw,38px)}
 .activity-log li span{font-weight:700}
 .activity-log time{font-size:14px}
 .activity-empty{margin:0;color:#635a6b}
+
+#roster{
+ position:static;inset:auto;display:block;width:100%;max-width:100%;max-height:none;
+ margin:16px 0 20px;padding:clamp(14px,2.5vw,24px);overflow:visible;
+ border:1px solid #e4dce9;border-radius:18px;background:var(--tint,#f7f3fa);
+ box-shadow:none;text-align:start;
+}
+#roster[hidden]{display:none}
+#roster .member{background:transparent}
+#roster .member-fields input{background:#fffefa}
+#team-open::after{content:"⌄";margin-inline-start:10px}
+#team-open[aria-expanded=true]::after{content:"⌃"}
+#team-open[aria-expanded=true]{border-color:var(--tone,#493960)}

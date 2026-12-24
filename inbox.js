@@ -81,12 +81,18 @@ async function api(task,args={}){
 function clearCode(){$('issuedCode').textContent='';$('issuedName').textContent='';$('issued').hidden=true}
 $('dismissCode').onclick=clearCode;
 $('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText($('issuedCode').textContent);$('teamStatus').textContent='تم النسخ'}catch{$('teamStatus').textContent='حدّد الرمز وانسخه يدويًا'}};
-$('team-open').onclick=()=>$('roster').showModal();
-$('team-close').onclick=()=>$('roster').close();
-$('roster').addEventListener('close',()=>{
- $('newPassword').value=$('confirmNewPassword').value='';
- $('management').open=false;
-});
+function toggleTeam(open){
+ $('roster').hidden=!open;
+ $('team-open').setAttribute('aria-expanded',String(open));
+ if(!open){
+  $('newPassword').value=$('confirmNewPassword').value='';
+  $('management').open=false;
+ }
+}
+$('team-open').onclick=()=>toggleTeam($('roster').hidden);
+$('team-close').onclick=()=>{
+ toggleTeam(false);$('team-open').focus();
+};
 function showTeam(members){
  $('identity').textContent=owner?'شهد · مالكة الصندوق':'عضوة في الفريق';
  $('people').replaceChildren();$('management').hidden=!owner;
@@ -240,7 +246,7 @@ $('export').onclick=()=>{
  const arr=[['التاريخ','النوع','التقييم','الرسالة','الحالة'],...filtered().map(r=>[date(r),r.sharing?'المجتمع':topics[r.topic],moods[r.mood],r.message,r.opened?'مقروءة':'جديدة'])];
  const csv=arr.map(row=>row.map(v=>'"'+(/^[\s\uFEFF]*[=+@-]/.test(v)?"'":'')+v.replaceAll('"','""')+'"').join(',')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));a.download='uns-feedback.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-function reset(msg){clearCode();$('roster').close();$('people').replaceChildren();$('identity').textContent='';$('management').hidden=true;memberIds.clear();$('ownPasswordForm').reset();$('passwordStatus').textContent='';owner=false;epoch++;active=false;rows=[];draw();main.hidden=$('out').hidden=true;form.hidden=false;$('error').textContent=msg;form.reset();$('search').value='';$('kind').value='all';only=false}
+function reset(msg){clearCode();toggleTeam(false);$('people').replaceChildren();$('identity').textContent='';$('management').hidden=true;memberIds.clear();$('ownPasswordForm').reset();$('passwordStatus').textContent='';owner=false;epoch++;active=false;rows=[];draw();main.hidden=$('out').hidden=true;form.hidden=false;$('error').textContent=msg;form.reset();$('search').value='';$('kind').value='all';only=false}
 async function refresh(){
  if(busy)return;busy=true;const e=epoch;
  try{
