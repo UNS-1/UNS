@@ -12,10 +12,9 @@ function familyGardenGate(){
  const x=studioWords;
  return `<section class="family-garden family-gate" aria-labelledby="work-title">
   <div class="family-cover">
-   <div>${siteBack('welcomeFirst()')}<h1 id="work-title">${gardenAreaLabels().care}</h1><p>${x('كل ما يساعدكم على مرافقة طفلكم في يومه، في مكان واحد.','Everything you need to be part of your child’s day, in one place.')}</p></div>
+   <div>${siteBack('welcomeFirst()')}<h1 id="work-title">${gardenAreaLabels().care}</h1><p>${x('كل ما يساعدكم على مرافقة طفلكم في يومه، في مكان واحد.','Everything you need to be part of your child’s day, in one place.')}</p>${guideCard('family')}</div>
    <img src="family-art/window.webp" width="900" height="600" alt="" fetchpriority="high">
   </div>
-  ${guideCard('family')}
   <section class="family-sheet family-demo-entry"><h2>${x('تعرّفوا على منطقة الأهل','Explore the parents area')}</h2><p>${x('شاهدوا مثالًا للوحة ببيانات توضيحية قبل ربط حسابكم.','See a dashboard with example information before linking your account.')}</p><button class="family-primary" type="button" onclick="familyDemoSignIn()">${x('جرّب اللوحة','Try the dashboard')}</button></section>
    <div class="family-gate-fields">
    <form class="family-sheet family-code-form" onsubmit="redeem();return false">
@@ -194,7 +193,6 @@ function insParent(){
 function familyGardenView(){
  const x=studioWords,current=linkedFamilyPatient();
  if(!current)return familyGardenGate();
- if(ST.familyDemo)return familyDemoDashboard();
  const views={about:()=>myBook.shared(current,"family"),sum:insParent,plan:plParent,skl:sklParent,acd:acParent,msg:familyGardenMessages,review:familyDailyReview};
  const tab=Object.hasOwn(views,ST.ct)?ST.ct:'start';
  if(tab==='start')return `<section class="family-garden family-home" aria-labelledby="work-title">
@@ -203,8 +201,9 @@ function familyGardenView(){
     <div><dt>${x('ملف الطفل','Child file')}</dt><dd>${ptName(current)}</dd></div>
     <div><dt>${x('عضو فريق الرعاية','Care team member')}</dt><dd>${current.nurseName?esc(current.nurseName):x('لم يُحدّد بعد','Not assigned yet')}</dd></div>
    </dl></div>
+   ${window.unsFamilyDemo?`<p class="family-demo-notice">${x('معاينة بملف طفل خيالي. تنتهي التجربة عند تسجيل الخروج.','Preview with a fictional child. Sign out to end the demo.')}</p>`:''}
    <div class="family-buttons">${siteBack("welcomeAdultHome('care')",x('الرئيسية','Home'))}
-    <button type="button" onclick="clearFamilySession();go('home')">${x('تسجيل الخروج','Sign out')}</button></div></div>
+    <button type="button" onclick="clearFamilySession();if(!window.unsFamilyDemo)go('home')">${x('تسجيل الخروج','Sign out')}</button></div></div>
    <img src="family-art/window.webp" width="900" height="600" alt="" fetchpriority="high">
   </div>
   <nav class="family-action-grid" aria-label="${x('أقسام منطقة الأهل','Parents area sections')}">${Object.keys(FAMILY_ACTIONS).map(familyGardenCard).join('')}</nav>
@@ -218,21 +217,8 @@ function familyGardenView(){
 }
 
 function familyDemoSignIn(){
- const sample=D.pts.find(pt=>pt.demo&&!pt.live);if(!sample)return;
- ST.familyDemoWasUsed=sample.used;sample.used=1;
- Object.assign(ST,{familyDemo:true,cok:1,cpt:sample.id,ct:'start',bookFamilyKey:null,cerr:0,catt:0});R();
- document.getElementById('family-demo-title')?.focus({preventScroll:true});
-}
-function familyDemoDashboard(){
- const w=studioWords,patient=linkedFamilyPatient(),tab=Object.hasOwn(FAMILY_ACTIONS,ST.ct)?ST.ct:'start';
- const sample={
- about:[['تعرّف عليّ','All about me'],['أحبّ الرسم والحكايات. يريحني أن أعرف ما سيحدث وأن يجلس شخص من عائلتي بقربي.','I enjoy drawing and stories. Knowing what will happen and having family nearby helps me feel comfortable.']],
- plan:[['مهام طفلي','My child’s tasks'],['مثال لمهمتين اختارتهما الأسرة: تلوين رسمة معًا، ووقت حكاية حسب رغبة الطفل وطاقته.','Two example family activities are colouring together and story time, following the child’s wishes and energy.']],
- msg:[['رسالة لطفلي','A message for my child'],['مثال لرسالة الأسرة: نحن هنا لنسمعك. أخبرنا بما تحب أن نفعله معًا اليوم.','Example family message: We are here to listen. Tell us what you would like to do together today.']],
- sum:[['ملخّص النشاط','Activity summary'],['بيانات توضيحية: جرّب الطفل التلوين واختار حكاية. يساعد الملخص على بدء حوار عن يومه.','Example information: The child tried colouring and chose a story. The summary can start a conversation about their day.']],
- skl:[['المهارات','Skills'],['مثال: اللعب المشترك يتيح للطفل ممارسة تبادل الأدوار والتعبير عن اختياراته.','Example: Playing together gives the child opportunities to take turns and express choices.']],
- review:[['مهام اليوم ورحلة النجوم','Today’s tasks and Star Journey'],['في الحساب المرتبط، تراجع الأسرة الأنشطة المناسبة ليوم الطفل بالتعاون مع فريق الرعاية.','In a linked account, the family reviews suitable activities for the child’s day with the care team.']]
- };
- const body=tab==='start'?`<nav class="family-action-grid">${Object.keys(FAMILY_ACTIONS).map(familyGardenCard).join('')}</nav>`:tab==='acd'?hospitalShelf(true):`<article class="family-sheet"><h2>${w(...sample[tab][0])}</h2><p>${w(...sample[tab][1])}</p></article>`;
- return `<section class="family-garden family-home"><div class="family-sheet"><h1 id="family-demo-title" tabindex="-1">${w('تجربة لوحة الأهل','Parents dashboard tour')}</h1><p>${w('بيانات توضيحية فقط. هذه الجولة لا ترتبط بملف طفل حقيقي ولا تحفظ مهامًا أو رسائل له.','Example information only. This tour is not linked to a real child and does not save tasks or messages for them.')}</p><div class="family-buttons">${tab==='start'?'':`<button type="button" onclick="familyGardenOpen('start')">${w('رجوع للوحة','Back to dashboard')}</button>`}<button type="button" onclick="clearFamilySession();R()">${w('إنهاء التجربة','End tour')}</button></div></div>${body}</section>`;
+ const demo=new URL(location.href);
+ demo.searchParams.set('familyDemo','1');
+ demo.hash='care';
+ location.assign(demo.href);
 }

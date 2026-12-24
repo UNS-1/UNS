@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="أُنس">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="fonts/fonts.css">
+<script src="family-demo-storage.js?v=1"></script>
 <style>
 :root{--bg:#FFF8EF;--tx:#66546F;--lav:#DCCEF4;--pink:#F4DCE8;--blue:#DCEFFA;--mint:#DCEFE5;--peach:#F8E1D4;--card:#fff;--ac:#8d73b8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -1062,7 +1063,7 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:1rem}
 <script src="report-answers.js"></script>
 <script src="nurse-desk.js?build=local1"></script>
 <link rel="stylesheet" href="family-garden.css?build=skills-simple1">
-<script src="family-garden.js?build=skills-simple1"></script>
+<script src="family-garden.js?build=family-linked11"></script>
 <script src="family-daily.js?build=20261216b"></script>
 <link rel="stylesheet" href="hospital-library.css?build=locked22">
 <script src="hospital-films.js?build=line19"></script>
@@ -2203,7 +2204,7 @@ function linkedFamilyPatient(){
  return ST.cok?D.pts.find(patient=>patient.used&&patient.id===ST.cpt):undefined;
 }
 function clearFamilySession(){
- if(ST.familyDemo){const pt=D.pts.find(p=>p.id===ST.cpt);if(pt)pt.used=ST.familyDemoWasUsed;ST.familyDemo=false;ST.familyDemoWasUsed=null}
+ if(window.unsFamilyDemo){location.replace(new URL("./#care",location.href));return}
 
  Object.assign(ST,{cpt:null,cok:0,cerr:0,catt:0,ct:'start',familyMore:false,gardenMessageSent:false});
 }
@@ -4482,7 +4483,7 @@ V.acad=()=>{
  return dailyGardenView();
 };
 const deviceProfile=deviceLastProfile();
-ST.nick=deviceProfile.name;
+ST.nick=window.unsFamilyDemo?'سُلاف':deviceProfile.name;
 ST.deviceLocalKey=deviceProfile.key;
 psLoad();
 if(D.pk!==petKey())loadPets();
@@ -4492,6 +4493,16 @@ dtEnsure();
 addEventListener('focus',()=>{if(dtEnsure()){ST.tk=null;R()}});
 setupUnsStars();
 enter(routeOf());
-linkInit().then(()=>R());
+if(window.unsFamilyDemo&&ST.view==='care'){
+ const fictional=D.pts.find(patient=>patient.live);
+ fictional.nurseName='سارة';
+ const code=document.getElementById('fcode');
+ deviceWrite('uns_book_v1:'+deviceChildKey(),{
+  0:{words:studioWords('بحب الرسم والحكايات.','I love drawing and stories.'),family:true,nurse:false},
+  6:{words:studioWords('قبل الفحص، بيريّحني أعرف شو رح يصير.','Before a test, I like to know what will happen.'),family:true,nurse:true}
+ });
+ code.value=fictional.code;
+ redeem();
+}else if(!window.unsFamilyDemo)linkInit().then(()=>R());
 </script>
 </body></html>
