@@ -7,6 +7,7 @@ function setupUnsStars(){
  btn.setAttribute('aria-label',w('القائمة','Menu'));panel.setAttribute('aria-label',btn.getAttribute('aria-label'));
  panel.innerHTML=`<div class="us-line"><strong>✦ ${w('أُنس','UNS')}</strong><button aria-label="${w('إغلاق','Close')}" data-do="close">×</button></div>
  <button data-do="who">${w('من نحن','About us')}</button>
+ <a href="inbox.html" style="display:block;padding:14px;color:inherit;text-decoration:none;font-weight:bold">${w('دخول فريق أُنس','UNS team sign-in')}</a>
  <button data-do="lang">${t('lang')}</button><button data-do="motion" aria-pressed="${!!ST.rm}">${t('rm')} <span>${ST.rm?'✓':''}</span></button>
  <h3>${w('ألوان الموقع','Site colours')}</h3><div class="us-swatches">${TH.map(([k,,c])=>`<button data-do="${k}" title="${t('th_'+k)}" aria-label="${t('th_'+k)}" aria-pressed="${k===ST.theme}" style="background:linear-gradient(135deg,${c[0]} 50%,${c[1]} 50%)">${k===ST.theme?'✓':''}</button>`).join('')}</div>
  `;

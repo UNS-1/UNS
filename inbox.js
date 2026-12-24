@@ -22,6 +22,30 @@ async function manage(data){
  const result=await response.json();if(!result.ok)throw Error('request');return result;
 }
 let memberIds=new Map();
+let activity=[],mailbox='public';
+const actionNames={read:'قرأت',unread:'أعادت لغير المقروء',edit:'عدّلت',review:'راجعت',reply:'ردّت',delete:'حذفت'};
+function memberProfile(name){
+ const dialog=document.createElement('dialog');dialog.dir='rtl';
+ el('h2',dialog,'نشاط '+name);el('small',dialog,'ملخص آخر ٢٠٠٠ إجراء للفريق · أحدث ٣٠ إجراء للعضوة');
+ const items=activity.filter(item=>item.actor_name===name);
+ for(const key of ['read','review','edit','reply','delete'])el('p',dialog,actionNames[key]+' · '+items.filter(item=>item.action===key).length);
+ for(const item of items.slice(0,30))el('p',dialog,actionNames[item.action]+' رسالة · '+date(item));
+ if(!items.length)el('p',dialog,'ما في نشاط مسجّل بعد.');
+ const close=el('button',dialog,'إغلاق');close.onclick=()=>dialog.close();
+ dialog.onclose=()=>dialog.remove();document.body.append(dialog);dialog.showModal();
+}
+async function loadActivity(){
+ const {data,error}=await db.from('uns_mail_activity').select('*').order('created_at',{ascending:false}).limit(2000);
+ if(error){$('warn').textContent='تعذّر تحميل سجل نشاط الفريق.';return}
+ activity=data;
+}
+function chooseMailbox(value){
+ mailbox=value;only=false;$('kind').value='all';$('search').value='';
+ for(const button of $('mailboxes').children)button.setAttribute('aria-pressed',button.dataset.mailbox===mailbox);
+ draw();
+}
+for(const button of $('mailboxes').children)button.onclick=()=>chooseMailbox(button.dataset.mailbox);
+
 
 async function api(task,args={}){
  const {data,error}=await db.rpc('uns_mail_roster',{task,...args});if(error)throw error;return data
@@ -38,6 +62,7 @@ function showTeam(members){
   const line=el('div',$('people'),'');line.className='line member';
   el('b',line,m.name).dir='auto';
   el('span',line,({owner:'المالكة · Admin',active:'عضو',pending:'بانتظار الموافقة',invited:'دُعي للفريق',expired:'انتهت الدعوة'})[m.status]);
+  const profile=el('button',line,'ملف النشاط');profile.onclick=()=>memberProfile(m.name);
   if(!owner||m.status==='owner')continue;
   if(memberIds.has(m.id))el('bdi',line,'ID '+memberIds.get(m.id));
   for(const op of m.status==='pending'?['approve','remove']:['remove']){
@@ -78,7 +103,7 @@ $('ownPasswordForm').onsubmit=async e=>{
 const topics={idea:'فكرة',issue:'مشكلة',thanks:'كلمة شكر','':'رأي'},moods={love:'حبيتها',ok:'منيحة',hard:'واجهت صعوبة','':'بدون تقييم'};
 let rows=[],only=false,active=false,busy=false,epoch=0;
 const date=r=>new Date(r.created_at).toLocaleString('ar-JO',{dateStyle:'medium',timeStyle:'short'});
-const filtered=()=>rows.filter(r=>(!only||!r.opened)&&($('kind').value==='all'||($('kind').value==='pending'&&r.review==='pending')||(r.sharing?$('kind').value==='public':$('kind').value==='private'||r.topic===$('kind').value))&&r.message.toLowerCase().includes($('search').value.trim().toLowerCase()));
+const filtered=()=>rows.filter(r=>(mailbox==='public'?r.sharing:!r.sharing)&&(!only||!r.opened)&&($('kind').value==='all'||($('kind').value==='pending'&&r.review==='pending')||(r.sharing?$('kind').value==='public':$('kind').value==='private'||r.topic===$('kind').value))&&r.message.toLowerCase().includes($('search').value.trim().toLowerCase()));
 function el(tag,parent,t){const n=document.createElement(tag);n.textContent=t;parent.append(n);return n}
 function messageEditor(row, action){
  const editing=action==='edit', removing=action==='delete';
@@ -120,7 +145,7 @@ function messageEditor(row, action){
    if(error)throw error;
    if(removing)rows=rows.filter(item=>item.id!==row.id);
    else Object.assign(rows.find(item=>item.id===row.id)||row,patch);
-   dialog.close();draw();
+   dialog.close();await refresh();
   }catch{
    note.textContent='تعذّر حفظ التغيير. جرّب مرة ثانية.';
    submit.disabled=cancel.disabled=false;
@@ -128,6 +153,7 @@ function messageEditor(row, action){
  };
 }
 function draw(){
+ for(const button of $('mailboxes').children){const count=rows.filter(r=>button.dataset.mailbox==='public'?r.sharing:!r.sharing).length;button.textContent=(button.dataset.mailbox==='public'?'بريد المجتمع':'البريد الخاص')+' · '+count}
  const n=rows.filter(r=>r.review==='pending').length;
  $('pending').hidden=!n;$('pending').textContent='بانتظار موافقة الفريق · '+n;
  $('pending').onclick=()=>{$('kind').value='pending';only=false;$('search').value='';draw()};
@@ -146,6 +172,7 @@ function draw(){
  const a=el('article',$('list'),''),line=el('div',a,'');line.className='line';
  el('b',line,(r.opened?'':'✦ جديدة · ')+(r.sharing?'المجتمع':'خاص · '+topics[r.topic]+' · '+moods[r.mood]));el('time',line,date(r));
  el('p',a,r.message||'تقييم بدون تعليق').dir='auto';
+ if(r.reviewed_by)el('small',a,'تمت المراجعة من قبل '+r.reviewed_by+' · '+date({created_at:r.reviewed_at}));
  if(r.sharing){
  const held=r.review==='pending';
  if(held||r.review==='declined'){a.className='held';el('strong',a,held?'بانتظار موافقة الفريق · مخفي عن المجتمع':'مرفوض · مخفي عن المجتمع')}
@@ -155,7 +182,7 @@ function draw(){
  a.querySelectorAll('button').forEach(b=>b.disabled=true);
  const patch={published,review:review||'clear',opened:true};
  {const {error}=await db.from('uns_feedback').update(patch).eq('id',r.id).eq('review',r.review).select('id').single();if(error){$('warn').textContent='تعذّر تحديث البطاقة. حدّث الصندوق.';a.querySelectorAll('button').forEach(b=>b.disabled=false);return}}
- Object.assign(r,patch);draw()
+ Object.assign(r,patch);await refresh()
  }}
  if(held){action('موافقة ونشر',true,'approved');action('رفض',false,'declined')}
  else if(r.review!=='declined')action(r.published?'إخفاء من المجتمع':'إعادة النشر للمجتمع',!r.published,r.review)
@@ -167,7 +194,7 @@ function draw(){
  const mark=el('button',a,r.opened?'اجعلها غير مقروءة':'تمّت القراءة');
  mark.onclick=async()=>{mark.disabled=true;const opened=!r.opened;
  {const {error}=await db.from('uns_feedback').update({opened}).eq('id',r.id).select('id').single();if(error){$('warn').textContent='تعذّر تغيير الحالة. حدّث الصندوق.';mark.disabled=false;return}}
- r.opened=opened;draw()}
+ r.opened=opened;await refresh()}
  }}
 $('search').oninput=$('kind').onchange=draw;$('new').onclick=()=>{only=!only;draw()};
 $('export').onclick=()=>{
@@ -178,6 +205,7 @@ function reset(msg){clearCode();$('roster').open=false;$('people').replaceChildr
 async function refresh(){
  if(busy)return;busy=true;const e=epoch;
  try{
+ await loadActivity();
  const access=await api('list');
  if(access.error)throw Error();
  owner=access.owner;

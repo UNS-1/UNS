@@ -23,13 +23,14 @@ const art=['buddy-art/star','feel-art/support-story','daily-art/puzzle','feel-ar
 let version=0;
 async function reload(){
  const v=++version;
- try{const all=await rpc('uns_wall',{visitor_id});if(version!==v)return;
+ try{const all=await rpc('uns_wall_reviewed',{visitor_id});if(version!==v)return;
  board.replaceChildren();$('none').textContent=all.length?'':'البريد بانتظار أول كلمة لطيفة. ابدأ ببطاقتك!';
  all.forEach((r,i)=>{
  const card=document.createElement('div');card.className='letter';
  card.innerHTML='<img alt=""><p></p><button type="button"></button>';
  card.querySelector('img').src=art[parseInt(r.letter_id[0],16)%art.length]+'.webp';
  card.querySelector('p').dir='auto';card.querySelector('p').textContent=r.body;
+ if(r.reviewed_by){const label=document.createElement('small');label.textContent='تمت المراجعة من قبل '+r.reviewed_by;card.append(label)}
  const btn=card.querySelector('button');
  function star(){btn.setAttribute('aria-pressed',r.starred);btn.textContent=(r.starred?'★':'☆')+'  '+r.stars;btn.setAttribute('aria-label',(r.starred?'إزالة نجمتي':'أضف نجمة')+' · '+r.stars)}
  star();btn.onclick=async()=>{btn.disabled=true;try{await rpc('uns_star',{letter_id:r.letter_id,visitor_id,liked:!r.starred});r.starred=!r.starred;r.stars+=r.starred?1:-1;star()}catch{btn.textContent='أعد المحاولة'}finally{btn.disabled=false}};
