@@ -1,0 +1,125 @@
+/* A single reading column opposite the companion scene. */
+#app .garden-welcome{
+ --inset:clamp(20px,2.5vw,42px);
+ grid-template-columns:minmax(0,1fr) minmax(0,1.09fr);
+ grid-template-rows:auto 1fr;
+ background:linear-gradient(145deg,var(--world-paper),var(--world-light));
+}
+#app .garden-intro{grid-area:1/1;padding:var(--inset) var(--inset) 0;gap:12px;background:none}
+.garden-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+#app .garden-intro h1{font-size:clamp(2rem,3.7vw,3.65rem);line-height:1.24}
+#app .garden-greeting{font-size:clamp(1rem,1.32vw,1.26rem);line-height:1.58;color:var(--tx)}
+#app .garden-world{grid-area:1/2/3/3}
+#app .garden-edit{display:flex;align-items:center;gap:7px;position:absolute;z-index:2;inset-block-start:12px;inset-inline-start:12px;margin:0;padding:7px 13px;min-height:44px;font-size:1rem;font-weight:800;background:#fffdf6f5;color:var(--world-ink);border:0;border-radius:14px;box-shadow:0 3px 15px #1f192628}
+#app .garden-edit:hover{background:white}
+#app .garden-companion-name{inset-block-start:16px;max-width:38%}
+.garden-options{grid-area:2/1;display:grid;align-content:center;gap:14px;padding:18px var(--inset) var(--inset);min-width:0}
+#app .garden-suggestion{grid-area:auto;margin:0;padding:16px;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;align-items:center;border-radius:19px}
+#app .garden-suggestion::before{display:none}
+.garden-suggestion img{grid-row:1/3;object-fit:contain;width:clamp(62px,6vw,94px);height:auto}
+#app .garden-suggestion p{font-size:clamp(1.13rem,1.6vw,1.45rem);line-height:1.45;color:var(--world-ink)}
+#app .garden-suggestion-actions button{padding-inline:16px;font-size:1rem;min-block-size:44px}
+#app .garden-options .uns-guide{margin:0;max-width:none;background:var(--world-paper);border-color:var(--world-line);color:var(--world-ink);padding:10px 16px;border-radius:18px;box-shadow:none}
+#app .garden-options .uns-guide:hover{background:white}
+#app .garden-options .uns-guide img{width:56px}
+#app .garden-options .uns-guide svg{color:var(--world-ink)}
+#app .garden-options .uns-guide strong{font-size:clamp(1.07rem,1.35vw,1.3rem)}
+@media(max-width:920px){
+ #app .garden-welcome{--inset:14px}
+ #app .garden-suggestion{padding:11px;gap:8px}
+ #app .garden-suggestion-actions button{padding-inline:10px}
+ #app .garden-options .uns-guide{padding:9px}
+ #app .garden-options .uns-guide img{width:46px}
+}
+@media(max-width:690px){
+ #app .garden-welcome{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
+ #app .garden-intro{padding-bottom:13px;gap:6px}
+ #app .garden-world{grid-area:2/1;aspect-ratio:1.65;min-height:177px;width:100%}
+ #app .garden-options{grid-area:3/1;padding-top:12px;gap:10px}
+ #app .garden-edit{font-size:.86rem;inset-block-start:7px;inset-inline-start:7px;padding:5px 9px}
+ #app .garden-companion-name{inset-block-start:10px}
+ #app .garden-toolbar .garden-action{padding-inline:7px;font-size:.86rem}
+ #app .garden-world-hop .home-hop-label{inset-inline-start:6px;inset-block-end:6px;padding:2px 7px}
+}
+@media(max-width:370px){
+ #app .garden-suggestion img{width:44px;grid-row:auto}
+ #app .garden-suggestion-actions{grid-column:1/-1;justify-content:center}
+}
+/* Keep all four activity groups level on desktop. */
+#app .happy-island-groups{gap:clamp(14px,1.6vw,28px)}
+#app .happy-island-group h2{margin-bottom:12px;font-size:clamp(1.22rem,1.65vw,1.62rem)}
+#app .happy-island-card{border-radius:17px}
+#app .happy-island-card-copy{line-height:1.45}
+@media(min-width:1050px){
+ #app .happy-island-groups{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+ #app .happy-island-group{display:grid;grid-template-rows:auto 1fr}
+ #app .happy-island-grid{grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:12px}
+ #app .happy-island-card{grid-template-columns:minmax(0,36%) minmax(0,1fr);min-height:94px}
+ #app .happy-island-card-copy{padding:10px}
+ #app .happy-island-card-copy strong{font-size:clamp(17px,1.35vw,23px)}
+ #app .happy-island-card-copy small{font-size:clamp(14px,1.1vw,18px)}
+ #app .happy-island-art img{max-block-size:100px}
+ #app [data-happy-group=duo] .happy-island-art img{max-block-size:none;object-fit:cover}
+ #app [data-happy-group=play] .happy-island-art img{max-block-size:70px}
+}
+@media(max-width:1049px){
+ #app .happy-island-grid{gap:10px}
+ #app .happy-island-group h2{margin-bottom:8px}
+ #app .happy-island-card-copy strong{font-size:clamp(1rem,3.7vw,1.2rem)}
+ #app .happy-island-card-copy small{font-size:.88rem}
+}
+#app .welcome-lead h1{letter-spacing:normal;line-height:1.48;max-width:100%;text-wrap:balance;font-size:clamp(2rem,4.2vw,3.9rem)}
+#app .has-world .welcome-lead{padding:clamp(18px,2.7vw,42px);gap:14px;justify-items:stretch}
+#app .has-world h1{font-size:clamp(1.65rem,3vw,2.65rem)}
+.look-colours{display:flex;gap:11px}
+.look-colours button{width:44px;height:44px;padding:4px;background:#fff;border-radius:50%}
+.look-colours button::before{content:"";display:block;border-radius:50%;background:var(--paint);box-shadow:inset 0 0 0 1px #0002;width:100%;height:100%}
+.look-outfits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.look-outfits button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 3px;font-size:clamp(.9rem,1.3vw,1.14rem);line-height:1.45}
+.look-outfits img{width:min(100%,106px);height:auto}
+.look-outfits button[aria-pressed=true],.look-colours button[aria-pressed=true]{border-color:var(--world-ink);box-shadow:0 0 0 2px var(--world-ink)}
+.has-world summary{cursor:pointer;font-weight:700}
+.has-world input{max-width:100%;font:inherit}
+#app .onb-steps{grid-template-columns:repeat(3,1fr)}
+#app .onb-form h1{line-height:1.45}
+@media(max-width:680px){
+ #app .welcome-lead h1{font-size:clamp(1.6rem,6.8vw,2.2rem)}
+ #app .has-world .welcome-lead{padding:13px;gap:10px}
+ #app .look-outfits img{width:min(100%,75px)}
+ #app .has-world .welcome-world-stage{height:clamp(164px,50vw,230px)}
+}
+@media(min-width:691px){
+ #app .garden-welcome{grid-template-rows:1fr auto auto 1fr}
+ #app .garden-welcome .garden-world{grid-area:1/2/5/3}
+ #app .garden-welcome .garden-intro{grid-area:2/1;align-self:end}
+ #app .garden-welcome .garden-options{grid-area:3/1;align-self:start;padding-top:14px}
+ #app .garden-intro h1{margin:0;line-height:1.36}
+}
+#app .home-garden .garden-room-daily img{padding:7px;object-fit:contain;object-position:center}
+
+
+/* Compact activity groups, with consistent card sizes. */
+#app .happy-island-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}
+#app .happy-island-group{display:block;padding:0;border:0;background:none}
+#app .happy-island-group h2{margin:0 0 14px;line-height:1.6}
+#app .happy-island .happy-island-group .happy-island-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:12px}
+#app .happy-island .happy-island-group button.happy-island-card{display:grid;grid-template-columns:36% minmax(0,1fr);grid-template-rows:auto;min-height:152px;height:152px;align-items:stretch;border-radius:18px}
+#app .happy-island .happy-island-group .happy-island-art{width:100%;height:150px;aspect-ratio:auto;display:grid;place-items:center;padding:8px;overflow:hidden}
+#app .happy-island .happy-island-group .happy-island-art img{width:100%;height:100%;max-width:118px;max-height:104px;max-block-size:104px;object-fit:contain;object-position:center;margin:auto}
+#app .happy-island-card-copy{padding:12px 9px;text-align:start;align-content:center}
+#app .happy-island-card-copy strong{font-size:clamp(18px,1.35vw,23px);line-height:1.55}
+#app .happy-island-card-copy small{font-size:15px;line-height:1.5}
+#app .home-garden .garden-room-daily img{padding:7px;object-fit:contain;object-position:center;width:100%}
+#jarRefill{margin-top:18px;padding:12px 20px;border-radius:18px;border:1px solid var(--garden-line);background:var(--garden-accent);color:white;font:700 21px/1.5 Tajawal,sans-serif}
+#app .jar-refill-help{font-size:18px;color:var(--garden-ink)}
+.healthcare-team-intro{font-size:20px;line-height:1.8;max-width:60ch}
+@media(max-width:1149px){#app .happy-island-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}}
+@media(max-width:620px){
+ #app .happy-island-groups{grid-template-columns:minmax(0,1fr);gap:24px}
+ #app .happy-island .happy-island-group .happy-island-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #app .happy-island .happy-island-group button.happy-island-card{grid-template-columns:minmax(0,1fr);grid-template-rows:95px auto;min-height:165px;height:auto}
+ #app .happy-island .happy-island-group .happy-island-art{height:95px;padding:6px}
+ #app .happy-island .happy-island-group .happy-island-art img{max-height:84px;max-block-size:84px}
+ #app .happy-island-card-copy{text-align:center;padding:10px 8px}
+ #app .happy-island-card-copy strong{font-size:18px}
+}

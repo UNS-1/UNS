@@ -1,0 +1,56 @@
+#site-header .site-tools,#site-header #th#th{display:none!important}
+#site-header #unsMenu{grid-area:1/3;justify-self:end;width:49px;height:46px;display:grid;place-items:center;background:var(--garden-wash);color:var(--garden-accent);padding:0;border:1px solid var(--garden-line);border-radius:14px}
+#app .home-garden .garden-room-daily img{padding:7px;object-fit:contain;object-position:center}
+#app .garden-room-jar{--garden-tile:#f9e5ef}
+#unsSide,#usNote{padding:25px;background:#fffcf7;color:var(--garden-ink);border:1px solid var(--garden-line);border-radius:30px;font:inherit;box-shadow:0 22px 70px #30214e33}
+#unsSide{position:fixed;inset:12px auto auto 12px;width:min(355px,94vw);max-height:94dvh;margin:0}
+[dir=ltr] #unsSide{inset:12px 12px auto auto}
+#unsSide::backdrop,#usNote::backdrop{background:#27204266;backdrop-filter:blur(4px)}
+.us-line,.us-swatches{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:20px}
+.us-line strong{font-size:32px;color:var(--garden-accent)}
+#unsSide button,#usNote button{color:var(--garden-accent);background:var(--garden-wash);border:1px solid var(--garden-line);border-radius:15px;font:700 20px/1.5 Tajawal,sans-serif;min-height:44px;padding:8px 14px}
+#unsSide>button{width:100%;margin-block:5px;text-align:start}
+#unsSide .us-swatches button{width:16%;aspect-ratio:1;border-radius:50%;color:#19152e;padding:0;min-height:0}
+#unsSide [aria-pressed=true]{outline:3px solid var(--garden-accent);outline-offset:2px}
+.us-jar,.us-about{max-width:1230px;margin:auto;background:#fffcf6;color:var(--garden-ink);border-radius:30px;overflow:hidden;font-size:clamp(19px,1.65vw,25px);line-height:1.65}
+.us-jar{display:grid;grid-template-columns:1fr 1.15fr;align-items:center}
+.us-copy,.us-about{padding:clamp(20px,3vw,50px)}
+#app :is(.us-jar,.us-about) h1{font-size:clamp(32px,4vw,58px);line-height:1.4;margin:0;color:var(--garden-accent)}
+.us-jar p,.us-about p{font:inherit;margin:12px 0}
+.us-count,.us-copy summary{color:var(--garden-accent);font-weight:700}
+.us-copy details{margin-top:20px;border-radius:20px;background:var(--garden-wash);padding:12px 18px}
+.us-copy summary{cursor:pointer}
+.us-copy details div{max-height:275px;overflow:auto}
+.us-copy details img{width:40px;vertical-align:middle;margin-inline-end:10px}
+.us-copy details p{border-top:1px solid #38316024;padding-top:10px}
+.us-shelf{display:grid;place-items:center;align-self:stretch;padding:100px 0 40px;background:radial-gradient(ellipse,#fff8db 8%,transparent 70%),linear-gradient(160deg,#efe2ff,#fadad5 84%,#d9a376 84.2%,#f3cba4 88%)}
+.us-glass{width:min(88%,420px);aspect-ratio:1/1.18;position:relative;border:6px solid #fff9;border-radius:21% 21% 17% 17%/16% 16% 14% 14%;background:linear-gradient(105deg,#badfe798,#fff8 13%,#fff3 54%,#b9dada96);box-shadow:0 1px 0 3px #81629c36,inset 0 -10px 12px #7194b44d,0 20px 18px -12px #78374955}
+.us-glass:after{content:'';position:absolute;inset:3% 3% 4%;border-radius:inherit;border-left:8px solid #fffd;border-right:4px solid #fff8;pointer-events:none}
+.us-lid{position:absolute;width:80%;left:10%;height:12%;bottom:99%;border:3px solid #895333;border-radius:18px;background:repeating-linear-gradient(90deg,#fff2 0 3px,transparent 3px 9px),linear-gradient(#ffda89,#ce7844);box-shadow:inset 0 -6px #994c2d47,0 5px #ab60472e}
+.us-lid:before{content:'✦';position:absolute;left:38%;top:-24%;width:24%;height:130%;display:grid;place-items:center;color:#fff9c0;border-radius:40%;background:#7557a2;border:2px dashed #ecd8ff;font-size:26px;line-height:1}
+.us-pile{position:absolute;inset:3% 4% 4%;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-end;direction:ltr}
+#app .us-pile button{width:20%;height:16.66%;min-width:0;min-height:0;border:0;padding:0;background:none;box-shadow:none;overflow:visible;display:grid;place-items:center;transition:transform .2s}
+#app .us-pile button:hover,#app .us-pile button:focus-visible{transform:translateY(-5px) scale(1.14);z-index:2}
+.us-pile img{width:116%;max-width:none;pointer-events:none;grid-area:1/1}
+#usNote{text-align:center;width:min(460px,92vw);margin:auto;inset:0}
+#usNote img{width:125px}#usNote p{font-size:25px;line-height:1.65;font-weight:bold}
+#usNote button{background:var(--garden-accent);color:white}
+@media(prefers-reduced-motion:no-preference){body:not(.rm) #usNote[open]{animation:usOpen .32s ease-out}@keyframes usOpen{from{opacity:0;transform:translateY(15px) scale(.9)}}}
+.us-about>div:first-child img{float:inline-end;width:min(25%,210px);margin-inline-start:20px}
+.us-team{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.us-team div{flex:1 1 110px;border-radius:22px;background:var(--garden-wash);padding:18px;text-align:center;font-weight:bold}
+.us-team img{display:block;width:86px;margin:auto}
+@media(max-width:760px){.us-jar{display:block}.us-shelf{padding:72px 0 24px}.us-copy{text-align:center}.us-copy details{text-align:start}.us-glass{width:min(85%,335px)}#site-header#site-header{grid-template-columns:1fr auto auto!important}#site-header #top{grid-column:1/-1!important;grid-row:2!important}}
+
+/* Handcrafted jar illustration, with interactive stars inside the glass. */
+.us-shelf{background:radial-gradient(ellipse,#f7ebdb,transparent 70%),#faf6ee;padding:35px 12px}
+.us-glass{width:min(96%,460px);aspect-ratio:630/760;border:0;border-radius:0;background:url('happy-art/jar-empty.webp') center/100% 100% no-repeat;box-shadow:none}
+.us-glass:after{display:none}
+.us-pile{inset:30% 10% 10%;gap:0;align-content:flex-end}
+#app .us-pile button{height:16.666%;width:20%}
+.us-pile img{width:110%;filter:saturate(.55)}
+@media(max-width:760px){.us-shelf{padding:18px 8px}.us-glass{width:min(96%,370px)}}
+
+.us-pile{inset-inline:14%}.us-pile img{width:106%}
+
+.us-team-login{display:inline-block;padding:10px 22px;border-radius:16px;background:var(--garden-wash);color:var(--garden-accent);font-weight:700;border:1px solid var(--garden-line)}

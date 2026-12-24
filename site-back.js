@@ -1,4 +1,7 @@
 function siteBack(action,destination='',hooks=''){
+ const route=/^go\('([a-z-]+)'\)$/.exec(action);
+ if(route)action="siteReturn('"+route[1]+"')";
+ if(action==='welcomeFirst()'||action==="welcomeAdultHome('care')")action="siteReturn('landing')";
  const label=studioWords('رجوع','Back');
  const name=destination?esc(label+studioWords('، ',' — ')+destination):label;
  return `<button type="button" class="site-back${hooks?' '+hooks:''}" onclick="${esc(action)}"${destination?` aria-label="${name}" title="${esc(destination)}"`:''}>

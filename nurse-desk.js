@@ -3,17 +3,18 @@ function nurseDeskGate(){
   <div class="nurse-gate-copy">
    ${siteBack('welcomeFirst()')}
    <h1 id="nurse-desk-title">${gardenAreaLabels().nurse}</h1>
-   <p class="nurse-lede">${studioWords('افتح ملفات المرضى وراجع التقارير من مكان واحد.','Open patient files and review their reports in one place.')}</p>
+   <p class="nurse-lede">${studioWords('افتح ملفات المرضى وراجع التقارير من مكان واحد.','Open patient files and review their reports in one place.')}</p><p class="healthcare-team-intro">${studioWords('مساحة مشتركة لأعضاء فريق الرعاية المعتمدين من الطب والتمريض والدعم النفسي والاجتماعي والصيدلة والتغذية والتأهيل، لفهم ما يهم الطفل ومتابعة مشاعره واحتياجاته بالتعاون مع أسرته.','A shared space for approved medical, nursing, psychological, social work, pharmacy, nutrition and rehabilitation professionals to understand what matters to the child and review their feelings and needs with the family.')}</p>
+   ${guideCard('nurse')}
    <div class="nurse-entry-options">
     <div class="nurse-demo-entry">
      <button class="nurse-primary" type="button" onclick="nurseDemoSignIn()">${studioWords('جرّب اللوحة','Try the dashboard')}</button>
     </div>
     <div class="nurse-demo-entry">
-     <a class="nurse-account-button" href="app.html">${studioWords('حساب التمريض','Nursing account')}</a>
+     <a class="nurse-account-button" href="app.html?from=nurse">${studioWords('حساب الكادر الصحي','Healthcare team account')}</a>
      <p>${studioWords('دخول أو إنشاء حساب.','Sign in or create an account.')}</p>
     </div>
    </div>
-   <details class="nurse-disclosure" ${ST.nerr?'open':''}><summary>${studioWords('لديّ كود تمريض','I have a nursing code')}</summary>
+   <details class="nurse-disclosure" ${ST.nerr?'open':''}><summary>${studioWords('لديّ كود الكادر الصحي','I have a healthcare team code')}</summary>
     <form class="nurse-fields" onsubmit="nurseIn();return false">
      <label for="ncode">${t('ncode')}</label>
      <div class="nurse-input-actions">
@@ -52,6 +53,10 @@ function nurseDeskOpen(id){
 }
 
 function nurseDeskBack(){
+ if(ST.nurseDeskTab==='reports'&&document.querySelector('.nurse-record-details[open]')){
+  document.querySelectorAll('.nurse-record-details[open]').forEach(el=>el.open=false);
+  ST.nurseReportDetails=null;return;
+ }
  ST.npt=null;
  ST.nurseConfirmUnlink=null;
  R();
@@ -325,7 +330,7 @@ function nurseDeskNotes(patient){
  const x=studioWords;
  const notes=ptNotes(patient).slice().reverse();
  return `<section class="nurse-card nurse-file-content">
-  <h2>${x('ملاحظات التمريض','Nursing notes')}</h2>
+  <h2>${x('ملاحظات فريق الرعاية','Care team notes')}</h2>
   ${ST.nurseNoteAdded?`<p role="status" class="nurse-note-saved">${x('حُفظت الملاحظة في هذا الملف.','Note saved in this file.')}</p>`:''}
   <details class="nurse-disclosure nurse-note-compose">
    <summary>${x('إضافة ملاحظة','Add a note')}</summary>
@@ -372,6 +377,7 @@ function nurseRequestUnlink(confirm){
 function nurseUnlinkFamily(){
  const patient=ptCur();
  if(ST.view!=='nurse'||!ST.nok||!patient?.used||ST.nurseConfirmUnlink!==patient.id)return;
+ if(!myBook.unlink(patient))return;
  patient.used=0;
  let newCode;
  do { newCode=ncGen(); } while(D.pts.some(item=>item.code===newCode));
@@ -419,7 +425,7 @@ function nurseDeskProfile(patient){
  <section class="nurse-card nurse-file-content nurse-family-box">
   <h2>${x('ربط الأسرة','Family link')}</h2>
   <form class="nurse-fields" onsubmit="nurseSaveName(this.elements.assignedNurse);return false">
-   <label for="nurse-assigned-name">${x('اسم الممرض/ة','Nurse’s name')}</label>
+   <label for="nurse-assigned-name">${x('اسم عضو فريق الرعاية','Care team member’s name')}</label>
    <input id="nurse-assigned-name" name="assignedNurse" type="text" maxlength="48" value="${esc(patient.nurseName||'')}">
    <button type="submit">${x('حفظ الاسم','Save name')}</button>
    ${ST.nurseNameSaved===patient.id?`<p id="nurse-name-result" tabindex="-1" role="status">${x('تم حفظ الاسم.','Name saved.')}</p>`:''}
@@ -444,6 +450,7 @@ function nurseDeskFile(patient){
   ['reports',x('التقارير','Reports'),pending,()=>nurseDeskReports(reports,patient)],
   ['wishes',x('الأمنيات','Wishes'),ptWish(patient).filter(w=>!w.rev).length,()=>nurseDeskWishes(patient)],
   ['notes',x('الملاحظات','Notes'),0,()=>nurseDeskNotes(patient)],
+  ['about',myBook.intro(),0,()=>myBook.shared(patient,'nurse')],
   ['profile',x('الملف والربط','Profile & link'),0,()=>nurseDeskProfile(patient)]
  ];
  const selected=tabs.find(([key])=>key===ST.nurseDeskTab)||tabs[0];
@@ -453,7 +460,7 @@ function nurseDeskFile(patient){
    ${ptAb(patient)?`<p><bdi>${ptAb(patient).replace('-','–')}</bdi></p>`:''}</div></div>
   <nav class="nurse-file-tabs" aria-label="${x('أقسام الملف','Patient file sections')}">
    ${tabs.map(([key,label,count])=>`<button type="button" id="nurse-tab-${key}" aria-pressed="${selected[0]===key}" onclick="nurseDeskSelect('${key}')">
-    <img src="nurse-art/${key}.webp" width="104" height="80" alt=""><span>${label}</span>${count?`<span class="nurse-tab-badge" aria-label="${x('عدد العناصر الجديدة:','New items:')} ${count}">${count}</span>`:''}</button>`).join('')}
+    <img src="${key==='about'?'kid-settings-art/profile':'nurse-art/'+key}.webp" width="104" height="80" alt=""><span>${label}</span>${count?`<span class="nurse-tab-badge" aria-label="${x('عدد العناصر الجديدة:','New items:')} ${count}">${count}</span>`:''}</button>`).join('')}
   </nav>
   ${selected[3]()}
  </div>`;
@@ -463,7 +470,7 @@ function nurseDeskView(){
  return `<section class="nurse-desk" aria-labelledby="nurse-desk-title">
   <div class="nurse-desk-header"><div><h1 id="nurse-desk-title" tabindex="-1">${gardenAreaLabels().nurse}</h1>
    </div>
-   <button type="button" onclick="nurseLock()">${studioWords('قفل لوحة التمريض','Lock dashboard')}</button></div>
+   <button type="button" onclick="nurseLock()">${studioWords('قفل لوحة الكادر الصحي','Lock dashboard')}</button></div>
   ${ptCur()?nurseDeskFile(ptCur()):siteBack('welcomeFirst()')+nurseDeskList()}
  </section>`;
 }

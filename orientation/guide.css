@@ -1,0 +1,27 @@
+#app button.uns-guide{display:flex;align-items:center;gap:clamp(9px,1vw,18px);text-align:start;white-space:normal;width:100%;max-width:620px;margin:16px 0;padding:10px 14px;background:#fffcf4;color:#153f46;border:1px solid #c0d7ce;border-radius:22px;box-shadow:0 4px 14px #28473d0b;line-height:1.4;height:auto}
+#app button.uns-guide:hover{border-color:#19645f;background:#fff8e5}
+#app button.uns-guide img{position:static;width:clamp(52px,5vw,76px);height:auto;aspect-ratio:1;border-radius:15px;object-fit:cover}
+#app button.uns-guide span{flex:1}
+#app button.uns-guide strong,#app button.uns-guide small{display:block;font-size:clamp(18px,1.5vw,25px);color:inherit;line-height:1.4}
+#app button.uns-guide small{font-size:clamp(14px,1.1vw,18px);font-weight:500;color:#405f62}
+#app button.uns-guide svg{color:#18645e;flex:none;width:clamp(32px,3vw,44px)}
+#app .family-gate button.uns-guide{max-width:none}
+body:has(#uns-screen[open]){overflow:hidden}
+#uns-screen{background:#fffaf1;padding:0;width:min(1120px,96vw,calc((100dvh - 105px)*1.777));max-width:98vw;max-height:98dvh;border:none;border-radius:18px;color:#164549;box-shadow:0 18px 64px #0004}
+#uns-screen::backdrop{background:#081d26df}
+#uns-screen header{display:flex;align-items:center;padding:10px 16px;gap:14px;font-size:clamp(17px,2vw,26px);position:static}
+#uns-screen button{padding:6px 16px;border:0;border-radius:13px;background:#145751;color:white;font:inherit;min-height:44px}
+#uns-screen video{display:block;width:100%;aspect-ratio:16/9;background:black}
+#uns-screen p{padding:12px}
+@media(max-width:500px){#app button.uns-guide{padding:8px;gap:8px}#app button.uns-guide img{width:44px}}
+#uns-screen{width:min(1200px,98vw)}
+#uns-screen #site-header{padding:8px 10px;grid-template-columns:auto minmax(0,1fr) auto}
+#uns-screen video{max-height:calc(98dvh - 155px);object-fit:contain}
+@media(max-width:1050px){#uns-screen #site-header{grid-template-columns:minmax(0,1fr) auto}#uns-screen video{max-height:max(160px,calc(98dvh - 220px))}}
+#uns-screen #site-header .garden-brand{background:transparent;color:var(--garden-accent);padding:0 4px}
+@media(max-width:1049px){
+ #site-header .site-tools #site-theme-toggle:not([hidden]){display:inline-flex;align-items:center}
+ #site-header:not(:has(#site-theme-toggle[aria-expanded=true])) #th{display:none}
+ #site-header .site-tools{padding-inline-start:0;gap:3px}
+ #site-header .site-tools button{padding-inline:4px}
+}

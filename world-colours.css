@@ -1,0 +1,45 @@
+/* The whole page shares one background, including overscroll and short pages. */
+:root[data-th=sky]{--world:#d9cbf4;--world-ink:#563e86}
+:root[data-th=gar]{--world:#bfe7cb;--world-ink:#245b41}
+:root[data-th=sea]{--world:#b6def6;--world-ink:#1b5679}
+:root[data-th=cl]{--world:#f6cada;--world-ink:#843857}
+:root[data-th=sun]{--world:#ffd699;--world-ink:#774611}
+html:root[data-th]:not([data-th=care]){
+ --world-light:color-mix(in srgb,var(--world) 58%,white);
+ --world-paper:color-mix(in srgb,var(--world) 30%,white);
+ --world-line:color-mix(in srgb,var(--world-ink) 23%,var(--world-light));
+ background:var(--world-light);
+}
+html:root[data-th]:not([data-th=care]) body{
+ --garden-accent:var(--world-ink);
+ --garden-wash:var(--world-light);
+ --garden-line:var(--world-line);
+ --garden-paper:var(--world-paper);
+ box-shadow:none;
+ background:linear-gradient(145deg,var(--world-light),var(--world) 58%,var(--world-light));
+ min-height:100vh;min-height:100dvh;
+}
+:root:not([data-th=care]) #site-header{
+ background:var(--world-light);border-color:var(--world-line);
+}
+:root:not([data-th=care]) #site-header .site-tools button{background:var(--world-paper)}
+#app .uns-welcome{
+ --start-accent:var(--world-ink);--start-muted:var(--tx);--start-ink:var(--tx);--start-line:var(--world-line);
+}
+#app .welcome-hero,#app .welcome-onboarding,#app .welcome-adults{
+ background:var(--world-paper);border-color:var(--world-line);
+}
+#app .welcome-lead{
+ background:linear-gradient(90deg,var(--world-paper) 49%,color-mix(in srgb,var(--world-paper) 94%,transparent) 86%,transparent);
+}
+#app .has-world .welcome-lead,#app .garden-intro,#app .onb-panel{
+ background:linear-gradient(145deg,var(--world-paper),var(--world-light));
+}
+#app .welcome-onboarding{--onb-ink:var(--tx);--onb-dim:var(--world-ink)}
+#app .onb-stage::after{background:linear-gradient(155deg,var(--world),transparent 68%);opacity:.44}
+#app .welcome-buddy{background:var(--world-paper)}
+#app .welcome-buddy[aria-pressed=true],#app .onb-themes button[aria-pressed=true]{
+ border-color:var(--world-ink);box-shadow:inset 0 0 0 2px var(--world-ink);background:var(--world-light);
+}
+#app .welcome-start:hover{background:var(--tx)}
+@media(max-width:680px){#app .welcome-lead{background:var(--world-paper)}}

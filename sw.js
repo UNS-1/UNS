@@ -1,10 +1,10 @@
 /* Cache the welcome shell first. Other pages and art are cached only when used. */
-const V='uns-visual-identity-v42-auth1';
+const V='uns-visual-identity-v44-locked';
 const CORE=[
- './index.html','./welcome.js?build=clarity1','./welcome.css?build=clarity1','./welcome-art/gateway-mobile.webp',
+ './world-colours.css?v=1','./index.html','./welcome.js?build=logo3','./welcome.css?build=clarity1','./welcome-art/gateway-mobile.webp',
  './welcome-art/gateway.webp','./site-back.css','./site-back.js','./theme.css?build=theme-menu1','./theme.js?build=theme-menu1',
- './home-garden.css?build=20261216b','./home-garden.js?build=20261216b','./fonts/fonts.css','./onboarding.js?build=clarity1','./onboarding.css?build=20261216b',
- './site-navigation.js?build=20261216b','./site-navigation.css?build=20261216b','./wide-layout.css?build=games3','./readable-site.css?build=clarity1','./desktop-comfort.css?build=theme-menu1','./room-scale.css?build=games3',
+ './home-garden.css?build=20261216b','./home-garden.js?build=garden3','./fonts/fonts.css','./onboarding.js?build=closet2','./onboarding.css?build=20261216b',
+ './site-navigation.js?build=return4','./site-navigation.css?build=20261216b','./wide-layout.css?build=games3','./readable-site.css?build=clarity1','./desktop-comfort.css?build=theme-menu1','./room-scale.css?build=games3',
  './device-progress.js?build=cabin1','./people-room.js?build=cabinlayout1','./people-room.css?build=clarity1',
  './daily-garden.js?build=20261216b','./family-daily.js?build=20261216b','./catalog.js?build=20261216b'
 ];
@@ -22,8 +22,8 @@ self.addEventListener('fetch',event=>{
  const request=event.request,url=new URL(request.url);
  if(request.method!=='GET'||url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;
  const relative=url.pathname.slice(scope.pathname.length);
- if(request.headers.has('Range')||relative.startsWith('hospital-video/')||
-  ['app.html','recovery.html','inbox.html'].includes(relative)||relative==='config.js'||relative.startsWith('auth/')||relative.startsWith('rest/'))return;
+ if(request.headers.has('Range')||relative.startsWith('orientation/')||relative.startsWith('hospital-video/')||
+  ['app.html','recovery.html','inbox.html','feedback.html'].includes(relative)||relative==='config.js'||relative.startsWith('auth/')||relative.startsWith('rest/'))return;
  event.respondWith(caches.open(V).then(async cache=>{
   try{
    const revalidate=request.mode==='navigate'||(/\.(?:js|css)$/.test(url.pathname)&&!url.searchParams.has('build'));

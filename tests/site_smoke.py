@@ -90,10 +90,12 @@ def check_site(browser, base):
             print(f"{name}: {len(PUBLIC_ROUTES)} routes passed")
 
         page.goto(f"{base}#home", wait_until="domcontentloaded")
-        page.locator("#lg").click()
+        page.locator("#unsMenu").click()
+        page.locator('[data-do="lang"]').click()
         expect(page.locator("html")).to_have_attribute("lang", "en")
         expect(page.locator("html")).to_have_attribute("dir", "ltr")
-        page.locator("#lg").click()
+        page.locator('[data-do="lang"]').click()
+        page.keyboard.press("Escape")
         expect(page.locator("html")).to_have_attribute("lang", "ar")
         expect(page.locator("html")).to_have_attribute("dir", "rtl")
 

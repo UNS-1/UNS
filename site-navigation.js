@@ -3,7 +3,7 @@ const siteHistoryEntries=new Map();
 const siteHistoryRun=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
 let siteHistoryCount=0,siteHistoryCurrent=null,siteHistoryMoving=false;
 const siteHistoryTabs={
- landing:['lpf'], onb:['step'], feel:['step'], health:['step'], care:['ct'],
+ about:['bookPage'], landing:['lpf'], onb:['step'], feel:['step'], health:['step'], care:['ct'],
  nurse:['npt','nurseDeskTab','nurseReportType','nurseReportDetails'],
  settings:['gardenSettingTab'], people:['peopleRoomTab','peopleCabin','peopleAlbumPage','pSel','pAdd'],
  wish:['wpArchive','wpStamp','wmsg'], companion:['companionStudioTab'],
@@ -11,7 +11,7 @@ const siteHistoryTabs={
  video:['vid'], familytask:['dgTaskId']
 };
 const siteHistoryDrafts={
- onb:['onboarding'], feel:['f','w','txt','mc','mwho','msh','mdo','mrid','mskip'],
+ landing:['welcomeLook'], onb:['onboarding'], feel:['f','w','txt','mc','mwho','msh','mdo','mrid','mskip'],
  health:['a','pain','q','s','h','bm'], wish:['wtxt'], care:['pld','plv','plf'],
  people:['pn','pr','pi'], story:['syp','sugg'], acad:['qs','qz','hospitalReturn']
 };
@@ -29,11 +29,12 @@ function siteHistorySnapshot(){
 function siteHistorySave(){
  if(!siteHistoryCurrent||siteHistoryMoving)return;
  const old=siteHistoryEntries.get(siteHistoryCurrent);
- if(old?.signature===siteHistorySignature())siteHistoryEntries.set(siteHistoryCurrent,{...siteHistorySnapshot(),url:old.url});
+ if(old?.signature===siteHistorySignature())siteHistoryEntries.set(siteHistoryCurrent,{...siteHistorySnapshot(),url:old.url,parent:old.parent});
 }
 function siteHistoryWrite(method,url=location.href){
  const id=siteHistoryRun+'-'+(++siteHistoryCount);
  const entry=siteHistorySnapshot();
+ entry.parent=method==='pushState'?siteHistoryCurrent:null;
  history[method]({...history.state,unsNavigation:id},'',url);
  entry.url=location.href;
  siteHistoryEntries.set(id,entry);
@@ -59,6 +60,11 @@ function siteHistoryGo(view,{clean=false}={}){
  siteHistoryWrite('pushState',next.href);
 }
 function siteHistoryRestore(){
+ document.getElementById("bk-dialog")?.close();
+ if(history.state?.unsGuide && history.state.unsNavigation===siteHistoryCurrent){
+  guideOpen(history.state.unsGuide,true);return;
+ }
+ guideDismiss();
  const id=history.state?.unsNavigation;
  const entry=siteHistoryEntries.get(id);
  if(siteHistoryCurrent===id&&entry?.url===location.href)return;
@@ -71,7 +77,7 @@ function siteHistoryRestore(){
    if(ST.view!==view){
     restore();
     if(!NEEDS[view]||NEEDS[view]())enter(view);
-    else{enter(PARENT[view]);return}
+    else{enter(PARENT[view]);history.replaceState({},'', '#'+ST.view);siteHistoryCurrent=null;return}
    }
    restore();
    R();
@@ -80,7 +86,7 @@ function siteHistoryRestore(){
   }else enter(routeOf());
  }finally{
   siteHistoryMoving=false;
-  if(siteHistoryCurrent!==id||!entry||entry.url!==location.href)siteHistoryWrite('replaceState');
+  if(!siteHistoryCurrent||siteHistoryCurrent!==id||!entry||entry.url!==location.href)siteHistoryWrite('replaceState');
  }
 }
 addEventListener('popstate',siteHistoryRestore);
@@ -90,3 +96,48 @@ addEventListener('scroll',()=>{
  if(!siteHistoryMoving&&entry)entry.scroll=window.scrollY;
 },{passive:true});
 if('scrollRestoration' in history)history.scrollRestoration='manual';
+
+// Only traverse this page's own history. A deep link always has a safe parent.
+function siteReturn(fallback){
+ const view=ST.view;
+ let entry=siteHistoryEntries.get(siteHistoryCurrent), distance=0;
+ while(entry && entry.view===view){
+  entry=siteHistoryEntries.get(entry.parent);
+  distance++;
+ }
+ if(view==='people'){
+  if(ST.pAdd)return peopleCancel();
+  if(ST.pSel)return peopleSelect(ST.pSel);
+  if(ST.peopleCabin)return peopleShowCabin(false);
+  if(ST.peopleRoomTab!=='circle')return peopleTab('circle');
+ }
+
+ let target=fallback;
+ if(view==='color')target='album';
+ if(view==='pzplay')target='puzzle';
+ const prev=entry?.view;
+ if(prev && !['home','jour','onb'].includes(view)){
+  if(['care','nurse','settings','companion'].includes(view) ||
+     ['daily','familytask','people','jour','happy','settings','pets','home'].includes(prev) &&
+     !['color','pzplay','adopt','petcare'].includes(view))target=prev;
+ }
+ if(view==='jour'||(view==='home'&&target==='landing')){
+  while(entry && entry.view!==target){entry=siteHistoryEntries.get(entry.parent);distance++}
+ }
+ if(target===entry?.view && (!NEEDS[target]||NEEDS[target]())){
+  siteHistorySave();
+  history.go(-distance);
+  return;
+ }
+ // A direct link has no earlier in-app entry. Replace it instead of creating a return loop.
+ if(!entry||target!==entry.view){
+  if(target==='landing'){ST.tk=null;ST.dgTaskId=null}
+  siteHistoryMoving=true;
+  try{enter(target)}finally{siteHistoryMoving=false}
+  const url=new URL(location.href);url.hash=ST.view==='landing'?'':ST.view;
+  if(target==='landing')url.search='';
+  siteHistoryWrite('replaceState',url.href);window.scrollTo(0,0);
+  return;
+ }
+ go(target);
+}

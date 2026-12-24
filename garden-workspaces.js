@@ -12,8 +12,8 @@ function gardenSettingSwitch(on,fn,label){
  return `<button type="button" class="work-switch" role="switch" aria-checked="${on}" onclick="${fn}"><span>${label}</span><i aria-hidden="true"></i></button>`;
 }
 function gardenAreaLabels(){
- return ST.lang==='ar'?{home:'الرئيسية',settings:'إعداداتي',nurse:'منطقة التمريض',care:'منطقة الأهل'}:
-  {home:'Home',settings:'Settings',nurse:'Nursing area',care:'Parents area'};
+ return ST.lang==='ar'?{home:'الرئيسية',settings:'إعداداتي',nurse:'منطقة الكادر الصحي',care:'منطقة الأهل'}:
+  {home:'Home',settings:'Settings',nurse:'Healthcare team area',care:'Parents area'};
 }
 
 function gardenParentMessage(){

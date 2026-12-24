@@ -7,6 +7,16 @@ const storageFor=k=>k.endsWith('-code-verifier')?localStorage:transient;
 const storage={getItem:k=>storageFor(k).getItem(k),setItem:(k,v)=>storageFor(k).setItem(k,v),removeItem:k=>storageFor(k).removeItem(k)};
 const db=supabase.createClient(UNS_MAIL_CONFIG.url,UNS_MAIL_CONFIG.key,{auth:{storageKey:'uns-owner-inbox',storage,flowType:'pkce',detectSessionInUrl:false}});
 let owner=false;
+const strong=p=>p.length>=12&&p.length<=128&&/[A-Za-z\u0600-\u06ff]/.test(p)&&/[0-9]/.test(p);
+async function manage(data){
+ const {data:{session}}=await db.auth.getSession();
+ if(!session)throw Error('login');
+ const response=await fetch(UNS_MAIL_CONFIG.url+'/functions/v1/uns-team-members',{method:'POST',headers:{'Content-Type':'application/json',apikey:UNS_MAIL_CONFIG.key,Authorization:'Bearer '+session.access_token},body:JSON.stringify(data),signal:AbortSignal.timeout(25000)});
+ if(!response.ok)throw Error('request');
+ const result=await response.json();if(!result.ok)throw Error('request');return result;
+}
+let memberIds=new Map();
+
 async function api(task,args={}){
  const {data,error}=await db.rpc('uns_mail_roster',{task,...args});if(error)throw error;return data
 }
@@ -14,15 +24,16 @@ function clearCode(){$('issuedCode').textContent='';$('issuedName').textContent=
 $('dismissCode').onclick=clearCode;
 $('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText($('issuedCode').textContent);$('teamStatus').textContent='تم النسخ'}catch{$('teamStatus').textContent='حدّد الرمز وانسخه يدويًا'}};
 function showTeam(members){
- $('identity').textContent=owner?' · shahd · مالكة ومسؤولة':' · عضو للقراءة فقط';
+ $('identity').textContent=owner?' · شهد · مالكة ومسؤولة':' · عضو · مراجعة التعليقات';
  $('people').replaceChildren();$('management').hidden=!owner;
- $('policy').textContent='الدعوة صالحة ٢٤ ساعة. راجعي الحساب المرتبط قبل الموافقة. الأعضاء يقرؤون الرسائل الخاصة والعامة دون صلاحيات الإدارة.';
- for(const m of [{name:'shahd',status:'owner'},...members]){
+ $('roleNote').textContent=owner?'صلاحيات الإدارة تشمل مراجعة التعليقات وإدارة أعضاء الفريق.':'يمكنك قراءة الرسائل، ومراجعة تعليقات المجتمع والموافقة عليها أو إخفاؤها، وتحديد المقروء. إدارة أعضاء الفريق متاحة للإدارة فقط.';
+ $('policy').textContent='الدخول بالمعرّف وكلمة السر. الأعضاء يقرؤون الرسائل ويراجعون تعليقات المجتمع ويوافقون عليها أو يخفونها ويحدّدون المقروء منها. إضافة الأعضاء وإزالتهم للإدارة فقط. إزالة العضو توقف وصوله إلى الرسائل.';
+ for(const m of [{name:'شهد',status:'owner'},...members]){
   const line=el('div',$('people'),'');line.className='line member';
   el('b',line,m.name).dir='auto';
   el('span',line,({owner:'المالكة · Admin',active:'عضو',pending:'بانتظار الموافقة',invited:'دُعي للفريق',expired:'انتهت الدعوة'})[m.status]);
   if(!owner||m.status==='owner')continue;
-  if(m.email)el('bdi',line,m.email);
+  if(memberIds.has(m.id))el('bdi',line,'ID '+memberIds.get(m.id));
   for(const op of m.status==='pending'?['approve','remove']:['remove']){
    const btn=el('button',line,op==='approve'?'موافقة':'إزالة');
    btn.onclick=async()=>{
@@ -38,19 +49,26 @@ function showTeam(members){
 }
 async function reloadTeam(){showTeam((await api('list')).members)}
 $('addMember').onclick=async()=>{
- const name=$('newName').value.trim().toLowerCase();
- const status=$('teamStatus');status.textContent='';
- if(!owner||!name.match(/^[a-z0-9ء-ي][a-z0-9ء-ي_. -]{1,30}$/)||name==='shahd'){status.textContent='اختر اسمًا مختلفًا من حرفين على الأقل';return}
+ const name=$('newName').value.trim(),id=$('newId').value.trim(),password=$('newPassword').value,status=$('teamStatus');status.textContent='';
+ if(!owner)return;
+ if(!/^[a-zA-Z0-9ء-ي][a-zA-Z0-9ء-ي_. -]{1,30}$/.test(name)||!/^\d{9}$/.test(id)){status.textContent='أدخلي اسمًا من حرفين على الأقل ومعرّفًا جديدًا من ٩ أرقام.';return}
+ if(!strong(password)||password!==$('confirmNewPassword').value){status.textContent='اختاري كلمة سر من ١٢ خانة أو أكثر فيها حروف وأرقام، وتأكدي من تطابقها.';return}
  $('addMember').disabled=true;
  try{
- let result;
- result=await api('add',{handle_in:name});
- if(!result.code){status.textContent='الاسم غير متاح. اختر اسمًا آخر.';return}
- $('newName').value='';$('issued').hidden=false;$('issuedName').textContent=result.name;$('issuedCode').textContent=result.code;
- await reloadTeam()
- }catch{status.textContent='تعذّر إتمام الطلب. حدّث القائمة.'}finally{$('addMember').disabled=false}
+ await manage({task:'create',id,name,password});
+ $('newName').value=$('newId').value='';
+ await loadIds();await reloadTeam();status.textContent='تم تفعيل '+name+' · ID '+id;
+ }catch{status.textContent='تعذّر تفعيل العضو. قد يكون الاسم أو المعرّف مستخدمًا. حدّثي القائمة قبل المحاولة مجددًا.'}
+ finally{$('newPassword').value=$('confirmNewPassword').value='';$('addMember').disabled=false}
 };
-
+async function loadIds(){if(!owner)return;try{const data=await manage({task:'list'});memberIds=new Map(data.members.filter(x=>x.id).map(x=>[x.member,x.id]))}catch{}}
+$('ownPasswordForm').onsubmit=async e=>{
+ e.preventDefault();const text=$('passwordStatus'),password=$('ownPassword').value,button=e.currentTarget.querySelector('button');
+ if(!strong(password)||password!==$('confirmOwnPassword').value){text.textContent='كلمة السر تحتاج ١٢ خانة أو أكثر، حروفًا وأرقامًا، وتأكيدًا مطابقًا.';return}
+ button.disabled=true;
+ try{const {error}=await db.auth.updateUser({password});text.textContent=error?'تعذّر تغيير كلمة السر. سجّلي الدخول مجددًا ثم حاولي.':'تم تغيير كلمة السر.'}catch{text.textContent='تعذّر الاتصال.'}
+ finally{$('ownPassword').value=$('confirmOwnPassword').value='';button.disabled=false}
+};
 const topics={idea:'فكرة',issue:'مشكلة',thanks:'كلمة شكر','':'رأي'},moods={love:'حبيتها',ok:'منيحة',hard:'واجهت صعوبة','':'بدون تقييم'};
 let rows=[],only=false,active=false,busy=false,epoch=0;
 const date=r=>new Date(r.created_at).toLocaleString('ar-JO',{dateStyle:'medium',timeStyle:'short'});
@@ -75,7 +93,6 @@ function draw(){
  const a=el('article',$('list'),''),line=el('div',a,'');line.className='line';
  el('b',line,(r.opened?'':'✦ جديدة · ')+(r.sharing?'المجتمع':'خاص · '+topics[r.topic]+' · '+moods[r.mood]));el('time',line,date(r));
  el('p',a,r.message||'تقييم بدون تعليق').dir='auto';
- if(!owner)continue;
  if(r.sharing){
  const held=r.review==='pending';
  if(held||r.review==='declined'){a.className='held';el('strong',a,held?'بانتظار موافقة الفريق · مخفي عن المجتمع':'مرفوض · مخفي عن المجتمع')}
@@ -100,7 +117,7 @@ $('export').onclick=()=>{
  const arr=[['التاريخ','النوع','التقييم','الرسالة','الحالة'],...filtered().map(r=>[date(r),r.sharing?'المجتمع':topics[r.topic],moods[r.mood],r.message,r.opened?'مقروءة':'جديدة'])];
  const csv=arr.map(row=>row.map(v=>'"'+(/^[\s\uFEFF]*[=+@-]/.test(v)?"'":'')+v.replaceAll('"','""')+'"').join(',')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));a.download='uns-feedback.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-function reset(msg){clearCode();$('roster').open=false;$('people').replaceChildren();$('identity').textContent='';$('management').hidden=true;owner=false;epoch++;active=false;rows=[];draw();main.hidden=$('out').hidden=true;form.hidden=false;$('error').textContent=msg;form.reset();$('search').value='';$('kind').value='all';only=false}
+function reset(msg){clearCode();$('roster').open=false;$('people').replaceChildren();$('identity').textContent='';$('management').hidden=true;memberIds.clear();$('ownPasswordForm').reset();$('passwordStatus').textContent='';owner=false;epoch++;active=false;rows=[];draw();main.hidden=$('out').hidden=true;form.hidden=false;$('error').textContent=msg;form.reset();$('search').value='';$('kind').value='all';only=false}
 async function refresh(){
  if(busy)return;busy=true;const e=epoch;
  try{
@@ -111,60 +128,39 @@ async function refresh(){
  const batch=[];for(let i=0;;i+=250){const q=await db.from('uns_feedback').select('*').order('created_at',{ascending:false}).order('id').range(i,i+249);if(q.error)throw Error();batch.push(...q.data);if(q.data.length<250)break}
  if(e!==epoch)return;
  rows=batch;active=true;$('export').hidden=!owner;$('warn').textContent='';form.hidden=true;main.hidden=$('out').hidden=false;draw();
+ if(owner)loadIds().then(()=>{if(active&&e===epoch)showTeam(access.members)});
  }catch{if(e===epoch)reset('تعذّر فتح الصندوق. تأكّد من الاتصال ومن تفعيل عضويتك.')}finally{busy=false}}
 $('refresh').onclick=refresh;
-const lock=teamLock(db,refresh,()=>active);
-$('out').onclick=async()=>{lock.forget();reset('');await db.auth.signOut({scope:'local'});sessionStorage.removeItem('uns-owner-inbox');location.replace('inbox.html')};
-const email=$('email'),pw=$('pw'),login=$('login'),forgot=$('forgot');
-let changing=false;
-function errorMessage(e){
- if(e?.status===429)return 'محاولات كثيرة. انتظر قليلًا ثم حاول مجددًا.';
- if(e?.code==='invalid_credentials')return 'البريد وكلمة المرور غير متطابقين. استخدم كلمة مرور أُنس، أو اختر «نسيت كلمة المرور؟».';
- if(e?.code==='email_not_confirmed')return 'أكّد البريد الإلكتروني أولًا.';
- if(e?.code==='weak_password'||e?.code==='same_password')return 'اختر كلمة مرور جديدة وأقوى.';
- if(e?.status>=500)return 'خدمة الحسابات غير متاحة حاليًا. حاول لاحقًا.';
- return 'تعذّر إكمال الطلب. تحقّق من الاتصال وحاول مجددًا.'
-}
+$('out').onclick=async()=>{reset('');await db.auth.signOut({scope:'local'})};
+const pw=$('pw'),login=$('login');
 $('showPw').onclick=()=>{
  const reveal=pw.type==='password';pw.type=reveal?'text':'password';
  $('showPw').textContent=reveal?'إخفاء كلمة المرور':'إظهار كلمة المرور';
  $('showPw').setAttribute('aria-pressed',reveal);
 };
-forgot.onclick=()=>{location.assign('recovery.html?team')};
+
+const requestedId=new URLSearchParams(location.search).get('id');
+if(/^\d{9}$/.test(requestedId||''))$('teamId').value=requestedId;
+form.hidden=false;
 form.onsubmit=async e=>{
- e.preventDefault();login.disabled=forgot.disabled=true;$('error').textContent=$('hint').textContent='';
+ e.preventDefault();
+ if(login.disabled)return;
+ login.disabled=true;
+ $('error').textContent='';
  try{
- const {error}=changing?await db.auth.updateUser({password:pw.value}):await db.auth.signInWithPassword({email:email.value.trim(),password:pw.value});
- if(error)throw error;
- pw.value='';
- if(changing){lock.forget();await db.auth.signOut({scope:'local'});location.replace('inbox.html?saved=1');return}
- if($('joining').open){
- const claim=await api('claim',{handle_in:$('handle').value.trim(),invite:$('invite').value.trim()});
- await db.auth.signOut({scope:'local'});
- $('hint').textContent=claim.ok?'تم إرسال طلب التفعيل. بعد الموافقة سجّل الدخول بحسابك دون إدخال الدعوة مجددًا.':'تحقق من اسم العضو ورمز الدعوة وصلاحيتها، أو سجّل الدخول إذا كنت عضوًا بالفعل.';
- $('joining').open=false;$('invite').value='';return
- }
- await refresh();if(!active)await db.auth.signOut({scope:'local'});else if(owner){lock.forget();lock.opened()}
- }catch(err){$('error').textContent=errorMessage(err)}
- finally{login.disabled=forgot.disabled=false}
+ const id=$('teamId').value.trim().replace(/[٠-٩]/g,n=>'٠١٢٣٤٥٦٧٨٩'.indexOf(n)).replace(/[۰-۹]/g,n=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(n)).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'');
+ if(!/^\d{9}$/.test(id)){$('error').textContent='أدخل المعرّف المكوّن من ٩ أرقام.';return}
+ // Routing only. Supabase Auth, the roster RPC and RLS decide access.
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id));
+ const legacy=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')==='5268a638c5d6b643d1546616a20451e6e78cc13b9686c32a109e4a47ecb14e15';
+ const email=legacy?'teamuns@uns-team.invalid':'team-'+id+'@uns-team.invalid';
+ const {error}=await db.auth.signInWithPassword({email,password:pw.value});
+ if(error){$('error').textContent=error.status===429?'محاولات كثيرة. انتظر قليلًا ثم حاول مجددًا.':'المعرّف أو كلمة السر غير مطابقين للحساب.';return}
+ await refresh();
+ if(!active)await db.auth.signOut({scope:'local'});
+ }catch{$('error').textContent='تعذّر الاتصال بخدمة الدخول. حاول مجددًا.'}
+ finally{pw.value='';pw.type='password';$('showPw').textContent='إظهار كلمة المرور';$('showPw').setAttribute('aria-pressed','false');login.disabled=false}
 };
-const params=new URLSearchParams(location.search);
-if(params.has('code')||params.has('error')||location.hash.includes('error=')){
- const code=params.get('code');history.replaceState(null,'',location.pathname);
- try{
- if(!code)throw Error();
- const result=await db.auth.exchangeCodeForSession(code);
- if(result.error)throw result.error;
- const access=await db.rpc('uns_inbox_access');
- if(access.error||access.data!==true){await db.auth.signOut({scope:'local'});throw Error()}
- changing=true;form.hidden=false;email.disabled=true;$('emailRow').hidden=forgot.hidden=true;
- $('help').textContent='عيّن كلمة مرور جديدة لحساب أُنس ثم سجّل الدخول بها.';
- $('pwText').textContent='كلمة مرور جديدة، ١٢ حرفًا على الأقل';pw.autocomplete='new-password';pw.minLength=12;login.textContent='حفظ كلمة المرور';
- }catch{reset('تعذّر استخدام الرابط. اطلب رابطًا جديدًا وافتحه بنفس المتصفح بحساب الفريق المعتمد.')}
- return;
-}
-if(params.get('saved')==='1')$('hint').textContent='تم تحديث كلمة المرور. سجّل الدخول بالكلمة الجديدة.';
-if(lock.enabled())lock.show('unlock');else form.hidden=false;
 async function verifyMember(){
  if(!active||owner||document.hidden||main.hidden)return;
  const {data,error}=await db.rpc('uns_mail_member');

@@ -990,14 +990,14 @@ function hospitalLockedShelf() {
    <h2 id="hospital-title">${words('مكتبة فيديوهات أُنس','UNS Video Library')}</h2>
    <span class="hospital-lock-label">${lock}${words('مقفلة مؤقتًا','Temporarily locked')}</span>
   </header>
-  <p>${words('تضم المكتبة ٣٢ فيديو. المشاهدة والإضافة إلى مهام طفلك غير متاحتين حاليًا.','The library contains 32 videos. Watching and assigning library videos is currently unavailable.')}</p>
+  <p>${words('المشاهدة والإضافة إلى مهام طفلك غير متاحتين حاليًا.','Watching and assigning library videos is currently unavailable.')}</p>
   <div class="hospital-locked-previews">
    ${preview.map(movie=>`<figure><img src="${hospitalPoster(movie)}" width="768" height="432" alt="" loading="lazy" decoding="async"><figcaption>${esc(words(...movie.title))}</figcaption></figure>`).join('')}
   </div>
  </section>`;
 }
 
-const hospitalPoster=movie=>`hospital-art/films/${movie.id}.webp?v=${"motion21"}`;
+const hospitalPoster=movie=>movie.poster||`hospital-art/films/${movie.id}.webp?v=${"motion21"}`;
 const hospitalPlayIcon=()=>'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 5 12 7-12 7Z" fill="currentColor"/></svg>';
 
 function hospitalMovie(id){

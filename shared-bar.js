@@ -2,8 +2,8 @@
 const base=new URL('.',document.currentScript.src),get=k=>{try{return localStorage.getItem('uns_'+k)}catch{return null}},save=(k,v)=>{try{localStorage.setItem('uns_'+k,v)}catch{}};
 const root=document.documentElement;
 const pages=['home','settings','nurse','care'];
-const names=['الرئيسية','إعداداتي','منطقة التمريض','منطقة الأهل','English','تقليل الحركة','ألوان الموقع'];
-const labels=['Home','Settings','Nursing area','Parents area','العربية','Reduce motion','Site colours'];
+const names=['الرئيسية','إعداداتي','منطقة الكادر الصحي','منطقة الأهل','English','تقليل الحركة','ألوان الموقع'];
+const labels=['Home','Settings','Healthcare team area','Parents area','العربية','Reduce motion','Site colours'];
 const tones={sky:['#eee5fa','#594084','بنفسجي','Violet'],gar:['#d9efda','#3e634b','أخضر','Green'],sea:['#d8eef9','#245b80','أزرق','Blue'],cl:['#fae2ed','#913f69','وردي','Pink'],sun:['#ffe6bf','#884e17','ذهبي','Gold']};
 const host=document.createElement('div'),bar=host.attachShadow({mode:'open'});
 host.id='shared-nav';document.body.prepend(host);
@@ -17,13 +17,18 @@ section button{background:#faf7ef}button:hover,a:hover,[aria-pressed=true],[aria
 aside{width:100%}aside button{gap:6px}em{width:20px;height:20px;border-radius:6px}aside[hidden]{display:none}
 @media(max-width:1150px){nav{order:2;width:100%}aside{order:3}button,a{font-size:16px}}
 @media(max-width:620px){header{padding:7px 2px;gap:4px}nav,section{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}section{flex:1;grid-template-columns:repeat(3,1fr)}button,a{padding:4px 2px;font-size:14px;height:100%}a.brand{font-size:24px;padding:3px}i{font-size:15px}}
-</style><header><a class="brand" href="${base.href}"><i>✦</i><span></span></a><nav></nav><section></section><aside hidden></aside></header>`;
+dialog{margin:12px;margin-inline-start:auto;border:0;border-radius:22px;background:#fffdf8;color:var(--tone);padding:20px;width:min(320px,92vw);box-shadow:0 12px 48px #30213d38}dialog::backdrop{background:#2d203956}dialog section{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0}dialog button,dialog a{font-size:19px;min-height:46px}#who{width:100%;margin-top:10px}#drawer,#shut{width:48px;font-size:26px}</style><header><a class="brand" href="${base.href}"><i>✦</i><span></span></a><nav></nav><button id="drawer" aria-haspopup="dialog">☰</button></header><dialog><button id="shut">×</button><a id="who" href="${base.href}#who"></a><section></section><aside hidden></aside></dialog>`;
 const find=s=>bar.querySelector(s);
 const controls=names.map((n,i)=>{let el=document.createElement(i<4?'a':'button');if(i<4)el.href=base.href+'#'+pages[i];find(i<4?'nav':'section').append(el);return el});
 const palette=find('aside');
+const panel=find('dialog');
+find('#drawer').onclick=()=>panel.showModal();
+find('#shut').onclick=()=>panel.close();
+panel.onclick=e=>{if(e.target===panel && !panel.matches(':hover'))panel.close()};
 function update(){
  const en=get('language')==='en',reduced=get('motion')==='1',key=get('theme')||'sky',tone=tones[key]||tones.sky;
  root.lang=en?'en':'ar';root.dir=en?'ltr':'rtl';root.style.setProperty('--tint',tone[0]);root.style.setProperty('--tone',tone[1]);root.classList.toggle('quiet-ui',reduced);
+ find('#drawer').ariaLabel=en?'Menu':'القائمة';find('#shut').ariaLabel=en?'Close':'إغلاق';find('#who').textContent=en?'About us':'من نحن';
  find('.brand span').textContent=en?'UNS':'أُنس';
  controls.forEach((c,i)=>c.textContent=(en?labels:names)[i]);
  controls[5].setAttribute('aria-pressed',reduced);controls[6].setAttribute('aria-expanded',!palette.hidden);
@@ -67,5 +72,6 @@ if(back)back.onclick=e=>{
  if(history.length>1&&from.startsWith(base.href)&&new URL(from).pathname!==location.pathname)history.back();
  else location.replace(base.href+'#home')
 };
+document.addEventListener('uns-set-language',e=>{if(['ar','en'].includes(e.detail)){save('language',e.detail);update()}});
 addEventListener('pageshow',update);update();
 })();
