@@ -29,7 +29,7 @@ small{opacity:.85}footer{text-align:center;font-size:0.875rem;padding:16px;opaci
 
 </style>
 <link rel="stylesheet" href="theme.css?build=theme-menu1"><link rel="stylesheet" href="soft.css?build=clarity1"><link rel="stylesheet" href="readable-site.css?build=clarity1"></head><body>
-<header><b style="font-family:'Baloo 2'">✨ UNS</b><span id="th" role="group" aria-label="Theme"></span><span><a href="index.html" style="color:inherit" id="hm"></a> · <button onclick="L()" id="lg"></button> <button id="so" onclick="out()" hidden></button></span></header>
+<header class="account-actions"><style>.account-actions #th,.account-actions #lg{display:none!important}</style><span id="th" hidden></span><span><a href="index.html#home" id="hm" data-go-back></a><button id="lg" hidden></button> <button id="so" onclick="out()" hidden></button></span></header>
 <main id="app"></main><footer id="ft"></footer>
 <script src="theme.js?build=theme-menu1"></script>
 <script src="pwa.js"></script><script src="supabase.js"></script><script src="config.js"></script>
@@ -39,10 +39,9 @@ const sourceArea=new URLSearchParams(location.search).get('from');
 if(['care','nurse'].includes(sourceArea)){
  const headerLink=document.getElementById('hm');
  headerLink.href='index.html#'+sourceArea;
- if(document.referrer && new URL(document.referrer).origin===location.origin && history.length>1)
-  headerLink.onclick=e=>{e.preventDefault();history.back()};
+
 }
-const S={want:'caregiver',lang:'ar',user:null,prof:null,mode:'in',msg:'',err:'',kids:[],cons:{},codes:{},rels:{},nok:false,nc:null};
+const S={want:'caregiver',lang:(localStorage.getItem('uns_language')==='en'?'en':'ar'),user:null,prof:null,mode:'in',msg:'',err:'',kids:[],cons:{},codes:{},rels:{},nok:false,nc:null};
 const CT=['data_collection','share_feelings_summary','share_health_summary','media_photos'];
 const T={ar:{lang:'English',so:'خروج',foot:'نموذج أولي تعليمي وداعم، وليس أداة تشخيص أو علاج أو طوارئ، وغير معتمد سريريًا ولا قانونيًا. لا تُدخل بيانات مرضى حقيقيين.',
  signin:'تسجيل الدخول',signup:'إنشاء حساب',iam:'أنا:',w_care:'👪 ولي أمر',w_nurse:'🩺 عضو في الكادر الصحي',note_c:'بعد التسجيل ستحتاج كود العائلة من فريق رعاية طفلك لربط حسابك به.',nreq:'طلبك كعضو في الكادر الصحي/ممرضة بانتظار تفعيل المسؤول. بعد التفعيل سجّل الخروج ثم الدخول من جديد.',chk_n:'إذا كان لديك حساب، اختر تسجيل الدخول ببياناتك الحالية. لطلب تمريض جديد، أكّد بريدك وانتظر تفعيل المسؤول، ثم سجّل الدخول وأعدّ التحقق بخطوتين.',mine_only:'كل ممرض يرى مرضاه المسجّلين عنده فقط، ولا يراهم ممرض آخر.',name:'الاسم',email:'البريد الإلكتروني',pw:'كلمة السر (8 أحرف على الأقل)',go:'دخول',mk:'إنشاء الحساب',
@@ -135,4 +134,4 @@ async function verifyMfa(){let fid=S.mf&&S.mf.id;if(!fid){const f=await sb.auth.
  const{error}=await sb.auth.mfa.challengeAndVerify({factorId:fid,code:($('#mc').value||'').trim()});if(error)return say('',t('mfa_bad'));S.mf=null;await loadAll();say()}
 // ---- start
 (async()=>{if(!sb)return R();try{const{data}=await sb.auth.getSession();if(data.session){S.user=data.session.user;await loadAll()}}catch(e){}R()})();
-</script></body></html>
+</script><link rel="stylesheet" href="shared-bar.css"><script src="page-return.js?v=1"></script><script src="shared-bar.js?v=header8"></script><script>document.addEventListener("uns-language",()=>{S.lang=document.documentElement.lang;R()});</script></body></html>

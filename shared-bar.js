@@ -68,13 +68,6 @@ function translate(){
  }}
 new MutationObserver(translate).observe(document.body,{childList:true,subtree:true});
 document.addEventListener('uns-language',translate);
-const back=document.querySelector('[data-go-back]');
-if(back)back.onclick=e=>{
- e.preventDefault();
- const from=document.referrer;
- if(history.length>1&&from.startsWith(base.href)&&new URL(from).pathname!==location.pathname)history.back();
- else location.replace(base.href+'#home')
-};
 document.addEventListener('uns-set-language',e=>{if(['ar','en'].includes(e.detail)){save('language',e.detail);update()}});
 addEventListener('pageshow',update);update();
 })();
