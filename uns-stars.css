@@ -54,3 +54,5 @@
 .us-pile{inset-inline:14%}.us-pile img{width:106%}
 
 .us-team-login{display:inline-block;padding:10px 22px;border-radius:16px;background:var(--garden-wash);color:var(--garden-accent);font-weight:700;border:1px solid var(--garden-line)}
+
+#app .us-pile img{width:94%;max-width:94%}

@@ -10,3 +10,6 @@ html:not([lang^=en]) #uns-mail [lang=en],html[lang^=en] #uns-mail [lang=ar]{disp
 @media(max-width:760px){#uns-mail{grid-template-columns:1fr;gap:10px}#uns-mail a{padding:10px 12px;gap:10px;font-size:1.18rem}#uns-mail small{font-size:.95rem}#uns-mail img{width:54px;height:54px}}
 
 #uns-mail.single-mail-entry{display:block;width:min(92%,570px)}
+
+#uns-mail,#uns-mail.single-mail-entry{display:none}
+body:has(#app>.home-garden) #uns-mail,body:has(#app>.family-garden) #uns-mail{display:block}

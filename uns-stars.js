@@ -141,7 +141,7 @@ function refillStarJar(){
 function starRoom(){
  const {s,days,persistent}=jarData(),w=studioWords,left=30-s.picked.length;
  const note=i=>w(...starNotes[i]);
- const star=i=>`<img src="buddy-art/star.webp" alt="" style="filter:${['none','hue-rotate(305deg) saturate(.72)','hue-rotate(205deg) saturate(.62)','hue-rotate(155deg) saturate(.68)','none'][((i*7)+Math.floor(i/5)*3)%5]};transform:rotate(${i*17%33-16}deg)">`;
+ const star=i=>`<img src="happy-art/jar-star-v2.webp" alt="" style="filter:${['none','hue-rotate(320deg) saturate(.65)','hue-rotate(205deg) saturate(.45)','hue-rotate(145deg) saturate(.45)','none'][((i*7)+Math.floor(i/5)*3)%5]};transform:rotate(${i*17%19-9}deg)">`;
  const opened=[...new Set([...(s.history||[]),...s.picked])];
  const order=s.batch.filter(i=>!s.picked.includes(i));
  return siteBack("go('happy')")+`<section class="us-jar"><div class="us-copy"><h1>${w('مرطبان النجوم','Star jar')}</h1>
