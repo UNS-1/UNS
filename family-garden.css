@@ -199,3 +199,17 @@
 .family-plan-idea-copy p { color:var(--family-muted); line-height:1.55; overflow-wrap:anywhere }
 .family-plan-idea-copy .family-buttons { align-items:stretch }
 .family-plan-idea-copy button { padding-inline:8px }
+
+.family-skills-simple{display:grid;gap:18px}
+.family-skill-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.family-skill-card{display:flex;flex-direction:column;gap:12px;min-width:0}
+.family-skill-card h3{font-size:23px}
+.family-skill-card p{font-size:19px}
+.family-skill-card small{color:var(--family-muted);line-height:1.6}
+.family-skill-card button{margin-top:auto;min-height:48px}
+.family-skill-card button:disabled{opacity:1;background:#e0f1e3;color:#285a37}
+.family-skill-filter{margin-top:16px}
+.family-skills-simple summary{cursor:pointer;font-weight:750;min-height:44px;padding-block:8px}
+.family-skill-footer{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.family-skill-week p{margin-block:8px 16px}
+@media(max-width:1000px){.family-skill-cards{grid-template-columns:1fr}.family-skill-card button{align-self:start}}

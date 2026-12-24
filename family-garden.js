@@ -87,27 +87,53 @@ function plParent(){
   ${familyPlanSuggestionView()}
  </div>`;
 }
+const FAMILY_SKILL_LABELS={
+ cog:['يفكّر ويركّز','Think and focus'],
+ emo:['يعبّر عن مشاعره','Express feelings'],
+ soc:['يلعب ويتعاون معنا','Play and cooperate'],
+ phy:['يحرّك إيديه وجسمه','Move hands and body'],
+ lif:['يختار ويعتمد على نفسه','Choose and do things independently']
+};
 function sklParent(){
- const x=studioWords,i=ST.lang==='ar'?0:1,iso=plISO(plNow()),focus=D.focus||[];
- const anyAdded=D.pl.tasks.some(task=>!task.off&&task.sk&&task.date>=iso);
- return `<div class="family-section-grid">
-  <section class="family-sheet"><h3>${x('مهارات نركّز عليها','Skills to focus on')}</h3>
-   <p>${t('sl_focush')}</p>
-   <div class="family-buttons">${DIMS.map(d=>`<button type="button" aria-pressed="${focus.includes(d[0])}" onclick="sklFocus('${d[0]}')">${d[2+i]}</button>`).join('')}</div>
-   <div class="family-inset"><h3>${x('أنشطة على مدار الأسبوع','Activities for the week')}</h3>
-    <p>${t('sl_weekh')}</p><button class="family-primary" type="button" onclick="sklWeek()">${x('أضيفوا أنشطة الأسبوع','Add activities for the week')}</button>
-    ${ST.sklw?`<p class="family-status" role="status">${x('أُضيفت الأنشطة إلى المخطط.','Activities added to the planner.')}</p>`:''}
-    ${anyAdded?`<button type="button" onclick="familyGardenOpen('plan')">${x('عرض المهام','View tasks')}</button>`:''}
-   </div><p class="family-caption">${t('sl_note')}</p>
+ const x=studioWords,iso=plISO(plNow()),focus=D.focus||[];
+ const suggestions=sklPick(3);
+ const added=D.pl.tasks.filter(task=>!task.off&&task.sk&&task.date===iso).length;
+ const focusLabels=focus.map(id=>x(...FAMILY_SKILL_LABELS[id])).join('، ');
+ return `<div class="family-skills-simple">
+  <section class="family-sheet family-skill-intro">
+   <h2>${x('شو تحبّوا تجرّبوا مع طفلكم؟','What would you like to try together?')}</h2>
+   <p>${x('اختاروا نشاطًا صغيرًا حسب رغبته وطاقته اليوم.','Pick a small activity to suit your child’s wishes and energy today.')}</p>
+   <details class="family-skill-filter"><summary>${focusLabels||x('اختيار نوع النشاط · اختياري','Choose an activity type · optional')}</summary>
+    <p>${x('اختاروا نوعًا أو نوعين.','Choose one or two.')}</p>
+    <div class="family-buttons">${DIMS.map(d=>`<button type="button" aria-pressed="${focus.includes(d[0])}" onclick="familySkillFocus('${d[0]}')">${x(...FAMILY_SKILL_LABELS[d[0]])}</button>`).join('')}</div>
+   </details>
   </section>
-  <section class="family-sheet"><h3>${x('أفكار تناسب عمر طفلكم','Ideas for your child’s age')}</h3>
-   <ul class="family-list">${sklPick(3).map(activity=>{
-    const added=sklHas(activity.id,iso);
-    return `<li class="family-item"><div><strong>${actTitle(activity)}</strong><p>${activity.how[i]}</p></div>
-     <button type="button" ${added?'disabled':''} onclick="sklAdd('${activity.id}',0)">${added?x('أُضيف','Added'):x('أضيفوا لليوم','Add for today')}</button></li>`;
-   }).join('')}</ul>
-   <button type="button" onclick="ST.sklr=(ST.sklr||0)+1;R()">${x('أفكار أخرى','More ideas')}</button>
-  </section></div>`;
+  <div class="family-skill-cards">${suggestions.map(activity=>{
+   const chosen=sklHas(activity.id,iso);
+   const info=FAMILY_SKILL_LABELS[activity.pri]||FAMILY_SKILL_LABELS[activity.dims[0]];
+   return `<article class="family-sheet family-skill-card">
+    <h3>${actTitle(activity)}</h3>
+    <p>${activity.how[ST.lang==='ar'?0:1]}</p>
+    ${info?`<small>${x('فرصة لطفلكم أن ','A chance to ')}${x(...info)}</small>`:''}
+    <button type="button" class="family-primary" data-skill-add="${activity.id}" ${chosen?'disabled':''} onclick="sklAdd('${activity.id}',0)">${chosen?x('✓ أُضيف لليوم','✓ Added today'):x('أضف لليوم','Add for today')}</button>
+   </article>`;
+  }).join('')}</div>
+  <div class="family-skill-footer">
+   <button type="button" onclick="ST.sklr=(ST.sklr||0)+1;R()">${x('اقترح أنشطة أخرى','Show other activities')}</button>
+   ${added?`<div class="family-status" role="status">${x('أُضيفت أنشطة إلى مهام اليوم.','Activities added to today’s tasks.')} <button type="button" onclick="familyGardenOpen('plan')">${x('عرض مهام طفلي','View my child’s tasks')}</button></div>`:''}
+  </div>
+  <details class="family-sheet family-skill-week"><summary>${x('أخطّط لأيام قادمة','Plan ahead')}</summary>
+   <p>${x('أضيفوا ثلاثة أنشطة موزّعة على اليوم وبعد يومين وبعد أربعة أيام. بتقدروا تعدّلوها من مهام طفلي.','Add three activities for today, in two days and in four days. Edit them in My child’s tasks.')}</p>
+   <button class="family-primary" type="button" onclick="sklWeek()">${x('إضافة الأنشطة الثلاثة','Add the three activities')}</button>
+   ${ST.sklw?`<p role="status">${x('تمّت إضافة الأنشطة.','Activities added.')}</p>`:''}
+  </details>
+  <p class="family-caption">${t('sl_note')}</p>
+ </div>`;
+}
+function familySkillFocus(id){
+ sklFocus(id);
+ const detail=document.querySelector('.family-skill-filter');
+ if(detail){detail.open=true;detail.querySelector('button[aria-pressed=true]')?.focus({preventScroll:true})}
 }
 function familyLearningItem({title,shown,toggle,open,videoId}){
  const x=studioWords;
