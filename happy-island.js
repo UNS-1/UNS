@@ -18,9 +18,9 @@ function happyIslandCard([route,art,label]){
  const duo=route==='chess'||route==='five-line';
  const duoLabel=route==='chess'?happyIslandWord('شطرنج أُنس','UNS Chess'):happyIslandWord('خمسة على خط','Five in a Row');
  const name=route==='jar'?happyIslandWord('مرطبان النجوم','Star jar'):duo?duoLabel:together?happyIslandWord('نوصّل النجمة لبيتها','Let’s Bring the Star Home'):label?t(label):spUi().title;
- const practice=duo?happyIslandWord('لاعبان على نفس الجهاز','Two players on this device'):together?happyIslandWord('للاعبين إلى أربعة','For 2 to 4 players'):route==='star'&&!dtUnlocked()?dgText('مغلقة بانتظار مراجعة الأهل','Locked pending parent review'):'';
- return `<button class="happy-island-card" data-happy-route="${route}" type="button" onclick="go('${route}')">
- <span class="happy-island-art"><img src="${route==='jar'?'happy-art/jar.webp':duo?('duo-art/'+route+'.webp'):together?'buddy-art/star.webp':'happy-art/'+art+'.webp'}" width="180" height="180" alt="" decoding="async"></span>
+ const practice=together?happyIslandWord('للاعبين إلى أربعة','For 2 to 4 players'):route==='star'&&!dtUnlocked()?dgText('مغلقة بانتظار مراجعة الأهل','Locked pending parent review'):'';
+ return `<button ${duo?'title="'+happyIslandWord("لاعبان على نفس الجهاز","Two players on one device")+'"':""} class="happy-island-card" data-happy-route="${route}" type="button" onclick="go('${route}')">
+ <span class="happy-island-art"><img src="${route==='jar'?'happy-art/jar.webp':duo?(route==='chess'?'duo-art/pieces/wn.webp':'happy-art/five.svg'):together?'buddy-art/star.webp':'happy-art/'+art+'.webp'}" width="180" height="180" alt="" decoding="async"></span>
  <span class="happy-island-card-copy"><strong>${name}</strong>${practice?`<small>${practice}</small>`:''}</span>
  </button>`;
 }

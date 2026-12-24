@@ -122,3 +122,10 @@ body:has(.happy-island)>header #th .dot { border-color:var(--island-paper) }
  .happy-island-card:hover img { transform:none }
 }
 body.rm .happy-island-card:hover img { transform:none }
+
+.happy-island-card[data-happy-route="jar"] .happy-island-art {
+ background:radial-gradient(ellipse at 50% 40%,#f6f5ff,transparent 72%),linear-gradient(135deg,#c8e7f7,#d5c6f5);
+}
+#app .happy-island-card[data-happy-route=chess] .happy-island-art{background:linear-gradient(145deg,#fff4d9,#efdfc7)}
+#app .happy-island-card[data-happy-route=five-line] .happy-island-art{background:linear-gradient(145deg,#ebf7ff,#d6e5f0)}
+#app [data-happy-group=duo] .happy-island-card .happy-island-art img{filter:drop-shadow(0 3px 4px #35292724)}
