@@ -32,8 +32,8 @@ $('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText($('issue
 function showTeam(members){
  $('identity').textContent=owner?' · شهد · مالكة ومسؤولة':' · عضو · مراجعة التعليقات';
  $('people').replaceChildren();$('management').hidden=!owner;
- $('roleNote').textContent=owner?'صلاحيات الإدارة تشمل مراجعة التعليقات وإدارة أعضاء الفريق.':'يمكنك قراءة الرسائل، ومراجعة تعليقات المجتمع والموافقة عليها أو إخفاؤها، وتحديد المقروء. إدارة أعضاء الفريق متاحة للإدارة فقط.';
- $('policy').textContent='الدخول بالمعرّف وكلمة السر. الأعضاء يقرؤون الرسائل ويراجعون تعليقات المجتمع ويوافقون عليها أو يخفونها ويحدّدون المقروء منها. إضافة الأعضاء وإزالتهم للإدارة فقط. إزالة العضو توقف وصوله إلى الرسائل.';
+ $('roleNote').textContent=owner?'إدارة أعضاء الفريق والرسائل.':'إدارة الرسائل ومراجعة بطاقات المجتمع.';
+ $('policy').textContent='يقدر فريق أُنس يعدّل الرسائل ويحذفها ويردّ على الرسائل الخاصة. إضافة الأعضاء وإزالتهم للإدارة.';
  for(const m of [{name:'شهد',status:'owner'},...members]){
   const line=el('div',$('people'),'');line.className='line member';
   el('b',line,m.name).dir='auto';
@@ -80,6 +80,53 @@ let rows=[],only=false,active=false,busy=false,epoch=0;
 const date=r=>new Date(r.created_at).toLocaleString('ar-JO',{dateStyle:'medium',timeStyle:'short'});
 const filtered=()=>rows.filter(r=>(!only||!r.opened)&&($('kind').value==='all'||($('kind').value==='pending'&&r.review==='pending')||(r.sharing?$('kind').value==='public':$('kind').value==='private'||r.topic===$('kind').value))&&r.message.toLowerCase().includes($('search').value.trim().toLowerCase()));
 function el(tag,parent,t){const n=document.createElement(tag);n.textContent=t;parent.append(n);return n}
+function messageEditor(row, action){
+ const editing=action==='edit', removing=action==='delete';
+ const dialog=document.createElement('dialog');
+ dialog.dir='rtl';
+ dialog.setAttribute('aria-labelledby','mail-dialog-title');
+ const form=el('form',dialog,'');
+ form.method='dialog';
+ const title=el('h2',form,editing?'تعديل الرسالة':removing?'حذف الرسالة؟':'ردّ خاص لفريق أُنس');
+ title.id='mail-dialog-title';
+ if(removing)el('p',form,'راح تنحذف الرسالة بشكل نهائي.');
+ else if(!editing)el('p',form,'أصحاب الرسائل الجديدة بيقدروا يشوفوا الرد برمز المتابعة.');
+ const field=removing?null:el('textarea',form,'');
+ const limit=editing?(row.sharing?160:400):800;
+ if(field){
+  field.setAttribute('aria-label',editing?'نص الرسالة':'الرد الخاص');
+  field.dir='auto';field.rows=5;field.maxLength=limit;field.required=true;
+  field.value=(editing?row.message:row.team_reply)||'';
+ }
+ const note=el('p',form,'');note.setAttribute('role','alert');
+ const buttons=el('div',form,'');buttons.className='line';
+ const cancel=el('button',buttons,'إلغاء');cancel.type='button';cancel.onclick=()=>dialog.close();
+ const submit=el('button',buttons,removing?'احذف الرسالة':editing?'احفظ التعديل':'احفظ الرد');
+ submit.className='primary';
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+ document.body.append(dialog);dialog.showModal();
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  const value=field?.value.trim();
+  if(field&&(!value||value.length>limit)){note.textContent='اكتب نصًا ضمن الحد المسموح.';return}
+  const patch=editing?{message:value,...(row.sharing?{published:false,review:'pending'}:{})}:{team_reply:value,opened:true};
+  submit.disabled=cancel.disabled=true;
+  const preventClose=e=>e.preventDefault();
+  dialog.addEventListener('cancel',preventClose);
+  try{
+   const target=db.from('uns_feedback');
+   const query=removing?target.delete():target.update(patch);
+   const {error}=await query.eq('id',row.id).select('id').single();
+   if(error)throw error;
+   if(removing)rows=rows.filter(item=>item.id!==row.id);
+   else Object.assign(rows.find(item=>item.id===row.id)||row,patch);
+   dialog.close();draw();
+  }catch{
+   note.textContent='تعذّر حفظ التغيير. جرّب مرة ثانية.';
+   submit.disabled=cancel.disabled=false;
+  }finally{dialog.removeEventListener('cancel',preventClose)}
+ };
+}
 function draw(){
  const n=rows.filter(r=>r.review==='pending').length;
  $('pending').hidden=!n;$('pending').textContent='بانتظار موافقة الفريق · '+n;
@@ -113,6 +160,10 @@ function draw(){
  if(held){action('موافقة ونشر',true,'approved');action('رفض',false,'declined')}
  else if(r.review!=='declined')action(r.published?'إخفاء من المجتمع':'إعادة النشر للمجتمع',!r.published,r.review)
  }
+ if(!r.sharing&&r.team_reply){const reply=el('p',a,'ردّ فريق أُنس · '+r.team_reply);reply.dir='auto'}
+ const edit=el('button',a,'تعديل النص');edit.onclick=()=>messageEditor(r,'edit');
+ const remove=el('button',a,'حذف');remove.onclick=()=>messageEditor(r,'delete');
+ if(!r.sharing){const reply=el('button',a,r.team_reply?'تعديل الرد':'ردّ خاص');reply.onclick=()=>messageEditor(r,'reply')}
  const mark=el('button',a,r.opened?'اجعلها غير مقروءة':'تمّت القراءة');
  mark.onclick=async()=>{mark.disabled=true;const opened=!r.opened;
  {const {error}=await db.from('uns_feedback').update({opened}).eq('id',r.id).select('id').single();if(error){$('warn').textContent='تعذّر تغيير الحالة. حدّث الصندوق.';mark.disabled=false;return}}

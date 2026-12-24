@@ -10,14 +10,14 @@ button,textarea{font:inherit;color:inherit}button{background:#fff;border:1px sol
 #send,#again{color:white;background:#24685f;border:none;padding:12px 25px}footer{display:flex;align-items:center;justify-content:space-between;margin-top:12px}#status{color:#9b263f}#done{text-align:center;margin:auto;padding:32px}#done img{width:160px;display:block;margin:12px auto}#again{margin-top:22px}#send:disabled{opacity:.65}
 @media(max-width:760px){main{display:block;border-radius:22px}aside{flex-direction:row-reverse;background:#45355e}aside img{width:34%;height:auto;min-height:0;flex:none}article{padding:14px;font-size:15px}h1{font-size:27px}section{padding:16px 4%}.row{gap:6px}.row button{font-size:15px}button img{width:48px;height:48px}h2{font-size:23px}}
 @media(prefers-reduced-motion:no-preference){button img{transition:transform .25s}button[aria-pressed=true] img{transform:rotate(-7deg) scale(1.12)}#done img{animation:arrive .55s ease-out}@keyframes arrive{from{transform:translateY(30px) rotate(-12deg);opacity:0}}}
-</style>
+#reply-check{margin-top:24px}#reply-check summary{cursor:pointer;font-weight:800}#reply-form{margin-top:12px}#reply-form input,#receipt{max-width:100%;width:38ch;padding:8px;font:inherit;border:1px solid #cabed6;border-radius:8px}</style>
 <link rel="stylesheet" href="mail.css?v=nav7"><script src="mail-theme.js"></script><a id="back" data-go-back href="./#home">رجوع</a>
 <style>
 [hidden]{display:none!important}.tabs,#wall{max-width:1080px;margin:0 auto 18px}.tabs{display:flex;gap:12px}.tabs button{flex:1;font-size:21px}.tabs small{display:block;font-weight:400}
 #wall header{background:#463461;color:#fff;display:flex;border-radius:25px;overflow:hidden;align-items:stretch}#wall header div{padding:25px 4%;flex:1;align-self:center}#wall header img{width:38%;object-fit:cover;max-height:215px}#wall header p{color:#ffebc4}
 #compose{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;margin:20px 0;background:#fffdf8;padding:22px;border-radius:22px}select{font:inherit;width:100%;background:#faf6ff;color:inherit;border:1px solid #ddd1ea;border-radius:12px;padding:9px;margin:4px 0 8px}#compose>div{min-width:0}.letter{position:relative;background:#fff3d8;border-radius:20px;border:1px solid #ead4ad;padding:18px;box-shadow:0 6px 14px #54367809;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;font-weight:bold;font-size:21px}.letter:before{content:'';width:58px;height:15px;position:absolute;top:-6px;right:25px;transform:rotate(6deg);background:#e9a48a99}.letter img{width:66px;height:66px;object-fit:contain}.letter p{flex:1;align-content:center}.letter:nth-child(3n+2){background:#e0f3ea;border-color:#bdddcf}.letter:nth-child(3n){background:#f6eaff;border-color:#e4ceee}.letter button{color:#835000;min-width:88px;font-size:22px}.letter button[aria-pressed=true]{background:#ffdb75;border-color:#9b6106;box-shadow:none}#post{color:white;background:#206b62;font-size:18px}#board{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:20px auto}#info{color:#16605a;font-size:17px}.head{display:flex;align-items:center;justify-content:space-between}
 @media(max-width:710px){#compose,#board{grid-template-columns:1fr}#compose{padding:14px;gap:12px}.tabs button{font-size:17px;padding:8px 3px}.tabs small{font-size:13px}#wall header div{padding:14px}#wall header img{width:30%}#wall header p{font-size:15px}.letter{font-size:18px}.letter img{width:49px;height:49px}}
-</style>
+#reply-check{margin-top:24px}#reply-check summary{cursor:pointer;font-weight:800}#reply-form{margin-top:12px}#reply-form input,#receipt{max-width:100%;width:38ch;padding:8px;font:inherit;border:1px solid #cabed6;border-radius:8px}</style>
 <div class="tabs"><button id="public">بريد المجتمع<small>كلمات يراها الجميع</small></button><button id="private">البريد الخاص<small>لفريق أُنس فقط</small></button></div>
 <div id="wall" hidden><header><div><h1>كلمة منك تفرّح غيرك</h1><p>اكتب بطريقتك أو اختر عبارات جاهزة، وأضف نجمة للبطاقات اللي حبيتها.</p></div><img src="people-art/living-room.webp" alt=""></header>
 <div id="compose"><div><div class="switch"><button id="write" aria-pressed="true">بكلماتي</button><button id="ready" aria-pressed="false">عبارات جاهزة</button></div>
@@ -34,7 +34,10 @@ button,textarea{font:inherit;color:inherit}button{background:#fff;border:1px sol
 <textarea id="msg" rows="3" maxlength="400" placeholder="ممكن تكتفي باختيار شعورك فوق"></textarea>
 <small>الرسالة خاصة بفريق أُنس. تجنّب الأسماء والمعلومات الصحية وأكواد الدخول. للمساعدة الطبية، احكِ مع فريق الرعاية مباشرة.</small>
 <footer><button id="send">إرسال الرسالة ✦</button><small id="count" dir="ltr">0 / 400</small></footer><p id="status" role="alert"></p></form>
-<div id="done" tabindex="-1" hidden><img src="wish-art/post-scarf.webp" alt=""><h2>وصلتنا رسالتك!</h2><p>شكرًا لأنك ساعدتنا نطوّر أُنس.</p><button id="again">رسالة أخرى</button></div></section></main><div id="owner-entry" style="text-align:center;margin:24px auto"><a href="inbox.html" style="display:inline-block;background:white;border-radius:16px;padding:10px 20px">دخول فريق أُنس إلى صندوق الرسائل</a></div>
+<div id="done" tabindex="-1" hidden><img src="wish-art/post-scarf.webp" alt=""><h2>وصلتنا رسالتك!</h2><p>شكرًا لأنك ساعدتنا نطوّر أُنس.</p><label for="receipt">احتفظ برمز المتابعة لقراءة الرد</label><input id="receipt" dir="ltr" readonly><button type="button" id="copy-receipt">نسخ الرمز</button><button id="again">رسالة أخرى</button></div>
+<details id="reply-check"><summary>اقرأ الرد على رسالتك</summary>
+<form id="reply-form"><label for="reply-code">رمز المتابعة</label><input id="reply-code" dir="ltr" required maxlength="36" autocomplete="off" spellcheck="false"><button type="submit">عرض الرد</button><p id="reply-result" role="status" dir="auto" style="white-space:pre-wrap;overflow-wrap:anywhere"></p></form>
+</details></section></main><div id="owner-entry" style="text-align:center;margin:24px auto"><a href="inbox.html" style="display:inline-block;background:white;border-radius:16px;padding:10px 20px">دخول فريق أُنس إلى صندوق الرسائل</a></div>
 <script src="mail-config.js"></script><script>
 const $=id=>document.getElementById(id),form=document.querySelector('form'),picks={mood:'',topic:''};
 function choose(id,v){picks[id]=v;for(const b of $(id).children)b.setAttribute('aria-pressed',b.value===v);$('status').textContent='';$('msg').placeholder=({idea:'شو بتحب نضيف؟',thanks:'شو أكتر إشي عجبك؟',issue:'وين واجهت الصعوبة؟ وشو صار؟'})[picks.topic]||'ممكن تكتفي باختيار شعورك فوق'}
@@ -42,6 +45,27 @@ for(const id in picks){choose(id,'');for(const b of $(id).children)b.onclick=()=
 $('msg').oninput=()=>$('count').textContent=$('msg').value.length+' / 400';
 form.onsubmit=async e=>{e.preventDefault();const message=$('msg').value.trim();if(!message&&!picks.mood){$('status').textContent='اختار شعورك أو اكتب رسالة قصيرة.';return}
 $('send').disabled=true;
-try{const r=await fetch(UNS_MAIL_CONFIG.url+'/rest/v1/rpc/uns_send_feedback',{method:'POST',headers:{apikey:UNS_MAIL_CONFIG.key,'Content-Type':'application/json'},body:JSON.stringify({...picks,message}),signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();form.reset();$('msg').oninput();choose('mood','');choose('topic','');form.hidden=true;$('done').hidden=false;$('done').focus()}catch{$('status').textContent='ما تأكّدنا من وصول الرسالة. جرّب مرة ثانية.'}finally{$('send').disabled=false}};
+try{const r=await fetch(UNS_MAIL_CONFIG.url+'/rest/v1/rpc/uns_send_private_with_receipt',{method:'POST',headers:{apikey:UNS_MAIL_CONFIG.key,'Content-Type':'application/json'},body:JSON.stringify({...picks,message}),signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();$('receipt').value=await r.json();$('copy-receipt').textContent='نسخ الرمز';$('reply-code').value=$('receipt').value;form.reset();$('msg').oninput();choose('mood','');choose('topic','');form.hidden=true;$('done').hidden=false;$('done').focus()}catch{$('status').textContent='ما تأكّدنا من وصول الرسالة. جرّب مرة ثانية.'}finally{$('send').disabled=false}};
+$('copy-receipt').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('receipt').value);$('copy-receipt').textContent='تم النسخ'}
+ catch{$('receipt').select()}
+};
+$('reply-form').onsubmit=async e=>{
+ e.preventDefault();
+ const code=$('reply-code').value.trim();
+ const out=$('reply-result'),button=e.currentTarget.querySelector('button');
+ if(!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(code)){out.textContent='تأكّد من رمز المتابعة.';return}
+ button.disabled=true;out.textContent='بنبحث عن الرد…';
+ try{
+  const response=await fetch(UNS_MAIL_CONFIG.url+'/rest/v1/rpc/uns_read_private_reply',{
+   method:'POST',headers:{apikey:UNS_MAIL_CONFIG.key,'Content-Type':'application/json'},
+   body:JSON.stringify({code}),signal:AbortSignal.timeout(12000)
+  });
+  if(!response.ok)throw Error();
+  const [result]=await response.json();
+  out.textContent=result?(result.reply||'لسّه ما وصل رد. ارجع تحقّق لاحقًا.'):'ما لقينا رسالة بهذا الرمز.';
+ }catch{out.textContent='تعذّر عرض الرد. جرّب مرة ثانية.'}
+ finally{button.disabled=false}
+};
 $('again').onclick=()=>{$('done').hidden=true;form.hidden=false;$('mood').firstElementChild.focus()};
 </script><script src="community.js?v=team4"></script><link rel="stylesheet" href="shared-bar.css"><script src="shared-bar.js"></script></html>
