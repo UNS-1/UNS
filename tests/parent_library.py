@@ -53,7 +53,7 @@ def check(browser,base):
   ids=p.locator('[data-hospital-movie]').evaluate_all('(els)=>els.map(e=>e.dataset.hospitalMovie)')
   checked_ids=ids if os.getenv('UNS_LIBRARY_ALL')=='1' else ['feelings','fear','sad','xray','drip']
   for id in checked_ids:
-   p.locator(f'[data-hospital-movie="{id}"] .hospital-cover').click();p.wait_for_function('()=>document.querySelector("#hospital-player")?.readyState>=1')
+   p.locator(f'[data-hospital-movie="{id}"] .hospital-cover').click();p.wait_for_function('()=>{const v=document.querySelector("#hospital-player");if(v?.error)throw new Error(v.error.message);return v?.readyState>=1}')
    assert p.evaluate('ST.view==="care"&&ST.ct==="acd"'),(device,id,'left parent area')
    assert p.locator('#hospital-player').evaluate('(v)=>v.duration')>0
    assert p.locator('#app .family-garden .hospital-watch').count()==1
@@ -64,13 +64,13 @@ def check(browser,base):
    p.locator('#hospital-player').evaluate('(v)=>v.pause()')
    p.locator('.hospital-watch .site-back').click();assert p.locator('[data-hospital-movie]').count()==23
   # Browser back restores the same library tab rather than the child challenge fallback.
-  p.locator('[data-hospital-movie=fear] .hospital-cover').click();p.wait_for_function('()=>document.querySelector("#hospital-player")?.readyState>=1')
+  p.locator('[data-hospital-movie=fear] .hospital-cover').click();p.wait_for_function('()=>{const v=document.querySelector("#hospital-player");if(v?.error)throw new Error(v.error.message);return v?.readyState>=1}')
   p.go_back();p.wait_for_function('()=>document.querySelectorAll("[data-hospital-movie]").length===23')
   assert p.evaluate('ST.view==="care"&&ST.ct==="acd"')
   # Language changes must keep the same parent context and select the English media.
   p.evaluate('ST.lang="en";R()')
   for id in ['feelings','fear','sad','xray','drip']:
-   p.locator(f'[data-hospital-movie="{id}"] .hospital-cover').click();p.wait_for_function('()=>document.querySelector("#hospital-player")?.readyState>=1')
+   p.locator(f'[data-hospital-movie="{id}"] .hospital-cover').click();p.wait_for_function('()=>{const v=document.querySelector("#hospital-player");if(v?.error)throw new Error(v.error.message);return v?.readyState>=1}')
    assert p.locator('#hospital-player').get_attribute('src').split('?')[0].endswith(id+'-en.mp4')
    p.locator('.scan-links button').last.click();p.wait_for_function('()=>document.querySelector("#hospital-player").currentTime>20');p.locator('#hospital-player').evaluate('(v)=>v.pause()')
    # Ending an assigned or parent film is safe even without an optional reflection panel.
@@ -79,7 +79,7 @@ def check(browser,base):
   # Assign using the real parent controls; opening the child task must autoplay the film.
   p.evaluate('ST.lang="ar";R()');p.locator('[data-hospital-movie=fear] .film-options summary').click();p.locator('[data-hospital-movie=fear] .film-options button').click()
   assert p.evaluate('acActive().includes("lib:fear")')
-  p.evaluate('acOpen("lib:fear")');p.wait_for_function('()=>document.querySelector("#hospital-player")?.readyState>=1')
+  p.evaluate('acOpen("lib:fear")');p.wait_for_function('()=>{const v=document.querySelector("#hospital-player");if(v?.error)throw new Error(v.error.message);return v?.readyState>=1}')
   assert p.evaluate('ST.view==="acad"&&ST.hospitalReturn==="daily"')
   assert p.locator('#hospital-player').evaluate('(v)=>!v.paused')
   p.locator('#hospital-player').evaluate('(v)=>v.dispatchEvent(new Event("ended"))')
@@ -96,6 +96,7 @@ def main():
    with sync_playwright() as w:
     options={}
     if os.getenv('UNS_CHROMIUM'):options['executable_path']=os.environ['UNS_CHROMIUM']
+    elif os.getenv('UNS_BROWSER_CHANNEL'):options['channel']=os.environ['UNS_BROWSER_CHANNEL']
     browser=w.chromium.launch(**options)
     try:check(browser,f'http://127.0.0.1:{server.server_port}/UNS/')
     finally:browser.close()

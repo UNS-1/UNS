@@ -22,8 +22,11 @@ jobs:
         run: |
           python -m pip install "playwright==1.56.0"
           python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps chrome
       - name: Check the site on desktop, tablet, and mobile
         run: python tests/site_smoke.py
 
       - name: Check integrated parent library and child video tasks
+        env:
+          UNS_BROWSER_CHANNEL: chrome
         run: python tests/parent_library.py
