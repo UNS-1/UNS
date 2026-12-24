@@ -1062,12 +1062,13 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:1rem}
 <link rel="stylesheet" href="nurse-desk.css?v=2">
 <script src="report-answers.js"></script>
 <script src="nurse-desk.js?build=local1"></script>
-<link rel="stylesheet" href="family-garden.css?build=skills-simple1">
-<script src="family-garden.js?build=family-linked11"></script>
+<link rel="stylesheet" href="family-garden.css?build=parent-responsive2">
+<script src="family-garden.js?build=library-parent12"></script>
 <script src="family-daily.js?build=20261216b"></script>
 <link rel="stylesheet" href="hospital-library.css?build=locked22">
-<script src="hospital-films.js?build=line19"></script>
-<script src="hospital-library.js?build=locked43"></script>
+<script src="hospital-films.js?build=approved-library1"></script>
+<script src="hospital-library.js?build=approved-library1"></script>
+<link rel="stylesheet" href="approved-library.css?build=1"><script src="approved-library.js?build=1"></script>
 
 <link rel="stylesheet" href="onboarding.css?build=20261216b">
 <script src="onboarding.js?build=closet2"></script>
@@ -1075,7 +1076,7 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:1rem}
 <link rel="stylesheet" href="site-back.css">
 <link rel="stylesheet" href="welcome.css?build=original-framing">
 <script src="welcome.js?build=logo3"></script>
-<script src="site-navigation.js?v=approved10"></script>
+<script src="site-navigation.js?build=library-return5"></script>
 <link rel="stylesheet" href="site-navigation.css?build=20261216b">
 <link rel="stylesheet" href="wide-layout.css?build=games3">
 <link rel="stylesheet" href="readable-site.css?build=clarity1">
@@ -3788,7 +3789,7 @@ function acTogV(id){const v=acVid(id);if(!ST.cok||!v)return;if(!v.on&&acActive()
 function acTogL(k){if(!ST.cok||!LIB.some(a=>a.i===k))return;acEnsure();const t2=D.ac.l,j=t2.indexOf(k);if(j<0){if(acActive().length>=3){ST.acmsg='max';return R()}t2.push(k)}else t2.splice(j,1);ST.acmsg='';acSave();dtEnsure();R()}
 function acDelV(id){if(!ST.cok)return;acEnsure();D.ac.v=D.ac.v.filter(v=>v.id!==id);ST.acdel=null;acSave();dtEnsure();R()}
 function acPrevV(id){ST.tk=null;ST.vid=id;go('video')}
-function acPrevL(k){if(hospitalLibraryLocked)return;ST.tk=null;go('acad');libOpen(k,'care')}
+function acPrevL(k){hospitalOpenMovie(k)}
 function taskBar(){
  const familyTask=dgFamilyEntry(),activity=familyTask&&dgPlanActivity(familyTask.k);
  if(activity&&activity.acad==null&&actOfView()===activity.id){

@@ -1,0 +1,54 @@
+.core-library{--core-ink:var(--garden-ink,#263e47);--core-tone:var(--garden-accent,var(--tone,#526d69));--core-tint:var(--garden-wash,var(--tint,#e9e5f4));color:var(--core-ink);width:100%;max-width:1550px;margin:auto}
+.core-library-intro{display:flex;align-items:center;justify-content:space-between;gap:28px;background:linear-gradient(130deg,#fffaf0,var(--core-tint));border:1px solid #9e8dab33;border-radius:28px;padding:clamp(20px,3vw,42px);margin-bottom:24px}
+.core-library-intro>div{max-width:900px}.core-eyebrow{font-size:19px;font-weight:800;color:var(--core-tone)}
+#app .core-library h2,.core-library h2{font-size:clamp(30px,3.2vw,50px);line-height:1.5;margin:8px 0 12px;color:var(--core-tone)}
+.core-library-intro p{font-size:clamp(18px,1.45vw,23px);line-height:1.85;margin:0}
+.core-library-intro>img{width:clamp(95px,12vw,170px);height:auto;flex:none}
+.core-filter{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:15px;font-size:21px;font-weight:800}.core-filter>div{display:flex;gap:8px;flex-wrap:wrap}
+.core-library button{font:inherit;color:inherit}.core-filter button,.core-library .hospital-ages button{border:1px solid #aa9baf66;border-radius:14px;background:#fffdf7;padding:10px 16px;font-size:18px;font-weight:800;min-height:46px;cursor:pointer}
+.core-filter button[aria-pressed=true],.core-library .hospital-ages button[aria-pressed=true]{background:var(--core-tone);color:#fff;border-color:transparent}
+.core-library .hospital-ages{justify-content:start;gap:8px;margin-bottom:26px}.core-main{padding:0}.core-section-head{display:flex;align-items:center;justify-content:space-between;margin:24px 0 16px;gap:14px}.core-section-head h3{font-size:28px;margin:0;color:var(--core-tone)}.core-section-head>span{font-size:18px;background:var(--core-tint);padding:7px 14px;border-radius:20px}
+.core-library .hospital-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:stretch}
+.core-library .hospital-tile{overflow:visible;display:flex;flex-direction:column;border:1px solid #c7bccb88;border-radius:22px;background:#fffdf8;box-shadow:0 7px 24px #4d385708}
+.core-library .hospital-cover{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:21px 21px 0 0;overflow:hidden;position:relative;padding:0;cursor:pointer;background:#d8e4df}
+.core-library .hospital-cover img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+.core-library .hospital-cover>span{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:52px;height:52px;background:#fff9edeb;color:var(--core-tone);border-radius:50%;display:grid;place-items:center;box-shadow:0 3px 15px #0002}
+.core-library .hospital-cover svg{width:26px;height:26px}.core-library .film-time{position:absolute;bottom:9px;left:10px;background:#243f48dd;color:#fff;padding:4px 8px;border-radius:8px;font-size:15px}
+.core-library .hospital-tile-copy{padding:17px 18px;flex:1}.core-library .hospital-tile-copy h3{font-size:23px;line-height:1.5;margin:0 0 8px;color:var(--core-tone)}.core-need{font-size:18px;line-height:1.7;margin:0;color:var(--core-ink)}.core-age{display:inline-block;background:var(--core-tint);padding:3px 9px;border-radius:9px;margin-bottom:8px;font-size:15px;font-weight:800}
+.core-extra{margin-top:30px;border:1px solid #bcb0c77d;background:#fffaf4;border-radius:24px;padding:22px}.core-extra>summary{cursor:pointer;font-weight:800;font-size:25px;color:var(--core-tone)}.core-extra>summary span{font-size:19px;margin-inline-start:12px}.core-extra>p,.core-assignment{font-size:19px;line-height:1.7}.core-extra .hospital-grid{margin-top:18px}
+.hospital-watch:has(video[data-full*="parent-library"]){max-width:1450px;margin:auto}.hospital-frame:has(video[data-full*="parent-library"]){aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#1b2d32}.hospital-frame:has(video[data-full*="parent-library"]) video{width:100%;height:100%;aspect-ratio:16/9;object-fit:contain}.hospital-watch .film-guide{font-size:20px;line-height:1.8}.hospital-watch h1{line-height:1.6}
+@media(max-width:1190px){.core-library .hospital-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.core-library .hospital-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.core-library-intro{gap:10px}.core-library-intro>img{width:90px}.core-library .hospital-tile-copy h3{font-size:21px}.core-need{font-size:17px}}
+@media(max-width:520px){.core-library-intro>img{display:none}.core-library .hospital-grid{grid-template-columns:minmax(0,1fr);gap:18px}.core-library-intro{padding:22px}.core-filter{font-size:19px}.core-filter button,.core-library .hospital-ages button{font-size:16px;padding:8px 12px}.core-extra{padding:15px}.core-library .hospital-tile-copy h3{font-size:23px}.core-need{font-size:19px}}
+
+/* approved-feelings-layout */
+.hospital-collection[data-group="feelings"] .hospital-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hospital-collection[data-group="feelings"] .hospital-cover{aspect-ratio:32/23}
+.hospital-collection[data-group="feelings"] .hospital-cover img{object-fit:contain;background:#fff8eb}
+@media(max-width:850px){.hospital-collection[data-group="feelings"] .hospital-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.hospital-collection[data-group="feelings"] .hospital-grid{grid-template-columns:minmax(0,1fr)}}
+
+.core-library .hospital-tile .film-time{left:10px;right:auto;inset-inline-start:auto;inset-inline-end:auto;width:max-content;max-width:90px}
+
+/* Use the existing parent-area theme; no separate canvas, page header or background. */
+.family-garden .core-library{--core-ink:var(--family-ink);--core-tone:var(--family-accent);--core-tint:var(--family-ground);max-width:100%;margin:0}
+.family-garden .core-library .hospital-tile{background:var(--family-paper);border-color:var(--family-line);box-shadow:none;border-radius:22px}
+.family-garden .core-library .hospital-cover{border-radius:21px 21px 0 0;background:var(--family-ground);padding:0;min-height:0;display:block}
+.family-garden .core-library .hospital-cover>span{display:grid}
+.family-garden .core-library .hospital-tile-copy{padding:12px 15px}
+.family-garden .core-library .hospital-tile-copy h3{font-size:1.03rem;line-height:1.5;color:var(--family-ink);margin:0}
+.family-garden .core-library .hospital-collection{margin-top:22px}
+.family-garden .core-library .hospital-collection>h3{font-size:1.15rem;line-height:1.5;margin-bottom:12px;color:var(--family-ink)}
+.family-garden .core-library .hospital-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.library-family-intro{display:grid;gap:9px}.library-family-intro>div{display:flex;align-items:center;justify-content:space-between;gap:12px}.library-family-intro p{font-size:.93rem}.library-development{font-size:.74rem;padding:3px 9px;border-radius:20px;background:var(--family-ground);color:var(--family-muted)}
+.family-garden .hospital-watch{width:100%;max-width:100%;margin:0}.family-garden .hospital-watch h1{font-size:clamp(1.3rem,3vw,1.9rem)}
+.family-garden .hospital-watch .hospital-player{padding:12px;border:1px solid var(--family-line);background:var(--family-paper);border-radius:22px}
+.family-garden .hospital-watch .hospital-frame{background:var(--family-ground);border-radius:16px}.family-garden .hospital-watch .hospital-start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:0;min-height:0;padding:0;width:100%;height:100%}.family-garden .hospital-watch .hospital-start[hidden]{display:none}
+@media(max-width:850px){.family-garden .core-library .hospital-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.family-garden .core-library .hospital-grid{grid-template-columns:minmax(0,1fr)}.family-garden .hospital-watch .hospital-player{padding:8px}}
+
+.family-page:has(.hospital-watch)>.family-back,.family-page:has(.hospital-watch)>.family-page-head{display:none}
+.family-garden .hospital-watch .hospital-player{width:min(100%,1000px,82svh)}
+.family-garden .hospital-watch h1{margin:10px 0 14px;font-size:clamp(1.2rem,3vw,1.7rem)}
+.family-garden .core-library .hospital-cover{border:0}
+.family-garden .core-library .science-jump{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 2px;justify-content:flex-start}

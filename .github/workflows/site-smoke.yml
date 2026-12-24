@@ -24,3 +24,6 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Check the site on desktop, tablet, and mobile
         run: python tests/site_smoke.py
+
+      - name: Check integrated parent library and child video tasks
+        run: python tests/parent_library.py

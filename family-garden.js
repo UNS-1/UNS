@@ -46,6 +46,7 @@ function familySymbol(name){
 }
 function familyGardenOpen(key){
  if(!linkedFamilyPatient()||(key!=='start'&&!Object.hasOwn(FAMILY_ACTIONS,key)))return;
+ ST.hospitalParentMovie=null;ST.lb=null;
  ST.ct=key;
  R();
  window.scrollTo(0,0);
@@ -212,7 +213,7 @@ function familyGardenView(){
  return `<section class="family-garden family-page" aria-labelledby="family-section-title">
   ${siteBack("familyGardenOpen('start')",x('منطقة الأهل','Parents area'),'family-back')}
   <header class="family-page-head"><img src="${image}" width="82" height="70" alt=""><h1 id="family-section-title" tabindex="-1">${x(...label)}</h1></header>
-  ${views[tab]()}
+  ${tab==='acd'&&hospitalMovie(ST.hospitalParentMovie)?hospitalVideo(hospitalMovie(ST.hospitalParentMovie)):views[tab]()}
  </section>`;
 }
 

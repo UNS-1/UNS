@@ -979,7 +979,7 @@ function hospitalFilmPath(movie,light=false){
  return `hospital-video/films/${movie.id}-${ST.lang==='ar'?'ar':'en'}${light?'-light':''}.mp4?v=${"motion21"}`;
 }
 // The library is on hold until its video files are approved for release.
-const hospitalLibraryLocked = true;
+const hospitalLibraryLocked = false;
 
 function hospitalLockedShelf() {
  const words = studioWords;
@@ -1045,7 +1045,7 @@ function filmOptions(movie,title){
 function hospitalTile(movie){
  const words=studioWords,title=esc(words(...movie.title));
  return `<article class="hospital-tile" data-hospital-movie="${movie.id}">
-  <button type="button" class="hospital-cover" aria-label="${words('شاهد','Watch')} ${title}" onclick="acPrevL('${movie.id}')">
+  <button type="button" class="hospital-cover" aria-label="${words('شاهد','Watch')} ${title}" onclick="hospitalOpenMovie('${movie.id}')">
    <img src="${hospitalPoster(movie)}" width="768" height="432" alt="" loading="eager" decoding="async">
    <span>${hospitalPlayIcon()}</span>
    <bdi class="film-time" dir="ltr">0:${String(hospitalSeconds[movie.id]).padStart(2,'0')}</bdi>
@@ -1137,7 +1137,7 @@ function hospitalVideo(movie){
  if(hospitalLibraryLocked)return '';
  const action=adventureActions[movie.id];
  const words=studioWords,title=esc(words(...movie.title));
- const target=ST.hospitalReturn==='care'?words('منطقة الأهل','Family area'):
+ const target=ST.hospitalReturn==='care'?words('مكتبة الفيديوهات','Video library'):
   ST.hospitalReturn==='daily'?words('تحدّي اليوم','Today’s challenge'):words('المكتبة العلمية','Science Library');
  return `<section class="hospital-watch" aria-labelledby="hospital-movie-title">
   ${siteBack('hospitalReturn()',target)}
@@ -1246,7 +1246,7 @@ function hospitalStart(light=hospitalPrefersLight(),seek=null){
     show(words('✓ اكتملت مهمة الفيديو','✓ Video task complete'));
    }
   }
-  box.querySelector('.film-reflect').open=true;
+  const reflection=box.querySelector('.film-reflect');if(reflection)reflection.open=true;
   if(next)next.hidden=false;
  };
  player.onloadedmetadata=()=>{

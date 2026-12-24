@@ -3,7 +3,7 @@ const siteHistoryEntries=new Map();
 const siteHistoryRun=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
 let siteHistoryCount=0,siteHistoryCurrent=null,siteHistoryMoving=false;
 const siteHistoryTabs={
- about:['bookPage'], landing:['lpf'], onb:['step'], feel:['step'], health:['step'], care:['ct'],
+ about:['bookPage'], landing:['lpf'], onb:['step'], feel:['step'], health:['step'], care:['ct','hospitalParentMovie','lb','hospitalReturn'],
  nurse:['npt','nurseDeskTab','nurseReportType','nurseReportDetails'],
  settings:['gardenSettingTab'], people:['peopleRoomTab','peopleCabin','peopleAlbumPage','pSel','pAdd'],
  wish:['wpArchive','wpStamp','wmsg'], companion:['companionStudioTab'],

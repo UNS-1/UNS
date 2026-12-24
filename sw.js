@@ -1,10 +1,11 @@
 /* Cache the welcome shell first. Other pages and art are cached only when used. */
-const V='uns-visual-identity-v44-locked';
+const V='uns-visual-identity-v45-approved-library';
 const CORE=[
+ './approved-library.css?build=1','./approved-library.js?build=1','./hospital-library.js?build=approved-library1','./hospital-films.js?build=approved-library1',
  './world-colours.css?v=1','./index.html','./welcome.js?build=logo3','./welcome.css?build=clarity1','./welcome-art/gateway-mobile.webp',
  './welcome-art/gateway.webp','./site-back.css','./site-back.js','./theme.css?build=theme-menu1','./theme.js?build=theme-menu1',
  './home-garden.css?build=20261216b','./home-garden.js?build=garden3','./fonts/fonts.css','./onboarding.js?build=closet2','./onboarding.css?build=20261216b',
- './site-navigation.js?build=return4','./site-navigation.css?build=20261216b','./wide-layout.css?build=games3','./readable-site.css?build=clarity1','./desktop-comfort.css?build=theme-menu1','./room-scale.css?build=games3',
+ './site-navigation.js?build=library-return5','./site-navigation.css?build=20261216b','./wide-layout.css?build=games3','./readable-site.css?build=clarity1','./desktop-comfort.css?build=theme-menu1','./room-scale.css?build=games3',
  './device-progress.js?build=cabin1','./people-room.js?build=cabinlayout1','./people-room.css?build=clarity1',
  './daily-garden.js?build=20261216b','./family-daily.js?build=20261216b','./catalog.js?build=20261216b'
 ];

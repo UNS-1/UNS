@@ -6,7 +6,9 @@ const HOSPITAL_MOVIES = [
     "title": [
       "رحلة الدم",
       "Blood on the move"
-    ]
+    ],
+    "poster": "hospital-art/library/blood.webp",
+    "seconds": 30
   },
   {
     "id": "bones",
@@ -15,7 +17,9 @@ const HOSPITAL_MOVIES = [
     "title": [
       "عظامي وعضلاتي",
       "My bones and muscles"
-    ]
+    ],
+    "poster": "hospital-art/library/bones.webp",
+    "seconds": 30
   },
   {
     "id": "brain",
@@ -24,7 +28,9 @@ const HOSPITAL_MOVIES = [
     "title": [
       "كيف يتواصل دماغي؟",
       "How does my brain communicate?"
-    ]
+    ],
+    "poster": "hospital-art/library/brain.webp",
+    "seconds": 30
   },
   {
     "id": "kidney",
@@ -33,7 +39,9 @@ const HOSPITAL_MOVIES = [
     "title": [
       "ماذا تفعل كليتاي؟",
       "What do my kidneys do?"
-    ]
+    ],
+    "poster": "hospital-art/library/kidney.webp",
+    "seconds": 45
   },
   {
     "id": "lungs",
@@ -42,7 +50,9 @@ const HOSPITAL_MOVIES = [
     "title": [
       "كيف أتنفّس؟",
       "How do I breathe?"
-    ]
+    ],
+    "poster": "hospital-art/library/lungs.webp",
+    "seconds": 30
   },
   {
     "id": "skin",
@@ -51,7 +61,9 @@ const HOSPITAL_MOVIES = [
     "title": [
       "جلدي يحميني",
       "My skin protects me"
-    ]
+    ],
+    "poster": "hospital-art/library/skin.webp",
+    "seconds": 30
   },
   {
     "id": "tummy",
@@ -60,7 +72,9 @@ const HOSPITAL_MOVIES = [
     "title": [
       "رحلة الطعام في جسمي",
       "Food's journey through my body"
-    ]
+    ],
+    "poster": "hospital-art/library/tummy.webp",
+    "seconds": 30
   },
   {
     "id": "pain",
@@ -69,7 +83,9 @@ const HOSPITAL_MOVIES = [
     "title": [
       "كيف أحكي عن الألم؟",
       "How can I talk about pain?"
-    ]
+    ],
+    "poster": "hospital-art/library/pain.webp",
+    "seconds": 25
   },
   {
     "id": "xray",
@@ -78,7 +94,9 @@ const HOSPITAL_MOVIES = [
     "title": [
       "صورة من داخل جسمي",
       "A picture from inside my body"
-    ]
+    ],
+    "poster": "hospital-art/library/xray.webp",
+    "seconds": 50
   },
   {
     "id": "drip",
@@ -86,8 +104,10 @@ const HOSPITAL_MOVIES = [
     "minAge": 7,
     "title": [
       "كيف يعمل المغذّي؟",
-      "How does an IV drip work?"
-    ]
+      "How does an IV work?"
+    ],
+    "poster": "hospital-art/library/drip.webp",
+    "seconds": 35
   },
   {
     "id": "team",
@@ -96,7 +116,9 @@ const HOSPITAL_MOVIES = [
     "title": [
       "مين بيساعدني بالمستشفى؟",
       "Who helps me at the hospital?"
-    ]
+    ],
+    "poster": "hospital-art/library/team.webp",
+    "seconds": 25
   },
   {
     "id": "cough",
@@ -105,7 +127,9 @@ const HOSPITAL_MOVIES = [
     "title": [
       "الكحّة والعطسة",
       "Coughs and sneezes"
-    ]
+    ],
+    "poster": "hospital-art/library/cough.webp",
+    "seconds": 25
   },
   {
     "id": "move",
@@ -114,7 +138,9 @@ const HOSPITAL_MOVIES = [
     "title": [
       "أتحرّك على راحتي",
       "Moving at my own pace"
-    ]
+    ],
+    "poster": "hospital-art/library/move.webp",
+    "seconds": 25
   },
   {
     "id": "plate",
@@ -123,7 +149,9 @@ const HOSPITAL_MOVIES = [
     "title": [
       "ماذا يوجد في طبقي؟",
       "What's on my plate?"
-    ]
+    ],
+    "poster": "hospital-art/library/plate.webp",
+    "seconds": 25
   },
   {
     "id": "water",
@@ -132,7 +160,9 @@ const HOSPITAL_MOVIES = [
     "title": [
       "الماء وخطّة الشرب",
       "Water and my drinking plan"
-    ]
+    ],
+    "poster": "hospital-art/library/water.webp",
+    "seconds": 25
   },
   {
     "id": "prevent",
@@ -141,7 +171,9 @@ const HOSPITAL_MOVIES = [
     "title": [
       "عادات تساعدنا نحمي بعض",
       "Small habits that protect us"
-    ]
+    ],
+    "poster": "hospital-art/library/prevent.webp",
+    "seconds": 25
   },
   {
     "id": "sleep",
@@ -150,7 +182,9 @@ const HOSPITAL_MOVIES = [
     "title": [
       "ما الذي يساعدني قبل النوم؟",
       "What helps me at bedtime?"
-    ]
+    ],
+    "poster": "hospital-art/library/sleep.webp",
+    "seconds": 25
   },
   {
     "id": "sugar",
@@ -159,7 +193,9 @@ const HOSPITAL_MOVIES = [
     "title": [
       "كيف أختار وجبتي الخفيفة؟",
       "Choosing my snack"
-    ]
+    ],
+    "poster": "hospital-art/library/sugar.webp",
+    "seconds": 25
   },
   {
     "id": "wash",
@@ -168,7 +204,9 @@ const HOSPITAL_MOVIES = [
     "title": [
       "كيف أغسل يديّ؟",
       "How do I wash my hands?"
-    ]
+    ],
+    "poster": "hospital-art/library/wash.webp",
+    "seconds": 40
   },
   {
     "id": "when",
@@ -177,114 +215,132 @@ const HOSPITAL_MOVIES = [
     "title": [
       "متى أغسل يديّ؟",
       "When should I wash my hands?"
-    ]
+    ],
+    "poster": "hospital-art/library/when.webp",
+    "seconds": 25
   },
   {
-    "id": "train",
-    "group": "comfort",
+    "id": "feelings",
+    "group": "feelings",
     "minAge": 7,
     "title": [
-      "قطار بيني وبين أختي",
-      "A Train Between Us"
+      "شو جواي اليوم؟",
+      "What am I feeling today?"
+    ],
+    "poster": "hospital-art/library/feelings.webp",
+    "seconds": 30,
+    "chapters": [
+      [
+        0,
+        "شو جواي؟",
+        "My feelings"
+      ],
+      [
+        5,
+        "أكتر من شعور",
+        "More than one feeling"
+      ],
+      [
+        10,
+        "أختار وجهًا",
+        "Choose a face"
+      ],
+      [
+        15,
+        "أرسم بطريقتي",
+        "Draw my way"
+      ],
+      [
+        22,
+        "مشاعري",
+        "My Feelings"
+      ],
+      [
+        26,
+        "إذا حبيت أحكي",
+        "If I want to talk"
+      ]
     ]
   },
   {
-    "id": "ask",
-    "group": "comfort",
+    "id": "fear",
+    "group": "feelings",
     "minAge": 7,
     "title": [
-      "اشرحوا لي أنا كمان",
-      "Tell Me Too"
+      "لما أخاف من تركيب المغذّي",
+      "When I am afraid of an IV"
+    ],
+    "poster": "hospital-art/library/fear.webp",
+    "seconds": 36,
+    "chapters": [
+      [
+        0,
+        "قبل ما نبدأ",
+        "Before we start"
+      ],
+      [
+        6,
+        "تجهيز المغذّي",
+        "Preparing the IV"
+      ],
+      [
+        12,
+        "تنظيف الجلد",
+        "Cleaning"
+      ],
+      [
+        18,
+        "الإبرة والأنبوب",
+        "Needle and soft tube"
+      ],
+      [
+        24,
+        "التثبيت",
+        "Dressing"
+      ],
+      [
+        30,
+        "أخبر فريقي",
+        "Tell my team"
+      ]
     ]
   },
   {
-    "id": "fort",
-    "group": "comfort",
+    "id": "sad",
+    "group": "feelings",
     "minAge": 7,
     "title": [
-      "مخبئي من الوسائد",
-      "My Pillow Fort"
-    ]
-  },
-  {
-    "id": "song",
-    "group": "comfort",
-    "minAge": 7,
-    "title": [
-      "بطولتي بصوتي",
-      "Brave in My Own Way"
-    ]
-  },
-  {
-    "id": "factory",
-    "group": "comfort",
-    "minAge": 7,
-    "title": [
-      "مصنع المشاعر",
-      "The Feelings Factory"
-    ]
-  },
-  {
-    "id": "letters",
-    "group": "comfort",
-    "minAge": 7,
-    "title": [
-      "رسائل من القلب",
-      "Messages from the Heart"
-    ]
-  },
-  {
-    "id": "photo",
-    "group": "older",
-    "minAge": 11,
-    "title": [
-      "صورتي، قراري",
-      "My Photo, My Choice"
-    ]
-  },
-  {
-    "id": "waiting",
-    "group": "older",
-    "minAge": 11,
-    "title": [
-      "إلى أن تظهر النتيجة",
-      "While I Wait for Results"
-    ]
-  },
-  {
-    "id": "school",
-    "group": "older",
-    "minAge": 11,
-    "title": [
-      "مكاني في فريق الصفّ",
-      "My Spot on the Class Team"
-    ]
-  },
-  {
-    "id": "weight",
-    "group": "older",
-    "minAge": 11,
-    "title": [
-      "هل أنا السبب؟",
-      "Was It My Fault?"
-    ]
-  },
-  {
-    "id": "signal",
-    "group": "older",
-    "minAge": 11,
-    "title": [
-      "لما يتغيّر الألم",
-      "When Pain Changes"
-    ]
-  },
-  {
-    "id": "identity",
-    "group": "older",
-    "minAge": 11,
-    "title": [
-      "عندي حكايات ثانية",
-      "More to My Story"
+      "اليوم أنا زعلان",
+      "Today I feel sad"
+    ],
+    "poster": "hospital-art/library/sad.webp",
+    "seconds": 30,
+    "chapters": [
+      [
+        0,
+        "اليوم أنا زعلان",
+        "Feeling sad"
+      ],
+      [
+        6,
+        "آخد وقتي",
+        "Take my time"
+      ],
+      [
+        12,
+        "أعبّر بطريقتي",
+        "Express myself"
+      ],
+      [
+        19,
+        "أطلب المساندة",
+        "Ask for support"
+      ],
+      [
+        25,
+        "أحكي لفريقي",
+        "Tell my care team"
+      ]
     ]
   }
 ];
