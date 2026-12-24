@@ -244,3 +244,27 @@
  #app .family-garden button.family-action-card strong{word-break:normal;overflow-wrap:normal;line-height:1.5}
  #app .family-garden .family-action-card img{width:60px;height:54px}
 }
+
+/* Balanced parent entry: code form beside trial access and a compact account row. */
+#app>.family-garden.family-gate{width:100%;max-inline-size:1150px;margin-inline:auto;gap:20px}
+#app .family-gate .family-gate-fields{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-areas:"code demo" "code account";gap:16px;align-items:stretch}
+#app .family-gate .family-code-form{grid-area:code;display:flex;flex-direction:column;gap:14px}
+#app .family-gate .family-code-form>details{margin-top:auto}
+#app .family-gate .family-code-form>button.family-primary{width:100%;max-width:none}
+#app .family-gate .family-demo-entry{grid-area:demo;gap:12px}
+#app .family-gate .family-account{grid-area:account;display:grid;grid-template-columns:38px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:4px 12px}
+#app .family-gate .family-account .family-symbol{grid-row:1/3;width:38px;height:38px;transform:scale(.8);transform-origin:center}
+#app .family-gate .family-account h2{grid-column:2;grid-row:1;font-size:1rem;line-height:1.4}
+#app .family-gate .family-account p{grid-column:2;grid-row:2;font-size:.83rem;line-height:1.5}
+#app .family-gate .family-account>a{grid-column:3;grid-row:1/3;font-size:.85rem;white-space:normal;text-align:center}
+body:has(#app>.family-gate) #uns-mail.single-mail-entry{width:min(calc(100% - 28px),1150px);margin:20px auto 14px}
+body:has(#app>.family-gate) #uns-mail a{font-size:1.13rem;padding:13px 20px}
+body:has(#app>.family-gate) #uns-mail small{font-size:.9rem}
+body:has(#app>.family-gate) #uns-mail img{width:58px;height:58px}
+@media(max-width:760px){
+ #app .family-gate .family-gate-fields{grid-template-columns:minmax(0,1fr);grid-template-areas:"code" "demo" "account";gap:14px}
+ #app .family-gate .family-account{grid-template-columns:38px minmax(0,1fr);gap:6px 12px}
+ #app .family-gate .family-account>a{grid-column:1/-1;grid-row:3;width:100%;max-width:none;margin-top:6px;box-sizing:border-box}
+ #app .family-gate .family-code-form>details{margin-top:0}
+ body:has(#app>.family-gate) #uns-mail a{padding:12px}
+}

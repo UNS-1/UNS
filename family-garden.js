@@ -15,7 +15,7 @@ function familyGardenGate(){
    <div>${siteBack('welcomeFirst()')}<h1 id="work-title">${gardenAreaLabels().care}</h1><p>${x('كل ما يساعدكم على مرافقة طفلكم في يومه، في مكان واحد.','Everything you need to be part of your child’s day, in one place.')}</p>${guideCard('family')}</div>
    <img src="family-art/window.webp" width="900" height="600" alt="" fetchpriority="high">
   </div>
-  <section class="family-sheet family-demo-entry"><h2>${x('تعرّفوا على منطقة الأهل','Explore the parents area')}</h2><p>${x('شاهدوا مثالًا للوحة ببيانات توضيحية قبل ربط حسابكم.','See a dashboard with example information before linking your account.')}</p><button class="family-primary" type="button" onclick="familyDemoSignIn()">${x('جرّب اللوحة','Try the dashboard')}</button></section>
+
    <div class="family-gate-fields">
    <form class="family-sheet family-code-form" onsubmit="redeem();return false">
     <h2>${x('افتحوا مساحة طفلكم','Open your child’s space')}</h2>
@@ -32,6 +32,7 @@ function familyGardenGate(){
      <button type="button" onclick="go('nurse')">${gardenAreaLabels().nurse}</button>
     </details>
    </form>
+  <section class="family-sheet family-demo-entry"><h2>${x('تعرّفوا على منطقة الأهل','Explore the parents area')}</h2><p>${x('شاهدوا مثالًا للوحة ببيانات توضيحية قبل ربط حسابكم.','See a dashboard with example information before linking your account.')}</p><button class="family-primary" type="button" onclick="familyDemoSignIn()">${x('جرّب اللوحة','Try the dashboard')}</button></section>
    <aside class="family-sheet family-account">
     ${familySymbol('lock')}<h2>${x('حساب ولي الأمر','Parent account')}</h2>
     <p>${x('ادخلوا إلى حسابكم أو أنشئوا حسابًا جديدًا.','Sign in to your account or create a new one.')}</p>
