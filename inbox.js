@@ -7,7 +7,13 @@ const storageFor=k=>k.endsWith('-code-verifier')?localStorage:transient;
 const storage={getItem:k=>storageFor(k).getItem(k),setItem:(k,v)=>storageFor(k).setItem(k,v),removeItem:k=>storageFor(k).removeItem(k)};
 const db=supabase.createClient(UNS_MAIL_CONFIG.url,UNS_MAIL_CONFIG.key,{auth:{storageKey:'uns-owner-inbox',storage,flowType:'pkce',detectSessionInUrl:false}});
 let owner=false;
-const strong=p=>p.length>=12&&p.length<=128&&/[A-Za-z\u0600-\u06ff]/.test(p)&&/[0-9]/.test(p);
+const strong=p=>p.length>=6&&p.length<=128&&/[A-Za-z\u0600-\u06ff]/.test(p)&&/[0-9]/.test(p);
+function passwordIssue(password,confirmation){
+ if(password.length<6)return 'الحد الأدنى لكلمة السر ٦ خانات.';
+ if(!strong(password))return 'استخدمي حروفًا ورقمًا واحدًا على الأقل من 0 إلى 9.';
+ if(password!==confirmation)return 'كلمتا السر غير متطابقتين. أعيدي كتابة التأكيد.';
+ return '';
+}
 async function manage(data){
  const {data:{session}}=await db.auth.getSession();
  if(!session)throw Error('login');
@@ -52,7 +58,7 @@ $('addMember').onclick=async()=>{
  const name=$('newName').value.trim(),id=$('newId').value.trim(),password=$('newPassword').value,status=$('teamStatus');status.textContent='';
  if(!owner)return;
  if(!/^[a-zA-Z0-9ء-ي][a-zA-Z0-9ء-ي_. -]{1,30}$/.test(name)||!/^\d{9}$/.test(id)){status.textContent='أدخلي اسمًا من حرفين على الأقل ومعرّفًا جديدًا من ٩ أرقام.';return}
- if(!strong(password)||password!==$('confirmNewPassword').value){status.textContent='اختاري كلمة سر من ١٢ خانة أو أكثر فيها حروف وأرقام، وتأكدي من تطابقها.';return}
+ const issue=passwordIssue(password,$('confirmNewPassword').value);if(issue){status.textContent=issue;return}
  $('addMember').disabled=true;
  try{
  await manage({task:'create',id,name,password});
@@ -64,7 +70,7 @@ $('addMember').onclick=async()=>{
 async function loadIds(){if(!owner)return;try{const data=await manage({task:'list'});memberIds=new Map(data.members.filter(x=>x.id).map(x=>[x.member,x.id]))}catch{}}
 $('ownPasswordForm').onsubmit=async e=>{
  e.preventDefault();const text=$('passwordStatus'),password=$('ownPassword').value,button=e.currentTarget.querySelector('button');
- if(!strong(password)||password!==$('confirmOwnPassword').value){text.textContent='كلمة السر تحتاج ١٢ خانة أو أكثر، حروفًا وأرقامًا، وتأكيدًا مطابقًا.';return}
+ const issue=passwordIssue(password,$('confirmOwnPassword').value);if(issue){text.textContent=issue;return}
  button.disabled=true;
  try{const {error}=await db.auth.updateUser({password});text.textContent=error?'تعذّر تغيير كلمة السر. سجّلي الدخول مجددًا ثم حاولي.':'تم تغيير كلمة السر.'}catch{text.textContent='تعذّر الاتصال.'}
  finally{$('ownPassword').value=$('confirmOwnPassword').value='';button.disabled=false}
