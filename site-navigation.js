@@ -74,14 +74,16 @@ function siteHistoryRestore(){
    const {view,keys,values}=entry;
    if(view==='color')G.paintId=entry.paintId;
    const restore=()=>{for(const key of keys)ST[key]=Object.hasOwn(values,key)?JSON.parse(JSON.stringify(values[key])):undefined};
+   const enteringBook=view==="about"&&ST.view!==view;
    if(ST.view!==view){
     restore();
     if(!NEEDS[view]||NEEDS[view]())enter(view);
     else{enter(PARENT[view]);history.replaceState({},'', '#'+ST.view);siteHistoryCurrent=null;return}
    }
    restore();
+   if(enteringBook)ST.bookPage=0;
    R();
-   window.scrollTo(0,entry.scroll);
+   window.scrollTo(0,enteringBook?0:entry.scroll);
    siteHistoryCurrent=id;
   }else enter(routeOf());
  }finally{

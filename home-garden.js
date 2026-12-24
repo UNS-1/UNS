@@ -5,7 +5,7 @@ const GARDEN_PATHS={
 };
 const GARDEN_ROOMS={
  jar:[null,'اختر نجمة وافتح رسالتها','Pick a star for a little note'],
- about:[null,'دفتري لما أحبّ وما يريحني','My likes and what helps me feel safe'],
+ about:[null,'ما أحبّه، ما يريحني ويومياتي','My likes, what helps me and my diary'],
  feel:['n_f','عبّر عن شعورك','Explore how you feel'],
  health:['n_h','أخبرنا كيف حال جسمك','Tell us how your body feels'],
  daily:['dt_t','جرّب نشاطًا صغيرًا اليوم','Try a small activity today'],
