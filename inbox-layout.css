@@ -30,3 +30,30 @@ main{padding:clamp(16px,3vw,38px)}
 .message-options button{margin:4px}
 #list time{font-size:14px}
 @media(max-width:480px){.member-fields{grid-template-columns:1fr}.mail-heading{align-items:start}.mail-tools{gap:6px}#roster .member-actions{gap:5px}.mail-ratings{font-size:15px}nav{margin:12px 0}}
+
+.mail-heading{align-items:flex-start}
+.mail-title{display:grid;justify-items:start;gap:6px}
+#team-open{
+ min-height:44px;padding:6px 11px;color:var(--tone,#493960);
+ background:var(--tint,#f5edf8);border-color:transparent;font-size:16px;
+}
+.activity-profile{
+ width:min(600px,calc(100% - 24px));max-width:none;
+ padding:clamp(16px,4vw,30px);border-radius:22px;
+}
+.activity-heading{display:flex;align-items:center;gap:12px}
+.activity-heading>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.activity-heading h2{margin:0;font-size:clamp(24px,4vw,32px)}
+.activity-heading button{min-width:44px;min-height:44px;padding:0;font-size:25px}
+.activity-avatar{display:grid;place-items:center;width:54px;height:54px;flex:none;border-radius:15px;background:var(--tint,#f5edf8);color:var(--tone,#493960);font-size:26px;font-weight:700}
+.activity-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:20px 0 22px}
+.activity-metrics>div{display:flex;align-items:center;flex-direction:column-reverse;justify-content:center;gap:2px;padding:9px 3px;background:#f7f4f8;border-radius:12px;color:#635a6b}
+.activity-metrics>div.has-activity{background:var(--tint,#ede4f5);color:var(--tone,#493960)}
+.activity-metrics dt{font-size:clamp(13px,2.8vw,16px)}
+.activity-metrics dd{margin:0;font-size:clamp(20px,4vw,28px);font-weight:700;line-height:1.25}
+.activity-profile h3{font-size:20px;margin:0 0 8px}
+.activity-log{list-style:none;padding:0;margin:0}
+.activity-log li{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 16px;padding:10px 0;border-bottom:1px solid #e8dfe9}
+.activity-log li span{font-weight:700}
+.activity-log time{font-size:14px}
+.activity-empty{margin:0;color:#635a6b}

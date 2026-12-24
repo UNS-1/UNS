@@ -25,14 +25,42 @@ let memberIds=new Map();
 let activity=[],mailbox='public';
 const actionNames={read:'قرأت',unread:'أعادت لغير المقروء',edit:'عدّلت',review:'راجعت',reply:'ردّت',delete:'حذفت'};
 function memberProfile(name){
- const dialog=document.createElement('dialog');dialog.dir='rtl';
- el('h2',dialog,'نشاط '+name);el('small',dialog,'ملخص آخر ٢٠٠٠ إجراء للفريق · أحدث ٣٠ إجراء للعضوة');
+ const dialog=document.createElement('dialog');
+ dialog.dir='rtl';dialog.className='activity-profile';
+ dialog.setAttribute('aria-labelledby','activity-title');
+
+ const heading=el('div',dialog,'');heading.className='activity-heading';
+ const avatar=el('span',heading,Array.from(name.trim())[0]||'✦');
+ avatar.className='activity-avatar';avatar.setAttribute('aria-hidden','true');
+ const identity=el('div',heading,'');
+ el('h2',identity,name).id='activity-title';
+ el('small',identity,'ملف النشاط');
+ const close=el('button',heading,'×');
+ close.type='button';close.setAttribute('aria-label','إغلاق ملف النشاط');close.onclick=()=>dialog.close();
+
  const items=activity.filter(item=>item.actor_name===name);
- for(const key of ['read','review','edit','reply','delete'])el('p',dialog,actionNames[key]+' · '+items.filter(item=>item.action===key).length);
- for(const item of items.slice(0,30))el('p',dialog,actionNames[item.action]+' رسالة · '+date(item));
- if(!items.length)el('p',dialog,'ما في نشاط مسجّل بعد.');
- const close=el('button',dialog,'إغلاق');close.onclick=()=>dialog.close();
- dialog.onclose=()=>dialog.remove();document.body.append(dialog);dialog.showModal();
+ const metrics=el('dl',dialog,'');metrics.className='activity-metrics';
+ for(const [key,label] of Object.entries({read:'قراءة',review:'مراجعة',edit:'تعديل',reply:'ردّ',delete:'حذف'})){
+  const count=items.filter(item=>item.action===key).length;
+  const metric=el('div',metrics,'');
+  el('dt',metric,label);
+  el('dd',metric,count.toLocaleString('ar-JO'));
+  metric.classList.toggle('has-activity',count>0);
+ }
+
+ el('h3',dialog,'آخر الإجراءات');
+ if(!items.length){el('p',dialog,'ما في نشاط مسجّل بعد.').className='activity-empty'}
+ else{
+  const list=el('ol',dialog,'');list.className='activity-log';
+  for(const item of items.slice(0,30)){
+   const entry=el('li',list,'');
+   el('span',entry,actionNames[item.action]+' رسالة');
+   el('time',entry,date(item)).dateTime=item.created_at;
+  }
+  if(items.length>30)el('small',dialog,'أحدث ٣٠ إجراء');
+ }
+ dialog.onclose=()=>dialog.remove();
+ document.body.append(dialog);dialog.showModal();
 }
 async function loadActivity(){
  const {data,error}=await db.from('uns_mail_activity').select('*').order('created_at',{ascending:false}).limit(2000);
