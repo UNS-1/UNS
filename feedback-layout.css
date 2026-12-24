@@ -1,0 +1,37 @@
+body{padding:16px 3vw;font-size:20px}
+.tabs,#wall,body>main{width:100%;max-width:1280px;margin-inline:auto}
+body>main{grid-template-columns:42% 58%}
+#wall header h1,body>main h1{font-size:clamp(30px,3.3vw,48px);line-height:1.4}
+#wall header img{max-height:300px}
+body>main>aside img{max-height:570px;object-fit:cover}
+body>main>section{padding:clamp(20px,3.2vw,48px)}
+#compose{padding:clamp(20px,2.8vw,38px)}
+body :is(button,select,textarea,input){font-size:inherit}
+body small{font-size:16px;line-height:1.6}
+.row button{font-size:18px;min-height:48px}
+button img{width:74px;height:74px}
+body button{min-height:44px}
+textarea{min-height:125px}
+#board .letter{font-size:22px}
+@media(min-width:1050px){
+ body{padding-inline:0}
+ .tabs,#wall,body>main{
+  width:calc(100% - clamp(44px,6vw,144px));
+  max-width:clamp(1240px,89vw,1860px);
+ }
+ #shared-nav,#owner-entry{margin-inline:3vw}
+}
+@media(max-width:760px){
+ body{padding:12px 3vw;font-size:18px}
+ body>main{display:block}
+ body>main>section{padding:18px}
+ body>main>aside{align-items:stretch}
+ body>main>aside img{width:34%;max-height:190px}
+ #wall header img{width:34%;max-height:220px}
+ #wall header h1,body>main h1{font-size:28px}
+ .tabs{gap:8px}.tabs button{font-size:18px}
+ .row button{font-size:16px}
+ button img{width:50px;height:50px}
+ #compose{padding:16px}
+ .letter,#board .letter{font-size:19px}
+}

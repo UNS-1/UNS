@@ -7,3 +7,17 @@
 #unsSide>button,#unsSide>.uns-menu-link{margin-block:7px}
 #unsSide .uns-menu-link:hover{border-color:var(--garden-accent)}
 #unsSide{width:min(355px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+
+/* Match the wish room's desktop workspace width for the star jar. */
+@media(min-width:1050px){
+ #app:has(>.us-jar){
+  inline-size:calc(100% - clamp(44px,6vw,144px));
+  max-inline-size:clamp(1240px,89vw,1860px);
+  padding:clamp(19px,3.1vh,36px) 0 38px;
+ }
+ #app>.us-jar{max-width:none;width:100%;grid-template-columns:1fr 1.15fr}
+ #app .us-glass{width:min(96%,520px)}
+}
+@media(min-width:761px) and (max-width:1049px){
+ #app:has(>.us-jar){width:94%;max-width:900px}
+}
