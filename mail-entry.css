@@ -8,3 +8,5 @@
 html[lang^=en] #uns-mail a:after{content:'›'}
 html:not([lang^=en]) #uns-mail [lang=en],html[lang^=en] #uns-mail [lang=ar]{display:none}
 @media(max-width:760px){#uns-mail{grid-template-columns:1fr;gap:10px}#uns-mail a{padding:10px 12px;gap:10px;font-size:1.18rem}#uns-mail small{font-size:.95rem}#uns-mail img{width:54px;height:54px}}
+
+#uns-mail.single-mail-entry{display:block;width:min(92%,570px)}

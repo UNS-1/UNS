@@ -37,7 +37,7 @@ button,textarea{font:inherit;color:inherit}button{background:#fff;border:1px sol
 <div id="done" tabindex="-1" hidden><img src="wish-art/post-scarf.webp" alt=""><h2>وصلتنا رسالتك!</h2><p>شكرًا لأنك ساعدتنا نطوّر أُنس.</p><label for="receipt">احتفظ برمز المتابعة لقراءة الرد</label><input id="receipt" dir="ltr" readonly><button type="button" id="copy-receipt">نسخ الرمز</button><button id="again">رسالة أخرى</button></div>
 <details id="reply-check"><summary>اقرأ الرد على رسالتك</summary>
 <form id="reply-form"><label for="reply-code">رمز المتابعة</label><input id="reply-code" dir="ltr" required maxlength="36" autocomplete="off" spellcheck="false"><button type="submit">عرض الرد</button><p id="reply-result" role="status" dir="auto" style="white-space:pre-wrap;overflow-wrap:anywhere"></p></form>
-</details></section></main><div id="owner-entry" style="text-align:center;margin:24px auto"><a href="inbox.html" style="display:inline-block;background:white;border-radius:16px;padding:10px 20px">دخول فريق أُنس إلى صندوق الرسائل</a></div>
+</details></section></main>
 <link rel="stylesheet" href="feedback-layout.css?v=6"><script src="mail-config.js"></script><script>
 const $=id=>document.getElementById(id),form=document.querySelector('form'),picks={mood:'',topic:''};
 function choose(id,v){picks[id]=v;for(const b of $(id).children)b.setAttribute('aria-pressed',b.value===v);$('status').textContent='';$('msg').placeholder=({idea:'شو بتحب نضيف؟',thanks:'شو أكتر إشي عجبك؟',issue:'وين واجهت الصعوبة؟ وشو صار؟'})[picks.topic]||'ممكن تكتفي باختيار شعورك فوق'}
