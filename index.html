@@ -36,6 +36,10 @@ canvas{background:#fff;border-radius:16px;touch-action:none;width:100%;max-width
 textarea,input[type=text]{width:100%;font:inherit;padding:10px;border-radius:14px;border:2px solid var(--lav);background:var(--card);color:var(--tx)}
 .faces button{width:84px;min-height:104px;padding:4px}
 footer{text-align:center;font-size:0.875rem;padding:16px;opacity:.85}
+#ft .uns-footer-rights{display:grid;gap:4px;justify-items:center;margin:0 auto 10px;color:var(--garden-ink,#34424d);line-height:1.5}
+#ft .uns-footer-rights strong{font-weight:800}
+#ft .uns-footer-rights span{font-size:inherit;font-weight:700}
+#ft-disclaimer{max-width:90ch;margin:0 auto;line-height:1.6}
 
 .bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}@media (prefers-reduced-motion:reduce){.bob{animation:none}}
 summary{cursor:pointer}.pill{display:inline-block;border-radius:12px;padding:2px 10px;margin:2px;font-size:0.9375rem;color:var(--tx)}
@@ -1062,8 +1066,8 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:1rem}
 <link rel="stylesheet" href="nurse-desk.css?v=2">
 <script src="report-answers.js"></script>
 <script src="nurse-desk.js?build=local1"></script>
-<link rel="stylesheet" href="family-garden.css?build=parent-entry4">
-<script src="family-garden.js?build=parent-entry14"></script>
+<link rel="stylesheet" href="family-garden.css?build=parent-entry5">
+<script src="family-garden.js?build=parent-entry15"></script>
 <script src="family-daily.js?build=20261216b"></script>
 <link rel="stylesheet" href="hospital-library.css?build=locked22">
 <script src="hospital-films.js?build=approved-library1"></script>
@@ -1072,7 +1076,7 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:1rem}
 
 <link rel="stylesheet" href="onboarding.css?build=20261216b">
 <script src="onboarding.js?build=closet2"></script>
-<link rel="stylesheet" href="orientation/guide.css?v=nav4"><script src="orientation/guide.js?build=nav4"></script><script src="page-return.js?v=1"></script><script src="site-back.js"></script>
+<link rel="stylesheet" href="orientation/guide.css?v=child10"><script src="orientation/guide.js?build=child10"></script><script src="page-return.js?v=1"></script><script src="site-back.js"></script>
 <link rel="stylesheet" href="site-back.css">
 <link rel="stylesheet" href="welcome.css?build=welcome-larger2">
 <script src="welcome.js?build=logo3"></script>
@@ -1098,7 +1102,10 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:1rem}
   </span>
  </a>
 </div>
-<footer id="ft" tabindex="-1"></footer>
+<footer id="ft" tabindex="-1">
+ <div class="uns-footer-rights"><strong id="ft-rights"></strong><span id="ft-credit"></span></div>
+ <div id="ft-disclaimer"></div>
+</footer>
 <script src="theme.js?build=theme-menu1"></script>
 
 
@@ -1331,7 +1338,7 @@ function renderTh(){
 function keepUi(){try{localStorage.setItem('uns_language',ST.lang);localStorage.setItem('uns_motion',ST.rm?'1':'0')}catch{}}
 function readUi(){try{ST.lang=localStorage.getItem('uns_language')==='en'?'en':'ar';ST.rm=localStorage.getItem('uns_motion')==='1';document.body.classList.toggle('rm',ST.rm);ST.theme=thLoad(ST.theme)}catch{}}
 readUi();addEventListener('pageshow',e=>{if(e.persisted){const old=[ST.lang,ST.rm,ST.theme].join();readUi();if(old!==[ST.lang,ST.rm,ST.theme].join())R()}});
-function R(){deviceLoadChild();renderTh();$('#garden-site-name').textContent=ST.lang==='ar'?'أُنس':'UNS';$('#garden-brand').title=studioWords('بداية الموقع','Site welcome');document.documentElement.lang=ST.lang;document.documentElement.dir=ST.lang==='ar'?'rtl':'ltr';$('#lg').textContent=t('lang');$('#rm').textContent=t('rm');$('#rm').setAttribute('aria-pressed',ST.rm);$('#top').innerHTML=nav();$('#ft').textContent=['nurse','care','onb','landing'].includes(ST.view)
+function R(){deviceLoadChild();renderTh();$('#garden-site-name').textContent=ST.lang==='ar'?'أُنس':'UNS';$('#garden-brand').title=studioWords('بداية الموقع','Site welcome');document.documentElement.lang=ST.lang;document.documentElement.dir=ST.lang==='ar'?'rtl':'ltr';$('#lg').textContent=t('lang');$('#rm').textContent=t('rm');$('#rm').setAttribute('aria-pressed',ST.rm);$('#top').innerHTML=nav();$('#ft-rights').textContent=studioWords('جميع الحقوق محفوظة © أُنس','All rights reserved © UNS');$('#ft-credit').textContent=studioWords('التطوير والتصميم من قبل شهد حسن','Developed and designed by shahd hassan');$('#ft-disclaimer').textContent=['nurse','care','onb','landing'].includes(ST.view)
  ? studioWords('أُنس رفيق تعليمي وداعم، ولا يحلّ محلّ الفريق الصحي.','Uns is an educational companion and does not replace your care team.')
  : t('about');
 const mainView=['match','mem','puzzle','pzplay','album','color','star','wish','people','happy','star-together','chess','five-line'].includes(ST.view)?V[ST.view]()+compBubble():compBubble()+V[ST.view]();$('#app').innerHTML=feelReturnBanner()+gameNav()+mainView+skillStrip()+taskBar();hospitalMediaMount();if(ST.view==='puzzle')$('#pz-scenes').scrollLeft=G.pc.galleryScroll||0;dtSync();if(ST.view==='star')spInit();revShow();if(ST.view==='draw')initCanvas();if(ST.view==='color')paintMount();if(ST.view==='health'&&ST.step===1)initBody();if(ST.view==='petcare')petRoomMount();if(ST.view==='feel'&&feelBreathSession)feelBreathMount();siteHistoryRender()}
@@ -4504,6 +4511,9 @@ if(window.unsFamilyDemo&&ST.view==='care'){
  });
  code.value=fictional.code;
  redeem();
+ guideDemoTarget();
+}else if(window.unsFamilyDemo&&ST.view==='nurse'){
+ guideDemoTarget();
 }else if(!window.unsFamilyDemo)linkInit().then(()=>R());
 </script>
 </body></html>

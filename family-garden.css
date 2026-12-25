@@ -268,3 +268,24 @@ body:has(#app>.family-gate) #uns-mail img{width:58px;height:58px}
  #app .family-gate .family-code-form>details{margin-top:0}
  body:has(#app>.family-gate) #uns-mail a{padding:12px}
 }
+
+/* Parents entry: preserve the exact original aspect ratio, without stretching or
+   cropping. The guide stays with the introduction rather than below a huge image. */
+#app .family-gate .family-entry-cover{
+ grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+ grid-template-areas:"copy art" "guide art";
+ align-items:center;align-content:center;gap:14px clamp(20px,4vw,48px);
+ padding:clamp(18px,3vw,36px);border-radius:26px;
+}
+#app .family-gate .family-entry-cover>.family-entry-copy{grid-area:copy;min-width:0;padding:0;gap:12px;align-self:end}
+#app .family-gate .family-entry-cover>.family-entry-art{
+ grid-area:art;display:block;width:100%;height:auto;aspect-ratio:3/2;max-width:460px;
+ min-height:0;max-height:none;min-block-size:0;max-block-size:none;object-fit:contain;
+ object-position:center;justify-self:center;align-self:center;border-radius:18px;background:transparent;
+}
+#app .family-gate .family-entry-cover>button.uns-guide{grid-area:guide;align-self:start;margin:0;max-width:none}
+@media(max-width:760px){
+ #app .family-gate .family-entry-cover{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "art" "guide";gap:14px;padding:18px}
+ #app .family-gate .family-entry-cover>.family-entry-art{width:min(100%,300px);max-width:300px;height:auto}
+ #app .family-gate .family-entry-cover>.family-entry-copy{padding:0}
+}

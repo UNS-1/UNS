@@ -87,6 +87,29 @@ def check_site(browser, base):
                 if overflow > 2:
                     print(f"::warning::{name} / {route}: {overflow}px of horizontal overflow")
 
+                expect(page.locator("#ft-rights")).to_contain_text("جميع الحقوق محفوظة")
+                expect(page.locator("#ft-credit")).to_contain_text("شهد حسن")
+                if route in {"home","care","nurse"}:
+                    page.evaluate("document.fonts.ready")
+                    page.locator("#app .uns-guide").click()
+                    guide=page.locator("#uns-screen")
+                    expect(guide).to_be_visible()
+                    frame=guide.bounding_box()
+                    footer=guide.locator(".guide-controls").bounding_box()
+                    total={"home":10,"care":8,"nurse":9}[route]
+                    for step in range(total):
+                        expect(guide.locator(".guide-try").first).to_be_enabled()
+                        r=guide.bounding_box()
+                        f=guide.locator(".guide-controls").bounding_box()
+                        assert all(abs(r[k]-frame[k])<=2 for k in ("x","y","width","height")), (name,route,step,"window changed")
+                        assert all(abs(f[k]-footer[k])<=2 for k in ("x","y","width","height")), (name,route,step,"footer changed")
+                        if step<total-1:
+                            guide.locator(".guide-next").click()
+                    guide.locator(".guide-prev").click()
+                    guide.locator(".guide-close").click()
+                    expect(guide).to_have_count(0)
+                    assert not errors, f"{name} / {route} guide: {errors}"
+
             print(f"{name}: {len(PUBLIC_ROUTES)} routes passed")
 
         page.goto(f"{base}#home", wait_until="domcontentloaded")
@@ -94,6 +117,8 @@ def check_site(browser, base):
         page.locator('[data-do="lang"]').click()
         expect(page.locator("html")).to_have_attribute("lang", "en")
         expect(page.locator("html")).to_have_attribute("dir", "ltr")
+        expect(page.locator("#ft-rights")).to_contain_text("All rights reserved")
+        expect(page.locator("#ft-credit")).to_contain_text("shahd hassan")
         page.locator('[data-do="lang"]').click()
         page.keyboard.press("Escape")
         expect(page.locator("html")).to_have_attribute("lang", "ar")
