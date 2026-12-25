@@ -222,8 +222,6 @@ body.rm .feel-room-picture.warmed img { animation: none; }
 .feel-music-controls label { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; }
 .feel-music-controls input { width: 90px; accent-color: var(--feel-accent); min-height: 32px; }
 
-.feel-audio-groups { display: grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
-.feel-audio-groups button { font-size:.96rem; }
 .feel-music-track > span:nth-last-child(2) { flex: 1; min-width: 0; }
 .feel-nature-icon { flex:0 0 43px; width:43px; height:43px; object-fit:contain; }
 .feel-music-current { color:var(--feel-ink); font-size:.93rem; margin:1px 0; font-weight:800; }
@@ -231,3 +229,6 @@ body.rm .feel-room-picture.warmed img { animation: none; }
 .feel-audio-credits summary { width:fit-content; padding-block:5px; }
 .feel-audio-credits p,.feel-audio-credits ul { margin:3px 0 7px; }
 .feel-audio-credits a { color:var(--feel-plum); }
+
+/* Two columns on sufficiently wide panels; a comfortable single list on small screens. */
+@media(min-width:1100px){.feel-music-list{grid-template-columns:repeat(2,minmax(0,1fr))}.feel-support-room .feel-music-track{min-height:76px}}

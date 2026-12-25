@@ -9,6 +9,7 @@ function preview(){
  const words=$('words').value.trim();
  $('meter').textContent=$('words').value.length+' / 160';
  $('preview').textContent=custom?(words||'كلماتك رح تظهر هون…'):$('first').value+'، '+$('last').value+'!';
+ const name=$('public-name').value.trim();$('preview-name').textContent=name;$('preview-name').hidden=!name;
  $('post').disabled=posting||(custom&&!words);
  $('info').textContent='';
 }
@@ -17,19 +18,20 @@ function switchMode(m){
  $('write').setAttribute('aria-pressed',m);$('ready').setAttribute('aria-pressed',!m);
  preview()
 }
-$('words').oninput=preview;$('write').onclick=()=>switchMode(true);$('ready').onclick=()=>switchMode(false);
+$('words').oninput=preview;$('public-name').oninput=preview;$('write').onclick=()=>switchMode(true);$('ready').onclick=()=>switchMode(false);
 for(const [id,list] of [['first',A],['last',B]]){for(const t of list)$(id).add(new Option(t,t));$(id).onchange=preview}preview();
 const art=['buddy-art/star','feel-art/support-story','daily-art/puzzle','feel-art/reason-dream','wish-art/write','daily-art/planner'];
 let version=0;
 async function reload(){
  const v=++version;
- try{const all=await rpc('uns_wall_reviewed',{visitor_id});if(version!==v)return;
+ if(feedbackPreview){$('none').textContent='معاينة فقط — لا تعرض الرسائل الحقيقية.';return}
+ try{const all=await rpc('uns_wall_named_reviewed',{visitor_id});if(version!==v)return;
  board.replaceChildren();$('none').textContent=all.length?'':'البريد بانتظار أول كلمة لطيفة. ابدأ ببطاقتك!';
  all.forEach((r,i)=>{
  const card=document.createElement('div');card.className='letter';
  card.innerHTML='<img alt=""><p></p><button type="button"></button>';
  card.querySelector('img').src=art[parseInt(r.letter_id[0],16)%art.length]+'.webp';
- card.querySelector('p').dir='auto';card.querySelector('p').textContent=r.body;
+ card.querySelector('p').dir='auto';card.querySelector('p').textContent=r.body;if(r.sender_name){const author=document.createElement('small');author.className='feedback-author';author.textContent=r.sender_name;author.dir='auto';card.append(author)}
  if(r.reviewed_by){const label=document.createElement('small');label.textContent='تمت المراجعة من قبل '+r.reviewed_by;card.append(label)}
  const btn=card.querySelector('button');
  function star(){btn.setAttribute('aria-pressed',r.starred);btn.textContent=(r.starred?'★':'☆')+'  '+r.stars;btn.setAttribute('aria-label',(r.starred?'إزالة نجمتي':'أضف نجمة')+' · '+r.stars)}
@@ -45,16 +47,19 @@ const reasons={
 };
 $('post').onclick=async()=>{
  if(posting)return;
+ const sender_name=feedbackName('public-name');
+ if(sender_name===null){$('info').textContent='اكتب الاسم بحروف فقط.';return}
+ if(feedbackPreview){$('info').textContent='معاينة فقط — لم تُنشر الرسالة أو الاسم.';return}
  posting=true;
- const controls=['write','ready','words','first','last','post'];
+ const controls=['write','ready','words','first','last','public-name','post'];
  controls.forEach(id=>$(id).disabled=true);
  $('info').textContent='لحظة، نفحص البطاقة…';
  try{
  const body=$('preview').textContent;
- const result=custom?await rpc('uns_write_letter',{body}):await rpc('uns_offer_thanks',{body,feeling:''});
- if(result==='pending'){$('words').value='';preview();$('info').textContent='وصل تعليقك للمراجعة. لن يظهر للآخرين إلا بعد موافقة فريق أُنس.';return}
- if(custom&&result!=='ok'){$('info').textContent=reasons[result]||'تعذّر نشر النص. جرّب تعديله.';return}
- if(custom)$('words').value='';
+ const result=sender_name?await rpc(custom?'uns_write_named_letter':'uns_offer_named_thanks',{body,sender_name}):custom?await rpc('uns_write_letter',{body}):await rpc('uns_offer_thanks',{body,feeling:''});
+ if(result==='pending'){$('words').value='';$('public-name').value='';preview();$('info').textContent='وصل تعليقك للمراجعة. لن يظهر للآخرين إلا بعد موافقة فريق أُنس.';return}
+ if((custom||sender_name)&&result!=='ok'){$('info').textContent=reasons[result]||'تعذّر نشر النص. جرّب تعديله.';return}
+ if(custom)$('words').value='';$('public-name').value='';
  preview();$('info').textContent='نُشرت بطاقتك في بريد المجتمع ✦';await reload()
  }catch{$('info').textContent='لم نتأكّد من النشر. حدّث البطاقات قبل إعادة المحاولة.'}
  finally{posting=false;controls.forEach(id=>$(id).disabled=false);$('post').disabled=custom&&!$('words').value.trim()}

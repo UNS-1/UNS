@@ -22,30 +22,34 @@ button,textarea{font:inherit;color:inherit}button{background:#fff;border:1px sol
 <div id="wall" hidden><header><div><h1>كلمة منك تفرّح غيرك</h1><p>اكتب بطريقتك أو اختر عبارات جاهزة، وأضف نجمة للبطاقات اللي حبيتها.</p></div><img src="people-art/living-room.webp" alt=""></header>
 <div id="compose"><div><div class="switch"><button id="write" aria-pressed="true">بكلماتي</button><button id="ready" aria-pressed="false">عبارات جاهزة</button></div>
 <div id="own"><label for="words">شو بتحب تحكي لمجتمع أُنس؟</label><textarea id="words" maxlength="160" rows="3" dir="auto" placeholder="حبيت لعبة الذاكرة مع أختي…"></textarea><div id="meter" dir="ltr">0 / 160</div></div>
-<div id="templates" hidden><label for="first">بماذا تبدأ؟</label><select id="first"></select><label for="last">اختر ختامًا لطيفًا</label><select id="last"></select></div><small>التعليق المناسب يُنشر فورًا. عند الشكّ، يبقى مخفيًا حتى يوافق عليه فريق أُنس. تجنّب الأسماء والأرقام والتفاصيل الصحية. للملاحظات الخاصة، اختر البريد الخاص.</small></div>
-<div class="letter"><img src="wish-art/write.webp" alt=""><small>هكذا ستظهر بطاقتك</small><p dir="auto" id="preview"></p><button id="post">نشر للجميع</button><span id="info" role="status"></span></div></div>
+<div id="templates" hidden><label for="first">بماذا تبدأ؟</label><select id="first"></select><label for="last">اختر ختامًا لطيفًا</label><select id="last"></select></div><div class="feedback-name"><label for="public-name">الاسم <small>اختياري</small></label><input id="public-name" maxlength="40" autocomplete="off" dir="auto"><small>إذا كتبته سيظهر مع بطاقتك للعامة بعد مراجعتها. تجنّب الاسم الكامل ومعلومات التواصل.</small></div><small>التعليق المناسب يُنشر فورًا. عند الشكّ، يبقى مخفيًا حتى يوافق عليه فريق أُنس. تجنّب الأرقام والتفاصيل الصحية ومعلومات التواصل. للملاحظات الخاصة، اختر البريد الخاص.</small></div>
+<div class="letter"><img src="wish-art/write.webp" alt=""><small>هكذا ستظهر بطاقتك</small><p dir="auto" id="preview"></p><small id="preview-name" hidden dir="auto"></small><button id="post">نشر للجميع</button><span id="info" role="status"></span></div></div>
 <div class="head"><h2>بطاقات المجتمع</h2><button id="reload">تحديث</button></div><p id="none" role="status">نجهّز البطاقات…</p><div id="board"></div></div>
 <main hidden><aside><article><h1>البريد الخاص</h1><p>شو حبيت؟ وشو بتحب نغيّر؟<br>رسالتك بتساعدنا نطوّر أُنس.</p></article><img src="people-art/reading-letter.webp" alt=""></aside>
 <section><form><h2>كيف كانت تجربتك؟</h2>
 <div class="row" id="mood"><button type="button" value="love"><img src="feel-art/support-hug.webp">حبيتها</button><button type="button" value="ok"><img src="buddy-art/star.webp">منيحة</button><button type="button" value="hard"><img src="daily-art/puzzle.webp">واجهت صعوبة</button></div>
 <b>نوع الرسالة</b> <small>اختياري</small>
 <div class="row" id="topic"><button type="button" value="idea">عندي فكرة</button><button type="button" value="thanks">كلمة شكر</button><button type="button" value="issue">في مشكلة</button></div>
-<label for="msg">رسالتك لفريق أُنس</label>
+<div class="feedback-name"><label for="private-name">الاسم <small>اختياري</small></label><input id="private-name" maxlength="40" autocomplete="off" dir="auto"><small>يظهر الاسم لفريق أُنس فقط.</small></div><label for="msg">رسالتك لفريق أُنس</label>
 <textarea id="msg" rows="3" maxlength="400" placeholder="ممكن تكتفي باختيار شعورك فوق"></textarea>
-<small>الرسالة خاصة بفريق أُنس. تجنّب الأسماء والمعلومات الصحية وأكواد الدخول. للمساعدة الطبية، احكِ مع فريق الرعاية مباشرة.</small>
+<small>الرسالة خاصة بفريق أُنس. تجنّب المعلومات الصحية وأكواد الدخول ومعلومات التواصل. للمساعدة الطبية، احكِ مع فريق الرعاية مباشرة.</small>
 <footer><button id="send">إرسال الرسالة ✦</button><small id="count" dir="ltr">0 / 400</small></footer><p id="status" role="alert"></p></form>
 <div id="done" tabindex="-1" hidden><img src="wish-art/post-scarf.webp" alt=""><h2>وصلتنا رسالتك!</h2><p>شكرًا لأنك ساعدتنا نطوّر أُنس.</p><label for="receipt">احتفظ برمز المتابعة لقراءة الرد</label><input id="receipt" dir="ltr" readonly><button type="button" id="copy-receipt">نسخ الرمز</button><button id="again">رسالة أخرى</button></div>
 <details id="reply-check"><summary>اقرأ الرد على رسالتك</summary>
 <form id="reply-form"><label for="reply-code">رمز المتابعة</label><input id="reply-code" dir="ltr" required maxlength="36" autocomplete="off" spellcheck="false"><button type="submit">عرض الرد</button><p id="reply-result" role="status" dir="auto" style="white-space:pre-wrap;overflow-wrap:anywhere"></p></form>
 </details></section></main>
-<link rel="stylesheet" href="feedback-layout.css?v=6"><script src="mail-config.js"></script><script>
+<link rel="stylesheet" href="feedback-layout.css?v=names1"><script src="mail-config.js"></script><script>
 const $=id=>document.getElementById(id),form=document.querySelector('form'),picks={mood:'',topic:''};
+const feedbackPreview=UNS_MAIL_CONFIG.url==='https://uns-preview.invalid'&&(/\.chatgpt\.site$/.test(location.hostname)||['localhost','127.0.0.1'].includes(location.hostname));
+function feedbackName(id){const value=$(id).value.trim().replace(/\s+/g,' ');return !value||(/^[\p{L}\p{M} '’-]{1,40}$/u.test(value))?value:null}
+
 function choose(id,v){picks[id]=v;for(const b of $(id).children)b.setAttribute('aria-pressed',b.value===v);$('status').textContent='';$('msg').placeholder=({idea:'شو بتحب نضيف؟',thanks:'شو أكتر إشي عجبك؟',issue:'وين واجهت الصعوبة؟ وشو صار؟'})[picks.topic]||'ممكن تكتفي باختيار شعورك فوق'}
 for(const id in picks){choose(id,'');for(const b of $(id).children)b.onclick=()=>choose(id,picks[id]===b.value?'':b.value)}
 $('msg').oninput=()=>$('count').textContent=$('msg').value.length+' / 400';
-form.onsubmit=async e=>{e.preventDefault();const message=$('msg').value.trim();if(!message&&!picks.mood){$('status').textContent='اختار شعورك أو اكتب رسالة قصيرة.';return}
+form.onsubmit=async e=>{e.preventDefault();const message=$('msg').value.trim(),sender_name=feedbackName('private-name');if(sender_name===null){$('status').textContent='اكتب الاسم بحروف فقط.';return}if(!message&&!picks.mood){$('status').textContent='اختار شعورك أو اكتب رسالة قصيرة.';return}
 $('send').disabled=true;
-try{const r=await fetch(UNS_MAIL_CONFIG.url+'/rest/v1/rpc/uns_send_private_with_receipt',{method:'POST',headers:{apikey:UNS_MAIL_CONFIG.key,'Content-Type':'application/json'},body:JSON.stringify({...picks,message}),signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();$('receipt').value=await r.json();$('copy-receipt').textContent='نسخ الرمز';$('reply-code').value=$('receipt').value;form.reset();$('msg').oninput();choose('mood','');choose('topic','');form.hidden=true;$('done').hidden=false;$('done').focus()}catch{$('status').textContent='ما تأكّدنا من وصول الرسالة. جرّب مرة ثانية.'}finally{$('send').disabled=false}};
+if(feedbackPreview){$('status').textContent='معاينة فقط — لم تُرسل الرسالة أو الاسم.';$('send').disabled=false;return}
+try{const endpoint=sender_name?'uns_send_named_private_with_receipt':'uns_send_private_with_receipt';const r=await fetch(UNS_MAIL_CONFIG.url+'/rest/v1/rpc/'+endpoint,{method:'POST',headers:{apikey:UNS_MAIL_CONFIG.key,'Content-Type':'application/json'},body:JSON.stringify({...picks,message,...(sender_name?{sender_name}:{})}),signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();$('receipt').value=await r.json();$('copy-receipt').textContent='نسخ الرمز';$('reply-code').value=$('receipt').value;form.reset();$('msg').oninput();choose('mood','');choose('topic','');form.hidden=true;$('done').hidden=false;$('done').focus()}catch{$('status').textContent='ما تأكّدنا من وصول الرسالة. جرّب مرة ثانية.'}finally{$('send').disabled=false}};
 $('copy-receipt').onclick=async()=>{
  try{await navigator.clipboard.writeText($('receipt').value);$('copy-receipt').textContent='تم النسخ'}
  catch{$('receipt').select()}
@@ -68,4 +72,4 @@ $('reply-form').onsubmit=async e=>{
  finally{button.disabled=false}
 };
 $('again').onclick=()=>{$('done').hidden=true;form.hidden=false;$('mood').firstElementChild.focus()};
-</script><script src="community.js?v=templates2"></script><link rel="stylesheet" href="shared-bar.css"><script src="page-return.js?v=1"></script><script src="shared-bar.js?v=header9"></script><script src="visit-counter.js?v=2"></script></html>
+</script><script src="community.js?v=names1"></script><link rel="stylesheet" href="shared-bar.css"><script src="page-return.js?v=1"></script><script src="shared-bar.js?v=names1"></script><script src="visit-counter.js?v=2"></script></html>
