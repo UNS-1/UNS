@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="robots" content="noindex,nofollow">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://gfbmkaelbdekoqsoetyr.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+ <title>أُنس — إحصائيات الزيارات</title>
+ <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="fonts/fonts.css">
+ <link rel="stylesheet" href="analytics.css?build=1">
+</head>
+<body>
+ <header class="stats-header"><div class="stats-brand"><img src="buddy-art/star.webp" alt="" width="42" height="42"><div><b data-i18n="brand">أُنس</b><small data-i18n="admin">لوحة الإدارة</small></div></div><div class="stats-tools"><a href="app.html" id="stats-back" data-i18n="back">العودة للحساب</a><button type="button" id="stats-language">English</button></div></header>
+ <main>
+  <div class="stats-heading"><div><h1 data-i18n="title">إحصائيات الزيارات</h1><p data-i18n="subtitle">متابعة إجمالي الزيارات للموقع، بدون معلومات تعريفية.</p></div><button type="button" id="stats-refresh" class="stats-primary" hidden data-i18n="refresh">تحديث</button></div>
+  <div id="stats-status" class="stats-status" role="status"></div>
+  <section id="stats-data" hidden>
+   <div class="stats-grid">
+    <article class="stats-card stats-total"><span data-i18n="total">إجمالي الزيارات</span><strong id="stats-total">—</strong><small id="stats-since"></small></article>
+    <article class="stats-card stats-browser"><span data-i18n="browsers">الأجهزة (متصفحات تقريبية)</span><strong id="stats-browsers">—</strong><small data-i18n="browserHint">منذ تفعيل العدّاد</small></article>
+    <article class="stats-card"><span data-i18n="today">زيارات اليوم</span><strong id="stats-today">—</strong></article>
+    <article class="stats-card"><span data-i18n="week">آخر 7 أيام</span><strong id="stats-week">—</strong></article>
+    <article class="stats-card"><span data-i18n="month">آخر 30 يومًا</span><strong id="stats-month">—</strong></article>
+   </div>
+   <section class="stats-chart-box" aria-labelledby="chart-title">
+    <div class="stats-chart-head"><div><h2 id="chart-title" data-i18n="chart">الزيارات حسب اليوم</h2><small data-i18n="timezone">بتوقيت عمّان</small></div><div class="stats-segment" role="group" aria-label="الفترة"><button type="button" data-period="7" aria-pressed="true" data-i18n="week">آخر 7 أيام</button><button type="button" data-period="30" aria-pressed="false" data-i18n="month">آخر 30 يومًا</button></div></div>
+    <div id="stats-bars" class="stats-bars" role="img" aria-label="الزيارات حسب اليوم"></div>
+    <details class="stats-table"><summary data-i18n="table">عرض الأرقام بالتفصيل</summary><table><thead><tr><th data-i18n="date">التاريخ</th><th data-i18n="visits">الزيارات</th></tr></thead><tbody id="stats-rows"></tbody></table></details>
+   </section>
+   <aside class="stats-note"><h2 data-i18n="method">كيف نحسب الزيارات؟</h2><p data-i18n="methodText">كل فتح أو تحديث للصفحة يُحتسب زيارة جديدة؛ الرقم ليس عدد أشخاص فريدين ولا يشمل ما قبل تفعيل العدّاد.</p></aside>
+  </section>
+ </main>
+ <footer data-i18n="credit">جميع الحقوق محفوظة © أُنس · التطوير والتصميم من قبل شهد حسن</footer>
+ <script src="supabase.js"></script><script src="config.js"></script><script src="analytics.js?build=1"></script>
+</body></html>

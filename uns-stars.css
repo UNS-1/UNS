@@ -56,3 +56,9 @@
 .us-team-login{display:inline-block;padding:10px 22px;border-radius:16px;background:var(--garden-wash);color:var(--garden-accent);font-weight:700;border:1px solid var(--garden-line)}
 
 #app .us-pile img{width:94%;max-width:94%}
+
+/* Aggregate visit total: a compact read-only row in the existing menu. */
+#unsSide .us-visit-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;margin:9px 0 12px;background:var(--garden-wash);border:1px solid var(--garden-line);border-radius:15px;color:var(--garden-accent)}
+#unsSide .us-visit-card span{display:block;font-weight:700;font-size:19px;line-height:1.4}
+#unsSide .us-visit-card small{display:block;color:var(--garden-ink);font-size:13px;line-height:1.4;font-weight:400}
+#unsSide .us-visit-card strong{font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:end}

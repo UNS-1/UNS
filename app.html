@@ -25,6 +25,7 @@ button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}button.on{back
 input,select{width:100%;font:inherit;padding:10px;border-radius:14px;border:2px solid var(--lav);background:var(--card);color:var(--tx);margin:6px 0}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.ok{background:var(--mint)}.warn{background:var(--peach)}.err{background:var(--pink)}
 .code{font:700 30px/1.2 monospace;letter-spacing:3px;direction:ltr;text-align:center;padding:14px;background:var(--lav);border-radius:14px;margin:8px 0}
+ .analytics-entry{display:inline-block;padding:10px 16px;border-radius:12px;background:var(--ac);color:white;font-weight:700;text-decoration:none}
 small{opacity:.85}footer{text-align:center;font-size:0.875rem;padding:16px;opacity:.85}
 
 </style>
@@ -82,7 +83,7 @@ function R(){renderTh();document.documentElement.lang=S.lang;document.documentEl
   return;
  }
  $('#so').hidden=!S.user;$('#so').textContent=t('so');
- $('#app').innerHTML=(S.msg?`<p class="card ok" role="status">${esc(S.msg)}</p>`:'')+(S.err?`<p class="card err" role="alert">${esc(S.err)}</p>`:'')+(!S.user?authV():!S.prof?'':({caregiver:careV,nurse:nurseV,admin:()=>S.aal==='aal2'?`<div class="card">${t('adm')}</div>`:mfaV(),child:()=>`<div class="card">${t('chd')}</div>`}[S.prof.role]||careV)());if(!S.user)capInit()}
+ $('#app').innerHTML=(S.msg?`<p class="card ok" role="status">${esc(S.msg)}</p>`:'')+(S.err?`<p class="card err" role="alert">${esc(S.err)}</p>`:'')+(!S.user?authV():!S.prof?'':({caregiver:careV,nurse:nurseV,admin:()=>S.aal==='aal2'?`<div class="card"><h2>${S.lang==='ar'?'إحصائيات أُنس':'UNS statistics'}</h2><p>${S.lang==='ar'?'عدد الزيارات الإجمالي، من دون معلومات تعريفية.':'Aggregate visits, without identifying information.'}</p><a href="analytics.html" class="analytics-entry">${S.lang==='ar'?'فتح لوحة الزيارات':'Open visit dashboard'}</a></div><div class="card">${t('adm')}</div>`:mfaV(),child:()=>`<div class="card">${t('chd')}</div>`}[S.prof.role]||careV)());if(!S.user)capInit()}
 function say(m,e){S.msg=m||'';S.err=e||'';R()}
 function authV(){const up=S.mode==='up';return`<div class="card"><div class="row"><button class="${up?'':'on'}" onclick="S.mode='in';say()">${t('signin')}</button><button class="${up?'on':''}" onclick="S.mode='up';say()">${t('signup')}</button></div>
 ${up?`<p><b>${t('iam')}</b></p><div class="row" role="group" aria-label="${t('iam')}"><button class="${S.want==='caregiver'?'on':''}" aria-pressed="${S.want==='caregiver'}" onclick="S.want='caregiver';say()">${t('w_care')}</button><button class="${S.want==='nurse'?'on':''}" aria-pressed="${S.want==='nurse'}" onclick="S.want='nurse';say()">${t('w_nurse')}</button></div><label>${t('name')}<input id="nm" maxlength="60" autocomplete="name"></label>`:''}<label>${t('email')}<input id="em" type="email" dir="ltr" autocomplete="email"></label><label>${t('pw')}<input id="pw" type="password" autocomplete="${up?'new-password':'current-password'}"></label>${CK?'<div id="cap"></div>':''}
@@ -134,4 +135,4 @@ async function verifyMfa(){let fid=S.mf&&S.mf.id;if(!fid){const f=await sb.auth.
  const{error}=await sb.auth.mfa.challengeAndVerify({factorId:fid,code:($('#mc').value||'').trim()});if(error)return say('',t('mfa_bad'));S.mf=null;await loadAll();say()}
 // ---- start
 (async()=>{if(!sb)return R();try{const{data}=await sb.auth.getSession();if(data.session){S.user=data.session.user;await loadAll()}}catch(e){}R()})();
-</script><link rel="stylesheet" href="shared-bar.css"><script src="page-return.js?v=1"></script><script src="shared-bar.js?v=header9"></script><script>document.addEventListener("uns-language",()=>{S.lang=document.documentElement.lang;R()});</script></body></html>
+</script><link rel="stylesheet" href="shared-bar.css"><script src="page-return.js?v=1"></script><script src="shared-bar.js?v=header9"></script><script>document.addEventListener("uns-language",()=>{S.lang=document.documentElement.lang;R()});</script><script src="visit-counter.js?v=2"></script></body></html>
