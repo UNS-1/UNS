@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {eligible,record,getTotal,KEY,BROWSER_KEY}=require('../visit-counter');
+const {eligible,record,getTotal,BROWSER_KEY}=require('../visit-counter');
 const {normalize,demoData}=require('../analytics');
 const store=()=>{const m=new Map();return {getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)}};
 (async()=>{
@@ -10,16 +10,14 @@ const store=()=>{const m=new Map();return {getItem:k=>m.get(k)||null,setItem:(k,
  assert.equal(eligible(loc,true,false),false);assert.equal(eligible(loc,false,true),false);
  const calls=[],browserStorage=store();
  const env={location:loc,demo:false,webdriver:false,config:{url:'https://unit-test.example',key:'public-key-test'},visibility:()=> 'visible',storage:store(),browserStorage,fetch:async(u,o)=>{calls.push([u,o]);return {ok:true}}};
- assert.equal(await record(env),true);assert.equal(await record(env),false);assert.equal(calls.length,1);
+ assert.equal(await record(env),true);assert.equal(await record(env),true);assert.equal(calls.length,2);
  assert.deepEqual(JSON.parse(calls[0][1].body),{is_first_browser:true});assert.equal(calls[0][1].credentials,'omit');assert.equal(calls[0][1].referrerPolicy,'no-referrer');
- assert.equal(await record({...env,storage:store()}),true);assert.deepEqual(JSON.parse(calls[1][1].body),{is_first_browser:false});
+ assert.equal(await record({...env,storage:store()}),true);assert.deepEqual(JSON.parse(calls[2][1].body),{is_first_browser:false});
  const fresh={...env,storage:store(),browserStorage:store(),fetch:async()=>({ok:false})};
- assert.equal(await record(fresh),false);assert.equal(fresh.storage.getItem(KEY),null);assert.equal(fresh.browserStorage.getItem(BROWSER_KEY),null);
+ assert.equal(await record(fresh),false);assert.equal(fresh.browserStorage.getItem(BROWSER_KEY),null);
  assert.equal(await record({...env,storage:store(),visibility:()=> 'hidden'}),false);
- const clock=1700000000000, timed={...env,storage:store(),now:()=>clock};
- assert.equal(await record(timed),true);
- assert.equal(await record({...timed,now:()=>clock+1000}),false);
- assert.equal(await record({...timed,now:()=>clock+31*60*1000}),true);
+ // Runtime installs one attempt per loaded document; a fresh page load calls record again.
+ assert.equal(await record({...env,storage:store()}),true);
  assert.deepEqual(JSON.parse(calls.at(-1)[1].body),{is_first_browser:false});
  assert.deepEqual(await getTotal({...env,location:new URL('https://uns-next-preview.nexus-ai-tec-2735.chatgpt.site/'),config:{url:'https://uns-preview.invalid'}}),{total:126,demo:true});
  let called=false;assert.deepEqual(await getTotal({...env,fetch:async(u,o)=>{called=true;assert.ok(u.endsWith('/uns_visit_total'));assert.equal(o.body,'{}');return {ok:true,json:async()=>37}}}),{total:37,demo:false});assert.ok(called);
