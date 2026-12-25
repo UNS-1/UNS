@@ -7,6 +7,37 @@ const storageFor=k=>k.endsWith('-code-verifier')?localStorage:transient;
 const storage={getItem:k=>storageFor(k).getItem(k),setItem:(k,v)=>storageFor(k).setItem(k,v),removeItem:k=>storageFor(k).removeItem(k)};
 const db=supabase.createClient(UNS_MAIL_CONFIG.url,UNS_MAIL_CONFIG.key,{auth:{storageKey:'uns-owner-inbox',storage,flowType:'pkce',detectSessionInUrl:false}});
 let owner=false;
+const previewAnalytics=UNS_MAIL_CONFIG.url==='https://uns-preview.invalid'&&
+ (/\.chatgpt\.site$/.test(location.hostname)||['localhost','127.0.0.1'].includes(location.hostname))&&
+ new URLSearchParams(location.search).get('previewAnalytics')==='1';
+const statsDialog=$('team-stats-dialog'),statsFrame=$('team-stats-frame'),statsButton=$('team-visits');
+let statsBusy=false;
+function closeStats(){if(statsDialog.open)statsDialog.close();statsFrame.removeAttribute('src')}
+statsDialog.addEventListener('close',()=>{statsFrame.removeAttribute('src');if(!statsButton.hidden)statsButton.focus()});
+$('team-stats-close').onclick=closeStats;
+statsButton.onclick=()=>{
+ if(!previewAnalytics&&(!active||!owner))return;
+ statsFrame.src='analytics.html?embedded=team';statsDialog.showModal();
+};
+async function updateStats(){
+ if(previewAnalytics||statsBusy||!statsDialog.open||!active||!owner)return;
+ const target=statsFrame.contentWindow,e=epoch;
+ statsBusy=true;
+ try{
+  const {data,error}=await db.rpc('uns_team_visit_summary');
+  if(!active||!owner||e!==epoch||!statsDialog.open||target!==statsFrame.contentWindow)return;
+  const status=error?(error.code==='42501'?'denied':error.code==='PGRST202'?'missing':'err'):'ok';
+  target.postMessage({type:'uns-stats-result',status,summary:status==='ok'?data:null},location.origin);
+ }catch{
+  if(active&&owner&&statsDialog.open&&e===epoch)target.postMessage({type:'uns-stats-result',status:'err'},location.origin);
+ }finally{statsBusy=false}
+}
+window.addEventListener('message',event=>{
+ if(event.origin!==location.origin||event.source!==statsFrame.contentWindow||event.data?.type!=='uns-stats-request')return;
+ updateStats();
+});
+setInterval(()=>{if(!document.hidden)updateStats()},15000);
+
 const strong=p=>p.length>=6&&p.length<=128&&/[A-Za-z\u0600-\u06ff]/.test(p)&&/[0-9]/.test(p);
 function passwordIssue(password,confirmation){
  if(password.length<6)return 'الحد الأدنى لكلمة السر ٦ خانات.';
@@ -252,7 +283,7 @@ $('export').onclick=()=>{
  const arr=[['التاريخ','النوع','التقييم','الرسالة','الحالة'],...filtered().map(r=>[date(r),r.sharing?'المجتمع':topics[r.topic],moods[r.mood],r.message,r.opened?'مقروءة':'جديدة'])];
  const csv=arr.map(row=>row.map(v=>'"'+(/^[\s\uFEFF]*[=+@-]/.test(v)?"'":'')+v.replaceAll('"','""')+'"').join(',')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));a.download='uns-feedback.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-function reset(msg){clearCode();toggleTeam(false);$('people').replaceChildren();$('identity').textContent='';$('management').hidden=true;memberIds.clear();$('ownPasswordForm').reset();$('passwordStatus').textContent='';owner=false;epoch++;active=false;rows=[];draw();main.hidden=$('out').hidden=true;form.hidden=false;$('error').textContent=msg;form.reset();$('search').value='';$('kind').value='all';only=false}
+function reset(msg){clearCode();toggleTeam(false);$('people').replaceChildren();$('identity').textContent='';$('management').hidden=true;memberIds.clear();$('ownPasswordForm').reset();$('passwordStatus').textContent='';owner=false;statsButton.hidden=true;closeStats();epoch++;active=false;rows=[];draw();main.hidden=$('out').hidden=true;form.hidden=false;$('error').textContent=msg;form.reset();$('search').value='';$('kind').value='all';only=false}
 async function refresh(){
  if(busy)return;busy=true;const e=epoch;
  try{
@@ -263,7 +294,7 @@ async function refresh(){
  showTeam(access.members);
  const batch=[];for(let i=0;;i+=250){const q=await db.from('uns_feedback').select('*').order('created_at',{ascending:false}).order('id').range(i,i+249);if(q.error)throw Error();batch.push(...q.data);if(q.data.length<250)break}
  if(e!==epoch)return;
- rows=batch;active=true;$('export').hidden=!owner;$('warn').textContent='';form.hidden=true;main.hidden=$('out').hidden=false;draw();
+ rows=batch;active=true;statsButton.hidden=!owner;if(!owner)closeStats();$('export').hidden=!owner;$('warn').textContent='';form.hidden=true;main.hidden=$('out').hidden=false;draw();
  if(owner)loadIds().then(()=>{if(active&&e===epoch)showTeam(access.members)});
  }catch{if(e===epoch)reset('تعذّر فتح الصندوق. تأكّد من الاتصال ومن تفعيل عضويتك.')}finally{busy=false}}
 $('refresh').onclick=refresh;
@@ -278,6 +309,14 @@ $('showPw').onclick=()=>{
 const requestedId=new URLSearchParams(location.search).get('id');
 if(/^\d{9}$/.test(requestedId||''))$('teamId').value=requestedId;
 form.hidden=false;
+if(previewAnalytics){
+ form.hidden=true;main.hidden=false;statsButton.hidden=false;
+ $('notice').textContent='معاينة تجريبية لواجهة الإدارة فقط — لا تعرض البريد أو الزيارات الحقيقية.';
+ for(const id of ['team-open','trust','lock','refresh','export','out','pending'])$(id).hidden=true;
+ $('title').textContent='البريد غير متاح في المعاينة';
+ for(const btn of $('mailboxes').children)btn.disabled=true;
+ $('search').disabled=$('kind').disabled=$('new').disabled=true;
+}
 form.onsubmit=async e=>{
  e.preventDefault();
  if(login.disabled)return;

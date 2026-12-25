@@ -4,15 +4,27 @@ function setupUnsStars(){
  btn.setAttribute('aria-haspopup','dialog');panel.id='unsSide';head.append(btn);document.body.append(panel);
  function fill(){
  const w=studioWords;
+ const previewTeam=window.UNS_CONFIG?.url==='https://uns-preview.invalid'&&(/\.chatgpt\.site$/.test(location.hostname)||['localhost','127.0.0.1'].includes(location.hostname));
  btn.setAttribute('aria-label',w('القائمة','Menu'));panel.setAttribute('aria-label',btn.getAttribute('aria-label'));
  panel.innerHTML=`<div class="us-line"><strong>✦ ${w('أُنس','UNS')}</strong><button aria-label="${w('إغلاق','Close')}" data-do="close">×</button></div>
  <a class="uns-menu-link" href="#who" data-do="who">${w('من نحن','About us')}</a>
- <a class="uns-menu-link" href="inbox.html">${w('دخول فريق أُنس','UNS team sign-in')}</a>
+ <a class="uns-menu-link" href="${previewTeam?'inbox.html?previewAnalytics=1':'inbox.html'}">${w('دخول فريق أُنس','UNS team sign-in')}</a>
  <button data-do="lang">${t('lang')}</button><button data-do="motion" aria-pressed="${!!ST.rm}">${t('rm')} <span>${ST.rm?'✓':''}</span></button>
+ <div class="us-visit-card"><div><span>${w('عدد الزيارات','Website visits')}</span><small data-visit-note>${w('منذ تفعيل العدّاد','Since counting began')}</small></div><strong data-visit-total aria-live="polite">—</strong></div>
  <h3>${w('ألوان الموقع','Site colours')}</h3><div class="us-swatches">${TH.map(([k,,c])=>`<button data-do="${k}" title="${t('th_'+k)}" aria-label="${t('th_'+k)}" aria-pressed="${k===ST.theme}" style="background:linear-gradient(135deg,${c[0]} 50%,${c[1]} 50%)">${k===ST.theme?'✓':''}</button>`).join('')}</div>
  `;
+ updateVisit();
  }
- fill();btn.onclick=()=>{fill();panel.showModal()};
+ function updateVisit(){
+  const value=window.UNSVisits?.current(),total=panel.querySelector('[data-visit-total]'),note=panel.querySelector('[data-visit-note]');
+  if(!total||!note)return;
+  total.textContent=Number.isSafeInteger(value?.total)?new Intl.NumberFormat(ST.lang==='ar'?'ar-JO':'en').format(value.total):'—';
+  note.textContent=value?.demo?studioWords('رقم توضيحي للمعاينة','Illustrative preview value'):studioWords('منذ تفعيل العدّاد','Since counting began');
+ }
+ fill();btn.onclick=()=>{fill();panel.showModal();window.UNSVisits?.refresh()};
+ addEventListener('uns-visit-total',updateVisit);
+ setInterval(()=>{if(panel.open&&!document.hidden)window.UNSVisits?.refresh()},15000);
+
  panel.onclick=e=>{
  const a=e.target.closest('[data-do]')?.dataset.do;
  if(!a){if(e.target===panel&&!panel.matches(':hover'))panel.close();return}

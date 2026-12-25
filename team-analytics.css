@@ -1,0 +1,10 @@
+/* Preserve the established inbox styling and add one owner-only section. */
+.mail-section-tabs{display:flex;gap:12px;align-items:stretch;margin:22px 0 12px}
+.mail-section-tabs #mailboxes{flex:2;min-width:0;margin:0}
+#team-visits{flex:1;padding:16px;background:#e5efe6;color:#365b4a;border-color:#c8dbcc;font-size:21px}
+#team-stats-dialog{padding:0;width:min(1160px,96vw);height:min(840px,94dvh);max-width:96vw;max-height:94dvh;overflow:hidden;border-radius:22px}
+#team-stats-dialog[open]{display:flex;flex-direction:column}
+.team-stats-top{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:1px solid #e6dfeb;background:#fffefa}
+.team-stats-top button{padding:2px 14px;font-size:25px}
+#team-stats-frame{width:100%;flex:1;min-height:0;border:0}
+@media(max-width:700px){.mail-section-tabs{flex-wrap:wrap;gap:8px}.mail-section-tabs #mailboxes{flex-basis:100%}#team-visits{font-size:18px;flex-basis:100%;padding:10px}#team-stats-dialog{width:98vw;max-width:98vw;height:95dvh}}
