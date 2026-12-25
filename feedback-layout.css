@@ -35,3 +35,10 @@ textarea{min-height:125px}
  #compose{padding:16px}
  .letter,#board .letter{font-size:19px}
 }
+
+.feedback-name{display:grid;gap:5px;margin:12px 0;min-width:0}
+.feedback-name label{margin:0;font-weight:800}
+.feedback-name label small{font-weight:400;margin-inline-start:6px}
+.feedback-name input{width:100%;font:inherit;padding:9px 12px;border:1px solid #ddd1ea;border-radius:12px;color:inherit;background:#fffdfa;min-width:0}
+.feedback-name small{line-height:1.45}
+.feedback-author,#preview-name{font-weight:800;overflow-wrap:anywhere;color:#675183}

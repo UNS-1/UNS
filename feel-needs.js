@@ -163,8 +163,8 @@ const FEEL_ROOM_COPY={
   ['إن رغبت، اسأل شخصًا تثق به: هل يمكن أن تحضنني؟ ويمكنك أيضًا أن تضمّ وسادتك.','If you like, ask someone you trust, “Can I have a hug?” You can also hug your pillow.']
  ],
  music:[
-  ['أصوات وموسيقى هادئة','Calm Sounds and Music'],
-  ['اختر صوتًا من الطبيعة أو مقطوعة موسيقية. يمكنك ضبط الصوت أو إيقافه في أي وقت.','Choose a nature sound or a piece of music. Adjust the volume or stop at any time.']
+  ['أصوات الطبيعة الهادئة','Calming Nature Sounds'],
+  ['اختر صوتًا من الطبيعة واستمع إليه بهدوء. يمكنك ضبط الصوت أو إيقافه في أي وقت.','Choose a nature sound and listen at your own pace. Adjust the volume or stop at any time.']
  ],
  quiet:[
   ['مساحة هادئة','A quiet space'],
@@ -193,20 +193,11 @@ const FEEL_TUNES=[
  { id:'morning-birds', group:'nature', name:['عصافير الصباح','Morning Birds'], instrument:['زقزقة هادئة في الخارج','Soft outdoor birdsong'], credit:'stephan',source:'https://commons.wikimedia.org/wiki/File:Birdsong_mild_sunny_day.ogg',license:'Public domain' },
  { id:'lake-waves', group:'nature', name:['أمواج هادئة','Quiet Waves'], instrument:['ماء عند الشاطئ','Water at the shore'], credit:'Dsw4',source:'https://commons.wikimedia.org/wiki/File:Waves.ogg',license:'Public domain' },
  { id:'small-stream', group:'nature', name:['جدول صغير','Little Stream'], instrument:['ماء يمرّ بين الحجارة','Water trickling over stones'], credit:'Dirtslayer',source:'https://commons.wikimedia.org/wiki/File:Hemlock_stream.ogg',license:'Public domain' },
- { id:'window-piano', group:'music', name:['نافذة هادئة','Quiet Window'], instrument:['بيانو ناعم','Soft piano'] },
- { id:'leaves-harp', group:'music', name:['نسيم بين الأوراق','Breeze in the Leaves'], instrument:['أوتار هادئة','Gentle plucked strings'] },
- { id:'distant-chimes', group:'music', name:['أجراس بعيدة','Distant Chimes'], instrument:['أجراس خفيفة','Soft chimes'] }
+ { id:'leaves-breeze', group:'nature', name:['نسيم الأوراق','Leafy Breeze'], instrument:['حفيف أوراق أخضر هادئ','Soft rustling leaves'], generated:true },
+ { id:'night-crickets', group:'nature', name:['أصوات المساء','Evening Crickets'], instrument:['صوت صراصير الليل من بعيد','Quiet distant crickets'], generated:true },
+ { id:'gentle-waterfall', group:'nature', name:['شلال خفيف','Gentle Waterfall'], instrument:['ماء ينساب فوق الصخور','Water cascading over rocks'], generated:true },
+ { id:'warm-fire', group:'nature', name:['دفء المخيّم','Warm Campfire'], instrument:['فرقعة حطب خفيفة','Gentle wood crackle'], generated:true }
 ];
-
-const FEEL_AUDIO_GROUPS={nature:['أصوات الطبيعة','Nature sounds'],music:['موسيقى','Music']};
-
-function feelPickAudioGroup(group){
- const room=feelSupportRoom;
- if(room?.key!=='music'||!Object.hasOwn(FEEL_AUDIO_GROUPS,group))return;
- room.audioGroup=group;
- R();
- document.querySelector(`[data-feel-audio-group="${group}"]`)?.focus();
-}
 
 function feelTime(seconds){
  const value=Math.max(0,Math.floor(Number.isFinite(seconds)?seconds:0));
@@ -220,11 +211,7 @@ function feelMusicView(room){
  const total=track?.audio.duration||0;
  const current=track?.audio.currentTime||0;
  return `<div class="feel-music-player">
- <div class="feel-audio-groups" role="group" aria-label="${feelWords('نوع الصوت','Sound category')}">
-  ${Object.entries(FEEL_AUDIO_GROUPS).map(([group,labels])=>`<button type="button" data-feel-audio-group="${group}" aria-pressed="${room.audioGroup===group}" onclick="feelPickAudioGroup('${group}')">${feelWords(...labels)}</button>`).join('')}
- </div>
  <div class="feel-music-list">${FEEL_TUNES.map((tune,index)=>{
-  if(tune.group!==room.audioGroup)return '';
   const active=track?.index===index;
   return `<button class="feel-music-track" type="button" data-feel-track="${index}" data-sound="${tune.id}" aria-pressed="${active&&!!isPlaying}" onclick="feelPlayTune(${index})">
    ${tune.group==='nature'?`<img class="feel-nature-icon" src="feel-art/audio-${tune.id}.webp" width="38" height="38" alt="">`:''}
@@ -245,11 +232,12 @@ function feelMusicView(room){
  <details class="feel-audio-credits"><summary>${feelWords('مصادر تسجيلات الطبيعة','Nature recording credits')}</summary>
  <p>${feelWords('مقتطفات ضُبطت مستوياتها وأضيفت لها بدايات ونهايات تدريجية. وخُفّفت حدّة القطرات في تسجيل المطر.','These excerpts were volume-adjusted and faded in and out. Sharp droplets were softened in the rain recording.')}</p>
  <ul>${FEEL_TUNES.filter(tune=>tune.credit).map(tune=>`<li><a href="${tune.source}" target="_blank" rel="noopener noreferrer">${feelWords(...tune.name)}</a> · ${tune.credit} · ${tune.licenseUrl?`<a href="${tune.licenseUrl}" target="_blank" rel="noopener noreferrer">${tune.license}</a>`:tune.license}</li>`).join('')}</ul>
+ <p>${feelWords('الأصوات الأربعة الإضافية مولّدة رقميًا لمحاكاة الطبيعة، وضُبطت مستوياتها لتكون هادئة.','The four additional sounds are digitally generated to resemble nature, with gentle volume levels.')}</p>
  </details></div>`;
 }
 
 function feelSupportView(key){
- if(feelSupportRoom?.key!==key)feelSupportRoom={key,clock:0,remaining:20,note:'',starter:0,music:null,musicError:false,audioGroup:'nature',volume:.6,warmed:false};
+ if(feelSupportRoom?.key!==key)feelSupportRoom={key,clock:0,remaining:20,note:'',starter:0,music:null,musicError:false,volume:.6,warmed:false};
  const room=feelSupportRoom;
  const [[titleAr,titleEn],[textAr,textEn]]=FEEL_ROOM_COPY[key];
  let controls='';
@@ -262,7 +250,7 @@ function feelSupportView(key){
  if(key==='nurse')controls=`<div class="feel-room-actions"><button class="feel-room-primary" type="button" onclick="go('health')">${feelWords('أخبر عن جسمي','Tell about my body')}</button>${feelReturnDraft&&feelReturnDraft.answers.step<4?`<button type="button" onclick="feelReturnToMirror(true)">${feelWords('اذهب إلى المشاركة','Go to sharing')}</button>`:''}</div>`;
  const playing=room.music&&FEEL_TUNES[room.music.index];
  const natureArt=playing?.group==='nature'?playing.id:'soft-rain';
- const roomArt=key==='music'&&room.audioGroup==='nature'?`feel-art/audio-${natureArt}.webp`:`feel-art/support-${feelSupportArt(key)}.webp`;
+ const roomArt=key==='music'?`feel-art/audio-${natureArt}.webp`:`feel-art/support-${feelSupportArt(key)}.webp`;
  return `<section class="feel-mirror feel-support-room feel-room-${key}" aria-labelledby="feel-support-title">
  <div class="feel-room-heading">${siteBack('feelReturnToMirror()',feelWords('مشاعري','My Feelings'))}<h1 id="feel-support-title">${feelWords(titleAr,titleEn)}</h1></div>
  <div class="feel-room-layout">
@@ -314,7 +302,7 @@ function feelStopMusic(){
 function feelStopTune(){
  feelStopMusic();
  R();
- document.querySelector('[data-feel-audio-group][aria-pressed=true]')?.focus();
+ document.querySelector('[data-feel-track]')?.focus();
 }
 function feelMusicVolume(value){
  const room=feelSupportRoom;

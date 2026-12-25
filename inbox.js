@@ -248,6 +248,7 @@ function draw(){
  if(!r.opened)el('span',label,'✦ جديدة').className='message-new';
  el('b',label,r.sharing?'المجتمع':'خاص · '+topics[r.topic]+' · '+moods[r.mood]);
  el('time',line,date(r));
+ if(r.sender_name)el('small',a,'الاسم: '+r.sender_name).dir='auto';
  el('p',a,r.message||'تقييم بدون تعليق').dir='auto';
  if(r.reviewed_by)el('small',a,'تمت المراجعة من قبل '+r.reviewed_by+' · '+date({created_at:r.reviewed_at}));
  if(r.sharing){
