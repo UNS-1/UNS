@@ -11,9 +11,10 @@ const FAMILY_ACTIONS={
 function familyGardenGate(){
  const x=studioWords;
  return `<section class="family-garden family-gate" aria-labelledby="work-title">
-  <div class="family-cover">
-   <div>${siteBack('welcomeFirst()')}<h1 id="work-title">${gardenAreaLabels().care}</h1><p>${x('كل ما يساعدكم على مرافقة طفلكم في يومه، في مكان واحد.','Everything you need to be part of your child’s day, in one place.')}</p>${guideCard('family')}</div>
-   <img src="family-art/window.webp" width="900" height="600" alt="" fetchpriority="high">
+  <div class="family-cover family-entry-cover">
+   <div class="family-entry-copy">${siteBack('welcomeFirst()')}<h1 id="work-title">${gardenAreaLabels().care}</h1><p>${x('كل ما يساعدكم على مرافقة طفلكم في يومه، في مكان واحد.','Everything you need to be part of your child’s day, in one place.')}</p></div>
+   <img class="family-entry-art" src="family-art/window.webp" width="1050" height="700" alt="" fetchpriority="high">
+   ${guideCard('family')}
   </div>
 
    <div class="family-gate-fields">
