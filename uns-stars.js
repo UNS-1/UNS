@@ -1,15 +1,15 @@
 function setupUnsStars(){
  const head=document.getElementById('site-header'),btn=document.createElement('button'),panel=document.createElement('dialog');
  btn.id='unsMenu';btn.type='button';btn.innerHTML='<svg width="27" height="24" viewBox="0 0 27 24" aria-hidden="true"><path d="M3 4H24M3 12H24M3 20H24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
- btn.setAttribute('aria-haspopup','dialog');panel.id='unsSide';head.append(btn);document.body.append(panel);
+ btn.setAttribute('aria-haspopup','dialog');panel.id='unsSide';panel.className='uns-menu-panel';panel.style.setProperty('--menu-accent','var(--world-ink,var(--garden-accent))');panel.style.setProperty('--menu-wash','var(--world-light,var(--garden-wash))');panel.style.setProperty('--menu-ink','#292442');head.append(btn);document.body.append(panel);
  function fill(){
  const w=studioWords;
  const previewTeam=window.UNS_CONFIG?.url==='https://uns-preview.invalid'&&(/\.chatgpt\.site$/.test(location.hostname)||['localhost','127.0.0.1'].includes(location.hostname));
- btn.setAttribute('aria-label',w('القائمة','Menu'));panel.setAttribute('aria-label',btn.getAttribute('aria-label'));
+ panel.dir=ST.lang==='ar'?'rtl':'ltr';btn.setAttribute('aria-label',w('القائمة','Menu'));panel.setAttribute('aria-label',btn.getAttribute('aria-label'));
  panel.innerHTML=`<div class="us-line"><strong>✦ ${w('أُنس','UNS')}</strong><button aria-label="${w('إغلاق','Close')}" data-do="close">×</button></div>
- <a class="uns-menu-link" href="#who" data-do="who">${w('من نحن','About us')}</a>
+ <div class="us-menu-rows"><a class="uns-menu-link" href="#who" data-do="who">${w('من نحن','About us')}</a>
  <a class="uns-menu-link" href="${previewTeam?'inbox.html?previewAnalytics=1':'inbox.html'}">${w('دخول فريق أُنس','UNS team sign-in')}</a>
- <button data-do="lang">${t('lang')}</button><button data-do="motion" aria-pressed="${!!ST.rm}">${t('rm')} <span>${ST.rm?'✓':''}</span></button>
+ <button data-do="lang">${t('lang')}</button><button data-do="motion" aria-pressed="${!!ST.rm}">${t('rm')} <span>${ST.rm?'✓':''}</span></button></div>
  <div class="us-visit-card"><div><span>${w('عدد الزيارات','Website visits')}</span><small data-visit-note>${w('منذ تفعيل العدّاد','Since counting began')}</small></div><strong data-visit-total aria-live="polite">—</strong></div>
  <h3>${w('ألوان الموقع','Site colours')}</h3><div class="us-swatches">${TH.map(([k,,c])=>`<button data-do="${k}" title="${t('th_'+k)}" aria-label="${t('th_'+k)}" aria-pressed="${k===ST.theme}" style="background:linear-gradient(135deg,${c[0]} 50%,${c[1]} 50%)">${k===ST.theme?'✓':''}</button>`).join('')}</div>
  `;

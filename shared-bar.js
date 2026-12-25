@@ -4,6 +4,7 @@ const root=document.documentElement;
 const pages=['home','settings','nurse','care'];
 const names=['الرئيسية','إعداداتي','منطقة الكادر الصحي','منطقة الأهل','English','تقليل الحركة','ألوان الموقع'];
 const labels=['Home','Settings','Healthcare team area','Parents area','العربية','Reduce motion','Site colours'];
+const menuTones={sky:['#d9cbf4','#563e86','#D7CBF2','#6f55b0'],gar:['#bfe7cb','#245b41','#CFEBD3','#3f7a4b'],sea:['#b6def6','#1b5679','#BFE3F4','#2a77a6'],cl:['#f6cada','#843857','#F8D9E6','#a9507f'],sun:['#ffd699','#774611','#FADDB5','#9a6200']};
 const tones={sky:['#eee5fa','#594084','بنفسجي','Violet'],gar:['#d9efda','#3e634b','أخضر','Green'],sea:['#d8eef9','#245b80','أزرق','Blue'],cl:['#fae2ed','#913f69','وردي','Pink'],sun:['#ffe6bf','#884e17','ذهبي','Gold']};
 const host=document.createElement('div'),bar=host.attachShadow({mode:'open'});
 host.id='shared-nav';document.body.prepend(host);
@@ -20,32 +21,35 @@ section button{background:#faf7ef}button:hover,a:hover,[aria-pressed=true],[aria
 aside{width:100%}aside button{gap:6px}em{width:20px;height:20px;border-radius:6px}aside[hidden]{display:none}
 @media(max-width:1150px){nav{order:2;width:100%}aside{order:3}button,a{font-size:16px}}
 @media(max-width:620px){header{padding:7px 2px;gap:4px}nav,section{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}section{flex:1;grid-template-columns:repeat(3,1fr)}button,a{padding:4px 2px;font-size:14px;height:100%}a.brand{font-size:24px;padding:3px}i{font-size:15px}}
-dialog{margin:12px;margin-inline-start:auto;border:0;border-radius:22px;background:#fffdf8;color:var(--tone);padding:20px;width:min(320px,92vw);box-shadow:0 12px 48px #30213d38}dialog::backdrop{background:#2d203956}dialog section{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0}dialog button,dialog a{font-size:19px;min-height:46px}#who,#team-entry{display:flex;width:100%;height:auto;margin-top:8px;text-align:start;justify-content:start;padding:10px 14px;background:var(--tint);border-color:var(--tone)}dialog{max-height:calc(100dvh - 24px);overflow:auto;width:min(355px,calc(100vw - 24px))}#drawer,#shut{width:48px;font-size:26px}</style><link rel="stylesheet" href="${new URL('shared-header.css?v=8',base)}"><header><a class="brand" href="${base.href}"><i>✦</i><span></span></a><nav></nav><button id="drawer" aria-haspopup="dialog"><svg width="27" height="24" viewBox="0 0 27 24" aria-hidden="true"><path d="M3 4H24M3 12H24M3 20H24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></header><dialog><button id="shut">×</button><a id="who" href="${base.href}#who"></a><a id="team-entry" href="${new URL('inbox.html',base)}">دخول فريق أُنس</a><section></section><aside hidden></aside></dialog>`;
+dialog{margin:12px;margin-inline-start:auto;border:0;border-radius:22px;background:#fffdf8;color:var(--tone);padding:20px;width:min(320px,92vw);box-shadow:0 12px 48px #30213d38}dialog::backdrop{background:#2d203956}dialog section{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0}dialog button,dialog a{font-size:19px;min-height:46px}#who,#team-entry{display:flex;width:100%;height:auto;margin-top:8px;text-align:start;justify-content:start;padding:10px 14px;background:var(--tint);border-color:var(--tone)}dialog{max-height:calc(100dvh - 24px);overflow:auto;width:min(355px,calc(100vw - 24px))}#drawer,#shut{width:48px;font-size:26px}</style><link rel="stylesheet" href="${new URL('shared-header.css?v=8',base)}"><header><a class="brand" href="${base.href}"><i>✦</i><span></span></a><nav></nav><button id="drawer" aria-haspopup="dialog"><svg width="27" height="24" viewBox="0 0 27 24" aria-hidden="true"><path d="M3 4H24M3 12H24M3 20H24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></header><link rel="stylesheet" href="${new URL('unified-menu.css?v=1',base)}"><dialog id="shared-menu" class="uns-menu-panel"><div class="us-line"><strong id="menu-brand"></strong><button id="shut">×</button></div><div class="us-menu-rows"><a id="who" href="${base.href}#who"></a><a id="team-entry" href="${new URL('inbox.html',base)}">دخول فريق أُنس</a></div><div class="us-visit-card"><div><span id="visit-title"></span><small id="visit-note"></small></div><strong id="visit-total" aria-live="polite">—</strong></div><h3 id="colours-title"></h3><div class="us-swatches"></div></dialog>`;
 const find=s=>bar.querySelector(s);
-const controls=names.map((n,i)=>{let el=document.createElement(i<4?'a':'button');if(i<4)el.href=base.href+'#'+pages[i];find(i<4?'nav':'section').append(el);return el});
-const palette=find('aside');
+const controls=names.map((n,i)=>{let el=document.createElement(i<4?'a':'button');if(i<4)el.href=base.href+'#'+pages[i];if(i<6)find(i<4?'nav':'.us-menu-rows').append(el);return el});controls[4].setAttribute('data-menu-lang','');
+const palette=find('.us-swatches');
 const panel=find('dialog');
-find('#drawer').onclick=()=>panel.showModal();
+find('#drawer').onclick=()=>{update();panel.showModal();window.UNSVisits?.refresh()};
+function updateVisit(){const value=window.UNSVisits?.current();const en=root.lang==='en';find('#visit-total').textContent=Number.isSafeInteger(value?.total)?new Intl.NumberFormat(en?'en':'ar-JO').format(value.total):'—';find('#visit-note').textContent=value?.demo?(en?'Illustrative preview value':'رقم توضيحي للمعاينة'):(en?'Since counting began':'منذ تفعيل العدّاد')}
+addEventListener('uns-visit-total',updateVisit);
+setInterval(()=>{if(panel.open&&!document.hidden)window.UNSVisits?.refresh()},15000);
 find('#shut').onclick=()=>panel.close();
 panel.onclick=e=>{if(e.target===panel && !panel.matches(':hover'))panel.close()};
 function update(){
  const en=get('language')==='en',reduced=get('motion')==='1',key=get('theme')||'sky',tone=tones[key]||tones.sky;
  root.lang=en?'en':'ar';root.dir=en?'ltr':'rtl';root.style.setProperty('--tint',tone[0]);root.style.setProperty('--tone',tone[1]);root.classList.toggle('quiet-ui',reduced);
- find('#drawer').ariaLabel=en?'Menu':'القائمة';find('#shut').ariaLabel=en?'Close':'إغلاق';find('#who').textContent=en?'About us':'من نحن';find('#team-entry').textContent=en?'UNS team sign-in':'دخول فريق أُنس';
- find('.brand span').textContent=en?'UNS':'أُنس';
+ find('#drawer').ariaLabel=en?'Menu':'القائمة';find('#shut').ariaLabel=en?'Close':'إغلاق';find('#who').textContent=en?'About us':'من نحن';find('#team-entry').textContent=en?'UNS team sign-in':'دخول فريق أُنس';if((window.UNS_CONFIG||window.UNS_MAIL_CONFIG)?.url==='https://uns-preview.invalid'&&(/\.chatgpt\.site$/.test(location.hostname)||['localhost','127.0.0.1'].includes(location.hostname)))find('#team-entry').href=new URL('inbox.html?previewAnalytics=1',base);
+ find('.brand span').textContent=en?'UNS':'أُنس';panel.dir=root.dir;panel.setAttribute('aria-label',en?'Menu':'القائمة');const menuTone=menuTones[key]||menuTones.sky;panel.style.setProperty('--menu-accent',menuTone[1]);panel.style.setProperty('--menu-wash','color-mix(in srgb,'+menuTone[0]+' 58%,white)');panel.style.setProperty('--menu-ink','#292442');find('#menu-brand').textContent=en?'✦ UNS':'✦ أُنس';find('#visit-title').textContent=en?'Website visits':'عدد الزيارات';updateVisit();find('#colours-title').textContent=en?'Site colours':'ألوان الموقع';
  controls.forEach((c,i)=>c.textContent=(en?labels:names)[i]);
- controls[5].setAttribute('aria-pressed',reduced);controls[6].setAttribute('aria-expanded',!palette.hidden);
+ controls[5].setAttribute('aria-pressed',reduced);controls[5].textContent=(en?labels:names)[5];const tick=document.createElement('span');tick.textContent=reduced?'✓':'';controls[5].append(tick);
  palette.replaceChildren();
  for(const [id,t] of Object.entries(tones)){
- const b=document.createElement('button');b.innerHTML='<em style="background:linear-gradient(135deg,'+t[0]+' 50%,'+t[1]+' 50%)"></em>'+t[en?3:2];b.setAttribute('aria-pressed',id===key);
- b.onclick=()=>{save('theme',id);palette.hidden=true;update();controls[6].focus()};palette.append(b)}
+ const b=document.createElement('button');b.style.background='linear-gradient(135deg,'+menuTones[id][2]+' 50%,'+menuTones[id][3]+' 50%)';b.title=t[en?3:2];b.setAttribute('aria-label',b.title);b.textContent=id===key?'✓':'';b.setAttribute('aria-pressed',id===key);
+ b.onclick=()=>{save('theme',id);update();palette.querySelector('[aria-pressed=true]')?.focus()};palette.append(b)}
  document.querySelectorAll('[data-go-back]').forEach(b=>b.textContent=en?'← Back':'→ رجوع');
  document.dispatchEvent(new Event('uns-language'));
 }
 controls[4].onclick=()=>{save('language',root.lang==='en'?'ar':'en');update()};
 controls[5].onclick=()=>{save('motion',get('motion')==='1'?'0':'1');update()};
-controls[6].onclick=()=>{palette.hidden=!palette.hidden;controls[6].setAttribute('aria-expanded',!palette.hidden)};
-document.addEventListener('keydown',e=>{if(!palette.hidden&&e.key==='Escape'){palette.hidden=true;update();controls[6].focus()}});
+
+
 const labelsByText=new Map(Object.entries({
 'الاسم':'Name','التعليق المناسب يُنشر فورًا. عند الشكّ، يبقى مخفيًا حتى يوافق عليه فريق أُنس. تجنّب الأرقام والتفاصيل الصحية ومعلومات التواصل. للملاحظات الخاصة، اختر البريد الخاص.':'Suitable posts appear immediately. Flagged posts stay hidden until approved. Avoid numbers, health details and contact information. Choose Private feedback for private messages.','الرسالة خاصة بفريق أُنس. تجنّب المعلومات الصحية وأكواد الدخول ومعلومات التواصل. للمساعدة الطبية، احكِ مع فريق الرعاية مباشرة.':'Only the UNS team can read this. Avoid health details, login codes and contact information. For medical help, contact your care team directly.','إذا كتبته سيظهر مع بطاقتك للعامة بعد مراجعتها. تجنّب الاسم الكامل ومعلومات التواصل.':'If entered, your name will be shown publicly on your card after review. Avoid full names and contact details.','يظهر الاسم لفريق أُنس فقط.':'Only the UNS team can see your name.','اكتب الاسم بحروف فقط.':'Enter a name using letters only.',
 
