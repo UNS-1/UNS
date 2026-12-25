@@ -54,11 +54,12 @@
  }
  root.UNSVisits={refresh,current:()=>cached};
  // Record anonymous browsing visits and refresh the public total after recording.
+ const readOnly=root.document.currentScript?.hasAttribute('data-read-only');
  let attempted=false;
  async function start(){
-  if(attempted||root.document.visibilityState!=='visible')return;
+  if(readOnly||attempted||root.document.visibilityState!=='visible')return;
   attempted=true;
-  try{const counted=await record({location:root.location,demo:!!root.unsFamilyDemo,webdriver:root.navigator.webdriver,config:root.UNS_CONFIG||root.UNS_MAIL_CONFIG,visibility:()=>root.document.visibilityState,browserStorage:root.localStorage,fetch:root.fetch.bind(root)});if(counted&&root.document.getElementById('unsSide')?.open)await refresh()}catch(_){}
+  try{const counted=await record({location:root.location,demo:!!root.unsFamilyDemo,webdriver:root.navigator.webdriver,config:root.UNS_CONFIG||root.UNS_MAIL_CONFIG,visibility:()=>root.document.visibilityState,browserStorage:root.localStorage,fetch:root.fetch.bind(root)});if(counted&&(root.document.getElementById('unsSide')?.open||root.document.getElementById('shared-nav')?.shadowRoot?.querySelector('#shared-menu')?.open))await refresh()}catch(_){}
  }
  if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',start,{once:true});
  else start();

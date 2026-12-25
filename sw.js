@@ -1,5 +1,5 @@
 /* Cache the welcome shell first. Other pages and art are cached only when used. */
-const V='uns-visual-identity-v45-approved-library';
+const V='uns-visual-identity-v46-unified-menu';
 const CORE=[
  './approved-library.css?build=1','./approved-library.js?build=1','./hospital-library.js?build=approved-library1','./hospital-films.js?build=approved-library1',
  './world-colours.css?v=1','./index.html','./welcome.js?build=logo3','./welcome.css?build=clarity1','./welcome-art/gateway-mobile.webp',

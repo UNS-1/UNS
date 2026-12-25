@@ -112,6 +112,44 @@ def check_site(browser, base):
 
             print(f"{name}: {len(PUBLIC_ROUTES)} routes passed")
 
+        # The approved menu must retain the same row dimensions on all pages.
+        # A local mock supplies a read-only aggregate without touching live data.
+        for device, size in DEVICE_SIZES.items():
+            page.set_viewport_size(size)
+            for route in ("#landing", "#home", "#care", "#nurse", "feedback.html#community", "feedback.html#private", "inbox.html", "recovery.html", "app.html"):
+                page.goto(base if route == "#landing" else f"{base}{route}", wait_until="domcontentloaded")
+                page.evaluate("""() => { window.UNSVisits = {
+                    current: () => ({total: 57, demo: false}),
+                    refresh: async () => window.dispatchEvent(new Event('uns-visit-total'))
+                }; }""")
+                header = page.locator("#unsMenu") if route.startswith("#") else page.locator("#shared-nav #drawer")
+                header.click()
+                menu = page.locator("dialog.uns-menu-panel[open]")
+                expect(menu).to_be_visible()
+                rows = menu.locator(".us-menu-rows > *")
+                expect(rows).to_have_count(4)
+                expect(menu.locator(".us-swatches button")).to_have_count(5)
+                expect(menu.locator(".us-visit-card strong")).to_have_text(re.compile(r"^(٥٧|57)$"))
+                assert menu.bounding_box()["width"] <= size["width"] - 22, (device, route, "drawer overflows")
+                for row in rows.all():
+                    assert abs(row.bounding_box()["height"] - 48) <= 1, (device, route, "inconsistent row size")
+                rows.nth(2).click()
+                expect(page.locator("html")).to_have_attribute("lang", "en")
+                expect(menu.locator(".us-visit-card strong")).to_have_text("57")
+                rows.nth(2).click()
+                expect(page.locator("html")).to_have_attribute("lang", "ar")
+                rows.nth(3).click()
+                expect(rows.nth(3)).to_have_attribute("aria-pressed", "true")
+                rows.nth(3).click()
+                expect(rows.nth(3)).to_have_attribute("aria-pressed", "false")
+                menu.locator(".us-swatches button").nth(1).click()
+                expect(menu.locator(".us-swatches button").nth(1)).to_have_attribute("aria-pressed", "true")
+                menu.locator(".us-swatches button").first.click()
+                expect(menu.locator(".us-swatches button").first).to_have_attribute("aria-pressed", "true")
+                page.keyboard.press("Escape")
+                expect(menu).to_have_count(0)
+            print(f"{device}: consistent menus on all sections and standalone pages")
+
         page.goto(f"{base}#home", wait_until="domcontentloaded")
         page.locator("#unsMenu").click()
         page.locator('[data-do="lang"]').click()
