@@ -183,7 +183,7 @@ function unsAboutView(){
   ['kid-settings-art/profile.webp','اختيارات تحترم الطفل','Choices that respect the child','ما يحبّه وما يريحه، وما يرغب بمشاركته مع أهله وفريق رعايته.','What they enjoy, what helps them feel comfortable, and what they wish to share with family and their care team.'],
   ['home-garden-art/people.webp','رفقة وانتماء','Connection and belonging','لحظات لعب وتواصل ومعرفة، حسب عمر الطفل ورغبته وطاقته.','Moments of play, connection and learning, guided by each child’s age, wishes and energy.']
  ];
- const team=[['شهد','Shahd'],['أليسار','Alissar'],['فداء','Fida'],['غيداء','Ghaida'],['سيبسا','Sibsa']];
+ const team=[['شهد','shahd hassan'],['أليسار','Alesar Adeeb'],['فداء','Fidaa Hussein'],['غيداء','Ghaida Lafi'],['سيبسا','Sebsa Qayet']];
  return back()+`<article class="us-about us-about-v2" aria-labelledby="ua-title">
   <header class="ua-hero">
    <div class="ua-intro"><span class="ua-eyebrow">${w('عالم أُنس','THE WORLD OF UNS')}</span>
