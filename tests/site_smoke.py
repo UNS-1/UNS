@@ -88,7 +88,7 @@ def check_site(browser, base):
                     print(f"::warning::{name} / {route}: {overflow}px of horizontal overflow")
 
                 expect(page.locator("#ft-rights")).to_contain_text("جميع الحقوق محفوظة")
-                expect(page.locator("#ft-credit")).to_contain_text("شهد حسن")
+                expect(page.locator("#ft-credit")).to_have_text("Developed by shahd hassan")
                 if route in {"home","care","nurse"}:
                     page.evaluate("document.fonts.ready")
                     page.locator("#app .uns-guide").click()
@@ -156,7 +156,7 @@ def check_site(browser, base):
         expect(page.locator("html")).to_have_attribute("lang", "en")
         expect(page.locator("html")).to_have_attribute("dir", "ltr")
         expect(page.locator("#ft-rights")).to_contain_text("All rights reserved")
-        expect(page.locator("#ft-credit")).to_contain_text("shahd hassan")
+        expect(page.locator("#ft-credit")).to_have_text("Developed by shahd hassan")
         page.locator('[data-do="lang"]').click()
         page.keyboard.press("Escape")
         expect(page.locator("html")).to_have_attribute("lang", "ar")
