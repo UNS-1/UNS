@@ -32,7 +32,6 @@ async function reload(){
  card.innerHTML='<img alt=""><p></p><button type="button"></button>';
  card.querySelector('img').src=art[parseInt(r.letter_id[0],16)%art.length]+'.webp';
  card.querySelector('p').dir='auto';card.querySelector('p').textContent=r.body;if(r.sender_name){const author=document.createElement('small');author.className='feedback-author';author.textContent=r.sender_name;author.dir='auto';card.append(author)}
- if(r.reviewed_by){const label=document.createElement('small');label.textContent='تمت المراجعة من قبل '+r.reviewed_by;card.append(label)}
  const btn=card.querySelector('button');
  function star(){btn.setAttribute('aria-pressed',r.starred);btn.textContent=(r.starred?'★':'☆')+'  '+r.stars;btn.setAttribute('aria-label',(r.starred?'إزالة نجمتي':'أضف نجمة')+' · '+r.stars)}
  star();btn.onclick=async()=>{btn.disabled=true;try{await rpc('uns_star',{letter_id:r.letter_id,visitor_id,liked:!r.starred});r.starred=!r.starred;r.stars+=r.starred?1:-1;star()}catch{btn.textContent='أعد المحاولة'}finally{btn.disabled=false}};
