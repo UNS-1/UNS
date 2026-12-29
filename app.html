@@ -34,6 +34,7 @@ small{opacity:.85}footer{text-align:center;font-size:0.875rem;padding:16px;opaci
 <main id="app"></main><footer id="ft"></footer>
 <script src="theme.js?build=theme-menu1"></script>
 <script src="pwa.js"></script><script src="supabase.js"></script><script src="config.js"></script>
+<link rel="stylesheet" href="guardian.css?v=38"><script src="qr.js"></script><script src="staff-guardian.js?v=38"></script>
 <script>
 const C=window.UNS_CONFIG||{},sb=C.url&&C.key?supabase.createClient(C.url,C.key):null;
 const sourceArea=new URLSearchParams(location.search).get('from');
@@ -117,13 +118,11 @@ return`<h2>${t('hi')}${esc(S.prof.display_name)} <small>(${t('role_nurse')})</sm
 <div class="card"><h3>${t('addc')}</h3><input id="kn" maxlength="30" placeholder="${t('nick')}" aria-label="${t('nick')}"><select id="kb" aria-label="${t('band')}"><option>7-8</option><option selected>9-10</option><option>11-12</option></select><button class="pri" onclick="addKid()">${t('add')}</button></div>
 <h3>${t('kids')}</h3><p><small>${t('mine_only')}</small></p>${S.kids.length?S.kids.map(kidV).join(''):`<p>${t('nokids')}</p>`}`}
 const cst=c=>c.used_at?t('used'):new Date(c.expires_at)<new Date()?t('exp'):t('active');
-function kidV(c){const nc=S.nc&&S.nc.kid===c.id?S.nc.code:null;return`<div class="card"><h3>👧 ${esc(c.nickname)} <small>(${esc(c.age_group)})</small></h3><h3>${t('ag_t')}</h3><div class="row">${['7-8','9-10','11-12'].map(b=>`<button class="${c.age_group===b?'on':''}" aria-pressed="${c.age_group===b}" onclick="setAge('${c.id}','${b}')">${b.replace('-','–')} · ${t('ag'+b.replace('-',''))}</button>`).join('')}</div>${(c.age_group==='5-7'||c.age_group==='8-10')?`<p class="card warn"><small>${t('ag_legacy')}</small></p>`:''}<button class="pri" onclick="mkCode('${c.id}')">${t('mkcode')}</button>
-${nc?`<p><b>${t('newc')}</b></p><div class="code">${esc(nc)}</div><button onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(nc)}').then(()=>say(t('copied')))">${t('copy')}</button>`:''}
+function kidV(c){const nc=S.nc&&S.nc.kid===c.id?S.nc.code:null;return`<div class="card"><h3>👧 ${esc(c.nickname)} <small>(${esc(c.age_group)})</small></h3><h3>${t('ag_t')}</h3><div class="row">${['7-8','9-10','11-12'].map(b=>`<button class="${c.age_group===b?'on':''}" aria-pressed="${c.age_group===b}" onclick="setAge('${c.id}','${b}')">${b.replace('-','–')} · ${t('ag'+b.replace('-',''))}</button>`).join('')}</div>${(c.age_group==='5-7'||c.age_group==='8-10')?`<p class="card warn"><small>${t('ag_legacy')}</small></p>`:''}<button class="pri" aria-expanded="false" aria-controls="guard-${c.id}" onclick="GA.toggle('${c.id}')">${S.lang==='ar'?'أكواد أولياء الأمور':'Guardian access'}</button><div class="guard-host" id="guard-${c.id}"></div>
 ${(S.codes[c.id]||[]).length?`<h3>${t('codes')}</h3>${S.codes[c.id].map(x=>`<div>🔑 ${cst(x)} <small>${fd(x.created_at)}</small></div>`).join('')}`:''}
 ${(S.rels[c.id]||[]).length?`<h3>${t('fam')}</h3>${S.rels[c.id].map(r=>`<div class="row">👪 ${t('st_'+r.status)} <small>${fd(r.verified_at)}</small>${r.status==='active'?`<button onclick="revoke('${r.id}')">${t('revoke')}</button>`:''}</div>`).join('')}`:''}</div>`}
 async function verify(){const{data,error}=await sb.rpc('nurse_verify_code',{p:$('#nc').value.trim().toUpperCase()});if(error)return say('',/too many/i.test(error.message)?t('lock'):em(error));if(data){S.nok=true;say()}else say('',t('nbad'))}
 async function addKid(){const n=$('#kn').value.trim();if(!n)return;const{error}=await sb.rpc('nurse_create_child',{nick:n,band:$('#kb').value});if(error)return say('',em(error));await loadAll();say()}
-async function mkCode(id){const{data,error}=await sb.rpc('nurse_create_family_code',{c:id});if(error)return say('',em(error));S.nc={kid:id,code:data};await loadAll();say()}
 async function revoke(id){const{error}=await sb.rpc('nurse_revoke_caregiver',{rel:id});if(error)return say('',em(error));await loadAll();say()}
 // ---- two-step verification (authenticator app) for nurses and administrators
 async function aalInit(){try{const{data}=await sb.auth.mfa.getAuthenticatorAssuranceLevel();S.aal=data.currentLevel;S.next=data.nextLevel}catch(e){S.aal='aal1';S.next=null}}

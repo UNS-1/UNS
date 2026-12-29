@@ -1,0 +1,56 @@
+body .family-garden:is(.ga-entry,.family-home,.ga-desk){grid-template-columns:minmax(0,1fr);width:min(100%,1080px);gap:16px}
+body .family-garden:is(.ga-entry,.family-home) .family-cover{display:grid;grid-template-columns:1fr 1.05fr;align-items:stretch}
+body .family-garden:is(.ga-entry,.family-home) .family-cover>div{padding:clamp(18px,3vw,34px);min-width:0;gap:12px}
+body .family-garden:is(.ga-entry,.family-home) .family-cover>img{min-height:0;width:100%;height:100%;max-height:none;object-fit:cover}
+body .family-garden .family-cover .uns-guide{width:100%;max-width:100%;min-width:0}
+body .family-garden.family-home .family-action-grid,.ga-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body .family-garden.family-home .family-action-grid>button,body .ga-entry .ga-help>button{grid-column:auto!important;grid-row:auto!important;width:100%;margin:0;align-items:center}
+.ga-layout{align-items:start}
+.ga-help,.ga-form,.ga-manager,.ga-session,.ga-help section{display:grid;gap:12px;min-width:0}
+.ga-help section{justify-items:start}
+.ga-input{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+body .ga-form input:not([type=checkbox]){border:1px solid #97b3aa;border-radius:12px;font:inherit;background:#fff;color:#21443d;min-width:0;width:100%;padding:10px}
+body .ga-form #fcode{text-align:center;font:600 17px/1.4 monospace}
+body .ga-form .ga-consent{display:flex;align-items:flex-start;gap:8px;font-size:.92rem;line-height:1.65;font-weight:500}
+body .ga-form .ga-consent input{min-width:20px;width:20px;height:20px;margin:3px 0;accent-color:#235e50}
+body .ga-form button.family-primary,body .ga-tabs button[aria-pressed=true]{background:#235e50;color:white}
+body .ga-form button,.ga-tabs button,.ga-row button{min-height:44px}
+.ga-desk>.site-back,.ga-desk>button{justify-self:start}
+body .family-garden.ga-desk{max-width:780px}
+.ga-row,.ga-tabs,.ga-code,.ga-row>div{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ga-row{justify-content:space-between;padding-block:12px;overflow-wrap:anywhere}
+.ga-row+.ga-row,#ga-list .ga-row{border-top:1px solid #dbe6dc}
+.ga-code{justify-content:center}
+.ga-code img{width:164px}
+.ga-code code{display:block;font-size:1.35rem}
+.ga-code a{display:inline-block;margin:10px;color:#235e50}
+body .ga-row .ga-revoke,#ga-error{color:#973f30}
+#ga-error:empty,#ga-result:empty{display:none}
+.ga-session p{font-size:.9rem}
+@media(max-width:760px){
+ body .family-garden:is(.ga-entry,.family-home) .family-cover,body .family-garden.family-home .family-action-grid,.ga-layout{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+ body .family-garden:is(.ga-entry,.family-home) .family-cover>img{height:clamp(124px,39vw,220px);object-position:center 64%}
+ body .family-garden .family-cover .uns-guide{padding:9px;gap:9px;grid-template-columns:44px minmax(0,1fr) auto}
+ body .family-garden .family-cover .uns-guide img{width:44px;height:44px}
+ body .family-garden .family-cover .family-child{flex-wrap:wrap;max-width:100%}
+ body .family-garden .family-cover .family-child dl{flex-wrap:wrap}
+}
+#app .ga-entry .ga-access{background:none;padding:0;border:0;box-shadow:none;justify-items:stretch;display:block}
+#app .ga-access>details{width:100%;background:var(--family-paper);border-radius:18px;overflow:hidden;padding:0}
+#app .ga-access>details>summary{background:var(--family-accent);color:white;list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:1.14rem;padding:16px 24px;font-weight:800}
+.ga-access>details>summary::-webkit-details-marker{display:none}
+.ga-access>details>summary::after{content:'＋'}
+.ga-access>details[open]>summary::after{content:'−'}
+#app .ga-access .ga-form{max-width:550px;padding:22px;margin:auto}
+#app .ga-form button{width:100%;justify-content:center}
+.ga-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#app .ga-links button{width:100%;min-height:56px;justify-content:center;font-weight:700;border-radius:16px}
+.guard-host .ga-manager{padding-block:18px}
+.guard-host .ga-form{padding:16px;background:#f0f6ef;border-radius:16px}
+.guard-host .ga-manager button{margin:0}
+.guard-host .ga-manager input[type=checkbox]{width:20px;padding:0}
+.guard-host .ga-code{border:1px solid #97b3aa;border-radius:14px;padding:12px}
+.guard-host .ga-code code{font-weight:bold;letter-spacing:.04em;overflow-wrap:anywhere}
+.guard-host .ga-row>div{flex-wrap:wrap}
+#app .family-home .family-action-grid>button{grid-area:auto!important}
+@media(max-width:420px){#app .ga-access .ga-form{padding:15px}#app .ga-links button{padding:9px;font-size:.93rem}}

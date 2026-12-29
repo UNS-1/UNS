@@ -11,7 +11,7 @@ function nurseDeskGate(){
     </div>
     <div class="nurse-demo-entry">
      <a class="nurse-account-button" href="app.html?from=nurse">${studioWords('حساب الكادر الصحي','Healthcare team account')}</a>
-     <p>${studioWords('دخول أو إنشاء حساب.','Sign in or create an account.')}</p>
+     <p>${studioWords('أكواد الأهل داخل ملف كل طفل.','Manage guardian access inside each child’s file.')}</p>
     </div>
    </div>
    <details class="nurse-disclosure" ${ST.nerr?'open':''}><summary>${studioWords('لديّ كود الكادر الصحي','I have a healthcare team code')}</summary>
@@ -430,17 +430,8 @@ function nurseDeskProfile(patient){
    <button type="submit">${x('حفظ الاسم','Save name')}</button>
    ${ST.nurseNameSaved===patient.id?`<p id="nurse-name-result" tabindex="-1" role="status">${x('تم حفظ الاسم.','Name saved.')}</p>`:''}
   </form>
-  <p>${patient.used?x('تم ربط الأسرة بهذا الملف.','The family is linked to this file.'):
-    x('شارك هذا الكود مع الأسرة ليستخدموه مرة واحدة في منطقة الأهل.','Share this one-time code so the family can link this file in the parents area.')}</p>
-  ${nurseFamilyBadge(patient)}
-  ${ST.nurseUnlinked===patient.id&&!patient.used?`<p id="nurse-link-result" tabindex="-1" role="status">${x('تم فصل الأسرة وإنشاء كود جديد.','The family was unlinked and a new code was created.')}</p>`:''}
-  ${patient.used?ST.nurseConfirmUnlink===patient.id?`<div class="nurse-unlink-confirm">
-   <p>${x('سيُغلق وصول الأسرة لهذا الملف، وتُعاد صلاحيات المشاركة إلى وضع الإيقاف.','The family will lose access to this file and sharing permissions will be disabled.')}</p>
-   <div class="nurse-record-foot"><button class="nurse-unlink" id="nurse-confirm-unlink" type="button" onclick="nurseUnlinkFamily()">${x('تأكيد الفصل','Confirm unlink')}</button>
-   <button type="button" onclick="nurseRequestUnlink(false)">${x('إلغاء','Cancel')}</button></div>
-  </div>`:`<div><button id="nurse-unlink" class="nurse-unlink" type="button" onclick="nurseRequestUnlink(true)">${x('فصل الأسرة','Unlink family')}</button></div>`:`<code class="nurse-code" dir="ltr">${patient.code}</code>
-   <div class="nurse-record-foot"><button class="nurse-primary" type="button" data-c="${patient.code}" onclick="copyTxt(this.dataset.c,this)">${x('نسخ الكود','Copy code')}</button>
-   <button type="button" onclick="npNewCode('${patient.id}')">${x('إنشاء كود جديد','New code')}</button></div>`}
+  <p>${x('هذا ملف تجريبي. لإصدار كود، افتحوا ملف الطفل من حساب الكادر الصحي المفعّل.','Demo file. To issue a code, open the child’s file in your authorised staff account.')}</p>
+  <a class="nurse-account-button" href="app.html?from=nurse">${x('حساب الكادر الصحي','Staff account')}</a>
  </section></div>`;
 }
 

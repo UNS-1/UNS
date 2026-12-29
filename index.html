@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="أُنس">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="fonts/fonts.css">
-<script src="family-demo-storage.js?v=1"></script>
+<script src="family-demo-storage.js?v=38"></script>
 <style>
 :root{--bg:#FFF8EF;--tx:#66546F;--lav:#DCCEF4;--pink:#F4DCE8;--blue:#DCEFFA;--mint:#DCEFE5;--peach:#F8E1D4;--card:#fff;--ac:#8d73b8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -1065,9 +1065,11 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:1rem}
 <script src="garden-kid-settings.js?v=3"></script>
 <link rel="stylesheet" href="nurse-desk.css?v=2">
 <script src="report-answers.js"></script>
-<script src="nurse-desk.js?build=local1"></script>
-<link rel="stylesheet" href="family-garden.css?build=parent-entry5">
-<script src="family-garden.js?v=r37"></script>
+<script src="nurse-desk.js?build=38"></script>
+<link rel="stylesheet" href="family-garden.css?build=38">
+<link rel="stylesheet" href="guardian.css?v=38">
+<script src="guardian.js?v=38"></script>
+<script src="family-garden.js?v=38"></script>
 <link rel="stylesheet" href="family-handbook.css?v=care37"><script src="family-handbook.js?v=care37"></script>
 <script src="family-daily.js?build=20261216b"></script>
 <link rel="stylesheet" href="hospital-library.css?build=locked22">
@@ -1077,7 +1079,7 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:1rem}
 
 <link rel="stylesheet" href="onboarding.css?build=20261216b">
 <script src="onboarding.js?build=closet2"></script>
-<link rel="stylesheet" href="orientation/guide.css?v=child10"><script src="orientation/guide.js?v=r37"></script><script src="page-return.js?v=1"></script><script src="site-back.js?v=r37"></script>
+<link rel="stylesheet" href="orientation/guide.css?v=child10"><script src="orientation/guide.js?v=38"></script><script src="page-return.js?v=1"></script><script src="site-back.js?v=r37"></script>
 <link rel="stylesheet" href="site-back.css">
 <link rel="stylesheet" href="welcome.css?build=welcome-larger2">
 <script src="welcome.js?build=logo3"></script>
@@ -2212,6 +2214,7 @@ function copyTxt(x,b){const ok=()=>{if(!b)return;const o=b.innerHTML;b.innerHTML
 async function pasteTo(id,b){const el=document.getElementById(id);let v='';try{v=await navigator.clipboard.readText()}catch(e){}v=String(v||'').replace(/\s+/g,'');const o=b.innerHTML;if(v){el.value=v.slice(0,el.maxLength>0?el.maxLength:40);el.dispatchEvent(new Event('input',{bubbles:true}));b.innerHTML='✅ '+t('pasted')}else{el.focus();b.innerHTML='👆 '+t('pasteh')}setTimeout(()=>{if(b.isConnected)b.innerHTML=o},3200)}
 function nurseIn(){const v=$('#ncode').value.toUpperCase().trim();if(v===D.ncode){ST.nok=1;ST.nerr=0}else ST.nerr=1;R()}
 function linkedFamilyPatient(){
+ if(!window.unsFamilyDemo&&(!GA.child||GA.child!==ST.cpt))return;
  return ST.cok?D.pts.find(patient=>patient.used&&patient.id===ST.cpt):undefined;
 }
 function clearFamilySession(){
@@ -2220,7 +2223,7 @@ function clearFamilySession(){
  Object.assign(ST,{cpt:null,cok:0,cerr:0,catt:0,ct:'start',familyMore:false,gardenMessageSent:false});
 }
 function careGate(){return familyGardenGate()}
-function redeem(){if(ST.view!=='care'||!$('#fcode'))return;if(ST.catt>=5){ST.cerr=1;return R()}const v=$('#fcode').value.toUpperCase().replace(/[^A-Z0-9]/g,''),c=D.pts.find(x=>!x.used&&x.code.replace('-','')===v);if(c){ST.bookFamilyKey=c.live?deviceChildKey():null;c.used=1;ST.cpt=c.id;ST.cok=1;ST.cerr=0;ST.catt=0;}else{ST.cerr=1;ST.catt=(ST.catt||0)+1}R()}
+function redeem(){if(!window.unsFamilyDemo)return;if(ST.view!=='care'||!$('#fcode'))return;if(ST.catt>=5){ST.cerr=1;return R()}const v=$('#fcode').value.toUpperCase().replace(/[^A-Z0-9]/g,''),c=D.pts.find(x=>!x.used&&x.code.replace('-','')===v);if(c){ST.bookFamilyKey=c.live?deviceChildKey():null;c.used=1;ST.cpt=c.id;ST.cok=1;ST.cerr=0;ST.catt=0;}else{ST.cerr=1;ST.catt=(ST.catt||0)+1}R()}
 const PZ_SCENES=[
  {id:'orchard',name:['بستان التفاح','Apple orchard']},
  {id:'lighthouse',name:['منارة الجزيرة','Island lighthouse']},
@@ -4530,7 +4533,7 @@ if(window.unsFamilyDemo&&ST.view==='care'){
  guideDemoTarget();
 }else if(window.unsFamilyDemo&&ST.view==='nurse'){
  guideDemoTarget();
-}else if(!window.unsFamilyDemo)linkInit().then(()=>R());
+}else if(window.guardianMode)GA.check();else if(!window.unsFamilyDemo)linkInit().then(()=>R());
 </script>
 <script src="visit-counter.js?v=3"></script>
 </body></html>

@@ -1,5 +1,11 @@
+if(/^#family-code=[A-Z2-9]{12}$/.test(location.hash)){
+ window.guardianCode=location.hash.slice(13);
+ history.replaceState(null,'',location.pathname+'#care');
+}
 (() => {
- if(new URLSearchParams(location.search).get('familyDemo')!=='1')return;
+ const params=new URLSearchParams(location.search);
+ window.guardianMode=params.get('linked')==='1' && !params.has('familyDemo');
+ if(!window.guardianMode && params.get('familyDemo')!=='1')return;
 
  // Give the preview its own temporary profile and keep its activity out of the saved profiles.
  const preferences=new Map();
@@ -20,6 +26,7 @@
   };
  }
  Object.defineProperty(window,'localStorage',{value:memoryStorage(preferences)});
+ if(window.guardianMode)return;
  Object.defineProperty(window,'sessionStorage',{value:memoryStorage(new Map())});
  window.unsFamilyDemo=true;
  const offline=document.createElement('meta');

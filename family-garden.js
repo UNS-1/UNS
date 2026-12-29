@@ -9,39 +9,8 @@ const FAMILY_ACTIONS={
 };
 
 function familyGardenGate(){
- const x=studioWords;
- return `<section class="family-garden family-gate" aria-labelledby="work-title">
-  <div class="family-cover">
-   <div>${siteBack('welcomeFirst()')}<h1 id="work-title">${gardenAreaLabels().care}</h1><p>${x('كل ما يساعدكم على مرافقة طفلكم في يومه، في مكان واحد.','Everything you need to be part of your child’s day, in one place.')}</p>${guideCard('family')}</div>
-   <img src="family-art/window.webp" width="900" height="600" alt="" fetchpriority="high">
-  </div>
-  <section class="family-sheet family-demo-entry"><h2>${x('تعرّفوا على منطقة الأهل','Explore the parents area')}</h2><p>${x('شاهدوا مثالًا للوحة ببيانات توضيحية قبل ربط حسابكم.','See a dashboard with example information before linking your account.')}</p><button class="family-primary" type="button" onclick="familyDemoSignIn()">${x('جرّب اللوحة','Try the dashboard')}</button></section>
-   ${familyGroupCard(FAMILY_GROUPS[3])}
-   <div class="family-gate-fields">
-   <form class="family-sheet family-code-form" onsubmit="redeem();return false">
-    <h2>${x('افتحوا مساحة طفلكم','Open your child’s space')}</h2>
-    <label for="fcode">${x('كود الربط من فريق الرعاية','Link code from the healthcare team')}</label>
-    <div class="family-code-input">
-     <input id="fcode" type="text" dir="ltr" maxlength="12" required autocomplete="off" autocapitalize="characters" placeholder="XXXXX-XXXXX"
-      ${ST.cerr?'aria-invalid="true" aria-describedby="family-code-error"':''}>
-     <button type="button" onclick="pasteTo('fcode',this)">${t('paste')}</button>
-    </div>
-    ${ST.cerr?`<p id="family-code-error" class="family-error" role="alert">${t(ST.catt>=5?'clock':'cbad')}</p>`:''}
-    <button class="family-primary" type="submit">${x('افتح ملف طفلي','Open my child’s file')}</button>
-    <details><summary>${x('أين أجد الكود؟','Where do I find the code?')}</summary>
-     <p>${x('يعطيكم فريق الرعاية كودًا من تبويب «الملف والربط» في ملف طفلكم. يُستخدم مرة واحدة.','Ask the healthcare team for a one-time code from “Profile & link” in your child’s file.')}</p>
-     <button type="button" onclick="go('nurse')">${gardenAreaLabels().nurse}</button>
-    </details>
-   </form>
-   <aside class="family-sheet family-account">
-    ${familySymbol('lock')}<h2>${x('حساب ولي الأمر','Parent account')}</h2>
-    <p>${x('ادخلوا إلى حسابكم أو أنشئوا حسابًا جديدًا.','Sign in to your account or create a new one.')}</p>
-    <a class="family-secondary" href="app.html?from=care">${x('الانتقال إلى الحساب','Go to account')}</a>
-   </aside>
-  </div>
- </section>`;
+ return window.unsFamilyDemo?'<input hidden id="fcode">':GA.gate();
 }
-
 function familySymbol(name){
  return `<i class="family-symbol family-symbol-${name}" aria-hidden="true"><i></i></i>`;
 }
@@ -214,9 +183,9 @@ function familyGardenView(){
     <div><dt>${x('عضو فريق الرعاية','Care team member')}</dt><dd>${current.nurseName?esc(current.nurseName):x('لم يُحدّد بعد','Not assigned yet')}</dd></div>
    </dl></div>
    ${window.unsFamilyDemo?`<p class="family-demo-notice">${x('معاينة بملف طفل خيالي. تنتهي التجربة عند تسجيل الخروج.','Preview with a fictional child. Sign out to end the demo.')}</p>`:''}
-   ${guideCard('family')}
+   ${guideCard('family')}${window.guardianMode?GA.sessionPanel():''}
    <div class="family-buttons">${siteBack("welcomeAdultHome('care')",x('الرئيسية','Home'))}
-    <button type="button" onclick="clearFamilySession();if(!window.unsFamilyDemo)go('home')">${x('تسجيل الخروج','Sign out')}</button></div></div>
+    <button type="button" onclick="window.unsFamilyDemo?clearFamilySession():GA.logout()">${x('تسجيل الخروج','Sign out')}</button></div></div>
    <img src="family-art/window.webp" width="900" height="600" alt="" fetchpriority="high">
   </div>
   <nav class="family-action-grid" aria-label="${x('أقسام منطقة الأهل','Parents area sections')}">${FAMILY_GROUPS.map(familyGroupCard).join('')}</nav>
