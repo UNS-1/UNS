@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="fonts/fonts.css">
 <script src="trial39.js"></script>
-<script src="family-demo-storage.js?v=39"></script>
+<script src="family-demo-storage.js?v=43"></script>
 <style>
 :root{--bg:#FFF8EF;--tx:#66546F;--lav:#DCCEF4;--pink:#F4DCE8;--blue:#DCEFFA;--mint:#DCEFE5;--peach:#F8E1D4;--card:#fff;--ac:#8d73b8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -2219,9 +2219,16 @@ function linkedFamilyPatient(){
  return ST.cok?D.pts.find(patient=>patient.used&&patient.id===ST.cpt):undefined;
 }
 function clearFamilySession(){
- if(window.unsFamilyDemo){location.replace(new URL("./#care",location.href));return}
-
  Object.assign(ST,{cpt:null,cok:0,cerr:0,catt:0,ct:'start',familyMore:false,gardenMessageSent:false});
+ if(window.unsFamilyDemo){
+  const status=document.createElement('p');
+  status.className='card';
+  status.setAttribute('role','status');
+  status.textContent=studioWords('انتهت التجربة. نرجع الآن لمنطقة الأهل…','Demo ended. Returning to the parents area…');
+  document.getElementById('app').replaceChildren(status);
+  window.scrollTo(0,0);
+  window.exitFamilyDemo();
+ }
 }
 function careGate(){return familyGardenGate()}
 function redeem(){if(!window.unsFamilyDemo)return;if(ST.view!=='care'||!$('#fcode'))return;if(ST.catt>=5){ST.cerr=1;return R()}const v=$('#fcode').value.toUpperCase().replace(/[^A-Z0-9]/g,''),c=D.pts.find(x=>!x.used&&x.code.replace('-','')===v);if(c){ST.bookFamilyKey=c.live?deviceChildKey():null;c.used=1;ST.cpt=c.id;ST.cok=1;ST.cerr=0;ST.catt=0;}else{ST.cerr=1;ST.catt=(ST.catt||0)+1}R()}

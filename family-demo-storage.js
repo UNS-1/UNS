@@ -7,6 +7,29 @@ if(/^#family-code=[A-Z2-9]{12}$/.test(location.hash)){
  window.guardianMode=params.get('linked')==='1' && !params.has('familyDemo');
  if(!window.guardianMode && params.get('familyDemo')!=='1')return;
 
+ // The demo replaces both storage objects below. Keep only a tab-local exit
+ // marker outside that sandbox so history cannot silently restart a closed demo.
+ if(!window.guardianMode){
+  let tab;
+  try{tab=window.sessionStorage}catch{}
+  const key='uns_family_demo_ended';
+  const ended=()=>{try{return tab?.getItem(key)==='1'}catch{return false}};
+  const leave=()=>{
+   try{tab?.setItem(key,'1')}catch{}
+   // A normal navigation can be hash-only after returning through Home.
+   // Reload the clean URL to discard the in-memory profile and demo CSP.
+   history.replaceState(null,'',location.pathname+'#care');
+   location.reload();
+  };
+  window.exitFamilyDemo=leave;
+  if(ended()&&performance.getEntriesByType('navigation')[0]?.type==='back_forward'){
+   leave();
+   return;
+  }
+  try{tab?.removeItem(key)}catch{}
+  window.addEventListener('pageshow',event=>{if(event.persisted&&ended())leave()});
+ }
+
  // Give the preview its own temporary profile and keep its activity out of the saved profiles.
  const preferences=new Map();
  try{
