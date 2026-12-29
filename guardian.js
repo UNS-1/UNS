@@ -30,6 +30,7 @@ const GA=(()=>{
      ${siteBack('welcomeFirst()')}
      <h1 id="work-title">${gardenAreaLabels().care}</h1>
      <p>${x('تابعوا يوم طفلكم، واختاروا معًا أنشطة تناسب طاقته.','Follow your child’s day and choose activities together at their pace.')}</p>
+     ${guideCard('family')}
      <div class="parents-actions">
       <button type="button" class="family-primary" aria-haspopup="dialog" aria-controls="ga-login" onclick="document.getElementById('ga-login').showModal()">
        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v3"/></svg>
@@ -40,9 +41,6 @@ const GA=(()=>{
     <img class="parents-illustration" src="family-art/window.webp" width="1050" height="700" alt="" fetchpriority="high">
    </div>
    <nav class="parents-guides" aria-label="${x('أدلّة الأهل','Parent guides')}">
-    <button class="uns-guide" type="button" onclick="guideOpen('family')" aria-haspopup="dialog">
-     <img src="daily-art/planner.webp" alt=""><span><strong>${x('جولة في منطقة الأهل','Parents area tour')}</strong><small>${x('تعرّفوا على اللوحة خطوة بخطوة','Explore the dashboard step by step')}</small></span><i class="family-chevron" aria-hidden="true"></i>
-    </button>
     ${familyGroupCard(FAMILY_GROUPS[3])}
    </nav>
    <dialog id="ga-login" aria-labelledby="ga-login-heading">
