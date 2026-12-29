@@ -40,7 +40,7 @@ const GA=(()=>{
     <img class="parents-illustration" src="family-art/window.webp" width="1050" height="700" alt="" fetchpriority="high">
    </div>
    <nav class="parents-guides" aria-label="${x('أدلّة الأهل','Parent guides')}">
-    <button type="button" onclick="guideOpen('family')" aria-haspopup="dialog">
+    <button class="uns-guide" type="button" onclick="guideOpen('family')" aria-haspopup="dialog">
      <img src="daily-art/planner.webp" alt=""><span><strong>${x('جولة في منطقة الأهل','Parents area tour')}</strong><small>${x('تعرّفوا على اللوحة خطوة بخطوة','Explore the dashboard step by step')}</small></span><i class="family-chevron" aria-hidden="true"></i>
     </button>
     ${familyGroupCard(FAMILY_GROUPS[3])}

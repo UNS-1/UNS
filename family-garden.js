@@ -183,7 +183,7 @@ function familyGardenView(){
     <div><dt>${x('عضو فريق الرعاية','Care team member')}</dt><dd>${current.nurseName?esc(current.nurseName):x('لم يُحدّد بعد','Not assigned yet')}</dd></div>
    </dl></div>
    ${window.unsFamilyDemo?`<p class="family-demo-notice">${x('معاينة بملف طفل خيالي. تنتهي التجربة عند تسجيل الخروج.','Preview with a fictional child. Sign out to end the demo.')}</p>`:''}
-   ${guideCard('family')}${window.guardianMode?GA.sessionPanel():''}
+   ${window.guardianMode?GA.sessionPanel():''}
    <div class="family-buttons">${siteBack("welcomeAdultHome('care')",x('الرئيسية','Home'))}
     <button type="button" onclick="window.unsFamilyDemo?clearFamilySession():GA.logout()">${x('تسجيل الخروج','Sign out')}</button></div></div>
    <img src="family-art/window.webp" width="900" height="600" alt="" fetchpriority="high">

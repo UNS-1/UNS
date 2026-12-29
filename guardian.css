@@ -106,3 +106,12 @@ body:has(#ga-login[open]){overflow:hidden}
 #app .nurse-family-box .ga-form{padding:0;background:transparent;box-shadow:none;border:none}
 #app .nurse-family-box .ga-row>div{flex-wrap:wrap}
 #app .nurse-family-box .ga-row button{padding:7px 10px;font-size:.92rem}
+#app .ga-entry .parents-guides>button.uns-guide{margin:0;max-width:none;display:grid;justify-items:start;align-self:stretch}
+#app .ga-entry .parents-guides>button.uns-guide img{width:100%;height:60px;object-fit:contain;aspect-ratio:auto}
+#app .ga-entry .parents-guides>button.uns-guide strong{font-size:1.12rem}
+#app .ga-entry .parents-guides>button.uns-guide small{font-size:.92rem;color:var(--family-muted)}
+@media(max-width:760px){
+ #app .ga-entry .parents-guides>button.uns-guide img{height:48px}
+ #app .ga-entry .parents-guides>button.uns-guide strong{font-size:1rem}
+ #app .ga-entry .parents-guides>button.uns-guide small{font-size:.84rem}
+}
