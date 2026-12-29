@@ -11,12 +11,12 @@ const FAMILY_ACTIONS={
 function familyGardenGate(){
  const x=studioWords;
  return `<section class="family-garden family-gate" aria-labelledby="work-title">
-  <div class="family-cover family-entry-cover">
-   <div class="family-entry-copy">${siteBack('welcomeFirst()')}<h1 id="work-title">${gardenAreaLabels().care}</h1><p>${x('كل ما يساعدكم على مرافقة طفلكم في يومه، في مكان واحد.','Everything you need to be part of your child’s day, in one place.')}</p></div>
-   <img class="family-entry-art" src="family-art/window.webp" width="1050" height="700" alt="" fetchpriority="high">
-   ${guideCard('family')}
+  <div class="family-cover">
+   <div>${siteBack('welcomeFirst()')}<h1 id="work-title">${gardenAreaLabels().care}</h1><p>${x('كل ما يساعدكم على مرافقة طفلكم في يومه، في مكان واحد.','Everything you need to be part of your child’s day, in one place.')}</p>${guideCard('family')}</div>
+   <img src="family-art/window.webp" width="900" height="600" alt="" fetchpriority="high">
   </div>
-
+  <section class="family-sheet family-demo-entry"><h2>${x('تعرّفوا على منطقة الأهل','Explore the parents area')}</h2><p>${x('شاهدوا مثالًا للوحة ببيانات توضيحية قبل ربط حسابكم.','See a dashboard with example information before linking your account.')}</p><button class="family-primary" type="button" onclick="familyDemoSignIn()">${x('جرّب اللوحة','Try the dashboard')}</button></section>
+   ${familyGroupCard(FAMILY_GROUPS[3])}
    <div class="family-gate-fields">
    <form class="family-sheet family-code-form" onsubmit="redeem();return false">
     <h2>${x('افتحوا مساحة طفلكم','Open your child’s space')}</h2>
@@ -33,7 +33,6 @@ function familyGardenGate(){
      <button type="button" onclick="go('nurse')">${gardenAreaLabels().nurse}</button>
     </details>
    </form>
-  <section class="family-sheet family-demo-entry"><h2>${x('تعرّفوا على منطقة الأهل','Explore the parents area')}</h2><p>${x('شاهدوا مثالًا للوحة ببيانات توضيحية قبل ربط حسابكم.','See a dashboard with example information before linking your account.')}</p><button class="family-primary" type="button" onclick="familyDemoSignIn()">${x('جرّب اللوحة','Try the dashboard')}</button></section>
    <aside class="family-sheet family-account">
     ${familySymbol('lock')}<h2>${x('حساب ولي الأمر','Parent account')}</h2>
     <p>${x('ادخلوا إلى حسابكم أو أنشئوا حسابًا جديدًا.','Sign in to your account or create a new one.')}</p>
@@ -48,17 +47,25 @@ function familySymbol(name){
 }
 function familyGardenOpen(key){
  if(!linkedFamilyPatient()||(key!=='start'&&!Object.hasOwn(FAMILY_ACTIONS,key)))return;
- ST.hospitalParentMovie=null;ST.lb=null;
  ST.ct=key;
  R();
  window.scrollTo(0,0);
  document.getElementById(key==='start'?'work-title':'family-section-title')?.focus({preventScroll:true});
 }
-function familyGardenCard(key){
- const {label,image}=FAMILY_ACTIONS[key];
- return `<button type="button" class="family-action-card family-action-${key}" onclick="familyGardenOpen('${key}')">
-  <img src="${image}" width="82" height="70" alt="" decoding="async"><strong>${studioWords(...label)}</strong><i class="family-chevron" aria-hidden="true"></i>
- </button>`;
+const FAMILY_GROUPS=[
+ {keys:['review','plan','sum'],title:['يوم طفلي','My child’s day'],hint:['مهام اليوم ورحلة النجوم والتخطيط وملخّص النشاط','Tasks, Star Journey, planning and activity']},
+ {keys:['about','msg'],title:['طفلي وأنا','My child and me'],hint:['تعرّف عليّ ورسالة لطفلي','All about me and a message for my child']},
+ {keys:['acd','skl'],title:['التعلّم واللعب','Learn and play'],hint:['مكتبة الفيديوهات وأنشطة المهارات','Video library and skill activities']},
+ {keys:[],title:['كيف أساند طفلي؟','How can I support my child?'],hint:['مواقف من المستشفى والبيت','Practical help in hospital and at home']}
+];
+function familyGroupCard({keys:[key],title,hint}){
+ const image=key?FAMILY_ACTIONS[key].image:'daily-art/book.webp';
+ return `<button type="button" class="family-action-card family-action-${key||'guide'}" onclick="${key?"familyGardenOpen('"+key+"')":"go('handbook')"}">
+ <img src="${image}" width="82" height="70" alt=""><span><strong>${studioWords(...title)}</strong><small>${studioWords(...hint)}</small></span><i class="family-chevron" aria-hidden="true"></i></button>`;
+}
+function familyGroupNav(tab){
+ const group=FAMILY_GROUPS.find(g=>g.keys.includes(tab));
+ return `<nav class="family-switch" aria-label="${studioWords(...group.title)}">${group.keys.map(k=>`<button type="button" aria-pressed="${tab===k}" onclick="familyGardenOpen('${k}')">${studioWords(...({review:['اليوم والنجوم','Today and stars'],plan:['تخطيط المهام','Plan tasks'],sum:['ملخّص النشاط','Activity'],acd:['الفيديوهات','Videos']}[k]||FAMILY_ACTIONS[k].label))}</button>`).join('')}</nav>`;
 }
 function familyGardenMessages(){
  const x=studioWords;
@@ -150,6 +157,7 @@ function acParent(){
  dtEnsure();
  const x=studioWords,active=acActive().length;
  return `<div id="acp">
+  <details class="family-extra" ${ST.acmsg||ST.acvt||ST.acvu?'open':''}><summary>${x('فيديوهات من اختياري','My video picks')} · <bdi>${active} / 3</bdi></summary>
   <div class="family-learning-summary">
    <p>${x('يمكنكم إضافة حتى 3 فيديوهات من اختياركم إلى تحديات اليوم.','Add up to three videos of your choice to today’s challenges.')}</p>
    <span class="family-state" data-on="true"><bdi>${active} / 3</bdi></span>
@@ -168,6 +176,7 @@ function acParent(){
     ${D.ac.v.length?`<ul class="family-list">${D.ac.v.map(video=>familyLearningItem({title:esc(video.title),shown:video.on,toggle:`acTogV('${video.id}')`,open:`acPrevV('${video.id}')`,videoId:video.id})).join('')}</ul>`:''}
    </section>
   </div>
+  </details>
   ${hospitalShelf(true)}
  </div>`;
 }
@@ -205,17 +214,19 @@ function familyGardenView(){
     <div><dt>${x('عضو فريق الرعاية','Care team member')}</dt><dd>${current.nurseName?esc(current.nurseName):x('لم يُحدّد بعد','Not assigned yet')}</dd></div>
    </dl></div>
    ${window.unsFamilyDemo?`<p class="family-demo-notice">${x('معاينة بملف طفل خيالي. تنتهي التجربة عند تسجيل الخروج.','Preview with a fictional child. Sign out to end the demo.')}</p>`:''}
+   ${guideCard('family')}
    <div class="family-buttons">${siteBack("welcomeAdultHome('care')",x('الرئيسية','Home'))}
     <button type="button" onclick="clearFamilySession();if(!window.unsFamilyDemo)go('home')">${x('تسجيل الخروج','Sign out')}</button></div></div>
    <img src="family-art/window.webp" width="900" height="600" alt="" fetchpriority="high">
   </div>
-  <nav class="family-action-grid" aria-label="${x('أقسام منطقة الأهل','Parents area sections')}">${Object.keys(FAMILY_ACTIONS).map(familyGardenCard).join('')}</nav>
+  <nav class="family-action-grid" aria-label="${x('أقسام منطقة الأهل','Parents area sections')}">${FAMILY_GROUPS.map(familyGroupCard).join('')}</nav>
  </section>`;
  const {label,image}=FAMILY_ACTIONS[tab];
  return `<section class="family-garden family-page" aria-labelledby="family-section-title">
   ${siteBack("familyGardenOpen('start')",x('منطقة الأهل','Parents area'),'family-back')}
   <header class="family-page-head"><img src="${image}" width="82" height="70" alt=""><h1 id="family-section-title" tabindex="-1">${x(...label)}</h1></header>
-  ${tab==='acd'&&hospitalMovie(ST.hospitalParentMovie)?hospitalVideo(hospitalMovie(ST.hospitalParentMovie)):views[tab]()}
+  ${familyGroupNav(tab)}
+  ${views[tab]()}
  </section>`;
 }
 

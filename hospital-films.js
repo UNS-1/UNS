@@ -7,7 +7,7 @@ const HOSPITAL_MOVIES = [
       "رحلة الدم",
       "Blood on the move"
     ],
-    "poster": "hospital-art/library/blood.webp",
+    "poster": "video-review/landscapes/blood.webp?v=lead5",
     "seconds": 30
   },
   {
@@ -18,7 +18,7 @@ const HOSPITAL_MOVIES = [
       "عظامي وعضلاتي",
       "My bones and muscles"
     ],
-    "poster": "hospital-art/library/bones.webp",
+    "poster": "video-review/landscapes/bones.webp?v=lead5",
     "seconds": 30
   },
   {
@@ -29,7 +29,7 @@ const HOSPITAL_MOVIES = [
       "كيف يتواصل دماغي؟",
       "How does my brain communicate?"
     ],
-    "poster": "hospital-art/library/brain.webp",
+    "poster": "video-review/landscapes/brain.webp?v=lead5",
     "seconds": 30
   },
   {
@@ -40,7 +40,7 @@ const HOSPITAL_MOVIES = [
       "ماذا تفعل كليتاي؟",
       "What do my kidneys do?"
     ],
-    "poster": "hospital-art/library/kidney.webp",
+    "poster": "video-review/landscapes/kidney.webp?v=story4",
     "seconds": 45
   },
   {
@@ -51,7 +51,7 @@ const HOSPITAL_MOVIES = [
       "كيف أتنفّس؟",
       "How do I breathe?"
     ],
-    "poster": "hospital-art/library/lungs.webp",
+    "poster": "video-review/landscapes/lungs.webp?v=story4",
     "seconds": 30
   },
   {
@@ -62,7 +62,7 @@ const HOSPITAL_MOVIES = [
       "جلدي يحميني",
       "My skin protects me"
     ],
-    "poster": "hospital-art/library/skin.webp",
+    "poster": "video-review/landscapes/skin.webp?v=lead5",
     "seconds": 30
   },
   {
@@ -73,7 +73,7 @@ const HOSPITAL_MOVIES = [
       "رحلة الطعام في جسمي",
       "Food's journey through my body"
     ],
-    "poster": "hospital-art/library/tummy.webp",
+    "poster": "video-review/landscapes/tummy.webp?v=lead5b",
     "seconds": 30
   },
   {
@@ -84,7 +84,7 @@ const HOSPITAL_MOVIES = [
       "كيف أحكي عن الألم؟",
       "How can I talk about pain?"
     ],
-    "poster": "hospital-art/library/pain.webp",
+    "poster": "video-review/landscapes/pain.webp?v=lead5",
     "seconds": 25
   },
   {
@@ -95,7 +95,7 @@ const HOSPITAL_MOVIES = [
       "صورة من داخل جسمي",
       "A picture from inside my body"
     ],
-    "poster": "hospital-art/library/xray.webp",
+    "poster": "hospital-art/films/xray.webp",
     "seconds": 50
   },
   {
@@ -106,7 +106,7 @@ const HOSPITAL_MOVIES = [
       "كيف يعمل المغذّي؟",
       "How does an IV work?"
     ],
-    "poster": "hospital-art/library/drip.webp",
+    "poster": "video-review/iv-classic-ar.webp",
     "seconds": 35
   },
   {
@@ -117,7 +117,7 @@ const HOSPITAL_MOVIES = [
       "مين بيساعدني بالمستشفى؟",
       "Who helps me at the hospital?"
     ],
-    "poster": "hospital-art/library/team.webp",
+    "poster": "video-review/landscapes/team.webp?v=lead5b",
     "seconds": 25
   },
   {
@@ -128,7 +128,7 @@ const HOSPITAL_MOVIES = [
       "الكحّة والعطسة",
       "Coughs and sneezes"
     ],
-    "poster": "hospital-art/library/cough.webp",
+    "poster": "video-review/landscapes/cough.webp?v=lead5b",
     "seconds": 25
   },
   {
@@ -139,7 +139,7 @@ const HOSPITAL_MOVIES = [
       "أتحرّك على راحتي",
       "Moving at my own pace"
     ],
-    "poster": "hospital-art/library/move.webp",
+    "poster": "video-review/landscapes/move.webp?v=lead5b",
     "seconds": 25
   },
   {
@@ -150,7 +150,7 @@ const HOSPITAL_MOVIES = [
       "ماذا يوجد في طبقي؟",
       "What's on my plate?"
     ],
-    "poster": "hospital-art/library/plate.webp",
+    "poster": "video-review/landscapes/plate.webp?v=lead5",
     "seconds": 25
   },
   {
@@ -161,7 +161,7 @@ const HOSPITAL_MOVIES = [
       "الماء وخطّة الشرب",
       "Water and my drinking plan"
     ],
-    "poster": "hospital-art/library/water.webp",
+    "poster": "video-review/landscapes/water.webp?v=lead5",
     "seconds": 25
   },
   {
@@ -172,7 +172,7 @@ const HOSPITAL_MOVIES = [
       "عادات تساعدنا نحمي بعض",
       "Small habits that protect us"
     ],
-    "poster": "hospital-art/library/prevent.webp",
+    "poster": "video-review/landscapes/prevent.webp?v=lead5",
     "seconds": 25
   },
   {
@@ -183,7 +183,7 @@ const HOSPITAL_MOVIES = [
       "ما الذي يساعدني قبل النوم؟",
       "What helps me at bedtime?"
     ],
-    "poster": "hospital-art/library/sleep.webp",
+    "poster": "video-review/landscapes/sleep.webp?v=lead5",
     "seconds": 25
   },
   {
@@ -194,7 +194,7 @@ const HOSPITAL_MOVIES = [
       "كيف أختار وجبتي الخفيفة؟",
       "Choosing my snack"
     ],
-    "poster": "hospital-art/library/sugar.webp",
+    "poster": "video-review/landscapes/sugar.webp?v=lead5",
     "seconds": 25
   },
   {
@@ -205,7 +205,7 @@ const HOSPITAL_MOVIES = [
       "كيف أغسل يديّ؟",
       "How do I wash my hands?"
     ],
-    "poster": "hospital-art/library/wash.webp",
+    "poster": "video-review/landscapes/wash.webp?v=lead5",
     "seconds": 40
   },
   {
@@ -216,132 +216,8 @@ const HOSPITAL_MOVIES = [
       "متى أغسل يديّ؟",
       "When should I wash my hands?"
     ],
-    "poster": "hospital-art/library/when.webp",
+    "poster": "video-review/landscapes/when.webp?v=lead5",
     "seconds": 25
-  },
-  {
-    "id": "feelings",
-    "group": "feelings",
-    "minAge": 7,
-    "title": [
-      "شو جواي اليوم؟",
-      "What am I feeling today?"
-    ],
-    "poster": "hospital-art/library/feelings.webp",
-    "seconds": 30,
-    "chapters": [
-      [
-        0,
-        "شو جواي؟",
-        "My feelings"
-      ],
-      [
-        5,
-        "أكتر من شعور",
-        "More than one feeling"
-      ],
-      [
-        10,
-        "أختار وجهًا",
-        "Choose a face"
-      ],
-      [
-        15,
-        "أرسم بطريقتي",
-        "Draw my way"
-      ],
-      [
-        22,
-        "مشاعري",
-        "My Feelings"
-      ],
-      [
-        26,
-        "إذا حبيت أحكي",
-        "If I want to talk"
-      ]
-    ]
-  },
-  {
-    "id": "fear",
-    "group": "feelings",
-    "minAge": 7,
-    "title": [
-      "لما أخاف من تركيب المغذّي",
-      "When I am afraid of an IV"
-    ],
-    "poster": "hospital-art/library/fear.webp",
-    "seconds": 36,
-    "chapters": [
-      [
-        0,
-        "قبل ما نبدأ",
-        "Before we start"
-      ],
-      [
-        6,
-        "تجهيز المغذّي",
-        "Preparing the IV"
-      ],
-      [
-        12,
-        "تنظيف الجلد",
-        "Cleaning"
-      ],
-      [
-        18,
-        "الإبرة والأنبوب",
-        "Needle and soft tube"
-      ],
-      [
-        24,
-        "التثبيت",
-        "Dressing"
-      ],
-      [
-        30,
-        "أخبر فريقي",
-        "Tell my team"
-      ]
-    ]
-  },
-  {
-    "id": "sad",
-    "group": "feelings",
-    "minAge": 7,
-    "title": [
-      "اليوم أنا زعلان",
-      "Today I feel sad"
-    ],
-    "poster": "hospital-art/library/sad.webp",
-    "seconds": 30,
-    "chapters": [
-      [
-        0,
-        "اليوم أنا زعلان",
-        "Feeling sad"
-      ],
-      [
-        6,
-        "آخد وقتي",
-        "Take my time"
-      ],
-      [
-        12,
-        "أعبّر بطريقتي",
-        "Express myself"
-      ],
-      [
-        19,
-        "أطلب المساندة",
-        "Ask for support"
-      ],
-      [
-        25,
-        "أحكي لفريقي",
-        "Tell my care team"
-      ]
-    ]
   }
 ];
 const hospitalCues = {

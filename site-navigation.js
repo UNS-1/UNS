@@ -3,7 +3,7 @@ const siteHistoryEntries=new Map();
 const siteHistoryRun=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
 let siteHistoryCount=0,siteHistoryCurrent=null,siteHistoryMoving=false;
 const siteHistoryTabs={
- about:['bookPage'], landing:['lpf'], onb:['step'], feel:['step'], health:['step'], care:['ct','hospitalParentMovie','lb','hospitalReturn'],
+ about:['bookPage'], landing:['lpf'], onb:['step'], feel:['step'], health:['step'], care:['ct'], handbook:['supportGroup','supportId'],
  nurse:['npt','nurseDeskTab','nurseReportType','nurseReportDetails'],
  settings:['gardenSettingTab'], people:['peopleRoomTab','peopleCabin','peopleAlbumPage','pSel','pAdd'],
  wish:['wpArchive','wpStamp','wmsg'], companion:['companionStudioTab'],
@@ -11,6 +11,7 @@ const siteHistoryTabs={
  video:['vid'], familytask:['dgTaskId']
 };
 const siteHistoryDrafts={
+ handbook:['supportQuery'],
  landing:['welcomeLook'], onb:['onboarding'], feel:['f','w','txt','mc','mwho','msh','mdo','mrid','mskip'],
  health:['a','pain','q','s','h','bm'], wish:['wtxt'], care:['pld','plv','plf'],
  people:['pn','pr','pi'], story:['syp','sugg'], acad:['qs','qz','hospitalReturn']
@@ -48,11 +49,11 @@ function siteHistoryRender(){
  previous.scroll=window.scrollY||0;
  siteHistoryWrite('pushState');
 }
-function siteHistoryGo(view,{clean=false}={}){
+function siteHistoryGo(view,{clean=false,film=null}={}){
  const previous=siteHistoryEntries.get(siteHistoryCurrent);
  siteHistorySave();
  siteHistoryMoving=true;
- try{enter(view)}finally{siteHistoryMoving=false}
+ try{enter(view,film)}finally{siteHistoryMoving=false}
  const next=new URL(location.href);
  next.hash=ST.view==='landing'?'':ST.view;
  if(clean)next.search='';
@@ -77,7 +78,7 @@ function siteHistoryRestore(){
    const enteringBook=view==="about"&&ST.view!==view;
    if(ST.view!==view){
     restore();
-    if(!NEEDS[view]||NEEDS[view]())enter(view);
+    if(!NEEDS[view]||NEEDS[view]())enter(view,view==='acad'?values.lb:null);
     else{enter(PARENT[view]);history.replaceState({},'', '#'+ST.view);siteHistoryCurrent=null;return}
    }
    restore();

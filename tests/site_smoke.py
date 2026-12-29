@@ -96,7 +96,7 @@ def check_site(browser, base):
                     expect(guide).to_be_visible()
                     frame=guide.bounding_box()
                     footer=guide.locator(".guide-controls").bounding_box()
-                    total={"home":10,"care":8,"nurse":9}[route]
+                    total={"home":10,"care":12,"nurse":9}[route]
                     for step in range(total):
                         expect(guide.locator(".guide-try").first).to_be_enabled()
                         r=guide.bounding_box()

@@ -7,17 +7,18 @@ const storageFor=k=>k.endsWith('-code-verifier')?localStorage:transient;
 const storage={getItem:k=>storageFor(k).getItem(k),setItem:(k,v)=>storageFor(k).setItem(k,v),removeItem:k=>storageFor(k).removeItem(k)};
 const db=supabase.createClient(UNS_MAIL_CONFIG.url,UNS_MAIL_CONFIG.key,{auth:{storageKey:'uns-owner-inbox',storage,flowType:'pkce',detectSessionInUrl:false}});
 let owner=false;
+const setVideoAccess=teamVideoStats(db);
 const previewAnalytics=UNS_MAIL_CONFIG.url==='https://uns-preview.invalid'&&
  (/\.chatgpt\.site$/.test(location.hostname)||['localhost','127.0.0.1'].includes(location.hostname))&&
  new URLSearchParams(location.search).get('previewAnalytics')==='1';
 const statsDialog=$('team-stats-dialog'),statsFrame=$('team-stats-frame'),statsButton=$('team-visits');
-let statsBusy=false;
+let statsBusy=false,openedVideoStats=false,openedVisitStats=false;
 function closeStats(){if(statsDialog.open)statsDialog.close();statsFrame.removeAttribute('src')}
 statsDialog.addEventListener('close',()=>{statsFrame.removeAttribute('src');if(!statsButton.hidden)statsButton.focus()});
 $('team-stats-close').onclick=closeStats;
 statsButton.onclick=()=>{
  if(!previewAnalytics&&(!active||!owner))return;
- statsFrame.src='analytics.html?embedded=team';statsDialog.showModal();
+ statsFrame.src='analytics.html?embedded=team&v=calendar1';statsDialog.showModal();
 };
 async function updateStats(){
  if(previewAnalytics||statsBusy||!statsDialog.open||!active||!owner)return;
@@ -284,7 +285,7 @@ $('export').onclick=()=>{
  const arr=[['التاريخ','النوع','التقييم','الرسالة','الحالة'],...filtered().map(r=>[date(r),r.sharing?'المجتمع':topics[r.topic],moods[r.mood],r.message,r.opened?'مقروءة':'جديدة'])];
  const csv=arr.map(row=>row.map(v=>'"'+(/^[\s\uFEFF]*[=+@-]/.test(v)?"'":'')+v.replaceAll('"','""')+'"').join(',')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));a.download='uns-feedback.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-function reset(msg){clearCode();toggleTeam(false);$('people').replaceChildren();$('identity').textContent='';$('management').hidden=true;memberIds.clear();$('ownPasswordForm').reset();$('passwordStatus').textContent='';owner=false;statsButton.hidden=true;closeStats();epoch++;active=false;rows=[];draw();main.hidden=$('out').hidden=true;form.hidden=false;$('error').textContent=msg;form.reset();$('search').value='';$('kind').value='all';only=false}
+function reset(msg){clearCode();toggleTeam(false);$('people').replaceChildren();$('identity').textContent='';$('management').hidden=true;memberIds.clear();$('ownPasswordForm').reset();$('passwordStatus').textContent='';owner=false;setVideoAccess(false);statsButton.hidden=true;closeStats();epoch++;active=false;rows=[];draw();main.hidden=$('out').hidden=true;form.hidden=false;$('error').textContent=msg;form.reset();$('search').value='';$('kind').value='all';only=false}
 async function refresh(){
  if(busy)return;busy=true;const e=epoch;
  try{
@@ -295,7 +296,15 @@ async function refresh(){
  showTeam(access.members);
  const batch=[];for(let i=0;;i+=250){const q=await db.from('uns_feedback').select('*').order('created_at',{ascending:false}).order('id').range(i,i+249);if(q.error)throw Error();batch.push(...q.data);if(q.data.length<250)break}
  if(e!==epoch)return;
- rows=batch;active=true;statsButton.hidden=!owner;if(!owner)closeStats();$('export').hidden=!owner;$('warn').textContent='';form.hidden=true;main.hidden=$('out').hidden=false;draw();
+ rows=batch;active=true;setVideoAccess(true);
+ if(new URLSearchParams(location.search).get('section')==='videos'&&!openedVideoStats){
+  openedVideoStats=true;queueMicrotask(()=>{if(active&&epoch===e)$('team-videos').click()});
+ }
+ statsButton.hidden=!owner;if(!owner)closeStats();$('export').hidden=!owner;$('warn').textContent='';form.hidden=true;main.hidden=$('out').hidden=false;draw();
+ if(owner&&!openedVisitStats&&new URLSearchParams(location.search).get('section')==='visits'){
+  openedVisitStats=true;
+  statsButton.click();
+ }
  if(owner)loadIds().then(()=>{if(active&&e===epoch)showTeam(access.members)});
  }catch{if(e===epoch)reset('تعذّر فتح الصندوق. تأكّد من الاتصال ومن تفعيل عضويتك.')}finally{busy=false}}
 $('refresh').onclick=refresh;

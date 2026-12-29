@@ -1,0 +1,31 @@
+.uns-movie-menu{position:relative;flex:none;z-index:4;font:700 17px/1.45 Tajawal,Arial,sans-serif;margin:0;padding:0;color:#194d44}
+.uns-movie-menu summary,.hospital-shelf .film-options summary{display:grid;place-items:center;width:44px;height:44px;padding:0;margin:0;cursor:pointer;list-style:none;border-radius:50%;background:#fffefa;color:#20554b;border:1px solid #cddfd8;box-shadow:0 2px 8px #173d3415}
+.uns-movie-menu summary::-webkit-details-marker{display:none}
+.uns-movie-menu[open] summary,.uns-movie-menu summary:hover,.hospital-shelf .film-options[open] summary{background:#266357;color:#fff}
+.uns-movie-menu>div{position:absolute;inset-inline-end:0;top:calc(100% + 6px);width:max-content;max-width:min(240px,70vw);border:1px solid #ceded6;border-radius:16px;background:#fffefa;padding:6px;box-shadow:0 8px 24px #15383325}
+.uns-movie-menu a.uns-film-file,.film-options a.uns-film-file,#uns-screen .uns-movie-menu a.uns-film-file{display:flex;align-items:center;gap:9px;border:0;background:transparent;min-height:46px;padding:9px 12px;text-decoration:none;color:#154e43;font:700 17px/1.45 Tajawal,Arial,sans-serif;border-radius:11px;text-align:start}
+a.uns-film-file svg{flex:none}
+.uns-movie-menu a.uns-film-file:is(:hover,:focus-visible),.film-options a.uns-film-file:is(:hover,:focus-visible){background:#e5f3ec}
+.uns-movie-menu :focus-visible,.film-options a:focus-visible{outline:3px solid #aa6b1d;outline-offset:1px}
+#cards article{position:relative}
+#cards article>.uns-movie-menu{position:absolute;inset-inline-end:10px;top:10px}
+#viewer .dialog-head{gap:8px}
+#viewer .dialog-head h2{flex:1;margin:0;min-width:0}
+#viewer .dialog-head .uns-movie-menu>div{inset-inline-end:0}
+#viewer .dialog-head #close{flex:none}
+.uns-film-heading{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.uns-film-heading h1{min-width:0;flex:1}
+#uns-screen:has(.uns-movie-menu) header:not(#site-header){display:flex;gap:8px;justify-content:space-between;align-items:center}
+.hospital-shelf .film-options summary{margin-inline-start:auto}
+.hospital-shelf .film-options>div{width:max-content;max-width:min(235px,72vw)}
+.hospital-shelf .film-options>div>span{display:block;color:#626b70;font-size:15px;padding:3px 12px}
+.hospital-shelf .film-options>div>:first-child:not(:last-child){border-bottom:1px solid #e2ebe6}
+@media(max-width:500px){.uns-movie-menu>div{max-width:62vw}.uns-movie-menu a.uns-film-file{font-size:16px;padding-inline:8px}}
+/* Align to the dialog, even when the selected movie is in another language. */
+html[dir=rtl] #viewer .dialog-head .uns-movie-menu>div{left:0;right:auto}
+html[dir=ltr] #viewer .dialog-head .uns-movie-menu>div{right:0;left:auto}
+#viewer .transport .guided[aria-pressed=false]::before{content:"";display:inline-block;height:.8em;width:3px;border-inline:3px solid;box-sizing:content-box;vertical-align:middle}
+.uns-movie-menu>div,.film-options>div{scroll-margin-block:18px}
+
+html[dir=ltr] #cards article>.uns-movie-menu{right:10px;left:auto}
+html[dir=ltr] #cards article>.uns-movie-menu>div{left:auto;right:0}

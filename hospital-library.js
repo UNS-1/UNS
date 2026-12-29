@@ -990,14 +990,14 @@ function hospitalLockedShelf() {
    <h2 id="hospital-title">${words('مكتبة فيديوهات أُنس','UNS Video Library')}</h2>
    <span class="hospital-lock-label">${lock}${words('مقفلة مؤقتًا','Temporarily locked')}</span>
   </header>
-  <p>${words('المشاهدة والإضافة إلى مهام طفلك غير متاحتين حاليًا.','Watching and assigning library videos is currently unavailable.')}</p>
+  <p>${words('تضم المكتبة ٣٢ فيديو. المشاهدة والإضافة إلى مهام طفلك غير متاحتين حاليًا.','The library contains 32 videos. Watching and assigning library videos is currently unavailable.')}</p>
   <div class="hospital-locked-previews">
    ${preview.map(movie=>`<figure><img src="${hospitalPoster(movie)}" width="768" height="432" alt="" loading="lazy" decoding="async"><figcaption>${esc(words(...movie.title))}</figcaption></figure>`).join('')}
   </div>
  </section>`;
 }
 
-const hospitalPoster=movie=>movie.poster||`hospital-art/films/${movie.id}.webp?v=${"motion21"}`;
+const hospitalPoster=movie=>movie.poster?.replace("-ar.webp","-"+ST.lang+".webp")||`hospital-art/films/${movie.id}.webp?v=${"motion21"}`;
 const hospitalPlayIcon=()=>'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 5 12 7-12 7Z" fill="currentColor"/></svg>';
 
 function hospitalMovie(id){
@@ -1032,12 +1032,24 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape')document.querySelectorAll('.film-options[open]').forEach(el=>{el.open=false;el.querySelector('summary').focus()});
 });
+function unsMovieDownloads(movie){
+ const f=window.UNS_POLISH_CATALOG.find(x=>x.id===movie.id);
+ if(!f)return UNSVideo.link(movie.id,ST.lang,hospitalFilmPath(movie));
+ const w=studioWords;
+ return UNSVideo.link(movie.id,'ar','video-review/comfort/'+f.new.ar,w('تحميل العربي','Download Arabic'))+UNSVideo.link(movie.id,'en','video-review/comfort/'+f.new.en,w('تحميل الإنجليزي','Download English'));
+}
+function filmHeading(movie,title){
+ const action=unsMovieDownloads(movie);
+ return `<div class="uns-film-heading"><h1 id="hospital-movie-title" tabindex="-1">${title}</h1>${UNSVideo.menu(movie.id,studioWords(...movie.title),action,ST.lang)}</div>`;
+}
+function filmStamp(seconds){return Math.floor(seconds/60)+':'+String(Math.floor(seconds)%60).padStart(2,'0')}
 function filmOptions(movie,title){
  const w=studioWords,id=movie.id,assigned=acActive().includes('lib:'+id);
  const demo=linkedFamilyPatient()&&!linkedFamilyPatient().live;
  return `<details class="film-options">
   <summary aria-label="${w('خيارات الفيديو','Video options')} · ${title}">•••</summary>
-  <div>${demo?w('هذا ملف تجريبي','Demo profile'):`<button type="button" onclick="filmAction('${id}')">${assigned?w('إزالة من مهام اليوم','Remove from today’s tasks'):w('أضِف لطفلي','Add for my child')}</button>`}
+  <div>${unsMovieDownloads(movie)}
+  ${demo?`<span>${w('هذا ملف تجريبي','Demo profile')}</span>`:`<button type="button" onclick="filmAction('${id}')">${assigned?w('إزالة من مهام اليوم','Remove from today’s tasks'):w('أضِف لطفلي','Add for my child')}</button>`}
    <small role="status"></small>
   </div></details>
   ${assigned?`<small class="film-assigned">✓ ${w('في مهام اليوم','In today’s tasks')}</small>`:''}`;
@@ -1045,10 +1057,10 @@ function filmOptions(movie,title){
 function hospitalTile(movie){
  const words=studioWords,title=esc(words(...movie.title));
  return `<article class="hospital-tile" data-hospital-movie="${movie.id}">
-  <button type="button" class="hospital-cover" aria-label="${words('شاهد','Watch')} ${title}" onclick="hospitalOpenMovie('${movie.id}')">
+  <button type="button" class="hospital-cover" aria-label="${words('شاهد','Watch')} ${title}" onclick="acPrevL('${movie.id}')">
    <img src="${hospitalPoster(movie)}" width="768" height="432" alt="" loading="eager" decoding="async">
    <span>${hospitalPlayIcon()}</span>
-   <bdi class="film-time" dir="ltr">0:${String(hospitalSeconds[movie.id]).padStart(2,'0')}</bdi>
+   <bdi class="film-time" dir="ltr">${filmStamp(hospitalSeconds[movie.id])}</bdi>
   </button>
   <div class="hospital-tile-copy"><h3>${title}</h3>
   </div>
@@ -1111,6 +1123,11 @@ function libOpen(id,source='shelf'){
 }
 function hospitalReturn(){
  const source=ST.hospitalReturn;
+ const origin=siteHistoryEntries.get(siteHistoryEntries.get(siteHistoryCurrent)?.parent);
+ if((source==='care'&&origin?.view==='care'&&linkedFamilyPatient()) ||
+    (source==='daily'&&['daily','familytask','home'].includes(origin?.view))){
+  history.back();return;
+ }
  if(source==='shelf'&&libraryOrigin&&siteHistoryEntries.get(libraryOrigin)?.view==='acad'){
   history.back();
   return;
@@ -1137,14 +1154,14 @@ function hospitalVideo(movie){
  if(hospitalLibraryLocked)return '';
  const action=adventureActions[movie.id];
  const words=studioWords,title=esc(words(...movie.title));
- const target=ST.hospitalReturn==='care'?words('مكتبة الفيديوهات','Video library'):
+ const target=ST.hospitalReturn==='care'?words('منطقة الأهل','Family area'):
   ST.hospitalReturn==='daily'?words('تحدّي اليوم','Today’s challenge'):words('المكتبة العلمية','Science Library');
  return `<section class="hospital-watch" aria-labelledby="hospital-movie-title">
   ${siteBack('hospitalReturn()',target)}
-  <h1 id="hospital-movie-title" tabindex="-1">${title}</h1>
+  ${filmHeading(movie,title)}
   <div class="hospital-player">
    <div class="hospital-frame">
-    <video id="hospital-player" data-movie="${movie.id}" width="1280" height="920" controls playsinline preload="none"
+    <video controlslist="nodownload" data-movie-lang="${ST.lang}" id="hospital-player" data-movie="${movie.id}" width="1280" height="920" controls playsinline preload="none"
      poster="${hospitalPoster(movie)}" data-full="${hospitalFilmPath(movie)}"
      data-light="${hospitalFilmPath(movie,true)}" aria-label="${title}"></video>
     <button type="button" class="hospital-start" aria-label="${words('شغّل الفيديو','Play video')}" onclick="hospitalStart()">
@@ -1160,7 +1177,7 @@ function hospitalVideo(movie){
    </nav>
    <details class="film-guide">
     <summary>${words('اختر مشهدًا مع أُنس','Choose a scene with UNS')}</summary>
-    ${hospitalCues[movie.id].map(([sec,[ar,body,en,info]])=>`<button type="button" onclick="hospitalChapter(${sec})"><bdi dir="ltr">0:${String(Math.floor(sec)).padStart(2,'0')}</bdi><span><strong>${esc(words(ar,en))}</strong>${esc(words(body,info))}</span></button>`).join('')}
+    ${hospitalCues[movie.id].map(([sec,[ar,body,en,info]])=>`<button type="button" onclick="hospitalChapter(${sec})"><bdi dir="ltr">${filmStamp(sec)}</bdi><span><strong>${esc(words(ar,en))}</strong>${esc(words(body,info))}</span></button>`).join('')}
    </details>
    <details class="film-guide film-reflect">
     <summary>${words('سؤال من أُنس إن أحببت','An optional question from UNS')}</summary>
@@ -1250,7 +1267,7 @@ function hospitalStart(light=hospitalPrefersLight(),seek=null){
   if(next)next.hidden=false;
  };
  player.onloadedmetadata=()=>{
-  if(player.dataset.movie!=='wash')player.playbackRate=({'7-8':0.84,'9-10':0.94,'11-12':1})[hospitalBand()];
+  player.playbackRate=player.defaultPlaybackRate;
   if(resumeAt>0&&resumeAt<player.duration)player.currentTime=resumeAt;
  };
  player.onwaiting=()=>{

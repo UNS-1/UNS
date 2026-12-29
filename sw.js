@@ -1,5 +1,5 @@
 /* Cache the welcome shell first. Other pages and art are cached only when used. */
-const V='uns-visual-identity-v46-unified-menu';
+const V='uns-review37-v47';
 const CORE=[
  './approved-library.css?build=1','./approved-library.js?build=1','./hospital-library.js?build=approved-library1','./hospital-films.js?build=approved-library1',
  './world-colours.css?v=1','./index.html','./welcome.js?build=logo3','./welcome.css?build=clarity1','./welcome-art/gateway-mobile.webp',
@@ -23,7 +23,7 @@ self.addEventListener('fetch',event=>{
  const request=event.request,url=new URL(request.url);
  if(request.method!=='GET'||url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;
  const relative=url.pathname.slice(scope.pathname.length);
- if(request.headers.has('Range')||relative.startsWith('orientation/')||relative.startsWith('hospital-video/')||
+ if(request.headers.has('Range')||relative.startsWith('orientation/')||relative.startsWith('video-review/')||relative.startsWith('hospital-video/')||
   ['app.html','recovery.html','inbox.html','feedback.html'].includes(relative)||relative==='config.js'||relative.startsWith('auth/')||relative.startsWith('rest/'))return;
  event.respondWith(caches.open(V).then(async cache=>{
   try{
