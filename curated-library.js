@@ -75,3 +75,24 @@ function unsPlayScan(btn,from,until){
  v.addEventListener('seeked',tick,opts);
  tick();
 }
+
+// Direct-source films use native playback and do not call hospitalStart.
+document.addEventListener('ended', event => {
+ const player = event.target;
+ if(player.id !== 'hospital-player' || !player.isConnected ||
+    !UNS_APPROVED_FEELINGS_BY_ID.has(player.dataset.movie)) return;
+ const box = player.closest('.hospital-player');
+ const reflection = box?.querySelector('.film-reflect');
+ if(reflection) reflection.open = true;
+ if(ST.view !== 'acad' || ST.hospitalReturn !== 'daily' || ST.lb !== player.dataset.movie) return;
+ const task = 'lib:' + ST.lb;
+ dtEnsure();
+ if(!D.dt.ids.includes(task) || D.dt.d.includes(task)) return;
+ dtMark(task,1,false);
+ if(box){
+  const status = document.createElement('p');
+  status.setAttribute('role','status');
+  status.textContent = studioWords('✓ اكتملت مهمة الفيديو','✓ Video task complete');
+  box.append(status);
+ }
+},true);
