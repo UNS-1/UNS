@@ -399,6 +399,7 @@ function nurseSaveName(input){
  document.getElementById('nurse-name-result')?.focus({preventScroll:true});
 }
 function nurseDeskProfile(patient){
+ queueMicrotask(Trial39.refresh);
  const x=studioWords,age=ptAb(patient);
  const row=(label,value)=>`<div><dt>${label}</dt><dd>${value}</dd></div>`;
  return `<div class="nurse-profile-grid"><section class="nurse-card nurse-file-content">
@@ -424,14 +425,15 @@ function nurseDeskProfile(patient){
  </section>
  <section class="nurse-card nurse-file-content nurse-family-box">
   <h2>${x('ربط الأسرة','Family link')}</h2>
+  ${Trial39.box(patient.id)}
+  <details class="nurse-disclosure"><summary>${x('تعديل اسم عضو فريق الرعاية','Edit care team name')}</summary>
   <form class="nurse-fields" onsubmit="nurseSaveName(this.elements.assignedNurse);return false">
    <label for="nurse-assigned-name">${x('اسم عضو فريق الرعاية','Care team member’s name')}</label>
    <input id="nurse-assigned-name" name="assignedNurse" type="text" maxlength="48" value="${esc(patient.nurseName||'')}">
    <button type="submit">${x('حفظ الاسم','Save name')}</button>
    ${ST.nurseNameSaved===patient.id?`<p id="nurse-name-result" tabindex="-1" role="status">${x('تم حفظ الاسم.','Name saved.')}</p>`:''}
   </form>
-  <p>${x('هذا ملف تجريبي. لإصدار كود، افتحوا ملف الطفل من حساب الكادر الصحي المفعّل.','Demo file. To issue a code, open the child’s file in your authorised staff account.')}</p>
-  <a class="nurse-account-button" href="app.html?from=nurse">${x('حساب الكادر الصحي','Staff account')}</a>
+  </details>
  </section></div>`;
 }
 

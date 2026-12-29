@@ -32,7 +32,7 @@
  }
  async function getTotal(env){
   if(previewAllowed(env.location,env.config))return {total:126,demo:true};
-  if(!eligible(env.location,false,false)||!env.config?.url||!env.config?.key)return {total:null,demo:false};
+  if(!env.location||!env.config?.url||!env.config?.key)return {total:null,demo:false};
   try{
    const url=new URL('/rest/v1/rpc/uns_visit_total',env.config.url);
    if(url.protocol!=='https:'||url.hostname.endsWith('.invalid'))return {total:null,demo:false};
@@ -48,7 +48,7 @@
  const publicEnv=()=>({location:root.location,config:root.UNS_CONFIG||root.UNS_MAIL_CONFIG,fetch:root.fetch.bind(root)});
  async function refresh(){
   if(!pending)pending=getTotal(publicEnv()).then(next=>{
-   cached=next;root.dispatchEvent(new Event('uns-visit-total'));return cached;
+   if(next.total!==null||cached.total===null)cached=next;root.dispatchEvent(new Event('uns-visit-total'));return cached;
   }).finally(()=>{pending=null});
   return pending;
  }

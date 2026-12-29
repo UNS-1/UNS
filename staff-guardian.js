@@ -21,7 +21,7 @@ const GA=(()=>{
   return `<div class="ga-manager" data-child="${child}">
    <form class="family-sheet ga-form" onsubmit="GA.manage('issue','',this.elements.alias.value);return false">
    <label for="ga-label">${x('اسم يميّز ولي الأمر','Guardian label')}</label>
-   <input id="ga-label" name="alias" maxlength="32" required pattern=".*\\S.*" placeholder="${x('مثلاً أم سُلاف','e.g. Sulaf’s mother')}">
+   <input id="ga-label" name="alias" autocomplete="off" maxlength="32" required pattern=".*\\S.*" placeholder="${x('مثلاً أم سُلاف','e.g. Sulaf’s mother')}">
    <label class="ga-consent"><input type="checkbox" required>${x('تحققت من هوية ولي الأمر وحقّه في الاطلاع على هذا الملف.','I verified identity and permission to access this file.')}</label>
    <button class="family-primary">${x('إصدار كود خاص','Issue personal code')}</button></form>
    <p id="ga-error" role="alert"></p><div id="ga-result"></div>
@@ -39,6 +39,7 @@ const GA=(()=>{
   try{
    const {rows}=await staff('list',{child});
    if(current()!==child)return;
+   
    const list=el('ga-list'), signature=JSON.stringify([S.lang,rows]);
    if(list.dataset.signature!==signature){
    list.dataset.signature=signature;
@@ -56,6 +57,7 @@ const GA=(()=>{
  async function manage(op,id,label){
   const child=current();
   if(!child||GA.busy)return;
+  if(label)label=label.trim().replace(/\s+/g,' ');
   if(id&&!confirm(document.querySelector('#ga-list button[onclick*="'+id+'"]').closest('.ga-row').querySelector('strong').textContent+' — '+(op==='revoke'?x('سحب صلاحية ولي الأمر المحدّد وإغلاق جلساته؟','Revoke this guardian and close their sessions?'):x('هل تحققت من هوية ولي الأمر؟ المتابعة تلغي الدخول السابق وتصدر كودًا جديدًا.','Identity verified? This ends previous access and issues a new code.'))))return;
   GA.busy=true;
   try{
@@ -63,6 +65,7 @@ const GA=(()=>{
    const r=await staff(op,{child,id,label,verified:true});
    if(child!==current())return;
    issued=r.code?{...r,child}:null;
+   if(!issued)el('ga-result').replaceChildren();
    document.querySelector('.ga-manager form').reset();
    await refresh(child);
   }catch(e){fail(e)}finally{GA.busy=false}

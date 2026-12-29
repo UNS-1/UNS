@@ -31,6 +31,6 @@ if(/^#family-code=[A-Z2-9]{12}$/.test(location.hash)){
  window.unsFamilyDemo=true;
  const offline=document.createElement('meta');
  offline.httpEquiv='Content-Security-Policy';
- offline.content="connect-src 'none'; worker-src 'none'";
+ offline.content="connect-src https://gfbmkaelbdekoqsoetyr.supabase.co/rest/v1/rpc/uns_visit_total; worker-src 'none'";
  document.head.append(offline);
 })();

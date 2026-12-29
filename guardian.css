@@ -54,3 +54,55 @@ body .ga-row .ga-revoke,#ga-error{color:#973f30}
 .guard-host .ga-row>div{flex-wrap:wrap}
 #app .family-home .family-action-grid>button{grid-area:auto!important}
 @media(max-width:420px){#app .ga-access .ga-form{padding:15px}#app .ga-links button{padding:9px;font-size:.93rem}}
+#app .ga-entry .parents-intro{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;background:#fff9ee;border:1px solid #ebdfcd;border-radius:26px;overflow:hidden}
+#app .ga-entry .parents-copy{display:grid;justify-items:start;align-content:center;min-width:0;gap:15px;padding:clamp(24px,3vw,48px)}
+#app .parents-copy .site-back{background:transparent;border:none;box-shadow:none;padding:0 2px;min-height:38px;font-size:.92rem;color:var(--family-muted)}
+#app .parents-copy p{font-size:clamp(1rem,1.45vw,1.24rem);max-width:33ch;color:var(--family-muted);line-height:1.75}
+#app .parents-illustration{display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:45% center}
+.parents-actions{display:flex;gap:10px;flex-wrap:wrap;width:100%;margin-top:6px}
+#app .parents-actions button{min-height:50px;padding:10px 20px;font-size:1rem;border-radius:14px}
+#app .parents-actions .family-primary{background:var(--family-accent);color:white;border-color:transparent}
+#app .parents-actions .family-primary:hover{background:#16483d}
+#app .parents-guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#app .parents-guides>button{display:grid;grid-template-columns:74px minmax(0,1fr) auto;align-items:center;justify-items:start;gap:16px;padding:18px 22px;text-align:start;background:var(--family-paper);border-radius:20px;border:1px solid #e1e6dd;box-shadow:0 3px 9px #254c4010;width:100%;min-height:100px}
+#app .parents-guides>button:hover{border-color:#80ab99;background:#f6fcf8}
+#app .parents-guides img{width:100%;height:60px;object-fit:contain;background:none}
+#app .parents-guides span{display:grid;gap:4px}
+#app .parents-guides strong{font-size:1.12rem;line-height:1.5}
+#app .parents-guides small{color:var(--family-muted);font-size:.92rem;font-weight:500;line-height:1.5}
+#app #ga-login{width:min(475px,calc(100% - 28px));max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:var(--family-paper);color:var(--family-ink);border:0;border-radius:24px;padding:clamp(18px,3vw,30px);margin:auto;box-shadow:0 16px 70px #132d2850}
+#ga-login::backdrop{background:#102e296e;backdrop-filter:blur(4px)}
+body:has(#ga-login[open]){overflow:hidden}
+.parents-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+#app .parents-heading button{width:42px;height:42px;font:24px sans-serif;border-radius:50%;padding:0}
+#app #ga-login .ga-form{gap:14px}
+#app #ga-login .ga-form button{min-height:46px}
+#app #ga-login summary{cursor:pointer;color:var(--family-accent);font-weight:700}
+#app #ga-login .ga-consent input{min-height:20px}
+@media(max-width:920px){
+ #app .parents-actions button{padding-inline:12px}
+ #app .parents-guides>button{grid-template-columns:54px minmax(0,1fr) auto;gap:12px;padding:14px}
+}
+@media(max-width:760px){
+ #app .ga-entry .parents-intro,#app .parents-guides{grid-template-columns:minmax(0,1fr);gap:0}
+ #app .parents-guides{gap:11px}
+ #app .ga-entry .parents-copy{gap:8px;padding:14px 18px 20px;width:100%}
+ #app .parents-illustration{height:clamp(148px,46vw,225px);object-position:center 62%}
+ #app .parents-actions button{flex:auto;padding-inline:7px;font-size:.94rem;min-height:46px}
+ #app .parents-guides>button{min-height:78px;padding:12px 15px}
+ #app .parents-guides strong{font-size:1rem}
+ #app .parents-guides small{font-size:.84rem}
+ #app .parents-guides img{height:48px}
+}
+
+.guardian-issue{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+#app .guardian-issue select{flex:1 1 110px;min-width:0;width:auto;font:inherit;border:1px solid #aec9be;border-radius:12px;padding:8px;background:#fff}
+#app .guardian-issue button{flex:1 1 max-content;margin:0}
+#app .nurse-family-box .ga-manager{gap:10px}
+#app .nurse-family-box .ga-code{padding:14px;background:#fffefa;border-radius:16px;text-align:center}
+#app .nurse-family-box .ga-code img{width:132px}
+#app .nurse-family-box .ga-code code{font-size:1.22rem;font-weight:700}
+#app .nurse-family-box .ga-code p{font-size:.92rem;margin-bottom:10px}
+#app .nurse-family-box .ga-form{padding:0;background:transparent;box-shadow:none;border:none}
+#app .nurse-family-box .ga-row>div{flex-wrap:wrap}
+#app .nurse-family-box .ga-row button{padding:7px 10px;font-size:.92rem}

@@ -61,7 +61,16 @@
  const tr=k=>text[lang][k],fmt=n=>new Intl.NumberFormat(lang==='ar'?'ar-JO':'en').format(n);
  const formatDay=(day,short=false)=>new Intl.DateTimeFormat(lang==='ar'?'ar-JO':'en-GB',{day:'numeric',month:short?'numeric':'short',...(short?{}:{year:'numeric'}),timeZone:'Asia/Amman'}).format(new Date(day.length===10?day+'T12:00:00Z':day));
  function el(tag,cls,label){const n=d.createElement(tag);if(cls)n.className=cls;if(label!==undefined)n.textContent=label;return n}
+ function publicTotal(){
+  const value=root.UNSVisits?.current()?.total, node=$('public-total');
+  if(!node)return;
+  node.hidden=!!data||preview||!Number.isSafeInteger(value);
+  if(!node.hidden)node.textContent=tr('total')+' · '+fmt(value);
+ }
+ root.addEventListener('uns-visit-total',publicTotal);
+ if(!preview&&!embedded)root.UNSVisits?.refresh();
  function render(){
+  publicTotal();
   d.documentElement.lang=lang;d.documentElement.dir=lang==='ar'?'rtl':'ltr';d.title=tr('title')+' — '+tr('brand');
   d.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=tr(e.dataset.i18n));
   $('stats-language').textContent=lang==='ar'?'English':'العربية';

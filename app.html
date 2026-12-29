@@ -29,12 +29,12 @@ input,select{width:100%;font:inherit;padding:10px;border-radius:14px;border:2px 
 small{opacity:.85}footer{text-align:center;font-size:0.875rem;padding:16px;opacity:.85}
 
 </style>
-<link rel="stylesheet" href="theme.css?build=theme-menu1"><link rel="stylesheet" href="soft.css?build=clarity1"><link rel="stylesheet" href="readable-site.css?build=clarity1"></head><body>
+<link rel="stylesheet" href="theme.css?build=theme-menu1"><link rel="stylesheet" href="soft.css?build=clarity1"><link rel="stylesheet" href="readable-site.css?build=clarity1"></head><body class="uns-accounts">
 <header class="account-actions"><style>.account-actions #th,.account-actions #lg{display:none!important}</style><span id="th" hidden></span><span><a href="index.html#home" id="hm" data-go-back></a><button id="lg" hidden></button> <button id="so" onclick="out()" hidden></button></span></header>
 <main id="app"></main><footer id="ft"></footer>
 <script src="theme.js?build=theme-menu1"></script>
 <script src="pwa.js"></script><script src="supabase.js"></script><script src="config.js"></script>
-<link rel="stylesheet" href="guardian.css?v=38"><script src="qr.js"></script><script src="staff-guardian.js?v=38"></script>
+<link rel="stylesheet" href="guardian.css?v=39"><script src="qr.js"></script><script src="staff-guardian.js?v=39"></script>
 <script>
 const C=window.UNS_CONFIG||{},sb=C.url&&C.key?supabase.createClient(C.url,C.key):null;
 const sourceArea=new URLSearchParams(location.search).get('from');
@@ -43,7 +43,7 @@ if(['care','nurse'].includes(sourceArea)){
  headerLink.href='index.html#'+sourceArea;
 
 }
-const S={want:'caregiver',lang:(localStorage.getItem('uns_language')==='en'?'en':'ar'),user:null,prof:null,mode:'in',msg:'',err:'',kids:[],cons:{},codes:{},rels:{},nok:false,nc:null};
+const S={want:sourceArea==='nurse'?'nurse':'caregiver',lang:(localStorage.getItem('uns_language')==='en'?'en':'ar'),user:null,prof:null,mode:'in',msg:'',err:'',kids:[],cons:{},codes:{},rels:{},nok:false,nc:null};
 const CT=['data_collection','share_feelings_summary','share_health_summary','media_photos'];
 const T={ar:{lang:'English',so:'خروج',foot:'نموذج أولي تعليمي وداعم، وليس أداة تشخيص أو علاج أو طوارئ، وغير معتمد سريريًا ولا قانونيًا. لا تُدخل بيانات مرضى حقيقيين.',
  signin:'تسجيل الدخول',signup:'إنشاء حساب',iam:'أنا:',w_care:'👪 ولي أمر',w_nurse:'🩺 عضو في الكادر الصحي',note_c:'بعد التسجيل ستحتاج كود العائلة من فريق رعاية طفلك لربط حسابك به.',nreq:'طلبك كعضو في الكادر الصحي/ممرضة بانتظار تفعيل المسؤول. بعد التفعيل سجّل الخروج ثم الدخول من جديد.',chk_n:'إذا كان لديك حساب، اختر تسجيل الدخول ببياناتك الحالية. لطلب تمريض جديد، أكّد بريدك وانتظر تفعيل المسؤول، ثم سجّل الدخول وأعدّ التحقق بخطوتين.',mine_only:'كل ممرض يرى مرضاه المسجّلين عنده فقط، ولا يراهم ممرض آخر.',name:'الاسم',email:'البريد الإلكتروني',pw:'كلمة السر (8 أحرف على الأقل)',go:'دخول',mk:'إنشاء الحساب',
@@ -79,16 +79,29 @@ function capReset(){capTok='';try{window.turnstile&&window.turnstile.reset()}cat
 function logOpen(id){if(S.logged.has(id))return;S.logged.add(id);sb.rpc('log_access',{c:id,act:'OPEN_PROFILE'}).then(()=>{},()=>{})}
 function L(){S.lang=S.lang==='ar'?'en':'ar';R()}
 function R(){renderTh();document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';$('#lg').textContent=t('lang');$('#hm').textContent=['care','nurse'].includes(sourceArea)?(S.lang==='ar'?'رجوع':'Back'):t('home');$('#ft').textContent=t('foot');
- if(!sb){
-  $('#app').innerHTML='<div class="card"><p>'+(S.lang==='ar'?'تسجيل الدخول غير متاح في نسخة المعاينة. يمكنك مشاهدة الفيديو التعريفي من صفحة الدخول دون حساب.':'Account sign-in is unavailable in this preview. You can watch the guide without signing in.')+'</p><button type="button" onclick="document.getElementById(\'hm\').click()">'+$('#hm').textContent+'</button></div>';
-  return;
- }
+ if(!sb){$('#app').innerHTML=authV();return}
  $('#so').hidden=!S.user;$('#so').textContent=t('so');
  $('#app').innerHTML=(S.msg?`<p class="card ok" role="status">${esc(S.msg)}</p>`:'')+(S.err?`<p class="card err" role="alert">${esc(S.err)}</p>`:'')+(!S.user?authV():!S.prof?'':({caregiver:careV,nurse:nurseV,admin:()=>S.aal==='aal2'?`<div class="card"><h2>${S.lang==='ar'?'إحصائيات أُنس':'UNS statistics'}</h2><p>${S.lang==='ar'?'عدد الزيارات الإجمالي، من دون معلومات تعريفية.':'Aggregate visits, without identifying information.'}</p><a href="analytics.html" class="analytics-entry">${S.lang==='ar'?'فتح لوحة الزيارات':'Open visit dashboard'}</a></div><div class="card">${t('adm')}</div>`:mfaV(),child:()=>`<div class="card">${t('chd')}</div>`}[S.prof.role]||careV)());if(!S.user)capInit()}
 function say(m,e){S.msg=m||'';S.err=e||'';R()}
-function authV(){const up=S.mode==='up';return`<div class="card"><div class="row"><button class="${up?'':'on'}" onclick="S.mode='in';say()">${t('signin')}</button><button class="${up?'on':''}" onclick="S.mode='up';say()">${t('signup')}</button></div>
-${up?`<p><b>${t('iam')}</b></p><div class="row" role="group" aria-label="${t('iam')}"><button class="${S.want==='caregiver'?'on':''}" aria-pressed="${S.want==='caregiver'}" onclick="S.want='caregiver';say()">${t('w_care')}</button><button class="${S.want==='nurse'?'on':''}" aria-pressed="${S.want==='nurse'}" onclick="S.want='nurse';say()">${t('w_nurse')}</button></div><label>${t('name')}<input id="nm" maxlength="60" autocomplete="name"></label>`:''}<label>${t('email')}<input id="em" type="email" dir="ltr" autocomplete="email"></label><label>${t('pw')}<input id="pw" type="password" autocomplete="${up?'new-password':'current-password'}"></label>${CK?'<div id="cap"></div>':''}
-<button class="pri" onclick="${up?'signUp()':'signIn()'}">${up?t('mk'):t('go')}</button>${up?'':`<p><a href="recovery.html">${S.lang==='ar'?'نسيت كلمة المرور؟':'Forgot password?'}</a></p>`}${up?`<p><small>${t(S.want==='nurse'?'note':'note_c')}</small></p>`:''}</div>`}
+function authV(){
+ const up=S.mode==='up',staff=sourceArea==='nurse',x=(a,b)=>S.lang==='ar'?a:b;
+ const title=staff?x('منطقة الكادر الصحي','Healthcare team area'):x('حساب أُنس','UNS account');
+ return `<section class="account-welcome">
+ <div class="account-copy"><h1>${title}</h1>
+ <p>${staff?x('ادخلوا لمتابعة ملفات الأطفال وإدارة أكواد الأهل.','Sign in to view child files and manage guardian codes.'):x('سجّلوا الدخول للمتابعة.','Sign in to continue.')}</p>
+ ${!sb?`<small class="account-preview">${x('معاينة للتصميم فقط. إدخال البيانات معطّل.','Design preview only. Fields are disabled.')}</small>`:''}
+ <form onsubmit="event.preventDefault();if(sb)${up?'signUp':'signIn'}()">
+ ${up?`${staff?'':`<div class="row" role="group" aria-label="${t('iam')}">${['caregiver','nurse'].map(r=>`<button type="button" class="${S.want===r?'on':''}" aria-pressed="${S.want===r}" onclick="S.want='${r}';say()">${t(r==='nurse'?'w_nurse':'w_care')}</button>`).join('')}</div>`}<label>${t('name')}<input id="nm" required maxlength="60" autocomplete="name" ${sb?'':'disabled'}></label>`:''}
+ <label>${t('email')}<input id="em" type="email" autocomplete="username" required dir="ltr" ${sb?'':'disabled'}></label>
+ <label>${up?t('pw'):x('كلمة المرور','Password')}<input type="password" id="pw" required autocomplete="${up?'new-password':'current-password'}" ${sb?'':'disabled'}></label>
+ ${CK?'<div id="cap"></div>':''}
+ ${up?`<small>${t(S.want==='nurse'?'note':'note_c')}</small>`:`<a href="recovery.html">${x('نسيت كلمة المرور؟','Forgot password?')}</a>`}
+ <button class="pri" type="submit" ${sb?'':'disabled'}>${up&&staff?x('طلب تفعيل حساب','Request access'):t(up?'mk':'signin')}</button>
+ </form>
+ <button class="switch-mode" type="button" onclick="S.mode='${up?'in':'up'}';${staff?"S.want='nurse';":''}say()">${up?t('signin'):staff?x('طلب حساب للكادر الصحي','Request a staff account'):t('signup')}</button>
+ </div><img src="nurse-art/desk.webp" alt="" class="desk-art">
+ </section>`;
+}
 async function signUp(){const n=$('#nm').value.trim(),e=$('#em').value.trim(),p=$('#pw').value;if(!n||!e||p.length<8)return say('',t('short'));
  const{data,error}=await sb.auth.signUp({email:e,password:p,options:{emailRedirectTo:'https://uns-1.github.io/UNS/app.html',data:{display_name:n,requested_role:S.want==='nurse'?'nurse':'caregiver'},captchaToken:capTok||undefined}});capReset();if(error)return say('',am(error));
  if(data.session){S.user=data.user;await loadAll();say()}else{S.mode='in';say(t(S.want==='nurse'?'chk_n':'chk'))}}
@@ -134,4 +147,4 @@ async function verifyMfa(){let fid=S.mf&&S.mf.id;if(!fid){const f=await sb.auth.
  const{error}=await sb.auth.mfa.challengeAndVerify({factorId:fid,code:($('#mc').value||'').trim()});if(error)return say('',t('mfa_bad'));S.mf=null;await loadAll();say()}
 // ---- start
 (async()=>{if(!sb)return R();try{const{data}=await sb.auth.getSession();if(data.session){S.user=data.session.user;await loadAll()}}catch(e){}R()})();
-</script><link rel="stylesheet" href="shared-bar.css"><script src="page-return.js?v=1"></script><script src="shared-bar.js?v=menu2"></script><script>document.addEventListener("uns-language",()=>{S.lang=document.documentElement.lang;R()});</script><script src="visit-counter.js?v=3"></script></body></html>
+</script><link rel="stylesheet" href="shared-bar.css"><link rel="stylesheet" href="accounts39.css"><script src="page-return.js?v=1"></script><script src="shared-bar.js?v=menu2"></script><script>document.addEventListener("uns-language",()=>{S.lang=document.documentElement.lang;R()});</script><script src="visit-counter.js?v=39"></script></body></html>
