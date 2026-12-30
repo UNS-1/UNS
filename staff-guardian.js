@@ -11,7 +11,7 @@ const GA=(()=>{
  }
  function qr(code){
    const q=qrcode(0,'M');q.addData('https://uns-1.github.io/UNS/#family-code='+code);q.make();
-   return q.createDataURL(5,20)
+   return q.createDataURL(6,24)
  }
  async function copy(code,b){
   try{await navigator.clipboard.writeText(code);b.textContent=x('تم النسخ','Copied')}catch{b.textContent=x('انسخوا الكود يدويًا','Copy manually')}
@@ -52,10 +52,10 @@ const GA=(()=>{
    ${r.status!=='revoked'?`<button class="ga-revoke" onclick="GA.manage('revoke','${r.id}')">${x('سحب الصلاحية','Revoke')}</button>`:''}</div></div>`).join('')||`<p>${x('لم يُصدر أي كود لهذا الطفل بعد.','No codes issued for this child yet.')}</p>`;
    }
    if(issued && (issued.child!==child||issued.expires*1000<=Date.now()||!rows.some(r=>r.status==='pending'&&r.label===issued.label)))issued=null;
-   el('ga-result').innerHTML=issued?`<section class="family-sheet ga-code"><img src="${qr(issued.code)}" alt="QR"><div><strong>${esc(issued.label)}</strong><code dir="ltr">${issued.code.match(/.{4}/g).join('-')}</code>
+   el('ga-result').innerHTML=issued?`<section class="family-sheet ga-code"><img src="${qr(issued.code)}" class="ga-family-qr" alt="${x('رمز ربط ولي الأمر','Guardian link QR code')}"><div><strong>${esc(issued.label)}</strong><code dir="ltr">${issued.code.match(/.{4}/g).join('-')}</code>
    <p>${x('لمرة واحدة حتى ','Single use until ')}${new Date(issued.expires*1000).toLocaleTimeString(S.lang)}</p>
    <button onclick="GA.copy('${issued.code}',this)">${x('نسخ الكود','Copy code')}</button>
-   <a href="index.html?v=family38#care" target="_blank" rel="noopener">${x('فتح منطقة الأهل','Open parents area')}</a></div></section>`:'';
+   <a href="./#family-code=${issued.code}" target="_blank" rel="noopener">${x('افتح رابط الربط','Open linking page')}</a></div></section>`:'';
   }catch(e){fail(e)}
  }
  async function manage(op,id,label){

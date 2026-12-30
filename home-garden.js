@@ -53,6 +53,7 @@ function homeGardenView(){
    </div>
    <div class="garden-options">
     ${guideCard('child')}
+    ${quickNeedsButton()}
    </div>
   </section>
   <section class="garden-paths" aria-labelledby="garden-paths-title">
@@ -61,4 +62,71 @@ function homeGardenView(){
   </section>
 
  </div>`;
+}
+
+const quickNeeds=[
+ ['health-art/help.webp','بدي مساعدة الآن','I need help now',true],
+ ['feel-art/pain.webp','أنا بتوجّع','I’m in pain',true],
+ ['health-art/breath.webp','نفسي صعب','I’m having trouble breathing',true],
+ ['feel-art/support-fam.webp','خليك جنبي','Please stay with me'],
+ ['feel-art/support-talk.webp','اشرحولي قبل ما نبدأ','Please explain before we start'],
+ ['feel-art/support-quiet.webp','بدي استراحة شوي','I need a break'],
+ ['feel-art/support-nurse.webp','نادوا الممرّض','Please call my nurse'],
+ ['feel-art/calm.webp','بدي شوي هدوء','I need some quiet']
+];
+
+function quickNeedsButton(){
+ return `<button class="quick-needs-entry" type="button" aria-haspopup="dialog" onclick="openQuickNeeds(this)">
+ <img src="health-art/help.webp" width="36" height="36" alt="">
+ <span>${studioWords('بطاقات المساعدة','Help cards')}</span></button>`;
+}
+
+function openQuickNeeds(trigger){
+ if(document.getElementById('quick-needs'))return;
+ const dialog=document.createElement('dialog');
+ dialog.id='quick-needs';
+ dialog.className='quick-needs';
+ dialog.dir=ST.lang==='ar'?'rtl':'ltr';
+ dialog.setAttribute('aria-labelledby','quick-needs-title');
+ const say=studioWords;
+ function render(choice){
+  const selected=Number.isInteger(choice);
+  const card=selected?quickNeeds[choice]:null;
+  dialog.innerHTML=`
+   <header class="quick-needs-header">
+    <h2 id="quick-needs-title">${say('بطاقات المساعدة','Help cards')}</h2>
+    <button type="button" data-close>${say('إغلاق','Close')}</button>
+   </header>
+   ${selected?`<div class="quick-needs-display" data-urgent="${Boolean(card[3])}">
+     <p>${say('ممكن تورّي البطاقة للي جنبك','Show this card to someone near you')}</p>
+     <img src="${card[0]}" width="144" height="144" alt="">
+     <h3 tabindex="-1">${say(card[1],card[2])}</h3>
+     ${card[3]?`<p>${say('نادِ شخصًا كبيرًا قريبًا أو استخدم زر النداء إذا كان متاحًا.','Call a nearby grown-up or use the call button if one is available.')}</p>`:''}
+    </div>
+    <button type="button" data-back>${say('كل البطاقات','All cards')}</button>`:
+    `<p>${say('اختَر البطاقة اللي بتعبّر عن اللي بتحتاجه.','Pick a card and show it to someone near you.')}</p>
+    <div class="quick-needs-grid">${quickNeeds.map(([art,ar,en,urgent],i)=>`
+    <button type="button" data-need="${i}" data-urgent="${Boolean(urgent)}"><img src="${art}" width="64" height="64" alt=""><span>${say(ar,en)}</span></button>`).join('')}</div>`}
+    <p class="quick-needs-note">${say('البطاقات للعرض، وما بتبعت إشعار.','Cards are for showing in person. No alert is sent.')}</p>`;
+  if(selected)dialog.querySelector('h3').focus();
+ }
+ dialog.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(!button)return;
+  if(button.hasAttribute('data-close'))dialog.close();
+  else if(button.hasAttribute('data-need'))render(Number(button.dataset.need));
+  else if(button.hasAttribute('data-back')){
+   const previous=dialog.dataset.previous;
+   render();
+   dialog.querySelectorAll('[data-need]')[Number(previous)]?.focus();
+  }
+  if(button.hasAttribute('data-need'))dialog.dataset.previous=button.dataset.need;
+ });
+ dialog.addEventListener('close',()=>{
+  dialog.remove();
+  if(trigger.isConnected)trigger.focus();
+ },{once:true});
+ render();
+ document.body.append(dialog);
+ dialog.showModal();
 }

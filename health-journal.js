@@ -291,7 +291,7 @@ function healthJournalView(){
   siteBack(step>0?(final?"go('home')":"hjGo("+(step-1)+")"):"go('home')",'','hj-back')+
   '<span class="hj-brand">'+hjIcon('note')+t('n_h')+'</span>'+
   (mmCan()?'<button type="button" class="hj-button hj-audio" aria-pressed="'+!!ST.maud+'" aria-label="'+t('mm_audon')+'" onclick="hlAudT()">'+hjIcon('audio')+'</button>':'<span aria-hidden="true"></span>')+
-  '</div><ol class="hj-progress" aria-label="'+hjText('خطوات صحتي','My Health steps')+'">'+progress+'</ol>'+
+  '</div><div class="hj-quick-needs">'+quickNeedsButton()+'</div><ol class="hj-progress" aria-label="'+hjText('خطوات صحتي','My Health steps')+'">'+progress+'</ol>'+
   '<div class="hj-layout">'+(step<2?'':'<div class="hj-illustration"><div class="hj-drawing">'+hjArt(illustration)+'</div>'+
   '<div class="hj-art-caption"><strong>'+hjText('دفتر العناية','My care journal')+'</strong><span>'+
   (final?hjText('تمت المشاركة','Shared'):hjText('خطوة ','Step ')+'<bdi dir="ltr">'+(step+1)+' / 6</bdi>')+'</span></div></div>')+

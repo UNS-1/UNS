@@ -82,6 +82,23 @@ const guideActions={
  family:["family:start", "family:start", "family:review", "family:plan", "family:sum", "family:about", "family:msg", "family:acd", "family:acd", "family:skl", "family:handbook", "family:start"],
  nurse:['nurse:start','nurse:start','nurse:about','nurse:profile','nurse:feel','nurse:sym','nurse:wishes','nurse:notes','nurse:start']
 };
+const helpCardIllustration={
+ title:['بطاقات المساعدة','Help cards'],
+ items:[['أنا بتوجّع','I’m in pain','feel-art/pain.webp'],['اشرحولي قبل ما نبدأ','Please explain before we start','feel-art/support-talk.webp'],['خليك جنبي','Please stay with me','feel-art/support-fam.webp']]
+};
+guideData.child.steps.push(['بطاقات المساعدة','Help cards','إذا صعب عليك تحكي، افتح البطاقات من الرئيسية أو «صحتي». اختار بطاقة وورّيها للي جنبك.','If talking is hard, open Help cards from Home or My Health. Choose a card and show it to someone nearby.']);
+guideData.family.steps.push(['إذا صعب على طفلكم يحكي','When talking is difficult','افتحوا «بطاقات المساعدة» مع طفلكم من الرئيسية أو «صحتي». خلوه يختار البطاقة، واسألوه إذا فهمتوا قصده. البطاقات للعرض للشخص الموجود معه.','Open Help cards with your child from Home or My Health. Let them pick a card, then check you understood them. Cards are for showing someone nearby.']);
+guideData.nurse.steps.push(['التواصل ببطاقات المساعدة','Communicating with help cards','إذا كان الكلام صعبًا، ساعدوا الطفل يفتح «بطاقات المساعدة» من الرئيسية أو «صحتي». تأكّدوا من قصده لما يفرجيكم البطاقة. عرض البطاقة ما بيطلع بلاغ في ملف الطفل.','If speaking is difficult, help the child open Help cards from Home or My Health. Check what they mean when they show a card. Showing a card does not add a report to the file.']);
+for(const role of ['child','family','nurse']){
+ guideVisuals[role].push(helpCardIllustration);
+ guideActions[role].push('help-cards');
+}
+guideData.child.steps[5].splice(2,2,'مهامك بتتجدّد كل يوم. إذا شاركت بلاغًا مع الكادر من ملفك المرتبط، بتساعد آخر بلاغاتك أُنس يختار لك أنشطة تناسبك. إذا تعبان، بتلاقي اقتراحات تقدر تعملها من مكانك.','Your tasks refresh every day. If you share a report from your linked profile, your latest shared reports help Uns suggest activities that suit you. If you’re tired, look for things you can do from where you are.');
+guideData.family.steps[1].splice(2,2,'امسحوا رمز الربط بكاميرا الجهاز اللي رح تستخدموه، أو أدخلوا كودكم في منطقة الأهل. أكّدوا الخصوصية ثم اختاروا «افتح ملف طفلي». الكود شخصي، صالح لمرة واحدة خلال ١٥ دقيقة.','Scan the QR code with the device you’ll use, or enter your code in the Parents Area. Confirm privacy and select Open my child’s file. Your personal code can be used once within 15 minutes.');
+guideData.family.steps[2].splice(2,2,'افتحوا «يوم طفلي» ثم «اليوم والنجوم». تتجدّد اقتراحات الطفل كل ٢٤ ساعة، وتراعي آخر بلاغ مشاعر وآخر بلاغ أعراض شاركهما من ملفه المرتبط حتى عند استخدام جهاز آخر.','Open My child’s day, then Today and stars. Suggestions refresh every 24 hours and follow the latest feelings and symptoms reports shared from the linked file across devices.');
+guideData.nurse.steps[3].splice(2,2,'من داخل ملف الطفل، تحقّقوا من هوية ولي الأمر وأصدروا له كودًا خاصًا. ممكن يمسح رمز الربط بالكاميرا أو يدخل الكود يدويًا. استبدلوا الكود أو اسحبوا صلاحية هذا الشخص من نفس الملف.','Verify the guardian’s identity and issue their own code from inside the child’s file. They can scan the QR code or enter the code manually. Replace the code or revoke access for that guardian from the same file.');
+guideData.nurse.steps[4].splice(2,2,'من ملف الطفل افتحوا بلاغات المشاعر المشتركة. راجعوا الشعور والأسباب وما يساعد الطفل حسب ما شاركه. بعد الاطّلاع، حدّدوا «تمت المراجعة» حتى تظهر حالة البلاغ عند الطفل.','Open shared feelings reports from the child’s file. Review the feelings, reasons and what helps, as shared by the child. Mark a report as Reviewed so the child can see its status.');
+guideData.nurse.steps[5].splice(2,2,'افتحوا بلاغ الأعراض في ملف الطفل لقراءة مكان الألم وشدّته ونوعه والأعراض الأخرى حسب اختيارات الطفل. حدّثوا مرحلة المتابعة حسب الإجراء الفعلي اللي اتخذتوه.','Open the symptom report in the child’s file to see the location, intensity and type of pain and other symptoms the child selected. Update the follow-up stage based on the action taken.');
 // Interactive illustrations keep their selections entirely in the dialog, never ST or D.
 let guideExample={emotion:'calm',area:'stomach',pain:null,choices:{}};
 function guideFeelExample(){
@@ -135,7 +152,7 @@ function guideVisual(role,index){
  let content=items(v.items);
  if(v.careFlow)content=`<ol class="guide-care-flow">${v.items.map((entry,j)=>`<li><img src="${entry[2]}" alt=""><div><span class="guide-flow-number">${j+1}</span><strong>${x(entry[0],entry[1])}</strong></div></li>`).join('')}</ol>`;
  if(v.directory)content=`<div class="guide-directory"><div class="guide-directory-top"><strong>${x('عدد الملفات المعروضة: ٢','Files shown: 2')}</strong><span>${x('ملفات افتراضية','Fictional files')}</span></div>${[[x('سُلاف','Sulaf'),'9–10',x('بحاجة إلى مراجعة','Needs review')],[x('ياسر','Yasser'),'7–8',x('تقارير جديدة','New reports')]].map(([name,age,status],i)=>`<div class="guide-directory-row"><span class="guide-initial" aria-hidden="true">${name[0]}</span><div><b>${name}</b><small>${x('العمر','Age')} <bdi>${age}</bdi></small></div><span class="guide-directory-status ${i===0?'attention':''}">${status}</span></div>`).join('')}<p class="guide-directory-foot">${x('اختيار الملف يفتح التقارير والأمنيات والملاحظات.','Opening a file shows its reports, wishes and notes.')}</p></div>`;
- if(v.linkExample)content=`<div class="guide-link-flow">${v.items.map(entry=>`<div><img src="${entry[2]}" alt=""><strong>${x(entry[0],entry[1])}</strong></div>`).join('<span aria-hidden="true">‹</span>')}</div><div class="guide-link-code"><span>${x('كود ربط لمرة واحدة','One-time link code')}</span><code dir="ltr">DEMO-CODE-ONLY</code><small>${x('مثال تجريبي','Demo example')}</small></div><p class="guide-link-note">${x('يستلم ولي الأمر الكود من فريق الرعاية ويدخله في منطقة الأهل.','The caregiver receives the code from the care team and enters it in the parents area.')}</p>`;
+ if(v.linkExample)content=`<div class="guide-link-flow">${v.items.map(entry=>`<div><img src="${entry[2]}" alt=""><strong>${x(entry[0],entry[1])}</strong></div>`).join('<span aria-hidden="true">‹</span>')}</div><div class="guide-link-code"><span>${x('كود ربط لمرة واحدة','One-time link code')}</span><code dir="ltr">DEMO-CODE-ONLY</code><small>${x('مثال تجريبي','Demo example')}</small></div><p class="guide-link-note">${x('امسحوا رمز الربط أو أدخلوا الكود في منطقة الأهل.','Scan the QR code or enter the code in the Parents Area.')}</p>`;
  if(v.wishReport)content=`<div class="guide-wish-letter"><div class="guide-wish-head"><div><span>${x('سُلاف • ملف تجريبي','Sulaf • demo profile')}</span><h4>${x('أمنية جديدة','New wish')}</h4></div><span class="guide-wish-status">${x('جديدة','New')}</span></div><div class="guide-wish-body"><img src="${v.items[0][2]}" alt=""><div><strong>${x('رسم','Drawing')}</strong><p>${t('wm2')}</p></div></div><div class="guide-wish-review"><span>${x('اختيار ردّ','Choose a reply')}</span><span>${x('تمت المراجعة','Mark reviewed')}</span></div></div><p class="guide-link-note">${x('استمعوا للأمنية وناقشوها مع الطفل، ثم اختاروا الرد المناسب.','Listen to the wish and discuss it with the child, then choose an appropriate reply.')}</p>`;
 
  if(v.healthReport)content=`<div class="guide-health-map guide-report-map"><div class="guide-map-figure">${hjBodyFigure('9-10','front',[],{mini:true,areas:['head'],character:'boy'})}</div><div><h4>${x('موضع الألم: الرأس','Pain location: head')}</h4><div class="guide-report-pain">${hjFace(3)}<b>6 / 10</b></div>${items(v.items)}</div></div>`;
@@ -163,6 +180,12 @@ function guideDemoTarget(){
 }
 function guideNavigate(action){
  if(typeof action!=='string')return;
+ if(action==='help-cards'){
+  go('home');
+  const trigger=document.querySelector('.quick-needs-entry');
+  if(trigger)openQuickNeeds(trigger);
+  return;
+ }
  if(action==='family:handbook'){go('handbook');return}
  const childRoutes=new Set(guideActions.child);
  if(childRoutes.has(action)){
