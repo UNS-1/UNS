@@ -25,8 +25,30 @@ function hjArt(name){
 function hjButton(label,action,cls='',key=''){
  return '<button type="button" class="hj-button '+cls+'" onclick="'+action+'"'+(key?' data-hj-focus="'+key+'"':'')+'>'+label+'</button>';
 }
+function hjUrgentText(){
+ const breath=ST.s?.includes('breath');
+ if(!breath&&!(Number(ST.pain)>=7))return '';
+ return breath?hjText('نفسي صعب. بدي مساعدة هلّأ.','I’m having trouble breathing. I need help now.'):hjText('الوجع قوي. بدي مساعدة هلّأ.','It hurts a lot. I need help now.');
+}
+function hjSafetyNow(){
+ if(!hjUrgentText())return '';
+ return '<div role="alert" tabindex="-1" id="hj-urgent" style="scroll-margin:110px;background:#fff3dc;border:2px solid #bb7837;color:#55351b;padding:14px 18px;border-radius:18px;margin:12px 0;line-height:1.6"><strong>'+
+ hjText('نادِ شخصًا كبيرًا أو الممرّض الآن','Call an adult or nurse now')+'</strong><div>'+
+ hjText('احكِ لهم أو فرجيهم الشاشة. لا تنتظر ردّ التطبيق.','Tell them or show them this screen. Don’t wait for the app.')+'</div><b>«'+hjUrgentText()+'»</b><div>'+
+ hjText('في المستشفى، اضغط زرّ النداء.','In hospital, press the call button.')+' '+
+ (ST.s?.includes('breath')?hjText('في البيت، اتصلوا بالطوارئ الآن.','At home, call emergency services now.'):hjText('في البيت، تواصلوا مع فريق الرعاية الآن.','At home, contact your care team now.'))+'</div></div>';
+}
+function hjNoPain(){
+ ST.a=[];ST.pain=0;ST.q=null;ST.bm=newBm();hjGo(4);
+}
 function hjRefresh(key){
  R();
+ const alert=document.getElementById('hj-urgent');
+ if(alert&&(key==='breath'||key==='pain8'||key==='pain10')){
+  alert.focus({preventScroll:true});alert.scrollIntoView({block:'center'});
+  if(ST.maud)mmSay(alert.innerText);
+  return;
+ }
  document.querySelector('[data-hj-focus="'+key+'"]')?.focus({preventScroll:true});
 }
 function hjGo(step){
@@ -224,7 +246,7 @@ function healthJournalView(){
  switch(step){
   case 0:
    content=hjZonePicker();
-   actions=forward()+hjButton(hjIcon('check')+t('hl_ok'),'hlNoPain();document.getElementById(\'hj-title\')?.focus({preventScroll:true})','hj-soft');
+   actions=forward()+hjButton(hjIcon('check')+t('hl_ok'),'hjNoPain();document.getElementById(\'hj-title\')?.focus({preventScroll:true})','hj-soft');
    break;
   case 1:
    content=hjBody();
@@ -262,8 +284,8 @@ function healthJournalView(){
   '</div><ol class="hj-progress" aria-label="'+hjText('خطوات صحتي','My Health steps')+'">'+progress+'</ol>'+
   '<div class="hj-layout">'+(step<2?'':'<div class="hj-illustration"><div class="hj-drawing">'+hjArt(illustration)+'</div>'+
   '<div class="hj-art-caption"><strong>'+hjText('دفتر العناية','My care journal')+'</strong><span>'+
-  (final?hjText('تمت المشاركة','Shared'):hjText('خطوة ','Step ')+'<bdi dir="ltr">'+(step+1)+' / 6</bdi>')+'</span></div></div>')+
-  '<div class="hj-page"><div class="hj-heading"><h1 id="hj-title" tabindex="-1">'+(final?hjText('شكرًا لأنك أخبرتنا كيف حالك','Thank you for telling us how you feel'):stageTitles[step])+'</h1><p>'+(final?t('saved'):descriptions[step])+'</p></div>'+
-  content+'<div class="hj-actions">'+actions+'</div></div></div>'+
+  (final?hjText('ملخّصي','My summary'):hjText('خطوة ','Step ')+'<bdi dir="ltr">'+(step+1)+' / 6</bdi>')+'</span></div></div>')+
+  '<div class="hj-page"><div class="hj-heading"><h1 id="hj-title" tabindex="-1">'+(final?hjText('شكرًا لأنك أخبرتنا كيف حالك','Thank you for telling us how you feel'):stageTitles[step])+'</h1><p>'+(final?hjText('إذا بدّك مساعدة، احكِ مع شخص كبير الآن.','If you need help, tell an adult now.'):descriptions[step])+'</p></div>'+
+  hjSafetyNow()+content+'<div class="hj-actions">'+actions+'</div></div></div>'+
   ([0,1,6].includes(step)?safety:'')+'</section>';
 }
