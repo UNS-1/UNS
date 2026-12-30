@@ -1,3 +1,18 @@
+.mail-team-actions {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+}
+#team-admin-entry[hidden] { display: none; }
+#team-admin-open {
+ min-height: 44px;
+ padding: 6px 11px;
+ font-size: 16px;
+ color: var(--tone, #493960);
+ background: var(--tint, #f5edf8);
+ border: 1px solid currentColor;
+ border-radius: 12px;
+}
 #team-admin-dialog {
  box-sizing: border-box;
  width: min(720px, calc(100% - 24px));
