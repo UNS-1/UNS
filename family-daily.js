@@ -12,6 +12,48 @@ function dailyRecentItems(items,now){
  return items.filter(item=>!item.demo&&item.loggedAt>=now-DT_MS&&item.loggedAt<=now);
 }
 // Save only the fields that tailor activities, locally for this child.
+// All devices linked to a child use the same 24-hour cycle.
+function linkedTaskSession(){
+ const key=window.guardianMode&&sessionStorage.getItem('ga-session');
+ return typeof key==='string'&&key.length===72?key:null;
+}
+function dailySharedCycle(now){
+ if(!linkedTaskSession())return null;
+ const rotation=Math.floor(now/DT_MS);
+ return {start:rotation*DT_MS,rotation};
+}
+const sharedTaskFocus={locate:'pain',pause:'tired',ask:'scared',support:'worried',slow:'angry',comfort:'sad',connect:'lonely',explain:'confused',color:'calm',anticipate:'excited',draw:'happy',explore:'dk'};
+const localTaskReports={};
+let sharedTasks=null,sharedTaskError=false,lastTaskFetch=0,taskFetchId=0;
+function dailySyncLabel(){
+ if(sharedTaskError)return dgText('تعذّر تحديث المهام. بنحاول مرة ثانية.','Could not refresh tasks. Retrying.');
+ if(!sharedTasks)return dgText('بنجهّز مهامك…','Getting your tasks ready…');
+ if(localTaskReports.feel||localTaskReports.sym)return dgText('حسب اختياراتك على هالجهاز','Using your choices on this device');
+ return sharedTasks.focus||sharedTasks.movement!=='choose'?dgText('حسب آخر بلاغاتك المشتركة','Based on your latest shared reports'):'';
+}
+async function dailySync(force=false, savedReport=null){
+ const key=linkedTaskSession();
+ if(!key||!GA.child||!SBC||(!force&&Date.now()-lastTaskFetch<8000))return;
+ lastTaskFetch=Date.now();
+ const id=++taskFetchId,child=GA.child;
+ const isCurrent=()=>id===taskFetchId&&child===GA.child&&key===linkedTaskSession();
+ const before=JSON.stringify([sharedTasks,sharedTaskError]);
+ if(savedReport&&localTaskReports[savedReport.k]===savedReport)delete localTaskReports[savedReport.k];
+ try{
+  const {data,error}=await SBC.rpc('uns_daily_task_context',{session_key:key}).abortSignal(AbortSignal.timeout(8000));
+  if(!isCurrent())return;
+  if(error||!data||!['rest','quiet','easy','guided','choose'].includes(data.movement))throw Error('Unable to load daily tasks');
+  sharedTasks=data;
+  sharedTaskError=false;
+ }catch{
+  if(!isCurrent())return;
+  sharedTasks=null;
+  sharedTaskError=true;
+ }
+ if(['daily','home'].includes(ST.view)&&(savedReport||before!==JSON.stringify([sharedTasks,sharedTaskError])))R();
+}
+addEventListener('online',()=>dailySync(true));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)dailySync(true)});
 const dailyReportKey=()=>dtKey()+'_reports';
 function dailySavedReports(){
  try{return JSON.parse(localStorage.getItem(dailyReportKey())||'{}')||{}}catch{return {}}
@@ -25,19 +67,29 @@ function dailyRecordReport(report){
  }else if(report.k==='sym'){
   reports.sym={s:report.s.filter(key=>['breath','dizzy','tired'].includes(key)),pain:report.pain,loggedAt:report.loggedAt};
  }else return;
+ if(linkedTaskSession())localTaskReports[report.k]=report;
  try{localStorage.setItem(dailyReportKey(),JSON.stringify(reports))}catch{}
 }
 function dailyCareContext(now=dailyTaskNow()){
  const reports=dailySavedReports();
  const health=reports.sym?.loggedAt<=now?reports.sym:null;
- const worried=reports.feel?.loggedAt<=now?reports.feel:null;
+ let worried=reports.feel?.loggedAt<=now?reports.feel:null;
+ if(linkedTaskSession()&&!localTaskReports.feel){
+  const key=sharedTaskFocus[sharedTasks?.focus];
+  worried=key?{v:[key]}:null;
+ }
  const pain=typeof health?.pain==='number'?health.pain:0;
  const confirmedZero=health?.pain===0;
  const uncertain=!!health&&(health.pain==='na'||health.pain==null);
  const feelings=worried?.v||[];
  const needsQuiet=feelings.includes('tired')||feelings.includes('pain')||
   (health?.s||[]).some(key=>['breath','dizzy','tired'].includes(key));
- const movement=pain>=7||needsQuiet?'rest':pain>=4||uncertain?'quiet':pain>0?'easy':confirmedZero?'guided':'choose';
+ let movement=pain>=7||needsQuiet?'rest':pain>=4||uncertain?'quiet':pain>0?'easy':confirmedZero?'guided':'choose';
+ if(linkedTaskSession()){
+  if(!sharedTasks)movement='rest';
+  else if(!localTaskReports.sym)movement=sharedTasks.movement;
+  if(feelings.includes('tired')||feelings.includes('pain')||['pause','locate'].includes(sharedTasks?.focus))movement='rest';
+ }
  return {movement,worried,wish:dailyRecentItems(D.wishes,now).at(-1)};
 }
 function dailyTaskOption(titleAr,titleEn,bodyAr,bodyEn,route=null){

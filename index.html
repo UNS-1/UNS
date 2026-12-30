@@ -1039,7 +1039,7 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:1rem}
 <link rel="stylesheet" href="wish-post.css?build=clarity1">
 <script src="wish-post.js"></script>
 <link rel="stylesheet" href="daily-garden.css?build=daily-release1">
-<script src="daily-garden.js?build=daily-release1"></script>
+<script src="daily-garden.js?build=shared-tasks1"></script>
 <link rel="stylesheet" href="people-room.css?build=clarity1">
 <script src="device-progress.js?build=cabin1"></script>
 <script src="people-room.js?build=cabinlayout1"></script>
@@ -1069,10 +1069,10 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:1rem}
 <script src="nurse-desk.js?build=39"></script>
 <link rel="stylesheet" href="family-garden.css?build=38">
 <link rel="stylesheet" href="guardian.css?v=41">
-<script src="guardian.js?v=family4"></script><script src="child-file-reports.js?v=family4"></script><link rel="stylesheet" href="file-reports.css?v=release1">
+<script src="guardian.js?v=family4"></script><script src="child-file-reports.js?v=shared-tasks1"></script><link rel="stylesheet" href="file-reports.css?v=release1">
 <script src="family-garden.js?v=40"></script>
 <link rel="stylesheet" href="family-handbook.css?v=care37"><script src="family-handbook.js?v=care37"></script>
-<script src="family-daily.js?build=daily-release1"></script>
+<script src="family-daily.js?build=shared-tasks1"></script>
 <link rel="stylesheet" href="hospital-library.css?build=locked22">
 <link rel="stylesheet" href="video-tools.css?v=1"><script src="video-review/comfort/catalog.js?v=cinema71"></script><script src="video-tools.js?v=metrics-release1"></script><script src="hospital-films.js?build=line19"></script>
 <script src="hospital-library.js?v=cinema72"></script>
@@ -2041,7 +2041,7 @@ function mmCare(reports,patient){
  ).join('')}</ul>`;
 }
 
-function sendSym(){dailyRecordReport({k:'sym',s:ST.s,pain:ST.pain,loggedAt:Date.now()});D.reports.push({id:nid++,k:'sym',loggedAt:Date.now(),a:[...ST.a],pain:ST.pain,q:ST.q,s:[...ST.s],h:[...ST.h],bm:packMarks(ageNow(),ST.bm),mapAge:ageNow(),mapCharacter:feelMirrorCharacter,answers:healthReportAnswers(),ts:now()});UNSChildFileReports.submit(D.reports.at(-1));ST.step=6;compEvent('health_ack',{},'health');R()}
+function sendSym(){D.reports.push({id:nid++,k:'sym',loggedAt:Date.now(),a:[...ST.a],pain:ST.pain,q:ST.q,s:[...ST.s],h:[...ST.h],bm:packMarks(ageNow(),ST.bm),mapAge:ageNow(),mapCharacter:feelMirrorCharacter,answers:healthReportAnswers(),ts:now()});dailyRecordReport(D.reports.at(-1));UNSChildFileReports.submit(D.reports.at(-1));ST.step=6;compEvent('health_ack',{},'health');R()}
 const ACTIVITY_AGES=[
  {label:['٧–٨ سنوات','Ages 7–8'],hue:145},
  {label:['٩–١٠ سنوات','Ages 9–10'],hue:210},
@@ -3694,7 +3694,7 @@ function saveArt(){
 
 /* ===== Daily tasks (5 from My Skills), 24h auto-renew, locked Star Sky game ===== */
 const DT_MS=864e5,DT_N=5;let dtShow=0,dtTimer=null,starTimer=null;
-const dtKey=()=>PS.link?'uns_dt_linked_'+PS.link:'uns_dt_'+psKey().slice(7);
+const dtKey=()=>linkedTaskSession()&&GA.child?'uns_dt_linked_'+GA.child:PS.link?'uns_dt_linked_'+PS.link:'uns_dt_'+psKey().slice(7);
 const DT_SKIP=['health','feelings','wishes'];
 const CH_IDS=['ch_feel','ch_think','ch_move','ch_talk'];
 const CHM=['بلطف، وأنت جالس أو مستلقٍ، وفقط إن كان جسمك مرتاحًا.','Gently, sitting or lying down, and only if your body feels okay.'];
@@ -3776,10 +3776,11 @@ function dtLoad(){let x=null;try{x=JSON.parse(localStorage.getItem(dtKey())||'nu
 function dtSave(){try{localStorage.setItem(dtKey(),JSON.stringify(D.dt))}catch(e){}}
 function dtEnsure(now=dailyTaskNow()){let renewed=false;
  if(!D.dt||D.dtk!==dtKey()){D.dt=dtLoad();D.dtk=dtKey()}
-  if(!D.dt||now-D.dt.s>=DT_MS||now<D.dt.s){
+ const shared=dailySharedCycle(now);
+ if(!D.dt||(shared?D.dt.s!==shared.start:now-D.dt.s>=DT_MS||now<D.dt.s)){
   const previous=D.dt;
-  const rotation=previous?previous.rotation+Math.max(1,Math.floor((now-previous.s)/DT_MS)):dailyStartRotation(now);
-  D.dt={s:now,ids:dtPick(),rotation,energy:null,versions:{},lv:chLevels(),vr:chVars(rotation),d:[],c:[]};
+  const rotation=shared?.rotation??(previous?previous.rotation+Math.max(1,Math.floor((now-previous.s)/DT_MS)):dailyStartRotation(now));
+  D.dt={s:shared?.start??now,ids:dtPick(),rotation,energy:null,versions:{},lv:chLevels(),vr:chVars(rotation),d:[],c:[]};
   dtSave();
   renewed=!!previous;
  }
@@ -3793,7 +3794,7 @@ const dtDone=()=>(dtEnsure(),D.dt.d.length),dtPct=()=>Math.round(dtDone()*100/D.
 function dtMark(id,on,refresh=true){dtEnsure();const d=D.dt.d;if(on&&!d.includes(id)&&D.dt.ids.includes(id)){if(CH_IDS.includes(id))D.dt.versions[id]=dailyChallengeDetails(id).body[1];d.push(id);if(!D.dt.c.includes(id)){D.dt.c.push(id);dtSave();stkTask();if(CH_IDS.includes(id)){chBump(id);insDone(id)}}}if(!on&&d.includes(id)){D.dt.d=d.filter(x=>x!==id);D.dailyApproval=null}dtSave();if(refresh)R()}
 function dtTog(){dtShow=!dtShow;R()}
 function dtFmt(ms){ms=Math.max(0,ms);const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3),z=n=>String(n).padStart(2,'0');return z(h)+':'+z(m)+':'+z(s)}
-function dtTick(){const r=dtEnsure();if(r){ST.tk=null;R();return}const e=document.getElementById('dtc');if(e)e.textContent=dtFmt(dtNextDay()-dailyTaskNow())}
+function dtTick(){if(linkedTaskSession()&&!document.hidden)dailySync();const r=dtEnsure();if(r){ST.tk=null;R();return}const e=document.getElementById('dtc');if(e)e.textContent=dtFmt(dtNextDay()-dailyTaskNow())}
 function dtSync(){const on=['daily','home'].includes(ST.view);if(on&&!dtTimer)dtTimer=setInterval(dtTick,1000);if(!on&&dtTimer){clearInterval(dtTimer);dtTimer=null}}
 function dtLaunch(id){dtEnsure();if(id==='planner'||!dailyVisibleTask(id))return;ST.dgTaskId=null;ST.tk=id;if(acX(id)){acOpen(id);return}if(CH_IDS.includes(id)){dtEnsure();const v=dailyChallengeDetails(id).route;if(v)go(v);return}launch(id)}
 /* ===== الأكاديمية تحت تحكّم الأهل: مواضيع جاهزة وفيديو (YouTube بوضع الخصوصية) تظهر للطفل ضمن تحديات اليوم (حتى 3) ===== */

@@ -92,7 +92,7 @@
     return;
    }
    if(result.error&&(window.guardianMode||result.error.code!=='23505'))throw result.error;
-   if(activeChild()===child){text('انحفظ البلاغ في ملفك.','The report was saved in your file.');refreshHistory()}
+   if(activeChild()===child){window.dailySync?.(true,report);text('انحفظ البلاغ في ملفك.','The report was saved in your file.');refreshHistory()}
   }catch{
    if(activeChild()!==child)return;
    text('ما تأكّد وصول البلاغ. إذا احتجت مساعدة، احكي مع شخص كبير أو فريق الرعاية فورًا.','Delivery unconfirmed. If you need help, speak to an adult or your care team now.');

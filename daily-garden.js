@@ -198,6 +198,7 @@ function dgEnergyPicker(){
  </section>`;
 }
 function dailyGardenView(){
+ if(linkedTaskSession())dailySync();
  dtEnsure();
  plSyncDay();
  const {ids,d:finished}=D.dt;
@@ -214,6 +215,7 @@ function dailyGardenView(){
  <button type="button" class="dg-nav" data-daily-focus="timer" aria-pressed="${!!dtShow}" onclick="dtTog();dgRefreshFocus('timer')">${dgIcon('clock')}${dgText('وقت التجديد','Renewal timer')}</button></div>
  <div class="dg-hero">
  <div class="dg-hero-copy"><h1 id="dtT">${t('dt_t')}</h1>
+ ${linkedTaskSession()?`<small id="daily-sync" role="status">${dailySyncLabel()}</small>`:''}
  <p>${dailyNeedsRest(context)?dgText('اختَر شي بسيط يناسبك وإنت بمكانك.','Pick something simple to do from where you are.'):dgText('اختَر نشاطًا يناسبك وخذ وقتك.','Pick an activity that suits you, and take your time.')}</p>
  ${dtShow?`<p class="dg-time" role="timer">${t('dt_left')} <bdi dir="ltr" id="dtc">${dtFmt(dtNextDay()-dailyTaskNow())}</bdi></p>`:''}</div>
  <div class="dg-hero-art"><img src="daily-art/garden.webp" width="1200" height="800" alt=""></div>
