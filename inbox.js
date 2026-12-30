@@ -8,6 +8,7 @@ const storage={getItem:k=>storageFor(k).getItem(k),setItem:(k,v)=>storageFor(k).
 const db=supabase.createClient(UNS_MAIL_CONFIG.url,UNS_MAIL_CONFIG.key,{auth:{storageKey:'uns-owner-inbox',storage,flowType:'pkce',detectSessionInUrl:false}});
 let owner=false;
 const setVideoAccess=teamVideoStats(db);
+const accountAdmin=unsInboxAccountAdministration(db);
 const previewAnalytics=UNS_MAIL_CONFIG.url==='https://uns-preview.invalid'&&
  (/\.chatgpt\.site$/.test(location.hostname)||['localhost','127.0.0.1'].includes(location.hostname))&&
  new URLSearchParams(location.search).get('previewAnalytics')==='1';
@@ -127,7 +128,7 @@ $('team-close').onclick=()=>{
 };
 function showTeam(members){
  $('identity').textContent=owner?'شهد · مالكة الصندوق':'عضوة في الفريق';
- $('people').replaceChildren();$('management').hidden=!owner;$('team-admin-entry').hidden=!owner;
+ $('people').replaceChildren();$('management').hidden=!owner;
  for(const m of [{name:'شهد',status:'owner'},...members]){
   const line=el('div',$('people'),'');line.className='line member';
   const info=el('div',line,'');info.className='member-info';
@@ -285,7 +286,7 @@ $('export').onclick=()=>{
  const arr=[['التاريخ','النوع','التقييم','الرسالة','الحالة'],...filtered().map(r=>[date(r),r.sharing?'المجتمع':topics[r.topic],moods[r.mood],r.message,r.opened?'مقروءة':'جديدة'])];
  const csv=arr.map(row=>row.map(v=>'"'+(/^[\s\uFEFF]*[=+@-]/.test(v)?"'":'')+v.replaceAll('"','""')+'"').join(',')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));a.download='uns-feedback.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-function reset(msg){clearCode();toggleTeam(false);$('people').replaceChildren();$('identity').textContent='';$('management').hidden=true;$('team-admin-entry').hidden=true;memberIds.clear();$('ownPasswordForm').reset();$('passwordStatus').textContent='';owner=false;setVideoAccess(false);statsButton.hidden=true;closeStats();epoch++;active=false;rows=[];draw();main.hidden=$('out').hidden=true;form.hidden=false;$('error').textContent=msg;form.reset();$('search').value='';$('kind').value='all';only=false}
+function reset(msg){clearCode();toggleTeam(false);$('people').replaceChildren();$('identity').textContent='';$('management').hidden=true;accountAdmin.setAccess(false);memberIds.clear();$('ownPasswordForm').reset();$('passwordStatus').textContent='';owner=false;setVideoAccess(false);statsButton.hidden=true;closeStats();epoch++;active=false;rows=[];draw();main.hidden=$('out').hidden=true;form.hidden=false;$('error').textContent=msg;form.reset();$('search').value='';$('kind').value='all';only=false}
 async function refresh(){
  if(busy)return;busy=true;const e=epoch;
  try{
@@ -295,6 +296,9 @@ async function refresh(){
  if(e!==epoch)return;
  owner=access.owner===true;
  showTeam(access.members);
+ const accountAccess=owner?await db.rpc('uns_inbox_account_manager'):null;
+ if(e!==epoch)return;
+ accountAdmin.setAccess(accountAccess?.data===true);
  const batch=[];for(let i=0;;i+=250){const q=await db.from('uns_feedback').select('*').order('created_at',{ascending:false}).order('id').range(i,i+249);if(q.error)throw Error();batch.push(...q.data);if(q.data.length<250)break}
  if(e!==epoch)return;
  rows=batch;active=true;setVideoAccess(true);
@@ -305,6 +309,9 @@ async function refresh(){
  if(owner&&!openedVisitStats&&new URLSearchParams(location.search).get('section')==='visits'){
   openedVisitStats=true;
   statsButton.click();
+ }
+ if(accountAccess?.data===true&&new URLSearchParams(location.search).get('section')==='accounts'&&!accountAdmin.opened){
+  toggleTeam(true);$('team-admin-open').click();
  }
  if(owner)loadIds().then(()=>{if(active&&e===epoch)showTeam(access.members)});
  }catch{if(e===epoch)reset('تعذّر فتح الصندوق. تأكّد من الاتصال ومن تفعيل عضويتك.')}finally{busy=false}}
@@ -355,5 +362,5 @@ async function verifyMember(){
 setInterval(verifyMember,6000);
 document.addEventListener('visibilitychange',verifyMember);
 setInterval(()=>{if(active&&!document.hidden&&!main.hidden)refresh()},45000);
-window.addEventListener('pagehide',()=>{main.hidden=true});window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+window.addEventListener('pagehide',()=>{accountAdmin.setAccess(false);main.hidden=true});window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 })();
