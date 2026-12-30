@@ -23,13 +23,17 @@ const GA=(()=>{
    <label for="ga-label">${x('اسم يميّز ولي الأمر','Guardian label')}</label>
    <input id="ga-label" name="alias" autocomplete="off" maxlength="32" required pattern=".*\\S.*" placeholder="${x('مثلاً أم سُلاف','e.g. Sulaf’s mother')}">
    <label class="ga-consent"><input type="checkbox" required>${x('تحققت من هوية ولي الأمر وحقّه في الاطلاع على هذا الملف.','I verified identity and permission to access this file.')}</label>
+   <label class="ga-consent"><input type="checkbox" id="ga-report-consent">${x('وثّقت موافقة ولي الأمر على حفظ بلاغات المشاعر والأعراض في ملف الطفل.','I documented guardian consent to save feelings and symptom reports in this file.')}</label>
    <button class="family-primary">${x('إصدار كود خاص','Issue personal code')}</button></form>
    <p id="ga-error" role="alert"></p><div id="ga-result"></div>
    <section class="family-sheet"><div class="ga-row"><h2>${x('صلاحيات الأسرة','Family access')}</h2><button onclick="GA.refresh('${child}')">${x('تحديث','Refresh')}</button></div><div id="ga-list" aria-live="polite"></div></section></div>`;
  }
  const current=()=>document.querySelector('.ga-manager')?.dataset.child;
  async function staff(op,data){
-  const {data:r,error}=await sb.rpc('uns_guard_staff',{c:data.child,op,label_in:data.label||null,target:data.id||null,verified:!!data.verified});
+  const recordConsent=op==='issue'&&el('ga-report-consent')?.checked;
+  const {data:r,error}=recordConsent
+   ? await sb.rpc('uns_issue_with_consent',{c:data.child,label_in:data.label,verified:!!data.verified})
+   : await sb.rpc('uns_guard_staff',{c:data.child,op,label_in:data.label||null,target:data.id||null,verified:!!data.verified});
   if(error)throw error.code==='23505'?'duplicate':'network';
   return r;
  }

@@ -87,7 +87,7 @@ const GA=(()=>{
  }
  function sessionPanel(){
   if(key()?.startsWith('trial-'))return '<p>'+x('هذه تجربة بملف خيالي.','This is a fictional sample file.')+'</p>';
-  return `<div class="ga-session"><p>${x('جلسة لمدة ٣٠ دقيقة · تبقى الأنشطة على هذا الجهاز خلال الجلسة فقط','30-minute session · Activities stay on this device for this session only')}</p>
+  return `<div class="ga-session"><button type="button" onclick="go('home')">${x('فتح مساحة الطفل','Open child space')}</button><p>${x('جلسة لمدة ٣٠ دقيقة · البلاغات المرسلة للكادر تُحفظ في الملف بموافقة ولي الأمر','30-minute session · Reports shared with staff are saved with guardian consent')}</p>
   ${!window.PublicKeyCredential?'':saved?x('تم تفعيل الدخول بقفل الجهاز ✓','Device unlock enabled ✓'):`<p>${x('اختياري على جهازكم الشخصي فقط. فعّلوا الدخول بالبصمة أو رمز قفل الجهاز للعودة من دون كود جديد.','Save a passkey on a personal device to return without a new code.')}</p><button onclick="GA.pass('save',this)">${x('تفعيل الدخول بقفل الجهاز','Enable device unlock')}</button>`}
   <p id="ga-error" role="alert"></p></div>`;
  }

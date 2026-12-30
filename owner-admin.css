@@ -100,7 +100,7 @@
 #team-admin-dialog .owner-admin-auth { width: 100%; max-width: 560px; justify-self: center; }
 #team-admin-dialog #team-admin-status { margin: 0 24px 18px; }
 @media (min-width: 950px) {
- #team-admin-content:has(staff-review) { grid-template-columns: 0.9fr 1.1fr; }
+
  #team-admin-dialog staff-review > section {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -111,14 +111,3 @@
 }
 #team-admin-dialog button:not(#team-admin-close) { font-size: 18px; padding: 7px 14px; }
 #team-admin-dialog #team-admin-title { font-size: 1.4em; }
-#team-admin-content:has(staff-review) > .card:first-child {
- padding: 0;
- background: transparent;
- border: 0;
-}
-#team-admin-content:has(staff-review) > .card:first-child h3 { display: none; }
-#team-admin-content:has(staff-review) > .card:first-child p { margin: 0; }
-@media (min-width: 540px) {
- #team-admin-dialog child-account-links form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
- #team-admin-dialog child-account-links label:has(input[type="checkbox"]) { grid-column: 1 / -1; }
-}

@@ -49,12 +49,20 @@
   const result=await db.rpc('uns_review_child_report',{target_child:child,target_report:report.id,target_kind:kinds[report.kind]});
   if(result.error&&result.error.code!=='23505')throw result.error;
  }
+ function activeChild(){
+  if(window.unsFamilyDemo)return null;
+  if(window.guardianMode){
+   const key=sessionStorage.getItem('ga-session');
+   return key&&!key.startsWith('trial-')&&uuid(GA.child)?GA.child:null;
+  }
+  return PS.role==='child'&&uuid(PS.link)?PS.link:null;
+ }
+ function familyReport(kind,payload=null){
+  return SBC.rpc('uns_family_report',{session_key:sessionStorage.getItem('ga-session'),report_kind:kind,payload});
+ }
  async function submit(report){
-  // Only the linked child account may write. Consent and ownership are
-  // independently validated on the server by the existing policies.
-  if(window.unsFamilyDemo||window.guardianMode||typeof SBC==='undefined'||!SBC||
-   PS.role!=='child'||!uuid(PS.link)||!kinds[report.k]||report.k==='feel'&&!report.sh?.includes('n')||report.sendingToFile)return;
-  const child=PS.link;
+  const child=activeChild();
+  if(!child||!SBC||!kinds[report.k]||report.k==='feel'&&!report.sh?.includes('n')||report.sendingToFile)return;
   report.fileReportId??=crypto.randomUUID();
   report.sendingToFile=true;
   const box=()=>{
@@ -71,22 +79,27 @@
   const text=(ar,en)=>box().replaceChildren(document.createTextNode(studioWords(ar,en)));
   text('جارٍ إرسال البلاغ إلى ملفك…','Sending your report to your file…');
   try{
-   const result=await SBC.from(kinds[report.k]).insert({id:report.fileReportId,...encode(child,report)});
-   if(result.error&&result.error.code!=='23505')throw result.error;
-   if(PS.link===child){text('انحفظ البلاغ في ملفك.','The report was saved in your file.');refreshHistory()}
+   const payload={id:report.fileReportId,...encode(child,report)};
+   const result=await (window.guardianMode?familyReport(kinds[report.k],payload):SBC.from(kinds[report.k]).insert(payload));
+   if(result.error?.message==='consent_required'){
+    text('لم يُحفظ البلاغ. اطلبوا من الممرض توثيق موافقة ولي الأمر.','Report not saved. Ask the nurse to document guardian consent.');
+    return;
+   }
+   if(result.error&&(window.guardianMode||result.error.code!=='23505'))throw result.error;
+   if(activeChild()===child){text('انحفظ البلاغ في ملفك.','The report was saved in your file.');refreshHistory()}
   }catch{
-   if(PS.link!==child)return;
+   if(activeChild()!==child)return;
    text('ما تأكّد وصول البلاغ. إذا احتجت مساعدة، احكي مع شخص كبير أو فريق الرعاية فورًا.','Delivery unconfirmed. If you need help, speak to an adult or your care team now.');
    const retry=document.createElement('button');
    retry.type='button';
    retry.textContent=studioWords('إعادة المحاولة','Retry');
-   retry.onclick=()=>{if(PS.link===child)submit(report)};
+   retry.onclick=()=>{if(activeChild()===child)submit(report)};
    box().append(retry);
   }finally{report.sendingToFile=false}
  }
  let busy=false;
  function historyVisible(){
-  return ['feel','health'].includes(ST.view)&&PS.role==='child'&&uuid(PS.link)&&!window.unsFamilyDemo&&!window.guardianMode;
+  return ['feel','health'].includes(ST.view)&&!!activeChild();
  }
  function boxForHistory(){
   let node=document.getElementById('child-file-report-history');
@@ -102,15 +115,20 @@
  }
  async function refreshHistory(){
   if(busy||!historyVisible()||!SBC)return;
-  const child=PS.link;
+  const child=activeChild();
   const box=boxForHistory();
   const status=box.querySelector('[role=status]');
   const container=box.querySelector('ul');
   busy=true;
   try{
-   const response=await SBC.rpc('uns_child_report_status',{target_child:child});
+   const response=await (window.guardianMode?familyReport(kinds[ST.view==='feel'?'feel':'sym']):SBC.rpc('uns_child_report_status',{target_child:child}));
+   if(response.error?.message==='consent_required'){
+    status.textContent=studioWords('حفظ البلاغات يحتاج موافقة ولي الأمر الموثّقة لدى الكادر.','Saving reports requires documented guardian consent.');
+    container.replaceChildren();
+    return;
+   }
    if(response.error)throw response.error;
-   if(!box.isConnected||!historyVisible()||PS.link!==child)return;
+   if(!box.isConnected||!historyVisible()||activeChild()!==child)return;
    const kind=ST.view==='feel'?'emotional_checkins':'symptom_reports';
    const items=(response.data||[]).filter(entry=>entry.report_kind===kind).slice(0,5);
    status.textContent=items.length?'':studioWords('ما في بلاغات مشاركة هون بعد.','No shared reports here yet.');

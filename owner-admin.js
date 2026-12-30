@@ -14,16 +14,10 @@ function unsInboxAccountAdministration(db) {
  }
  function current(request){return access&&dialog.open&&request===generation}
  function checklist(){
-  content.innerHTML=`<section class="card"><h3>الحسابات والصلاحيات</h3>
-   <p>راجعي طلبات الكادر أو اربطي حسابًا بملف طفل. عضوية البريد تُدار في قسم «فريق أُنس».</p></section>`;
   const staff=document.createElement('staff-review');
   staff.client=db;
   staff.language='ar';
-  const link=document.createElement('child-account-links');
-  link.client=db;
-  link.language='ar';
-  link.authorized=()=>access&&dialog.open;
-  content.append(staff,link);
+  content.replaceChildren(staff);
  }
  function showVerification(factors, enrollment, request){
   content.innerHTML=`<form class="card owner-admin-auth">
