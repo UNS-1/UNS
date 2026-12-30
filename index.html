@@ -1069,7 +1069,7 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:1rem}
 <script src="nurse-desk.js?build=39"></script>
 <link rel="stylesheet" href="family-garden.css?build=38">
 <link rel="stylesheet" href="guardian.css?v=41">
-<script src="guardian.js?v=41"></script>
+<script src="guardian.js?v=41"></script><script src="child-file-reports.js?v=release1"></script><link rel="stylesheet" href="file-reports.css?v=release1">
 <script src="family-garden.js?v=40"></script>
 <link rel="stylesheet" href="family-handbook.css?v=care37"><script src="family-handbook.js?v=care37"></script>
 <script src="family-daily.js?build=20261216b"></script>
@@ -1347,7 +1347,7 @@ readUi();addEventListener('pageshow',e=>{if(e.persisted){const old=[ST.lang,ST.r
 function R(){deviceLoadChild();renderTh();if($('#garden-site-name').lang!==ST.lang)$('#garden-site-name').lang=ST.lang;$('#garden-brand').title=studioWords('بداية الموقع','Site welcome');document.documentElement.lang=ST.lang;document.documentElement.dir=ST.lang==='ar'?'rtl':'ltr';$('#lg').textContent=t('lang');$('#rm').textContent=t('rm');$('#rm').setAttribute('aria-pressed',ST.rm);$('#top').innerHTML=nav();$('#ft-rights').textContent=studioWords('جميع الحقوق محفوظة © أُنس','All rights reserved © UNS');$('#ft-credit').textContent=studioWords('Developed by shahd hassan','Developed by shahd hassan');$('#ft-disclaimer').textContent=['nurse','care','onb','landing'].includes(ST.view)
  ? studioWords('أُنس رفيق تعليمي وداعم، ولا يحلّ محلّ الفريق الصحي.','Uns is an educational companion and does not replace your care team.')
  : t('about');
-const mainView=['match','mem','puzzle','pzplay','album','color','star','wish','people','happy','star-together','chess','five-line'].includes(ST.view)?V[ST.view]()+compBubble():compBubble()+V[ST.view]();$('#app').innerHTML=feelReturnBanner()+gameNav()+mainView+skillStrip()+taskBar();hospitalMediaMount();if(ST.view==='puzzle')$('#pz-scenes').scrollLeft=G.pc.galleryScroll||0;dtSync();if(ST.view==='star')spInit();revShow();if(ST.view==='draw')initCanvas();if(ST.view==='color')paintMount();if(ST.view==='health'&&ST.step===1)initBody();if(ST.view==='petcare')petRoomMount();if(ST.view==='feel'&&feelBreathSession)feelBreathMount();siteHistoryRender()}
+const mainView=['match','mem','puzzle','pzplay','album','color','star','wish','people','happy','star-together','chess','five-line'].includes(ST.view)?V[ST.view]()+compBubble():compBubble()+V[ST.view]();$('#app').innerHTML=feelReturnBanner()+gameNav()+mainView+skillStrip()+taskBar();hospitalMediaMount();UNSChildFileReports.afterRender();if(ST.view==='puzzle')$('#pz-scenes').scrollLeft=G.pc.galleryScroll||0;dtSync();if(ST.view==='star')spInit();revShow();if(ST.view==='draw')initCanvas();if(ST.view==='color')paintMount();if(ST.view==='health'&&ST.step===1)initBody();if(ST.view==='petcare')petRoomMount();if(ST.view==='feel'&&feelBreathSession)feelBreathMount();siteHistoryRender()}
 const back=(to='home')=>`<p class="site-back-row">${siteBack("go('"+to+"')")}</p>`;
 const V={
 'feel-activities':()=>feelActivitiesView(),
@@ -1469,11 +1469,11 @@ function mmCause(x){const a=ST.mc,i=a.indexOf(x);if(i>=0)a.splice(i,1);else{if(x
 function mmWho(id){const a=ST.mwho,i=a.indexOf(id);i>=0?a.splice(i,1):a.push(id);mmR()}
 function mmShare(k){let s=ST.msh||'';if(k==='p')s='p';else{s=s.replace('p','');s=s.includes(k)?s.replace(k,''):s+k;s=['n','c'].filter(c=>s.includes(c)).join('')}ST.msh=s;mmR()}
 function mmRels(){return[...new Set(ST.mwho.map(id=>(D.fam.find(p=>p.id===id)||{}).rel).filter(Boolean))]}
-function mmPublish(sh){const r={id:nid++,k:'feel',loggedAt:Date.now(),v:[...ST.f],c:[...ST.mc],w:[...ST.w],rl:mmRels(),txt:sh.includes('n')?ST.txt:'',sh,age:ageNow(),character:feelMirrorCharacter,answers:feelingReportAnswers(sh),ts:now(),mm:1};D.reports.push(r);ST.mrid=r.id}
+function mmPublish(sh){const r={id:nid++,k:'feel',loggedAt:Date.now(),v:[...ST.f],c:[...ST.mc],w:[...ST.w],rl:mmRels(),txt:sh.includes('n')?ST.txt:'',sh,age:ageNow(),character:feelMirrorCharacter,answers:feelingReportAnswers(sh),ts:now(),mm:1};D.reports.push(r);UNSChildFileReports.submit(r);ST.mrid=r.id}
 function mmFinish(){if(ST.f.length&&ST.msh&&ST.msh!=='p')mmPublish(ST.msh);ST.mdo='';compEvent('feelings_ack',{},'feel');mmGo(4)}
 function mmKeepPriv(){ST.msh='p';mmFinish()}
 function mmNotNow(){ST.f=[];ST.mc=[];ST.w=[];ST.mskip=1;ST.msh='p';mmGo(4)}
-function mmShareNow(k){const cur=ST.msh==='p'?'':ST.msh||'',n=['n','c'].filter(c=>(cur+k).includes(c)).join('');ST.msh=n;const r=D.reports.find(x=>x.id===ST.mrid);if(r){r.sh=n;if(n.includes('n')){r.txt=ST.txt;const answers=feelingReportAnswers(n);r.answers={...answers,feelings:r.answers?.feelings||answers.feelings}}}else if(ST.f.length)mmPublish(n);mmR()}
+function mmShareNow(k){const cur=ST.msh==='p'?'':ST.msh||'',n=['n','c'].filter(c=>(cur+k).includes(c)).join('');ST.msh=n;const r=D.reports.find(x=>x.id===ST.mrid);if(r){r.sh=n;if(n.includes('n')){r.txt=ST.txt;const answers=feelingReportAnswers(n);r.answers={...answers,feelings:r.answers?.feelings||answers.feelings}}}else if(ST.f.length)mmPublish(n);if(r)UNSChildFileReports.submit(r);mmR()}
 /* ---- الوجه: شخصية بتعابير تتغير حسب آخر شعور مختار، وتفاصيل (دموع، عرق، نوم…) لكل ما اختاره ---- */
 const mmFaceSvg=(emos,av,sz,anim)=>`<svg viewBox="0 0 200 200" width="${sz||78}" height="${sz||78}" aria-hidden="true" focusable="false">${mmFaceG(emos,av,anim)}</svg>`;
 function mmFaceG(emos,av,anim){
@@ -2041,7 +2041,7 @@ function mmCare(reports,patient){
  ).join('')}</ul>`;
 }
 
-function sendSym(){D.reports.push({id:nid++,k:'sym',loggedAt:Date.now(),a:[...ST.a],pain:ST.pain,q:ST.q,s:[...ST.s],h:[...ST.h],bm:packMarks(ageNow(),ST.bm),mapAge:ageNow(),mapCharacter:feelMirrorCharacter,answers:healthReportAnswers(),ts:now()});ST.step=6;compEvent('health_ack',{},'health');R()}
+function sendSym(){D.reports.push({id:nid++,k:'sym',loggedAt:Date.now(),a:[...ST.a],pain:ST.pain,q:ST.q,s:[...ST.s],h:[...ST.h],bm:packMarks(ageNow(),ST.bm),mapAge:ageNow(),mapCharacter:feelMirrorCharacter,answers:healthReportAnswers(),ts:now()});UNSChildFileReports.submit(D.reports.at(-1));ST.step=6;compEvent('health_ack',{},'health');R()}
 const ACTIVITY_AGES=[
  {label:['٧–٨ سنوات','Ages 7–8'],hue:145},
  {label:['٩–١٠ سنوات','Ages 9–10'],hue:210},

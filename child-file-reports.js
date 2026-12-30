@@ -1,0 +1,144 @@
+(() => {
+ const kinds={feel:'emotional_checkins',sym:'symptom_reports'};
+ const mood={excited:'happy',dk:'dont_know',pain:'dont_know'};
+ const quality={sharp:'sharp',burn:'burning',ache:'aching',cramp:'cramping',tingle:'tingling',ns:'not_sure'};
+ const symptoms={nausea:'nausea',tired:'tiredness',sleep:'sleep',breath:'breathing',dizzy:'dizziness',appetite:'appetite',other:'other'};
+ const help={nurse:'tell_nurse',parent:'tell_parent',help:'need_help',rest:'rest'};
+ const supports={talk:'talk',story:'story',draw:'draw',fam:'family',quiet:'quiet',nurse:'nurse'};
+ const remap=(map,values=[])=>[...new Set(values.map(key=>map[key]).filter(Boolean))];
+ function encode(child,report){
+  if(report.k==='feel'){
+   const feelings=[...new Set(report.v.map(key=>mood[key]||key))].slice(0,10);
+   const extra=report.v.filter(key=>key==='pain'||key==='excited').map(key=>key==='pain'?'ألم / Pain':'حماس / Excitement');
+   return {child_id:child,feelings,free_text:[...extra,report.txt||''].filter(Boolean).join(' · ').slice(0,500)||null,
+    wanted_support:remap(supports,report.w),asked_to_talk:report.w?.includes('talk')===true};
+  }
+  return {child_id:child,body_areas:report.a,quality:quality[report.q]||null,
+   pain_score:[0,2,4,6,8,10].includes(report.pain)?report.pain:null,pain_unable:report.pain==='na',
+   symptoms:remap(symptoms,report.s),wants:remap(help,report.h)};
+ }
+ const uuid=id=>typeof id==='string'&&/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id);
+ const reversed=map=>Object.fromEntries(Object.entries(map).map(([key,value])=>[value,key]));
+ function decode(kind,row,reviewed){
+  return {kind,id:row.id,when:row.created_at,reviewed:reviewed.has(row.id),
+   feelings:(row.feelings||[]).map(key=>key==='dont_know'?'dk':key),
+   places:row.body_areas||[],symptoms:remap(reversed(symptoms),row.symptoms),
+   support:kind==='feel'?(row.wanted_support||[]):remap(reversed(help),row.wants),
+   pain:row.pain_score,unable:row.pain_unable,note:row.free_text};
+ }
+ async function get(db,child){
+  if(!uuid(child))throw Error('child');
+  const requests=[
+   db.from(kinds.feel).select('id,created_at,feelings,free_text,wanted_support').eq('child_id',child).order('created_at',{ascending:false}).limit(30),
+   db.from(kinds.sym).select('id,created_at,body_areas,pain_score,pain_unable,symptoms,wants').eq('child_id',child).order('created_at',{ascending:false}).limit(30)
+  ];
+  const [feel,sym]=await Promise.all(requests);
+  if(feel.error||sym.error)throw feel.error||sym.error;
+  const ids=[...feel.data,...sym.data].map(row=>row.id);
+  let reviewed=new Set();
+  if(ids.length){
+   const seen=await db.from('report_reviews').select('report_id').eq('child_id',child).in('report_id',ids);
+   if(seen.error)throw seen.error;
+   reviewed=new Set(seen.data.map(row=>row.report_id));
+  }
+  return [...feel.data.map(row=>decode('feel',row,reviewed)),...sym.data.map(row=>decode('sym',row,reviewed))]
+   .sort((a,b)=>b.when.localeCompare(a.when));
+ }
+ async function mark(db,nurse,child,report){
+  if(!uuid(nurse)||!uuid(child)||!uuid(report.id)||!kinds[report.kind])throw Error('report');
+  const result=await db.rpc('uns_review_child_report',{target_child:child,target_report:report.id,target_kind:kinds[report.kind]});
+  if(result.error&&result.error.code!=='23505')throw result.error;
+ }
+ async function submit(report){
+  // Only the linked child account may write. Consent and ownership are
+  // independently validated on the server by the existing policies.
+  if(window.unsFamilyDemo||window.guardianMode||typeof SBC==='undefined'||!SBC||
+   PS.role!=='child'||!uuid(PS.link)||!kinds[report.k]||report.k==='feel'&&!report.sh?.includes('n')||report.sendingToFile)return;
+  const child=PS.link;
+  report.fileReportId??=crypto.randomUUID();
+  report.sendingToFile=true;
+  const box=()=>{
+   let node=document.getElementById('child-file-report-status');
+   if(!node){
+    node=document.createElement('aside');
+    node.id='child-file-report-status';
+    node.className='file-report-banner';
+    node.setAttribute('role','status');
+    document.getElementById('app').before(node);
+   }
+   return node;
+  };
+  const text=(ar,en)=>box().replaceChildren(document.createTextNode(studioWords(ar,en)));
+  text('جارٍ إرسال البلاغ إلى ملفك…','Sending your report to your file…');
+  try{
+   const result=await SBC.from(kinds[report.k]).insert({id:report.fileReportId,...encode(child,report)});
+   if(result.error&&result.error.code!=='23505')throw result.error;
+   if(PS.link===child){text('انحفظ البلاغ في ملفك.','The report was saved in your file.');refreshHistory()}
+  }catch{
+   if(PS.link!==child)return;
+   text('ما تأكّد وصول البلاغ. إذا احتجت مساعدة، احكي مع شخص كبير أو فريق الرعاية فورًا.','Delivery unconfirmed. If you need help, speak to an adult or your care team now.');
+   const retry=document.createElement('button');
+   retry.type='button';
+   retry.textContent=studioWords('إعادة المحاولة','Retry');
+   retry.onclick=()=>{if(PS.link===child)submit(report)};
+   box().append(retry);
+  }finally{report.sendingToFile=false}
+ }
+ let busy=false;
+ function historyVisible(){
+  return ['feel','health'].includes(ST.view)&&PS.role==='child'&&uuid(PS.link)&&!window.unsFamilyDemo&&!window.guardianMode;
+ }
+ function boxForHistory(){
+  let node=document.getElementById('child-file-report-history');
+  if(!node){
+   node=document.createElement('section');
+   node.className='child-report-history';
+   node.id='child-file-report-history';
+   node.innerHTML='<strong></strong><p role="status"></p><ul></ul>';
+   document.getElementById('app').prepend(node);
+  }
+  node.firstElementChild.textContent=studioWords('حالة بلاغاتي','My report status');
+  return node;
+ }
+ async function refreshHistory(){
+  if(busy||!historyVisible()||!SBC)return;
+  const child=PS.link;
+  const box=boxForHistory();
+  const status=box.querySelector('[role=status]');
+  const container=box.querySelector('ul');
+  busy=true;
+  try{
+   const response=await SBC.rpc('uns_child_report_status',{target_child:child});
+   if(response.error)throw response.error;
+   if(!box.isConnected||!historyVisible()||PS.link!==child)return;
+   const kind=ST.view==='feel'?'emotional_checkins':'symptom_reports';
+   const items=(response.data||[]).filter(entry=>entry.report_kind===kind).slice(0,5);
+   status.textContent=items.length?'':studioWords('ما في بلاغات مشاركة هون بعد.','No shared reports here yet.');
+   container.replaceChildren();
+   for(const entry of items){
+    const line=document.createElement('li');
+    line.dataset.reportId=entry.report_id;
+    const date=document.createElement('small');
+    date.textContent=new Date(entry.sent_at).toLocaleString(ST.lang==='ar'?'ar-JO':'en-GB');
+    const label=document.createElement('span');
+    label.textContent=entry.reviewed?studioWords('تمت المراجعة','Reviewed'):studioWords('بانتظار المراجعة','Awaiting review');
+    if(entry.reviewed)label.dataset.reviewed='true';
+    line.append(date,label);
+    container.append(line);
+   }
+  }catch{
+   if(box.isConnected)status.textContent=studioWords('تعذّر التحقق من حالة البلاغات.','Report status is unavailable.');
+  }finally{busy=false}
+ }
+ function afterRender(){
+  if(!historyVisible()){
+   document.getElementById('child-file-report-status')?.remove();
+   return;
+  }
+  refreshHistory();
+ }
+ if(!location.pathname.endsWith('/app.html')){
+  setInterval(()=>{if(!document.hidden&&typeof ST!=='undefined')refreshHistory()},5000);
+ }
+ window.UNSChildFileReports={get,mark,submit,afterRender};
+})();
