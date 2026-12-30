@@ -24,13 +24,13 @@
    feelings:(row.feelings||[]).map(key=>key==='dont_know'?'dk':key),
    places:row.body_areas||[],symptoms:remap(reversed(symptoms),row.symptoms),
    support:kind==='feel'?(row.wanted_support||[]):remap(reversed(help),row.wants),
-   pain:row.pain_score,unable:row.pain_unable,note:row.free_text};
+   quality:row.quality,pain:row.pain_score,unable:row.pain_unable,note:row.free_text};
  }
  async function get(db,child){
   if(!uuid(child))throw Error('child');
   const requests=[
    db.from(kinds.feel).select('id,created_at,feelings,free_text,wanted_support').eq('child_id',child).order('created_at',{ascending:false}).limit(30),
-   db.from(kinds.sym).select('id,created_at,body_areas,pain_score,pain_unable,symptoms,wants').eq('child_id',child).order('created_at',{ascending:false}).limit(30)
+   db.from(kinds.sym).select('id,created_at,body_areas,quality,pain_score,pain_unable,symptoms,wants').eq('child_id',child).order('created_at',{ascending:false}).limit(30)
   ];
   const [feel,sym]=await Promise.all(requests);
   if(feel.error||sym.error)throw feel.error||sym.error;
@@ -41,8 +41,14 @@
    if(seen.error)throw seen.error;
    reviewed=new Set(seen.data.map(row=>row.report_id));
   }
+  let stages=new Map();
+  if(reviewed.size){
+   const follow=await db.from('report_followups').select('report_id,stage').eq('child_id',child).in('report_id',[...reviewed]);
+   if(follow.error)return [...feel.data.map(row=>decode("feel",row,reviewed)),...sym.data.map(row=>decode("sym",row,reviewed))].sort((a,b)=>b.when.localeCompare(a.when));
+   for(const row of follow.data)stages.set(row.report_id,Math.max(row.stage,stages.get(row.report_id)||0));
+  }
   return [...feel.data.map(row=>decode('feel',row,reviewed)),...sym.data.map(row=>decode('sym',row,reviewed))]
-   .sort((a,b)=>b.when.localeCompare(a.when));
+   .map(item=>({...item,stage:stages.get(item.id)||0})).sort((a,b)=>b.when.localeCompare(a.when));
  }
  async function mark(db,nurse,child,report){
   if(!uuid(nurse)||!uuid(child)||!uuid(report.id)||!kinds[report.kind])throw Error('report');

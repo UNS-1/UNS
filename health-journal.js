@@ -25,9 +25,35 @@ function hjArt(name){
 function hjButton(label,action,cls='',key=''){
  return '<button type="button" class="hj-button '+cls+'" onclick="'+action+'"'+(key?' data-hj-focus="'+key+'"':'')+'>'+label+'</button>';
 }
+function hjUrgentText(){
+ const breath=ST.s?.includes('breath');
+ if(!breath&&!(Number(ST.pain)>=7))return '';
+ return breath?hjText('نفسي صعب. بدي مساعدة هلّأ.','I’m having trouble breathing. I need help now.'):hjText('الوجع قوي. بدي مساعدة هلّأ.','It hurts a lot. I need help now.');
+}
+function hjSafetyNow(){
+ if(!hjUrgentText())return '';
+ return '<div role="alert" tabindex="-1" id="hj-urgent" style="scroll-margin:110px;background:#fff3dc;border:2px solid #bb7837;color:#55351b;padding:14px 18px;border-radius:18px;margin:12px 0;line-height:1.6"><strong>'+
+ hjText('نادِ شخصًا كبيرًا أو الممرّض الآن','Call an adult or nurse now')+'</strong><div>'+
+ hjText('احكِ لهم أو فرجيهم الشاشة. لا تنتظر ردّ التطبيق.','Tell them or show them this screen. Don’t wait for the app.')+'</div><b>«'+hjUrgentText()+'»</b><div>'+
+ hjText('في المستشفى، اضغط زرّ النداء.','In hospital, press the call button.')+' '+
+ (ST.s?.includes('breath')?hjText('في البيت، اتصلوا بالطوارئ الآن.','At home, call emergency services now.'):hjText('في البيت، تواصلوا مع فريق الرعاية الآن.','At home, contact your care team now.'))+'</div></div>';
+}
 function hjRefresh(key){
  R();
+ const alert=document.getElementById('hj-urgent');
+ if(alert&&(key==='breath'||key==='pain8'||key==='pain10')){
+  alert.focus({preventScroll:true});alert.scrollIntoView({block:'center'});
+  if(ST.maud)mmSay(alert.innerText);
+  return;
+ }
  document.querySelector('[data-hj-focus="'+key+'"]')?.focus({preventScroll:true});
+}
+function hjJump(step){
+ if(ST.step===6){
+  if(!confirm(hjText('هل تريد بدء بلاغ جديد؟','Start a new report?')))return;
+  ST.a=[];ST.pain=null;ST.q=null;ST.s=[];ST.h=[];ST.bm=newBm();
+ }
+ hjGo(step);
 }
 function hjGo(step){
  hlGo(step);
@@ -251,9 +277,15 @@ function healthJournalView(){
    actions=hjButton(t('home'),"go('home')",'hj-primary')+hjButton(t('n_f'),"go('feel')",'hj-soft');
  }
  if(step>0&&!final)actions=hjButton(hjText('السابق','Previous'),"hjGo("+(step-1)+")",'hj-soft step-previous')+actions;
- const progress=HJ_TABS.map(([ar,en],i)=>
-  '<li class="'+(i<step?'done':i===step?'current':'')+'" '+(i===step?'aria-current="step"':'')+'><span>'+(i<step?hjIcon('check'):i+1)+'</span><b>'+hjText(ar,en)+'</b></li>'
- ).join('');
+ const progress=HJ_TABS.map(([ar,en],i)=>{
+  const label=hjText(ar,en);
+  const icon=i<step?hjIcon('check'):i+1;
+  return `<li class="${i<step?'done':i===step?'current':''}" style="padding:0">
+    <button type="button" data-hj-step="${i}" aria-label="${i+1}. ${label}" ${i===step?'aria-current="step"':''}
+      onclick="hjJump(${i})" style="display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-width:0;min-height:44px;font:inherit;color:inherit;cursor:pointer;padding:2px;border-radius:inherit;background:transparent;border:0;box-shadow:none">
+      <span aria-hidden="true">${icon}</span><b>${label}</b>
+    </button></li>`;
+ }).join('');
  const safety='<aside class="hj-safety">'+hjIcon('alert')+'<div><b>'+hjText('إذا كنت تحتاج مساعدة الآن','If you need help now')+'</b><p>'+t('safe')+'</p></div></aside>';
  return '<section class="health-journal" data-health-step="'+step+'" data-health-age="'+ageNow()+'"><div class="hj-top">'+
   siteBack(step>0?(final?"go('home')":"hjGo("+(step-1)+")"):"go('home')",'','hj-back')+
@@ -264,6 +296,6 @@ function healthJournalView(){
   '<div class="hj-art-caption"><strong>'+hjText('دفتر العناية','My care journal')+'</strong><span>'+
   (final?hjText('تمت المشاركة','Shared'):hjText('خطوة ','Step ')+'<bdi dir="ltr">'+(step+1)+' / 6</bdi>')+'</span></div></div>')+
   '<div class="hj-page"><div class="hj-heading"><h1 id="hj-title" tabindex="-1">'+(final?hjText('شكرًا لأنك أخبرتنا كيف حالك','Thank you for telling us how you feel'):stageTitles[step])+'</h1><p>'+(final?t('saved'):descriptions[step])+'</p></div>'+
-  content+'<div class="hj-actions">'+actions+'</div></div></div>'+
+  hjSafetyNow()+content+'<div class="hj-actions">'+actions+'</div></div></div>'+
   ([0,1,6].includes(step)?safety:'')+'</section>';
 }

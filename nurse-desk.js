@@ -254,7 +254,7 @@ function nurseDeskReport(report,patient){
   `<div class="nurse-report-pills">
   ${places.map(label=>`<span>${esc(label)}</span>`).join('')}
   ${pain?`<span>${x('الألم','Pain')} <bdi>${esc(pain)}</bdi></span>`:''}
-  ${kind?`<span>${esc(kind)}</span>`:''}</div>`;
+  ${kind?`<span>${x('نوع الألم','Pain description')} · ${esc(kind)}</span>`:''}</div>`;
  const choices=(field,prefix,values)=>nurseChoiceList(nurseReportChoices(report,field,reportChoiceTexts(prefix,values||[])));
  const shareKeys=[...(report.sh||'')].filter(key=>key==='n'||key==='c');
  const facts=feelings?
@@ -275,8 +275,26 @@ function nurseDeskReport(report,patient){
    <div class="${feelings?'nurse-feeling-detail':'nurse-health-detail'}">${feelings?mirror:map}
     ${facts?`<dl class="nurse-facts">${facts}</dl>`:''}${note}</div>
   </details>`:''}
-  ${report.rev?'':`<button class="nurse-quiet-review" type="button" onclick="repRev(${report.id})">${x('تمت المراجعة','Mark reviewed')}</button>`}
+  ${Number.isSafeInteger(report.id)?nurseDemoActions(report):report.rev?'':`<button class="nurse-quiet-review" type="button" onclick="repRev(${report.id})">${x('تمت المراجعة','Mark reviewed')}</button>`}
  </article>`;
+}
+
+function nurseDemoActions(report){
+ const x=studioWords;
+ if(!report.rev)return `<button class="nurse-quiet-review" type="button" onclick="repRev(${report.id})">${x('تمت المراجعة','Mark reviewed')}</button>`;
+ const stage=report.careStage||0;
+ const next=stage===0?x('تم التواصل','Contacted'):x('تمت المتابعة','Followed up');
+ const status=[x('تمت المراجعة','Reviewed'),x('تم التواصل','Contacted'),x('تمت المتابعة','Followed up')].slice(0,stage+1);
+ return `<div role="status" style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
+ ${stage?'<strong style="color:#22564b">'+status.join(' · ')+'</strong>':''}
+ ${stage<2?`<button class="nurse-quiet-review" type="button" onclick="nurseDemoAdvance(${report.id},${stage})">${next}</button>`:''}</div>`;
+}
+function nurseDemoAdvance(id,stage){
+ if(!ST.nok||!ptCur())return;
+ const report=ptRep(ptCur()).find(r=>r.id===id);
+ if(!report?.rev||(report.careStage||0)!==stage||![0,1].includes(stage))return;
+ if(!confirm(stage===0?studioWords('هل تواصلت مع الطفل أو ولي أمره؟','Have you contacted the child or guardian?'):studioWords('هل تابعت حالة الطفل بعد التواصل؟','Did you follow up after contact?')))return;
+ report.careStage=stage+1;R();
 }
 
 function nurseDeskReports(reports,patient){
