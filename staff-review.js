@@ -2,15 +2,55 @@
  const tr=(ar,en)=>S.lang==='ar'?ar:en;
  class StaffReview extends HTMLElement {
   connectedCallback(){
-   this.innerHTML='<section class="card"><h2>'+tr('طلبات الكادر الصحي','Healthcare staff requests')+' <span aria-live="polite"></span></h2><button type="button">'+tr('تحديث','Refresh')+'</button><p role="status"></p><div></div></section>';
-   this.list=this.querySelector('div');
+   this.innerHTML=`<section class="card">
+    <h2>${tr('طلبات الكادر الصحي','Healthcare staff requests')} <span aria-live="polite"></span></h2>
+    <button type="button">${tr('تحديث','Refresh')}</button>
+    <p role="status"></p>
+    <div data-staff-queue></div>
+    <section class="card" data-approval hidden>
+     <h3>${tr('كود الممرض','Healthcare team code')}</h3>
+     <strong data-approved-name dir="auto"></strong>
+     <p>${tr('شاركي الكود مع صاحب الحساب على انفراد.','Share the code privately with the account holder.')}</p>
+     <code><bdi data-staff-code dir="ltr" tabindex="0"></bdi></code>
+     <button type="button" data-copy-code>${tr('نسخ الكود','Copy code')}</button>
+     <button type="button" data-hide-code>${tr('إخفاء','Hide')}</button>
+     <p data-code-status role="status"></p>
+    </section>
+   </section>`;
+   this.list=this.querySelector('[data-staff-queue]');
+   this.approval=this.querySelector('[data-approval]');
+   this.staffCode=this.querySelector('[data-staff-code]');
+   this.copyStatus=this.querySelector('[data-code-status]');
+   this.querySelector('[data-copy-code]').onclick=async()=>{
+    this.copyStatus.textContent='';
+    try{
+     await navigator.clipboard.writeText(this.staffCode.textContent);
+     this.copyStatus.textContent=tr('تم نسخ الكود.','Code copied.');
+    }catch{
+     this.copyStatus.textContent=tr('حددي الكود وانسخيه يدويًا.','Select the code to copy it manually.');
+    }
+   };
+   this.querySelector('[data-hide-code]').onclick=()=>this.hideCode();
    this.status=this.querySelector('p');
    this.count=this.querySelector('span');
    this.querySelector('button').onclick=()=>this.refresh();
    this.refresh();
    this.timer=setInterval(()=>{if(!document.hidden)this.refresh()},60000);
   }
-  disconnectedCallback(){clearInterval(this.timer)}
+  disconnectedCallback(){clearInterval(this.timer);this.hideCode(false)}
+  hideCode(restoreFocus=true){
+   this.approval.hidden=true;
+   this.staffCode.textContent='';
+   this.copyStatus.textContent='';
+   if(restoreFocus)this.querySelector('button').focus();
+  }
+  showCode(row,code){
+   this.querySelector('[data-approved-name]').textContent=row.full_name;
+   this.staffCode.textContent=code;
+   this.copyStatus.textContent='';
+   this.approval.hidden=false;
+   this.staffCode.focus();
+  }
   async refresh(message=''){
    if(this.loading||this.busy||!this.isConnected)return;
    this.loading=true;
@@ -40,13 +80,15 @@
    }finally{this.loading=false}
   }
   async decide(row,approve){
-   if(this.busy||!confirm((approve?tr('هل تحقّقتِ من الهوية وتريدين منح صلاحية الكادر لهذا الحساب؟','Verified identity and ready to grant staff access?'):tr('رفض طلب هذا الحساب؟','Decline this request?'))+'\n'+row.address))return;
+   if(this.busy||this.loading||!confirm((approve?tr('هل تحقّقتِ من الهوية وتريدين منح صلاحية الكادر لهذا الحساب؟','Verified identity and ready to grant staff access?'):tr('رفض طلب هذا الحساب؟','Decline this request?'))+'\n'+row.address))return;
    this.busy=true;
    this.querySelectorAll('button').forEach(b=>b.disabled=true);
    let msg;
    try{
-    const {error}=await sb.rpc('review_staff',{target:row.applicant,expected_email:row.address,approve});
+    const {data,error}=await sb.rpc('uns_review_staff_with_code',{target:row.applicant,expected_email:row.address,approve});
     if(error)throw error;
+    if(!this.isConnected)return;
+    if(approve)this.showCode(row,data);
     msg=approve?tr('تم التفعيل. يمكن للمتقدّم تسجيل الدخول مجددًا.','Approved. The applicant can sign in again.'):tr('تم رفض الطلب.','Request declined.');
    }catch{msg=tr('تعذّر تأكيد القرار. راجعي القائمة المحدّثة.','Decision unconfirmed. Check the refreshed list.')}
    finally{
