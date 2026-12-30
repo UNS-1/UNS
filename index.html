@@ -1038,8 +1038,8 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:1rem}
 <script src="health-journal.js?v=2&amp;build=20261216b"></script>
 <link rel="stylesheet" href="wish-post.css?build=clarity1">
 <script src="wish-post.js"></script>
-<link rel="stylesheet" href="daily-garden.css?build=clarity1">
-<script src="daily-garden.js?build=family15"></script>
+<link rel="stylesheet" href="daily-garden.css?build=daily-release1">
+<script src="daily-garden.js?build=daily-release1"></script>
 <link rel="stylesheet" href="people-room.css?build=clarity1">
 <script src="device-progress.js?build=cabin1"></script>
 <script src="people-room.js?build=cabinlayout1"></script>
@@ -1055,9 +1055,9 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:1rem}
 <link rel="stylesheet" href="companion-studio.css?v=4&amp;build=clarity1">
 <script src="companion-studio.js?v=6"></script>
 <link rel="stylesheet" href="companion-hop.css?build=20261216b">
-<script src="companion-hop.js?build=20261216b"></script>
+<script src="companion-hop.js?build=daily-release1"></script>
 <link rel="stylesheet" href="home-garden.css?v=2&amp;build=20261216b">
-<script src="home-garden.js?v=approved10"></script>
+<script src="home-garden.js?build=daily-release1"></script>
 <script src="uns-stars.js?v=menu2"></script>
 <link rel="stylesheet" href="uns-stars.css?v=visits1"><link rel="stylesheet" href="about-uns.css?v=2">
 <link rel="stylesheet" href="garden-workspaces.css?v=3">
@@ -1072,9 +1072,9 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:1rem}
 <script src="guardian.js?v=41"></script><script src="child-file-reports.js?v=release1"></script><link rel="stylesheet" href="file-reports.css?v=release1">
 <script src="family-garden.js?v=40"></script>
 <link rel="stylesheet" href="family-handbook.css?v=care37"><script src="family-handbook.js?v=care37"></script>
-<script src="family-daily.js?build=20261216b"></script>
+<script src="family-daily.js?build=daily-release1"></script>
 <link rel="stylesheet" href="hospital-library.css?build=locked22">
-<link rel="stylesheet" href="video-tools.css?v=1"><script src="video-review/comfort/catalog.js?v=cinema71"></script><script src="video-tools.js?v=dl4"></script><script src="hospital-films.js?build=line19"></script>
+<link rel="stylesheet" href="video-tools.css?v=1"><script src="video-review/comfort/catalog.js?v=cinema71"></script><script src="video-tools.js?v=metrics-release1"></script><script src="hospital-films.js?build=line19"></script>
 <script src="hospital-library.js?v=cinema72"></script>
 <script src="curated-library.js?v=cast4"></script><link rel="stylesheet" href="curated-library.css?v=cinema71">
 
@@ -1088,7 +1088,7 @@ button.cp{min-height:44px;padding:4px 12px;margin-inline:6px;font-size:1rem}
 <link rel="stylesheet" href="site-navigation.css?build=20261216b">
 <link rel="stylesheet" href="wide-layout.css?build=games3">
 <link rel="stylesheet" href="readable-site.css?build=clarity1">
-<link rel="stylesheet" href="desktop-comfort.css?build=theme-menu1">
+<link rel="stylesheet" href="desktop-comfort.css?build=daily-release1">
 <link rel="stylesheet" href="room-scale.css?build=games3">
 <link rel="stylesheet" href="world-colours.css?v=1">
 <link rel="stylesheet" href="welcome-layout.css?v=compact2">
@@ -1469,8 +1469,8 @@ function mmCause(x){const a=ST.mc,i=a.indexOf(x);if(i>=0)a.splice(i,1);else{if(x
 function mmWho(id){const a=ST.mwho,i=a.indexOf(id);i>=0?a.splice(i,1):a.push(id);mmR()}
 function mmShare(k){let s=ST.msh||'';if(k==='p')s='p';else{s=s.replace('p','');s=s.includes(k)?s.replace(k,''):s+k;s=['n','c'].filter(c=>s.includes(c)).join('')}ST.msh=s;mmR()}
 function mmRels(){return[...new Set(ST.mwho.map(id=>(D.fam.find(p=>p.id===id)||{}).rel).filter(Boolean))]}
-function mmPublish(sh){const r={id:nid++,k:'feel',loggedAt:Date.now(),v:[...ST.f],c:[...ST.mc],w:[...ST.w],rl:mmRels(),txt:sh.includes('n')?ST.txt:'',sh,age:ageNow(),character:feelMirrorCharacter,answers:feelingReportAnswers(sh),ts:now(),mm:1};D.reports.push(r);UNSChildFileReports.submit(r);ST.mrid=r.id}
-function mmFinish(){if(ST.f.length&&ST.msh&&ST.msh!=='p')mmPublish(ST.msh);ST.mdo='';compEvent('feelings_ack',{},'feel');mmGo(4)}
+function mmPublish(sh){const r={id:nid++,k:'feel',loggedAt:Date.now(),v:[...ST.f],c:[...ST.mc],w:[...ST.w],rl:mmRels(),txt:sh.includes('n')?ST.txt:'',sh,age:ageNow(),character:feelMirrorCharacter,answers:feelingReportAnswers(sh),ts:now(),mm:1};D.reports.push(r);dailyRecordReport(r);UNSChildFileReports.submit(r);ST.mrid=r.id}
+function mmFinish(){if(ST.f.length&&ST.msh){if(ST.msh==='p')dailyRecordReport({k:'feel',v:ST.f,loggedAt:Date.now()});else mmPublish(ST.msh);}ST.mdo='';compEvent('feelings_ack',{},'feel');mmGo(4)}
 function mmKeepPriv(){ST.msh='p';mmFinish()}
 function mmNotNow(){ST.f=[];ST.mc=[];ST.w=[];ST.mskip=1;ST.msh='p';mmGo(4)}
 function mmShareNow(k){const cur=ST.msh==='p'?'':ST.msh||'',n=['n','c'].filter(c=>(cur+k).includes(c)).join('');ST.msh=n;const r=D.reports.find(x=>x.id===ST.mrid);if(r){r.sh=n;if(n.includes('n')){r.txt=ST.txt;const answers=feelingReportAnswers(n);r.answers={...answers,feelings:r.answers?.feelings||answers.feelings}}}else if(ST.f.length)mmPublish(n);if(r)UNSChildFileReports.submit(r);mmR()}
@@ -2041,7 +2041,7 @@ function mmCare(reports,patient){
  ).join('')}</ul>`;
 }
 
-function sendSym(){D.reports.push({id:nid++,k:'sym',loggedAt:Date.now(),a:[...ST.a],pain:ST.pain,q:ST.q,s:[...ST.s],h:[...ST.h],bm:packMarks(ageNow(),ST.bm),mapAge:ageNow(),mapCharacter:feelMirrorCharacter,answers:healthReportAnswers(),ts:now()});UNSChildFileReports.submit(D.reports.at(-1));ST.step=6;compEvent('health_ack',{},'health');R()}
+function sendSym(){dailyRecordReport({k:'sym',s:ST.s,pain:ST.pain,loggedAt:Date.now()});D.reports.push({id:nid++,k:'sym',loggedAt:Date.now(),a:[...ST.a],pain:ST.pain,q:ST.q,s:[...ST.s],h:[...ST.h],bm:packMarks(ageNow(),ST.bm),mapAge:ageNow(),mapCharacter:feelMirrorCharacter,answers:healthReportAnswers(),ts:now()});UNSChildFileReports.submit(D.reports.at(-1));ST.step=6;compEvent('health_ack',{},'health');R()}
 const ACTIVITY_AGES=[
  {label:['٧–٨ سنوات','Ages 7–8'],hue:145},
  {label:['٩–١٠ سنوات','Ages 9–10'],hue:210},
@@ -3694,7 +3694,7 @@ function saveArt(){
 
 /* ===== Daily tasks (5 from My Skills), 24h auto-renew, locked Star Sky game ===== */
 const DT_MS=864e5,DT_N=5;let dtShow=0,dtTimer=null,starTimer=null;
-const dtKey=()=>'uns_dt_'+psKey().slice(7);
+const dtKey=()=>PS.link?'uns_dt_linked_'+PS.link:'uns_dt_'+psKey().slice(7);
 const DT_SKIP=['health','feelings','wishes'];
 const CH_IDS=['ch_feel','ch_think','ch_move','ch_talk'];
 const CHM=['بلطف، وأنت جالس أو مستلقٍ، وفقط إن كان جسمك مرتاحًا.','Gently, sitting or lying down, and only if your body feels okay.'];
@@ -3762,29 +3762,40 @@ const CHX={
            [['شارك شخصًا نشاطًا تحبه، واسأله عن رأيه فيه.','Share an activity you love with someone and ask what they think of it.'],['اطلب من شخص أن يشاركك نشاطه المفضل.','Ask someone to share their favourite activity with you.']],
            [['نظّم مع شخص وقتًا قصيرًا لنشاط تحبانه معًا.','Set up a short time with someone for an activity you both enjoy.'],['شارك شخصًا نشاطًا تحبه، ثم اقترح عليه نشاطًا جديدًا لتجرّباه معًا.','Share an activity you love with someone, then suggest a new one to try together.']]]}};
 const chPool=(id,age,L)=>[CH[id].q[age][L-1]].concat(CHX[id][age][L-1]);
-function chVars(now){const o={},day=Math.floor(now/DT_MS);CH_IDS.forEach((i,k)=>o[i]=(day+k)%3);return o}
+function chVars(day){const o={};CH_IDS.forEach((i,k)=>o[i]=(day+k)%3);return o}
 function chVr(x){const o={};CH_IDS.forEach((i,k)=>{const v=x&&x[i];o[i]=Number.isInteger(v)&&v>=0&&v<3?v:0});return o} const chOfView=()=>({feel:'ch_feel',puzzle:'ch_think',pzplay:'ch_think',people:'ch_talk'})[ST.view]||null;
-function dtPick(seed){return CH_IDS.concat('planner')}
+function dtCalendarDay(now){
+ const date=new Date(now);
+ return Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/DT_MS;
+}
+function dtNextDay(){return D.dt.s+DT_MS}
+function dtPick(){return CH_IDS.concat('planner')}
 function dtLoad(){let x=null;try{x=JSON.parse(localStorage.getItem(dtKey())||'null')}catch(e){}
  const ok=x&&typeof x.s==='number'&&Array.isArray(x.ids)&&Array.isArray(x.d)&&x.ids.length>=DT_N&&x.ids.length<=DT_N+3&&x.ids.every(i=>i==='planner'||CH_IDS.includes(i)||acX(i));
- return ok?{s:x.s,ids:x.ids,versions:x.versions&&typeof x.versions==='object'?x.versions:{},lv:chLv(x.lv),vr:chVr(x.vr),d:x.d.filter(i=>x.ids.includes(i)),c:(Array.isArray(x.c)?x.c:x.d).filter(i=>x.ids.includes(i))}:null}
+ return ok?{s:x.s,ids:x.ids,rotation:Number.isInteger(x.rotation)?x.rotation:dtCalendarDay(x.s),energy:[0,1,2].includes(x.energy)?x.energy:null,versions:x.versions&&typeof x.versions==='object'?x.versions:{},lv:chLv(x.lv),vr:chVr(x.vr),d:x.d.filter(i=>x.ids.includes(i)),c:(Array.isArray(x.c)?x.c:x.d).filter(i=>x.ids.includes(i))}:null}
 function dtSave(){try{localStorage.setItem(dtKey(),JSON.stringify(D.dt))}catch(e){}}
-function dtEnsure(now){now=now||Date.now();let renewed=false;
+function dtEnsure(now=dailyTaskNow()){let renewed=false;
  if(!D.dt||D.dtk!==dtKey()){D.dt=dtLoad();D.dtk=dtKey()}
- if(!D.dt||now-D.dt.s>=DT_MS||now<D.dt.s){const had=!!D.dt;D.dt={s:now,ids:dtPick(now),versions:{},lv:chLevels(),vr:chVars(now),d:[],c:[]};dtSave();renewed=had}
+  if(!D.dt||now-D.dt.s>=DT_MS||now<D.dt.s){
+  const previous=D.dt;
+  const rotation=previous?previous.rotation+Math.max(1,Math.floor((now-previous.s)/DT_MS)):dailyStartRotation(now);
+  D.dt={s:now,ids:dtPick(),rotation,energy:null,versions:{},lv:chLevels(),vr:chVars(rotation),d:[],c:[]};
+  dtSave();
+  renewed=!!previous;
+ }
  acSync();
  const context=dailyCareContext(now);
  const {versions,d}=D.dt;
- const stale=d.filter(id=>CH_IDS.includes(id)&&versions[id]&&versions[id]!==dailyChallengeDetails(id,context).body[1]);
+ const stale=d.filter(id=>CH_IDS.includes(id)&&typeof versions[id]==='string'&&versions[id]!==dailyChallengeDetails(id,context).body[1]);
  if(stale.length){D.dt.d=d.filter(id=>!stale.includes(id));D.dailyApproval=null;dtSave()}
  return renewed}
 const dtDone=()=>(dtEnsure(),D.dt.d.length),dtPct=()=>Math.round(dtDone()*100/D.dt.ids.length),dtBaseIds=()=>(dtEnsure(),D.dt.ids.filter(i=>!acX(i))),dtBaseDone=()=>dtBaseIds().filter(i=>D.dt.d.includes(i)).length;
-function dtMark(id,on,refresh=true){dtEnsure();const d=D.dt.d;if(on&&!d.includes(id)&&D.dt.ids.includes(id)){d.push(id);if(CH_IDS.includes(id))D.dt.versions[id]=dailyChallengeDetails(id).body[1];if(!D.dt.c.includes(id)){D.dt.c.push(id);dtSave();stkTask();if(CH_IDS.includes(id)){chBump(id);insDone(id)}}}if(!on&&d.includes(id)){D.dt.d=d.filter(x=>x!==id);D.dailyApproval=null}dtSave();if(refresh)R()}
+function dtMark(id,on,refresh=true){dtEnsure();const d=D.dt.d;if(on&&!d.includes(id)&&D.dt.ids.includes(id)){if(CH_IDS.includes(id))D.dt.versions[id]=dailyChallengeDetails(id).body[1];d.push(id);if(!D.dt.c.includes(id)){D.dt.c.push(id);dtSave();stkTask();if(CH_IDS.includes(id)){chBump(id);insDone(id)}}}if(!on&&d.includes(id)){D.dt.d=d.filter(x=>x!==id);D.dailyApproval=null}dtSave();if(refresh)R()}
 function dtTog(){dtShow=!dtShow;R()}
 function dtFmt(ms){ms=Math.max(0,ms);const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3),z=n=>String(n).padStart(2,'0');return z(h)+':'+z(m)+':'+z(s)}
-function dtTick(){const r=dtEnsure();if(r){ST.tk=null;R();return}const e=document.getElementById('dtc');if(e)e.textContent=dtFmt(D.dt.s+DT_MS-Date.now())}
-function dtSync(){const on=!!document.getElementById('dtc');if(on&&!dtTimer)dtTimer=setInterval(dtTick,1000);if(!on&&dtTimer){clearInterval(dtTimer);dtTimer=null}}
-function dtLaunch(id){if(id==='planner')return;ST.dgTaskId=null;ST.tk=id;if(acX(id)){acOpen(id);return}if(CH_IDS.includes(id)){dtEnsure();const v=dailyChallengeDetails(id).route;if(v)go(v);return}launch(id)}
+function dtTick(){const r=dtEnsure();if(r){ST.tk=null;R();return}const e=document.getElementById('dtc');if(e)e.textContent=dtFmt(dtNextDay()-dailyTaskNow())}
+function dtSync(){const on=['daily','home'].includes(ST.view);if(on&&!dtTimer)dtTimer=setInterval(dtTick,1000);if(!on&&dtTimer){clearInterval(dtTimer);dtTimer=null}}
+function dtLaunch(id){dtEnsure();if(id==='planner'||!dailyVisibleTask(id))return;ST.dgTaskId=null;ST.tk=id;if(acX(id)){acOpen(id);return}if(CH_IDS.includes(id)){dtEnsure();const v=dailyChallengeDetails(id).route;if(v)go(v);return}launch(id)}
 /* ===== الأكاديمية تحت تحكّم الأهل: مواضيع جاهزة وفيديو (YouTube بوضع الخصوصية) تظهر للطفل ضمن تحديات اليوم (حتى 3) ===== */
 function acKey(){return'uns_acd_'+psKey().slice(7)}
 function acLoad(){let x=null;try{x=JSON.parse(localStorage.getItem(acKey())||'null')}catch(e){}const o={l:[],v:[]};if(!x||typeof x!=='object')return o;

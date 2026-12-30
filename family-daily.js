@@ -1,3 +1,5 @@
+const dailyTaskNow=()=>Date.now();
+const dailyStartRotation=now=>dtCalendarDay(now);
 const DAILYWISH={
  wm1:['اختيار قصة','Pick a story','اختر قصة قصيرة تحب أن تستمع إليها أو تقرأها مع أحد.','Pick a short story to listen to or read with someone.','story'],
  wm2:['ألوان اليوم','Today’s colors','اختر لونًا يعجبك ولوّن جزءًا صغيرًا من رسمة.','Pick a color you like and color a small part of a picture.','album'],
@@ -9,20 +11,53 @@ const DAILYWISH={
 function dailyRecentItems(items,now){
  return items.filter(item=>!item.demo&&item.loggedAt>=now-DT_MS&&item.loggedAt<=now);
 }
-function dailyCareContext(now=Date.now()){
- const reports=dailyRecentItems(D.reports,now);
- const health=reports.filter(report=>report.k==='sym').at(-1);
- const worried=reports.filter(report=>report.k==='feel').at(-1);
+// Save only the fields that tailor activities, locally for this child.
+const dailyReportKey=()=>dtKey()+'_reports';
+function dailySavedReports(){
+ try{return JSON.parse(localStorage.getItem(dailyReportKey())||'{}')||{}}catch{return {}}
+}
+function dailyRecordReport(report){
+ const reports=dailySavedReports();
+ if(report.k==='feel'){
+  const feelings=report.v.filter(key=>Object.hasOwn(DAILY_FEELING_OPTIONS,key));
+  if(!feelings.length)return;
+  reports.feel={v:feelings,loggedAt:report.loggedAt};
+ }else if(report.k==='sym'){
+  reports.sym={s:report.s.filter(key=>['breath','dizzy','tired'].includes(key)),pain:report.pain,loggedAt:report.loggedAt};
+ }else return;
+ try{localStorage.setItem(dailyReportKey(),JSON.stringify(reports))}catch{}
+}
+function dailyCareContext(now=dailyTaskNow()){
+ const reports=dailySavedReports();
+ const health=reports.sym?.loggedAt<=now?reports.sym:null;
+ const worried=reports.feel?.loggedAt<=now?reports.feel:null;
  const pain=typeof health?.pain==='number'?health.pain:0;
  const confirmedZero=health?.pain===0;
  const uncertain=!!health&&(health.pain==='na'||health.pain==null);
- const needsQuiet=(health?.s||[]).some(key=>['breath','dizzy','tired'].includes(key));
+ const feelings=worried?.v||[];
+ const needsQuiet=feelings.includes('tired')||feelings.includes('pain')||
+  (health?.s||[]).some(key=>['breath','dizzy','tired'].includes(key));
  const movement=pain>=7||needsQuiet?'rest':pain>=4||uncertain?'quiet':pain>0?'easy':confirmedZero?'guided':'choose';
  return {movement,worried,wish:dailyRecentItems(D.wishes,now).at(-1)};
 }
 function dailyTaskOption(titleAr,titleEn,bodyAr,bodyEn,route=null){
  return {title:[titleAr,titleEn],body:[bodyAr,bodyEn],route};
 }
+const DAILY_FEELING_OPTIONS={
+ pain:['بدي أحكي وين بيوجعني','Show where it hurts','فرجي شخصًا كبيرًا بتثق فيه وين بتتوجّع، أو اطلب منه يقعد معك.','Show a grown-up you trust where it hurts, or ask them to sit with you.',null],
+ tired:['بدي أرتاح شوي','I need a break','اختَر طريقة مريحة ترتاح فيها. إذا بتحب، اطلب من شخص يقعد جنبك.','Find a comfortable way to rest. You can ask someone to sit with you.',null],
+ scared:['سؤال يطمنّي','A question to help me feel ready','اختَر سؤالًا عن اللي خايف منه واسأله لشخص بتثق فيه.','Pick a question about what scares you and ask someone you trust.',null],
+ worried:['شو بيساعدني هسّا؟','What would help right now?','اختَر شي صغير بيساعدك، مثل الهدوء أو إنك تحكي مع شخص قريب.','Pick one small thing that might help, like some quiet or talking with someone close.','feel'],
+ angry:['لحظة قبل ما أحكي','A moment before I speak','خذ وقتك. ولما تكون جاهز، جرّب تقول: أنا معصّب وبدي شويّة هدوء.','Take your time. When you are ready, try saying: I am angry and I need a little quiet.',null],
+ sad:['راحة بطريقتي','Comfort my way','اختَر قصة قصيرة أو اطلب من شخص بتحبه يقعد جنبك شوي.','Pick a short story or ask someone you love to sit with you.','story'],
+ lonely:['تحيّة لحد بحبّه','Say hello to someone I miss','اختَر شخصًا اشتقتله. إذا بتحب، فرجيه رسمة أو ابعثله تحيّة.','Think of someone you miss. If you like, show them a drawing or send a hello.','people'],
+ confused:['اشرحولي مرّة ثانية','Please explain it again','اختَر إشي مش واضح واطلب من شخص يحكيلك عنه بكلمات أبسط.','Pick one thing that is unclear and ask someone to explain it in simpler words.',null],
+ calm:['لحظة هدوء بحبها','A calm moment I enjoy','اختَر لون أو قصة صغيرة بتناسب لحظتك.','Pick a color or a little story that suits your quiet moment.','album'],
+ happy:['لحظة حلوة','A good moment','اختَر لحظة فرّحتك اليوم. إذا بتحب، ارسمها.','Pick a moment that made you happy today. Draw it if you like.','draw'],
+ excited:['شي متحمّس إله','Something I look forward to','اختَر شي متحمّس إله وشارك حماسك مع حدا بتحبه إذا بتحب.','Pick something you look forward to and share it with someone you love if you like.','people'],
+ dk:['لسه مش عارف','I am still figuring it out','إذا بتحب، اختَر لونًا يعبّر عن يومك أو ارجع للمشاعر بعدين.','If you like, choose a color for your day or come back to feelings later.','album']
+};
+const DAILY_FEELING_PRIORITY=Object.keys(DAILY_FEELING_OPTIONS);
 function dailyTaskVariant(id,context=dailyCareContext()){
  if(id==='ch_move'){
   const key=context.movement;
@@ -35,12 +70,8 @@ function dailyTaskVariant(id,context=dailyCareContext()){
  }
  if(id==='ch_feel'){
   const feelings=context.worried?.v||[];
-  if(feelings.some(key=>['scared','sad','worried','tired','pain','lonely','angry'].includes(key))){
-   return dailyTaskOption('شيء يريحني','Something that comforts me','اختر شيئًا يريحك الآن، مثل قصة أو هدوء أو وجود شخص تحبه.','Pick something comforting now, such as a story, some quiet, or time with someone you love.','feel');
-  }
-  if(feelings.some(key=>['happy','excited'].includes(key))){
-   return dailyTaskOption('لحظة حلوة من يومي','A good moment from my day','اختر لحظة جميلة من يومك وتذكّرها بطريقتك.','Pick a good moment from today and remember it in your own way.','feel');
-  }
+  const key=DAILY_FEELING_PRIORITY.find(feeling=>feelings.includes(feeling));
+  if(key)return dailyTaskOption(...DAILY_FEELING_OPTIONS[key]);
  }
  if(id==='ch_talk'&&context.wish){
   const [ar,en,bodyAr,bodyEn,route]=DAILYWISH[context.wish.m]||DAILYWISH.custom;
@@ -48,22 +79,109 @@ function dailyTaskVariant(id,context=dailyCareContext()){
  }
  return null;
 }
-function dailyChallengeDetails(id,context){
- const option=dailyTaskVariant(id,context);
+// The child chooses how much to do. Recorded symptoms still take priority.
+const DAILY_ENERGY_OPTIONS={
+ ch_think:[
+  ['شي لونه حلو','A color I like','شوف حواليك من مكانك واختَر لونًا بيعجبك.','From where you are, look around and pick a color you like.',null],
+  ['خمن الشي','Guess the object','فكّر بشي موجود بالغرفة. إذا في حدا جنبك، اعطيه تلميح ليخمنه.','Think of something in your room. If someone is with you, give them a clue.',null],
+  ['صوت حولي','A sound around me','إذا الجو مريح، اسمع لحظة واختَر صوتًا لاحظته.','If it feels comfortable, listen for a moment and notice one sound.',null]
+ ],
+ ch_talk:[
+  ['تحيّة صغيرة','A little hello','إذا حبيت، احكِ تحيّة قصيرة لشخص بتحبه.','If you like, say a quick hello to someone you love.','people'],
+  ['شي بحبّه','Something I like','اختَر لعبة أو أكلة بتحبها. ممكن تشارك اختيارك مع حدا قريب منك.','Pick a game or food you like. You can share your choice with someone nearby.',null],
+  ['مين ببالي؟','Who am I thinking of?','اختَر شخصًا اشتقتله. إذا بتحب، خَلّي حدا يوصّله سلامك.','Think of someone you miss. If you like, ask someone to pass along a hello.','people']
+ ],
+ ch_move:[
+  ['استراحة على راحتي','A break at my pace','خذ لحظة راحة بالطريقة اللي بتريحك.','Take a break in a way that feels comfortable.',null],
+  ['قصة من مكاني','A story from my spot','اختَر قصة قصيرة واقرأ منها قد ما بتحب.','Pick a short story and read as much as you like.','story'],
+  ['رسمة من مكاني','A picture from my spot','اختَر رسمة ولوّن منها قد ما بتحب.','Pick a picture and color as much as you like.','album']
+ ],
+ ch_feel:[
+  ['لون لمشاعري','A color for my feelings','اختَر لونًا يشبه شعورك هسّا.','Pick a color that fits how you feel right now.','album'],
+  ['وجهي اليوم','My face today','اختَر وجهًا يشبه شعورك.','Pick a face that looks like how you feel.','feel'],
+  ['شيء بيريّحني','Something comforting','فكّر بشيء صغير بيريّحك هسّا.','Think of one small thing that would comfort you.',null]
+ ]
+};
+function dailyEnergyDetails(id,context){
+ const choices=DAILY_ENERGY_OPTIONS[id];
+ const lowEffort=D.dt.energy===0||['rest','quiet','easy'].includes(context.movement);
+ if(!choices||!lowEffort||D.dt.d.includes(id))return null;
+ if(id==='ch_feel'&&context.worried?.v?.length)return null;
+ if(id==='ch_feel'&&dailyNeedsRest(context))return dailyTaskOption(...DAILY_FEELING_OPTIONS.tired);
+ if(id==='ch_move'&&['rest','quiet'].includes(context.movement))return null;
+ return dailyTaskOption(...choices[D.dt.vr[id]||0]);
+}
+// Each lane rotates independently, so tasks can introduce the child to
+// different parts of UNS while still using the existing completion slots.
+const DAILY_ROUTES={
+ ch_think:[
+  ['puzzle','ركّب جزءًا من صورة','Build part of a picture','اختَر بازل بعدد قطع مريح إلك.','Pick a puzzle with a comfortable number of pieces.'],
+  ['match','فقاعات السحر','Magic bubbles','جرّب مطابقة كم فقاعة من اختيارك.','Try matching a few bubbles of your choice.'],
+  ['mem','ذاكرة البطاقات','Memory cards','جرّب تلاقي زوج بطاقات. كمّل إذا بتحب.','Find a matching pair. Keep playing if you like.'],
+  ['five-line','خمسة على خط','Five in a row','إذا في حدا جنبك وحاب يلعب، جرّبوا جولة سوا.','If someone is with you and wants to play, try a round together.'],
+  ['chess','شطرنج أُنس','UNS chess','جرّب كم نقلة مع شخص بتحبه.','Try a few moves with someone you like.'],
+  ['star-together','نوصل النجمة لبيتها','Bring the star home','إذا في حدا حاب يلعب معك، جرّبوا توصلوا النجمة سوا.','If someone wants to play with you, try bringing the star home together.'],
+  ['story','حكاية جديدة','A new story','اختَر حكاية وكمل منها قد ما بتحب.','Pick a story and read as much as you like.']
+ ],
+ ch_talk:[
+  ['people','حدا بحبّه','Someone I care about','اختَر حدا من «ناسي» تحب تتواصل معه.','Pick someone from My People you would like to connect with.'],
+  ['pets','وقت مع حيواني','Time with my pet','اختَر شي واحد تعمله لحيوانك داخل اللعبة.','Pick one thing to do for your pet in the game.'],
+  ['draw','رسمة بدي أشاركها','A drawing to share','ارسم شي بسيط وفرجيه لشخص بتحبه إذا بتحب.','Draw something simple and show someone you love if you like.'],
+  ['wish','أمنية صغيرة','A little wish','فكّر بأمنية، وإذا بتحب شاركها مع أهلك.','Think of a wish and share it with your family if you like.'],
+  ['about','شيء عنّي','Something about me','اختَر شي واحد بتحب الناس يعرفوه عنك.','Pick one thing you would like others to know about you.']
+ ],
+ ch_feel:[
+  ['feel','مرآة المشاعر','Feelings mirror','اختَر الوجه اللي بشبه شعورك هسّا.','Pick a face that looks like how you feel right now.'],
+  ['album','لون اليوم','Color of the day','اختَر لونًا بشبه يومك.','Pick a color that feels like your day.'],
+  ['jar','مرطبان النجوم','Star jar','اختَر نجمة وفكّر بلحظة بتحب تتذكرها.','Pick a star and think of a moment you want to remember.'],
+  ['jour','شي عملته قبل','Something I made before','شوف شي عملته في رحلتك واختَر جزءًا بتحبه.','Look back through My Journey and pick something you liked making.'],
+  ['health','كيف حاسس بجسمي؟','How does my body feel?','إذا في شيء مضايقك، ممكن تختار كيف تحكي عنه لشخص بتثق فيه.','If something is bothering you, you can choose how to tell someone you trust.'],
+  ['feel-quiet','لحظة هدوء','A quiet moment','اختَر لحظة قصيرة تقضيها بهدوء.','Take a little time for a quiet moment.']
+ ]
+};
+function dailyRotatingActivity(id){
+ let choices=DAILY_ROUTES[id];
+ if(!choices)return null;
+ if(id==='ch_think'){
+  choices=choices.filter(([route])=>route!=='mem'||ageNow()!=='11-12');
+  if(D.dt.energy===2)choices=choices.filter(([route])=>route!=='story');
+ }
+ const [route,ar,en,bodyAr,bodyEn]=choices[D.dt.rotation%choices.length];
+ return dailyTaskOption(ar,en,bodyAr,bodyEn,route);
+}
+function dailyChallengeDetails(id,context=dailyCareContext()){
+ const saved=D.dt.versions[id];
+ if(D.dt.d.includes(id)&&saved&&typeof saved==='object')return saved;
+ const option=dailyEnergyDetails(id,context)||dailyTaskVariant(id,context)||dailyRotatingActivity(id);
  if(option)return option;
- const challenge=CH[id],age=challenge.q[ageNow()]?ageNow():'9-10',level=D.dt.lv[id]||chLvl(id);
+ const challenge=CH[id],age=challenge.q[ageNow()]?ageNow():'9-10',level=D.dt.energy===2&&['guided','choose'].includes(context.movement)?Math.min(3,(D.dt.lv[id]||chLvl(id))+1):D.dt.lv[id]||chLvl(id);
  return {title:challenge.t,body:chPool(id,age,level)[D.dt.vr[id]||0],route:challenge.v};
+}
+function dailyNeedsRest(context=dailyCareContext()){
+ return D.dt?.energy===0||['rest','quiet'].includes(context.movement);
+}
+function dailyFamilyTaskAvailable(task,done){
+ if(done||!dailyNeedsRest())return true;
+ const activity=dgPlanActivity(task);
+ // A free-text task may ask for physical effort. Keep it for later when
+ // its effort cannot be inferred from a known in-app activity.
+ return activity?.id==='story';
+}
+function dailyVisibleTask(id,context=dailyCareContext()){
+ // Assigned videos may include physical instructions. On a rest day the
+ // child can stick to the built-in suggestions and finished tasks.
+ return (id!=='ch_move'&&!acX(id))||!dailyNeedsRest(context);
 }
 function dailyReviewRows(){
  dtEnsure();
  const context=dailyCareContext(),i=ST.lang==='ar'?0:1;
- const rows=D.dt.ids.filter(id=>id!=='planner').map(id=>{
+ const rows=D.dt.ids.filter(id=>id!=='planner'&&dailyVisibleTask(id,context)).map(id=>{
   const details=CH_IDS.includes(id)?dailyChallengeDetails(id,context):null;
   return {id,title:details?details.title[i]:acInfo(id).t,done:D.dt.d.includes(id),
    version:details?details.body[1]:id,art:DG_ART[id]||'book'};
  });
  const today=plISO(plNow());
- for(const {k,full} of plDay(today).filter(item=>plMine(item.k))){
+ for(const {k,full} of plDay(today).filter(item=>plMine(item.k)&&dailyFamilyTaskAvailable(item.k,item.full))){
   rows.push({id:'plan-'+k.id,title:dgPlanTitle(k),done:full,version:plRaw(k)+'|'+plSlots(k).join(','),image:dgPlanArtwork(k)});
  }
  return rows;

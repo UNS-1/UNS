@@ -30,28 +30,6 @@ function homeGardenRoom(key){
  </button>`;
 }
 
-function homeGardenNextIdea(){
- compNext();
- document.querySelector('.garden-next-idea')?.focus({preventScroll:true});
-}
-
-function homeGardenSuggestion(){
- const suggestion=compTalk()==='off'?null:ST.cs.sug;
- if(!suggestion)return '';
- const speaker=studioWords('اقتراح من ','A suggestion from ')+compCName();
- const activity=ACT.find(item=>item.id===suggestion.id);
- const name=activity?actTitle(activity):'';
- const message=name?studioWords(`هل نجرّب ${name}؟`,`Shall we try ${name}?`):suggestion.text;
- const icon=({drawing:'easel',coloring:'colour',memory:'memory',puzzle:'pieces',match:'bubbles',story:'book'})[suggestion.id];
- const art=icon?'happy-art/'+icon+'.webp':'home-garden-art/daily.webp';
- return `<aside class="garden-suggestion"  aria-label="${esc(speaker)}">
-  <img alt="" src="${art}" width="86" height="86">
-  <p role="status">${esc(message)}</p>
-  <div class="garden-suggestion-actions"><button type="button" class="garden-action" onclick="launch('${suggestion.id}')">${t('cp_try')}</button>
-  <button type="button" class="garden-action garden-quiet garden-next-idea" onclick="homeGardenNextIdea()">${t('cp_other')}</button></div>
- </aside>`;
-}
-
 function homeGardenView(){
  const welcome=ST.nick?studioWords('أهلًا يا ','Hello, ')+esc(ST.nick):studioWords('أهلًا بك!','Welcome!');
  const greeting=compTalk()!=='off'&&ST.cs.line?(ST.nick?ST.cs.line:studioWords(
@@ -74,7 +52,6 @@ function homeGardenView(){
     <button type="button" class="garden-edit" onclick="go('companion')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m4 16 13-13 4 4-13 13-5 1zM14 6l4 4"/></svg>${t('cp_meet')}</button>
    </div>
    <div class="garden-options">
-    ${homeGardenSuggestion()}
     ${guideCard('child')}
    </div>
   </section>

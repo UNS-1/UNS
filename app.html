@@ -34,7 +34,7 @@ small{opacity:.85}footer{text-align:center;font-size:0.875rem;padding:16px;opaci
 <main id="app"></main><footer id="ft"></footer>
 <script src="theme.js?build=theme-menu1"></script>
 <script src="pwa.js"></script><script src="supabase.js"></script><script src="config.js"></script>
-<link rel="stylesheet" href="guardian.css?v=39"><script src="qr.js"></script><script src="staff-review.js?v=42" defer></script><script src="staff-guardian.js?v=39"></script><script src="child-file-reports.js?v=release1"></script><script src="staff-file-reports.js?v=release1"></script><link rel="stylesheet" href="file-reports.css?v=release1">
+<link rel="stylesheet" href="guardian.css?v=39"><script src="qr.js"></script><script src="staff-review.js?v=42" defer></script><script src="admin-child-link.js?v=1" defer></script><script src="staff-guardian.js?v=39"></script><script src="child-file-reports.js?v=release1"></script><script src="staff-file-reports.js?v=release1"></script><link rel="stylesheet" href="file-reports.css?v=release1">
 <script>
 const C=window.UNS_CONFIG||{},sb=C.url&&C.key?supabase.createClient(C.url,C.key):null;
 const sourceArea=new URLSearchParams(location.search).get('from');
@@ -43,7 +43,7 @@ if(['care','nurse'].includes(sourceArea)){
  headerLink.href='index.html#'+sourceArea;
 
 }
-const S={want:sourceArea==='nurse'?'nurse':'caregiver',lang:(localStorage.getItem('uns_language')==='en'?'en':'ar'),user:null,prof:null,mode:'in',msg:'',err:'',kids:[],cons:{},codes:{},rels:{},nok:false,nc:null};
+const S={want:sourceArea==='nurse'?'nurse':sourceArea==='child'?'child':'caregiver',lang:(localStorage.getItem('uns_language')==='en'?'en':'ar'),user:null,prof:null,mode:'in',msg:'',err:'',kids:[],cons:{},codes:{},rels:{},nok:false,nc:null};
 const CT=['data_collection','share_feelings_summary','share_health_summary','media_photos'];
 const T={ar:{lang:'English',so:'خروج',foot:'نموذج أولي تعليمي وداعم، وليس أداة تشخيص أو علاج أو طوارئ، وغير معتمد سريريًا ولا قانونيًا. لا تُدخل بيانات مرضى حقيقيين.',
  signin:'تسجيل الدخول',signup:'إنشاء حساب',iam:'أنا:',w_care:'👪 ولي أمر',w_nurse:'🩺 عضو في الكادر الصحي',note_c:'بعد التسجيل ستحتاج كود العائلة من فريق رعاية طفلك لربط حسابك به.',nreq:'طلبك كعضو في الكادر الصحي/ممرضة بانتظار تفعيل المسؤول. بعد التفعيل سجّل الخروج ثم الدخول من جديد.',chk_n:'إذا كان لديك حساب، اختر تسجيل الدخول ببياناتك الحالية. لطلب تمريض جديد، أكّد بريدك وانتظر تفعيل المسؤول، ثم سجّل الدخول وأعدّ التحقق بخطوتين.',mine_only:'كل ممرض يرى مرضاه المسجّلين عنده فقط، ولا يراهم ممرض آخر.',name:'الاسم',email:'البريد الإلكتروني',pw:'كلمة السر (8 أحرف على الأقل)',go:'دخول',mk:'إنشاء الحساب',
@@ -81,34 +81,36 @@ function L(){S.lang=S.lang==='ar'?'en':'ar';R()}
 function R(){renderTh();document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';$('#lg').textContent=t('lang');$('#hm').textContent=['care','nurse'].includes(sourceArea)?(S.lang==='ar'?'رجوع':'Back'):t('home');$('#ft').textContent=t('foot');
  if(!sb){$('#app').innerHTML=authV();return}
  $('#so').hidden=!S.user;$('#so').textContent=t('so');
- $('#app').innerHTML=(S.msg?`<p class="card ok" role="status">${esc(S.msg)}</p>`:'')+(S.err?`<p class="card err" role="alert">${esc(S.err)}</p>`:'')+(!S.user?authV():!S.prof?'':({caregiver:careV,nurse:nurseV,admin:()=>S.aal==='aal2'?`<staff-review></staff-review><div class="card"><h2>${S.lang==='ar'?'إحصائيات أُنس':'UNS statistics'}</h2><p>${S.lang==='ar'?'عدد الزيارات الإجمالي، من دون معلومات تعريفية.':'Aggregate visits, without identifying information.'}</p><a href="analytics.html" class="analytics-entry">${S.lang==='ar'?'فتح لوحة الزيارات':'Open visit dashboard'}</a></div>`:mfaV(),child:childAccountView}[S.prof.role]||careV)());if(!S.user)capInit()}
+ $('#app').innerHTML=(S.msg?`<p class="card ok" role="status">${esc(S.msg)}</p>`:'')+(S.err?`<p class="card err" role="alert">${esc(S.err)}</p>`:'')+(!S.user?authV():!S.prof?'':({caregiver:careV,nurse:nurseV,admin:()=>S.aal==='aal2'?`<staff-review></staff-review><child-account-links></child-account-links><div class="card"><h2>${S.lang==='ar'?'إحصائيات أُنس':'UNS statistics'}</h2><p>${S.lang==='ar'?'عدد الزيارات الإجمالي، من دون معلومات تعريفية.':'Aggregate visits, without identifying information.'}</p><a href="analytics.html" class="analytics-entry">${S.lang==='ar'?'فتح لوحة الزيارات':'Open visit dashboard'}</a></div>`:mfaV(),child:childAccountView}[S.prof.role]||careV)());if(!S.user)capInit()}
 function say(m,e){S.msg=m||'';S.err=e||'';R()}
 function authV(){
- const up=S.mode==='up',staff=sourceArea==='nurse',x=(a,b)=>S.lang==='ar'?a:b;
- const title=staff?x('منطقة الكادر الصحي','Healthcare team area'):x('حساب أُنس','UNS account');
+ const up=S.mode==='up',staff=sourceArea==='nurse',child=sourceArea==='child',x=(a,b)=>S.lang==='ar'?a:b;
+ const title=staff?x('منطقة الكادر الصحي','Healthcare team area'):child?x('حساب الطفل','Child account'):x('حساب أُنس','UNS account');
  return `<section class="account-welcome">
  <div class="account-copy"><h1>${title}</h1>
  <p>${staff?x('ادخلوا لمتابعة ملفات الأطفال وإدارة أكواد الأهل.','Sign in to view child files and manage guardian codes.'):x('سجّلوا الدخول للمتابعة.','Sign in to continue.')}</p>
  ${!sb?`<small class="account-preview">${x('معاينة للتصميم فقط. إدخال البيانات معطّل.','Design preview only. Fields are disabled.')}</small>`:''}
  <form onsubmit="event.preventDefault();if(sb)${up?'signUp':'signIn'}()">
- ${up?`${staff?'':`<div class="row" role="group" aria-label="${t('iam')}">${['caregiver','nurse'].map(r=>`<button type="button" class="${S.want===r?'on':''}" aria-pressed="${S.want===r}" onclick="S.want='${r}';say()">${t(r==='nurse'?'w_nurse':'w_care')}</button>`).join('')}</div>`}<label>${t('name')}<input id="nm" required maxlength="60" autocomplete="name" ${sb?'':'disabled'}></label>`:''}
+ ${up?`${staff||child?'':`<div class="row" role="group" aria-label="${t('iam')}">${['caregiver','nurse'].map(r=>`<button type="button" class="${S.want===r?'on':''}" aria-pressed="${S.want===r}" onclick="S.want='${r}';say()">${t(r==='nurse'?'w_nurse':'w_care')}</button>`).join('')}</div>`}<label>${t('name')}<input id="nm" required maxlength="60" autocomplete="name" ${sb?'':'disabled'}></label>`:''}
  <label>${t('email')}<input id="em" type="email" autocomplete="username" required dir="ltr" ${sb?'':'disabled'}></label>
  <label>${up?t('pw'):x('كلمة المرور','Password')}<input type="password" id="pw" required autocomplete="${up?'new-password':'current-password'}" ${sb?'':'disabled'}></label>
  ${CK?'<div id="cap"></div>':''}
- ${up?`<small>${t(S.want==='nurse'?'note':'note_c')}</small>`:`<a href="recovery.html">${x('نسيت كلمة المرور؟','Forgot password?')}</a>`}
+ ${up?`<small>${child?x('استخدمي بريدًا يتحكم فيه ولي الأمر ومخصّصًا لحساب الطفل. أكّدي البريد ثم يربط المسؤول الحساب بملف الطفل.','Use a guardian-controlled email dedicated to the child account. Confirm the email, then the administrator links the account to the child file.'):t(S.want==='nurse'?'note':'note_c')}</small>`:`<a href="recovery.html">${x('نسيت كلمة المرور؟','Forgot password?')}</a>`}
  <button class="pri" type="submit" ${sb?'':'disabled'}>${up&&staff?x('طلب تفعيل حساب','Request access'):t(up?'mk':'signin')}</button>
  </form>
  <button class="switch-mode" type="button" onclick="S.mode='${up?'in':'up'}';${staff?"S.want='nurse';":''}say()">${up?t('signin'):staff?x('طلب حساب للكادر الصحي','Request a staff account'):t('signup')}</button>
+ ${!child&& !up?`<a href="app.html?from=child">${x('دخول الطفل','Child sign-in')}</a>`:''}
  </div><img src="nurse-art/desk.webp" alt="" class="desk-art">
  </section>`;
 }
 async function signUp(){const n=$('#nm').value.trim(),e=$('#em').value.trim(),p=$('#pw').value;if(!n||!e||p.length<8)return say('',t('short'));
- const{data,error}=await sb.auth.signUp({email:e,password:p,options:{emailRedirectTo:'https://uns-1.github.io/UNS/app.html',data:{display_name:n,requested_role:S.want==='nurse'?'nurse':'caregiver'},captchaToken:capTok||undefined}});capReset();if(error)return say('',am(error));
- if(data.session){S.user=data.user;await loadAll();say()}else{S.mode='in';say(t(S.want==='nurse'?'chk_n':'chk'))}}
+ const{data,error}=await sb.auth.signUp({email:e,password:p,options:{emailRedirectTo:'https://uns-1.github.io/UNS/app.html',data:{display_name:n,requested_role:['nurse','child'].includes(S.want)?S.want:'caregiver'},captchaToken:capTok||undefined}});capReset();if(error)return say('',am(error));
+ if(data.session){S.user=data.user;await loadAll();say()}else{S.mode='in';say(S.want==='child'?(S.lang==='ar'?'أكّدي الإيميل، وبعدها اطلبوا من الإدارة ربط الحساب بملف الطفل.':'Confirm the email, then ask the administrator to link the child file.'):t(S.want==='nurse'?'chk_n':'chk'))}}
 async function signIn(){const{data,error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value,options:{captchaToken:capTok||undefined}});capReset();
  if(error)return say('',am(error));S.user=data.user;S.nok=false;await loadAll();say()}
 async function out(){await sb.auth.signOut();S.user=S.prof=null;S.nok=false;S.nc=null;S.kids=[];S.aal=null;S.mf=null;S.logged=new Set();say()}
 async function loadAll(){try{const{data,error}=await sb.from('profiles').select('role,display_name,nurse_code').eq('id',S.user.id).single();if(error)throw error;S.prof=data;
+ if(data.role==='caregiver'&&S.user.user_metadata?.requested_role==='child')return;
  if(data.role==='caregiver'&&S.user.user_metadata?.requested_role==='nurse'){
  const review=await sb.from('staff_reviews').select('approved').eq('applicant',S.user.id).maybeSingle();
  S.prof.review=review.error?'unknown':review.data?.approved===false?'declined':'pending';
@@ -128,7 +130,7 @@ function childAccountView(){
  return cards||`<p class="card">${ar?'اطلب من فريق الرعاية ربط حسابك بملفك.':'Ask your care team to link your account to your profile.'}</p>`;
 }
 // ---- caregiver
-function careV(){return`<h2>${t('hi')}${esc(S.prof.display_name)} <small>(${t('role_'+S.prof.role)})</small></h2>${S.user&&S.user.user_metadata&&S.user.user_metadata.requested_role==='nurse'&&S.prof.role==='caregiver'?`<p class="card warn" role="status">🩺 ${S.prof.review==='declined'?(S.lang==='ar'?'لم تتم الموافقة على طلبك. تواصل مع إدارة أُنس.':'Request declined. Contact UNS administration.'):S.prof.review==='unknown'?(S.lang==='ar'?'تعذّر تحميل حالة الطلب.':'Could not load request status.'):t('nreq')}</p>`:''}
+function careV(){if(S.user?.user_metadata?.requested_role==='child')return childAccountView();return`<h2>${t('hi')}${esc(S.prof.display_name)} <small>(${t('role_'+S.prof.role)})</small></h2>${S.user&&S.user.user_metadata&&S.user.user_metadata.requested_role==='nurse'&&S.prof.role==='caregiver'?`<p class="card warn" role="status">🩺 ${S.prof.review==='declined'?(S.lang==='ar'?'لم تتم الموافقة على طلبك. تواصل مع إدارة أُنس.':'Request declined. Contact UNS administration.'):S.prof.review==='unknown'?(S.lang==='ar'?'تعذّر تحميل حالة الطلب.':'Could not load request status.'):t('nreq')}</p>`:''}
 <div class="card"><b>${t('code')}</b><input id="fc" dir="ltr" maxlength="12" autocomplete="off" placeholder="${t('cph')}"><button class="pri" onclick="redeem()">${t('enter')}</button></div>
 ${S.kids.map(c=>`<div class="card"><h3>👧 ${t('mychild')}: ${esc(c.nickname)} <small>(${esc(c.age_group)})</small></h3><p>${t('nurseis')}: <b>${esc((c.nurses||[]).join('، ')||'—')}</b></p><h3>${t('ag_t')}</h3><div class="row">${['7-8','9-10','11-12'].map(b=>`<button class="${c.age_group===b?'on':''}" aria-pressed="${c.age_group===b}" onclick="setAge('${c.id}','${b}')">${b.replace('-','–')} · ${t('ag'+b.replace('-',''))}</button>`).join('')}</div>${(c.age_group==='5-7'||c.age_group==='8-10')?`<p class="card warn"><small>${t('ag_legacy')}</small></p>`:''}<p><button onclick="location.href='index.html#settings'">${t('ag_open')}</button></p><h3>${t('cons')}</h3>
 ${CT.map(k=>`<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" style="width:28px;height:28px;margin:0" ${S.cons[c.id]?.[k]?'checked':''} onchange="setCons('${c.id}','${k}',this.checked)"> ${t('c_'+k)}</label>`).join('')}<p><small>${t('consn')}</small></p></div>`).join('')}`}

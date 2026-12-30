@@ -1,5 +1,16 @@
-const HOME_HOP_DURATION=760;
-const homeHopTimers=new WeakMap();
+const homeHops=new WeakMap();
+const HOME_HOP_STYLE={
+ star:{height:.13,drift:.025,duration:710},
+ cloud:{height:.09,drift:.055,duration:850},
+ butterfly:{height:.13,drift:.054,duration:730},
+ owl:{height:.11,drift:.03,duration:760},
+ whale:{height:.075,drift:.047,duration:880},
+ bunny:{height:.17,drift:0,duration:640},
+ fox:{height:.115,drift:0,duration:660},
+ bear:{height:.07,drift:0,duration:680},
+ dino:{height:.085,drift:0,duration:680},
+ robot:{height:.08,drift:0,duration:640}
+};
 
 function homeHopButton(comp,{welcome=false,fullScene=false}={}){
  const label=studioWords('اضغط ليقفز رفيقك','Tap to make your companion hop');
@@ -13,43 +24,44 @@ function homeHopButton(comp,{welcome=false,fullScene=false}={}){
 }
 
 function hopHomeCompanion(button){
- clearTimeout(homeHopTimers.get(button));
- const image=button.querySelector('img');
+ const running=homeHops.get(button);
+ if(running)return;
+ const image=button.querySelector('.home-companion-art');
  const shadow=button.querySelector('.home-hop-shadow');
+ const portrait=button.querySelector('.home-hop-portrait');
  const status=button.nextElementSibling;
+ if(!image?.complete||!image.naturalWidth)return;
  const reduced=ST.rm||matchMedia('(prefers-reduced-motion: reduce)').matches;
- const floating=['whale','cloud','butterfly','owl','star'].includes(button.querySelector('[data-buddy]').dataset.buddy);
- for(const target of [image,shadow]){
-  for(const animation of target.getAnimations())animation.cancel();
+ if(reduced){
+  status.textContent=studioWords('رفيقك معك','Your companion is here');
+  return;
  }
+ const {height,drift,duration}=HOME_HOP_STYLE[portrait.dataset.buddy]||HOME_HOP_STYLE.star;
+ const bounds=image.getBoundingClientRect();
+ // A continuous arc starts and finishes at the same pose. Use the available
+ // headroom so larger companions do not jump out of the scene on small screens.
+ const amplitude=Math.min(bounds.height*height,Math.max(4,bounds.top-portrait.getBoundingClientRect().top-3));
+ const direction=document.documentElement.dir==='rtl'?-1:1;
+ const frames=Array.from({length:25},(_,index)=>{
+  const progress=index/24;
+  const arc=Math.sin(Math.PI*progress)**(drift?2:1.35);
+  const horizontal=Math.sin(progress*Math.PI*2)*arc*bounds.width*drift*direction;
+  return {transform:`translate3d(${horizontal}px,${-amplitude*arc}px,0)`};
+ });
  button.classList.add('is-hopping');
- status.textContent=reduced?
-  studioWords('رفيقك معك','Your companion is here'):
-  studioWords('رفيقك يقفز','Your companion hops');
-
- if(!reduced){
-  const lift='cubic-bezier(.24,.65,.42,1)';
-  const land='cubic-bezier(.56,0,.75,.42)';
-  image.animate([
-   {transform:'translateY(0)',offset:0,easing:lift},
-   {transform:floating?'translate(4%,-19%) rotate(-7deg)':'translateY(-19%)',offset:.26,easing:land},
-   {transform:'translateY(0)',offset:.51,easing:lift},
-   {transform:floating?'translate(-2%,-8%) rotate(4deg)':'translateY(-8%)',offset:.69,easing:land},
-   {transform:'translateY(0)',offset:.88},
-   {transform:'translateY(0)',offset:1}
-  ],HOME_HOP_DURATION);
-  shadow.animate([
-   {transform:'scale(1)',opacity:.30,offset:0,easing:lift},
-   {transform:'scale(.70)',opacity:.14,offset:.26,easing:land},
-   {transform:'scale(1)',opacity:.30,offset:.51,easing:lift},
-   {transform:'scale(.84)',opacity:.20,offset:.69,easing:land},
-   {transform:'scale(1)',opacity:.30,offset:.88},
-   {transform:'scale(1)',opacity:.30,offset:1}
-  ],HOME_HOP_DURATION);
- }
- homeHopTimers.set(button,setTimeout(()=>{
+ status.textContent=studioWords('رفيقك يقفز','Your companion hops');
+ const motion=image.animate(frames,{duration,easing:'linear'});
+ const shadowMotion=drift?null:shadow.animate(
+  [{scale:1,opacity:.30},{scale:.82,opacity:.19},{scale:1,opacity:.30}],
+  {duration,easing:'ease-in-out'}
+ );
+ homeHops.set(button,motion);
+ const finish=()=>{
+  if(homeHops.get(button)!==motion)return;
+  shadowMotion?.cancel();
+  homeHops.delete(button);
   button.classList.remove('is-hopping');
   status.textContent='';
-  homeHopTimers.delete(button);
- },HOME_HOP_DURATION+100));
+ };
+ motion.finished.then(finish,finish);
 }

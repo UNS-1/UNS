@@ -46,20 +46,20 @@ function dgMark(id,on){
 }
 function dgActions(id,finished,canOpen){
  return `<div class="dg-actions">
- ${canOpen?`<button class="dg-open" type="button" onclick="dtLaunch('${id}')">${t('dt_go')}</button>`:''}
- <button class="${finished?'dg-undo':'dg-complete'}" type="button" data-daily-focus="${id}" onclick="dgMark('${id}',${finished?0:1})">${dgIcon(finished?'undo':'check')}${t(finished?'dt_undo':'dt_ok')}</button>
+ ${canOpen?`<button class="dg-open" type="button" onclick="dtLaunch('${id}')">${dgText('ابدأ','Start')}</button>`:''}
+ <button class="${finished?'dg-undo':'dg-mark'}" type="button" data-daily-focus="${id}" onclick="dgMark('${id}',${finished?0:1})">${dgIcon(finished?'undo':'check')}${finished?t('dt_undo'):dgText('تمّ','Done')}</button>
  </div>`;
 }
-function dgCard(id,{title,body,meta='',finished=false,actions=''}){
+function dgCard(id,{title,body,meta='',finished=false,actions='',featured=false}){
  const movie=id.startsWith('lib:')&&hospitalMovie(id.slice(4));
  const art=DG_ART[id]||DG_ART.family;
  return `<article class="dg-card" data-daily-card="${id}" data-daily-art="${art}" data-done="${finished}">
  <div class="dg-cover">${movie?dgTaskImage(hospitalPoster(movie)):dgArt(art)}${finished?`<span class="dg-status">${dgIcon('check')}${dgText('مكتمل','Done')}</span>`:''}</div>
- <div class="dg-card-content"><h3>${title}</h3>${body}${meta}${actions}</div></article>`;
+ <div class="dg-card-content">${featured?`<p class="dg-feature-label">${dgText('بطاقة اليوم','Today’s card')}</p>`:''}<h3>${title}</h3>${body}${meta}${actions}</div></article>`;
 }
-function dgChallenge(id,finished){
+function dgChallenge(id,finished,featured=false){
  const i=ST.lang==='ar'?0:1,details=dailyChallengeDetails(id);
- return dgCard(id,{title:details.title[i],body:`<p>${details.body[i]}</p>`,finished,actions:dgActions(id,finished,!!details.route)});
+ return dgCard(id,{title:details.title[i],body:`<p>${details.body[i]}</p>`,finished,featured,actions:dgActions(id,finished,!!details.route)});
 }
 function dgPlanTitleKey(value){
  return value.normalize('NFKD').replace(/[ً-ٰٟ]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
@@ -77,7 +77,7 @@ function dgPlanTitle(task,activity=dgPlanActivity(task)){
 }
 function dgFamilyEntry(id=ST.dgTaskId){
  if(!Number.isInteger(id))return;
- return plDay(plISO(plNow())).find(({k})=>k.id===id&&plMine(k));
+ return plDay(plISO(plNow())).find(({k,full})=>k.id===id&&plMine(k)&&dailyFamilyTaskAvailable(k,full));
 }
 function dgFamilyResume(){
  go(dgFamilyEntry()?'familytask':'daily');
@@ -127,10 +127,15 @@ function dgFamilyTaskView(){
  </article></section>`;
 }
 function dgFamilyPlan(finished){
- const entries=plDay(plISO(plNow())).filter(({k})=>plMine(k));
- const status=plDayStat(plISO(plNow()));
+ const planned=plDay(plISO(plNow())).filter(({k})=>plMine(k));
+ const entries=planned.filter(({k,full})=>dailyFamilyTaskAvailable(k,full));
+ const paused=planned.length>entries.length;
+ const status={d:entries.filter(({full})=>full).length,n:entries.length};
+ const pauseNote=paused?dgText('في مهام من أهلك خلّيناها لوقت ثاني عشان ترتاح.','Some tasks from your family can wait while you rest.'):'';
+
  const title=PLA.t[ST.lang==='ar'?0:1];
- if(!entries.length)return dgCard('planner',{title,body:`<p>${dgText('لا توجد مهام من أهلك اليوم. استمتع بيومك.','There are no family tasks today. Enjoy your day.')}</p>`});
+ if(!planned.length)return '';
+ if(!entries.length)return dgCard('planner',{title,body:`<p>${pauseNote||dgText('لا توجد مهام من أهلك اليوم. استمتع بيومك.','There are no family tasks today. Enjoy your day.')}</p>`});
  const tasks=entries.map(({k,full})=>{
   const activity=dgPlanActivity(k);
   return `<li class="dg-family-item">
@@ -144,6 +149,7 @@ function dgFamilyPlan(finished){
  return `<section class="dg-card dg-family-card" data-daily-card="planner" data-done="${finished}" aria-labelledby="dg-family-title">
   <div class="dg-family-card-heading"><h3 id="dg-family-title">${title}</h3>
    <span class="dg-family-total">${dgNum(status.d)} ${t('dt_of')} ${dgNum(status.n)}</span></div>
+  ${paused?`<p>${pauseNote}</p>`:''}
   <ul class="dg-family-list">${tasks}</ul>
  </section>`;
 }
@@ -154,6 +160,43 @@ function dgDailyActivity(id,finished){
  const activity=dtAct(id);
  return dgCard(id,{title:actTitle(activity),body:'',finished,actions:dgActions(activity.id,finished,true)});
 }
+function dgEnergyLabel(value){
+ return [
+  dgText('بدي أرتاح','I need a rest'),
+  dgText('بدي شي خفيف','Something light'),
+  dgText('جاهز ألعب','Ready to play')
+ ][value];
+}
+function dgEnergyPreview(input){
+ const value=Number(input.value);
+ input.setAttribute('aria-valuetext',dgEnergyLabel(value));
+ document.getElementById('dg-energy-value').textContent=dgEnergyLabel(value);
+}
+function dgSetEnergy(value){
+ dtEnsure();
+ for(const id of D.dt.d){
+  if(CH_IDS.includes(id)&&typeof D.dt.versions[id]!=='object'){
+   D.dt.versions[id]=dailyChallengeDetails(id);
+  }
+ }
+ D.dt.energy=value;
+ dtSave();
+ R();
+ document.getElementById('dg-energy')?.focus({preventScroll:true});
+}
+function dgEnergyPicker(){
+ dtEnsure();
+ const value=D.dt.energy??1;
+ const caption=D.dt.energy===null?dgText('حرّك النجمة','Slide the star'):dgEnergyLabel(value);
+ return `<section class="dg-energy">
+  <div class="dg-energy-title"><label for="dg-energy">${dgText('طاقتي اليوم','My energy today')}</label>
+  <output id="dg-energy-value" for="dg-energy">${caption}</output></div>
+  <input id="dg-energy" type="range" min="0" max="2" step="1" value="${value}" aria-valuetext="${caption}"
+   oninput="dgEnergyPreview(this)" onchange="dgSetEnergy(Number(this.value))">
+  <div class="dg-energy-choices">${[0,1,2].map(level=>`<button type="button" aria-pressed="${D.dt.energy===level}"
+   onclick="dgSetEnergy(${level})">${dgEnergyLabel(level)}</button>`).join('')}</div>
+ </section>`;
+}
 function dailyGardenView(){
  dtEnsure();
  plSyncDay();
@@ -162,15 +205,17 @@ function dailyGardenView(){
  const percent=Math.round(done*100/review.length);
  const complete=dtUnlocked();
  const sticker=progLoad().tasks%25;
- const rows=ids.map(id=>id==='planner'?dgFamilyPlan(finished.includes(id)):
+ const context=dailyCareContext();
+ const featured=dgChallenge('ch_feel',finished.includes('ch_feel'),true);
+ const rows=ids.filter(id=>id!=='ch_feel'&&dailyVisibleTask(id,context)).map(id=>id==='planner'?dgFamilyPlan(finished.includes(id)):
   CH_IDS.includes(id)?dgChallenge(id,finished.includes(id)):dgDailyActivity(id,finished.includes(id)));
  return `<section class="daily-garden" id="dt" aria-labelledby="dtT">
  <div class="dg-top">${siteBack("go('home')")}
  <button type="button" class="dg-nav" data-daily-focus="timer" aria-pressed="${!!dtShow}" onclick="dtTog();dgRefreshFocus('timer')">${dgIcon('clock')}${dgText('وقت التجديد','Renewal timer')}</button></div>
  <div class="dg-hero">
  <div class="dg-hero-copy"><h1 id="dtT">${t('dt_t')}</h1>
- <p>${t('dt_n')}</p>
- ${dtShow?`<p class="dg-time" role="timer">${t('dt_left')} <bdi dir="ltr" id="dtc">${dtFmt(D.dt.s+DT_MS-Date.now())}</bdi></p>`:''}</div>
+ <p>${dailyNeedsRest(context)?dgText('اختَر شي بسيط يناسبك وإنت بمكانك.','Pick something simple to do from where you are.'):dgText('اختَر نشاطًا يناسبك وخذ وقتك.','Pick an activity that suits you, and take your time.')}</p>
+ ${dtShow?`<p class="dg-time" role="timer">${t('dt_left')} <bdi dir="ltr" id="dtc">${dtFmt(dtNextDay()-dailyTaskNow())}</bdi></p>`:''}</div>
  <div class="dg-hero-art"><img src="daily-art/garden.webp" width="1200" height="800" alt=""></div>
  </div>
  <section class="dg-progress" aria-label="${t('dt_p')}">
@@ -180,8 +225,10 @@ function dailyGardenView(){
  <div class="dg-sticker-progress"><div class="dg-stat-heading"><h2>${t('pg_t1')}</h2><b>${dgNum(sticker)} ${t('dt_of')} ${dgNum(25)}</b></div>
  <progress value="${sticker}" max="25" aria-label="${t('pg_t1')}"></progress></div>
  </section>
+ ${dgEnergyPicker()}
  <section class="dg-board" aria-labelledby="dg-board-title">
- <h2 id="dg-board-title">${dgText('اختر تحدّيك','Choose a challenge')}</h2><div class="dg-cards">${rows.join('')}</div>
+ <h2 id="dg-board-title">${dgText('أنشطة اليوم','Today’s activities')}</h2>
+ <div class="dg-cards">${featured}${rows.join('')}</div>
  </section>
  <section class="dg-reward" aria-labelledby="dg-reward-title">
  <img src="star-art/sprite-rocket.webp" width="100" height="100" alt="">

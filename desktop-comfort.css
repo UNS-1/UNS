@@ -75,7 +75,7 @@
     max-inline-size: clamp(1240px, 89vw, 1860px);
     padding: clamp(19px, 3.1vh, 36px) 0 38px;
   }
-  #app > :is(.daily-garden, .people-room, .wish-post, .ph-pets, .journey-heading, .stk-album),
+  #app > :is(.people-room, .wish-post, .ph-pets, .journey-heading, .stk-album),
   #app:has(> .journey-heading) > .game-nav { max-inline-size: none; }
   #app > .wish-post { inline-size: 100%; }
 
@@ -133,16 +133,19 @@
   .welcome-onboarding .onb-steps i { block-size: 7px; }
 
   #dt.daily-garden {
-    display: grid; gap: var(--desktop-gap);
-    grid-template-columns: minmax(0, 1fr) minmax(300px, .42fr);
-    grid-template-areas: "nav nav" "hero progress" "board board" "reward reward" "finished finished";
+    display:grid;
+    gap:var(--desktop-gap);
+    max-inline-size:1100px;
+    grid-template-columns:minmax(0,1fr) minmax(290px,.48fr);
+    grid-template-areas:"nav nav" "hero hero" "energy progress" "board board" "reward reward" "finished finished";
   }
-  #dt > .dg-top { grid-area: nav; margin: 0; }
-  #dt > .dg-hero { grid-area: hero; min-block-size: clamp(260px, 36svh, 395px); }
-  #dt > .dg-progress { grid-area: progress; margin: 0; grid-template-columns: minmax(0,1fr); align-content: stretch; }
-  #dt > .dg-board { grid-area: board; }
-  #dt > .dg-reward { grid-area: reward; margin: 0; }
-  #dt > .dg-finished { grid-area: finished; margin: 0; }
+  #dt > .dg-top {grid-area:nav;margin:0}
+  #dt > .dg-hero {grid-area:hero;min-block-size:clamp(180px,25svh,285px)}
+  #dt > .dg-energy {grid-area:energy;margin:0}
+  #dt > .dg-progress {grid-area:progress;margin:0;grid-template-columns:minmax(0,1fr)}
+  #dt > .dg-board {grid-area:board}
+  #dt > .dg-reward {grid-area:reward;margin:0}
+  #dt > .dg-finished {grid-area:finished;margin:0}
   .dg-hero-copy { padding: var(--desktop-pad); }
   #dt .dg-hero-copy > p { font-size: 1.1rem; }
   #dt .dg-hero h1 { font-size: clamp(2.6rem, 5.25vw, 4.05rem); }
@@ -199,3 +202,5 @@
   .stk-grid { grid-template-columns: repeat(auto-fill, minmax(145px,1fr)); gap: 10px; }
   .stk :is(small,.stk-pending) { font-size: 1rem; }
 }
+
+@media(min-width:1050px){#dt .dg-progress > :is(.dg-trail-progress,.dg-sticker-progress){padding:12px 16px;gap:7px}#dt > .dg-energy{align-content:center}}

@@ -33,7 +33,7 @@
     try {
       if(preview)await fetch(new URL('api/video-event',base),options);
       else if(live&&!navigator.webdriver&&!window.unsFamilyDemo&&new URLSearchParams(location.search).get('familyDemo')!=='1'){
-        const c=window.UNS_CONFIG||window.UNS_MAIL_CONFIG;
+        const c=[window.UNS_CONFIG,window.UNS_MAIL_CONFIG].find(config=>config?.url&&config.key);
         if(!c?.url||!c.key)return;
         options.headers.apikey=c.key;
         await fetch(new URL('/rest/v1/rpc/uns_record_video_event',c.url),options);
@@ -42,7 +42,8 @@
   }
   async function summary(db){
     if(!preview)return db.rpc('uns_team_video_summary');
-    const {data:{session}}=await db.auth.getSession();
+    const {data:{session},error}=await db.auth.getSession();
+    if(error)return {error};
     if(!session)return {error:{code:'42501'}};
     const response=await fetch(new URL('api/video-summary',base),{method:'POST',body:'{}',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(15000)});
     if(!response.ok)return {error:{code:[401,403].includes(response.status)?'42501':'unavailable'}};
@@ -50,11 +51,15 @@
   }
   // A pause, seek, chapter jump or transient buffering can each emit playing again.
   const seen=new WeakSet();
-  document.addEventListener('playing',event=>{
+  function countPlayback(event){
     const v=event.target;
     if(!(v instanceof HTMLVideoElement)||!v.dataset.movie||v.paused||seen.has(v)||v.closest('.compare'))return;
     seen.add(v);
     record(v.dataset.movie,v.dataset.movieLang||document.documentElement.lang,'view');
+  }
+  document.addEventListener('playing',countPlayback,true);
+  document.addEventListener('timeupdate',event=>{
+    if(event.target.currentTime>.25)countPlayback(event);
   },true);
   document.addEventListener('ended',event=>seen.delete(event.target),true);
   document.addEventListener('click',e=>{

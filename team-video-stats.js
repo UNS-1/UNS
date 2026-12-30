@@ -22,8 +22,9 @@ function teamVideoStats(db) {
     }
     let views=0,downloads=0;
     for(const record of data){
+      if(lang&&record.lang!==lang)continue;
+      if(!rows.has(record.film))rows.set(record.film,{title:record.film,views:0,downloads:0});
       const item=rows.get(record.film);
-      if(!item||(lang&&record.lang!==lang))continue;
       const v=record['views'+days],d=record['downloads'+days];
       item.views+=v;item.downloads+=d;views+=v;downloads+=d;
     }
@@ -50,8 +51,18 @@ function teamVideoStats(db) {
       const {data:rows,error}=await UNSVideo.summary(db);
       if(current!==version||!dialog.open||trigger.hidden)return;
       if(error?.code==='42501'){clear();status.textContent='هذه الإحصائيات لفريق أُنس فقط. تحقّقي من صلاحية الدخول.';return}
-      if(error||!Array.isArray(rows)||rows.some(r=>!r||!UNSVideo.assets.has(r.film)||!['ar','en'].includes(r.lang)||fields.some(k=>!Number.isSafeInteger(r[k])||r[k]<0)))throw Error();
-      data=rows;draw();status.textContent='';
+      if(error||!Array.isArray(rows))throw Error();
+      data=rows.map(row=>{
+        if(!row||typeof row.film!=='string'||!/^[a-z0-9-]{1,40}$/.test(row.film)||!['ar','en'].includes(row.lang))throw Error();
+        const record={film:row.film,lang:row.lang};
+        for(const field of fields){
+          const value=row[field];
+          const amount=typeof value==='string'&&/^\d+$/.test(value)?Number(value):value;
+          if(!Number.isSafeInteger(amount)||amount<0)throw Error();
+          record[field]=amount;
+        }
+        return record;
+      });draw();status.textContent='';
     } catch {
       if(current===version){clear();status.textContent='تعذّر تحميل إحصائيات الفيديوهات. حاولي التحديث مرة أخرى.'}
     } finally {if(current===version)refresh.disabled=false}
