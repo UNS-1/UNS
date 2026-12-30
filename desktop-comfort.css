@@ -79,7 +79,7 @@
   #app:has(> .journey-heading) > .game-nav { max-inline-size: none; }
   #app > .wish-post { inline-size: 100%; }
 
-  #app:has(> :is(.home-garden, .kid-settings)) { max-inline-size: min(93vw, 1900px); }
+  #app:has(> :is(.home-garden, .kid-settings, .daily-garden)) { max-inline-size: min(93vw, 1900px); }
 
   .home-garden { gap: var(--desktop-gap); }
   .garden-welcome { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); min-block-size: clamp(370px, 46svh, 520px); }
@@ -135,12 +135,13 @@
   #dt.daily-garden {
     display:grid;
     gap:var(--desktop-gap);
-    max-inline-size:1100px;
+    inline-size:100%;
+    max-inline-size:none;
     grid-template-columns:minmax(0,1fr) minmax(290px,.48fr);
     grid-template-areas:"nav nav" "hero hero" "energy progress" "board board" "reward reward" "finished finished";
   }
   #dt > .dg-top {grid-area:nav;margin:0}
-  #dt > .dg-hero {grid-area:hero;min-block-size:clamp(180px,25svh,285px)}
+  #dt > .dg-hero {grid-area:hero;min-block-size:clamp(235px,20vw,350px)}
   #dt > .dg-energy {grid-area:energy;margin:0}
   #dt > .dg-progress {grid-area:progress;margin:0;grid-template-columns:minmax(0,1fr)}
   #dt > .dg-board {grid-area:board}
