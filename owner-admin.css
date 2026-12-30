@@ -15,28 +15,110 @@
 }
 #team-admin-dialog {
  box-sizing: border-box;
- width: min(720px, calc(100% - 24px));
- max-height: 90dvh;
- padding: clamp(14px, 3vw, 28px);
+ width: min(1100px, calc(100vw - 24px));
+ max-width: none;
+ max-height: 92dvh;
+ padding: 0;
  border: 1px solid #69928b73;
  border-radius: 20px;
- color: var(--ink, #244840);
- background: var(--paper, #fffdf6);
+ background: #f6faf8;
+ color: #203e3a;
+ font-size: clamp(18px, 1.55vw, 21px);
+ line-height: 1.65;
  overflow: auto;
+ overscroll-behavior: contain;
 }
 #team-admin-dialog::backdrop { background: #1d393585; }
-.owner-admin-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.owner-admin-heading h2 { margin: 0; }
-#team-admin-dialog .card {
- margin-block: 12px;
- padding: 14px;
- border: 1px solid #69928b61;
- border-radius: 13px;
+#team-admin-dialog .owner-admin-heading {
+ display: flex;
+ position: sticky;
+ top: 0;
+ z-index: 1;
+ align-items: center;
+ justify-content: space-between;
+ padding: 12px clamp(14px, 3vw, 28px);
+ background: #fffefa;
+ border-bottom: 1px solid #cededa;
 }
-#team-admin-dialog form { display: grid; gap: 12px; }
-#team-admin-dialog input:is([type="email"], [name="code"]),
-#team-admin-dialog select { display: block; width: 100%; box-sizing: border-box; }
-#team-admin-dialog input[type="checkbox"] { display: inline-block; width: auto; }
-#team-admin-dialog [data-staff-code] { display: inline-block; padding: 5px; font-weight: 700; }
+#team-admin-dialog h2, #team-admin-dialog h3 { font-size: 1.22em; margin: 0; }
+#team-admin-title { font-size: 1.4em; }
+#team-admin-close { width: 46px; height: 46px; padding: 0; font-size: 28px; }
+#team-admin-content {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr);
+ gap: 16px;
+ padding: clamp(12px, 2vw, 24px);
+ align-items: start;
+}
+#team-admin-content > * { min-width: 0; }
+#team-admin-content > :first-child { grid-column: 1 / -1; }
+#team-admin-dialog .card {
+ padding: clamp(14px, 2vw, 24px);
+ background: #fffefa;
+ border: 1px solid #c4d9d4;
+ border-radius: 16px;
+}
+#team-admin-dialog p { margin: 8px 0; font-size: inherit; color: #36534e; }
+#team-admin-dialog p:empty { display: none; }
+#team-admin-dialog form {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr);
+ gap: 16px;
+ margin: 0;
+ overflow: visible;
+ box-shadow: none;
+ background: transparent;
+}
+#team-admin-dialog label { margin: 0; font-size: inherit; }
+#team-admin-dialog label:has(input[type="checkbox"]) {
+ display: flex;
+ align-items: flex-start;
+ gap: 10px;
+ font-weight: 500;
+}
+#team-admin-dialog input[type="checkbox"] {
+ width: 22px;
+ height: 22px;
+ flex: none;
+ margin: 5px 0 0;
+ accent-color: #20655d;
+}
+#team-admin-dialog input:not([type="checkbox"]), #team-admin-dialog select {
+ display: block;
+ width: 100%;
+ margin-top: 6px;
+ min-height: 50px;
+ font-size: inherit;
+ border-color: #90ada6;
+ background: white;
+}
+#team-admin-dialog button { margin: 0; min-height: 44px; }
+#team-admin-dialog .pri { background: #20655d; color: white; }
+#team-admin-dialog [data-staff-code] { display: block; padding: 8px; font-size: 1.3em; font-weight: 700; }
 #team-admin-dialog img { background: white; border-radius: 8px; }
 #team-admin-dialog bdi { overflow-wrap: anywhere; }
+#team-admin-dialog .owner-admin-auth { width: 100%; max-width: 560px; justify-self: center; }
+#team-admin-dialog #team-admin-status { margin: 0 24px 18px; }
+@media (min-width: 950px) {
+ #team-admin-content:has(staff-review) { grid-template-columns: 0.9fr 1.1fr; }
+ #team-admin-dialog staff-review > section {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+ }
+ #team-admin-dialog staff-review > section > :nth-child(n+3) { grid-column: 1 / -1; min-width: 0; }
+}
+#team-admin-dialog button:not(#team-admin-close) { font-size: 18px; padding: 7px 14px; }
+#team-admin-dialog #team-admin-title { font-size: 1.4em; }
+#team-admin-content:has(staff-review) > .card:first-child {
+ padding: 0;
+ background: transparent;
+ border: 0;
+}
+#team-admin-content:has(staff-review) > .card:first-child h3 { display: none; }
+#team-admin-content:has(staff-review) > .card:first-child p { margin: 0; }
+@media (min-width: 540px) {
+ #team-admin-dialog child-account-links form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ #team-admin-dialog child-account-links label:has(input[type="checkbox"]) { grid-column: 1 / -1; }
+}
