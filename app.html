@@ -34,9 +34,9 @@ small{opacity:.85}footer{text-align:center;font-size:0.875rem;padding:16px;opaci
 <main id="app"></main><footer id="ft"></footer>
 <script src="theme.js?build=theme-menu1"></script>
 <script src="pwa.js"></script><script src="supabase.js"></script><script src="config.js"></script>
-<link rel="stylesheet" href="guardian.css?v=39"><script src="qr.js"></script><script src="staff-review.js?v=owner-access1" defer></script><script src="staff-guardian.js?v=family4"></script><script src="child-file-reports.js?v=family4"></script><script src="staff-file-reports.js?v=release1"></script><link rel="stylesheet" href="file-reports.css?v=release1">
+<link rel="stylesheet" href="guardian.css?v=39"><script src="qr.js"></script><script src="staff-review.js?v=owner-access1" defer></script><script src="staff-guardian.js?v=family4"></script><script src="child-file-reports.js?v=family4"></script><script src="staff-file-reports.js?v=week51"></script><link rel="stylesheet" href="file-reports.css?v=release1">
 <script>
-const C=window.UNS_CONFIG||{},sb=C.url&&C.key?supabase.createClient(C.url,C.key):null;
+const C=window.UNS_CONFIG||{},sb=C.url&&C.key?supabase.createClient(C.url,C.key,{global:{fetch:(url,opts)=>String(url).startsWith(C.url+'/auth/v1/logout')?accountLogoutRequest(url,opts):fetch(url,opts)}}):null;
 const accountUrl=new URL(location.href);
 const accountSource=accountUrl.searchParams.get('from');
 if(accountSource==='team-admin')location.replace('inbox.html?section=accounts');
@@ -85,7 +85,7 @@ function capInit(){if(!CK)return;const b=$('#cap');if(!b||b.dataset.done)return;
 function capReset(){capTok='';try{window.turnstile&&window.turnstile.reset()}catch(e){}}
 function logOpen(id){if(S.logged.has(id))return;S.logged.add(id);sb.rpc('log_access',{c:id,act:'OPEN_PROFILE'}).then(()=>{},()=>{})}
 function L(){S.lang=S.lang==='ar'?'en':'ar';R()}
-function R(){renderTh();document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';$('#lg').textContent=t('lang');$('#hm').textContent=['care','nurse'].includes(sourceArea)?(S.lang==='ar'?'رجوع':'Back'):t('home');$('#ft').textContent=t('foot');
+function R(){if(S.signingOut||S.logoutPending)return;renderTh();document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';$('#lg').textContent=t('lang');$('#hm').textContent=['care','nurse'].includes(sourceArea)?(S.lang==='ar'?'رجوع':'Back'):t('home');$('#ft').textContent=t('foot');
  if(!sb){$('#app').innerHTML=authV();return}
  $('#so').hidden=!S.user;$('#so').textContent=t('so');
  $('#app').innerHTML=(S.msg?`<p class="card ok" role="status">${esc(S.msg)}</p>`:'')+(S.err?`<p class="card err" role="alert">${esc(S.err)}</p>`:'')+(!S.user?authV():!S.prof?'':({caregiver:careV,nurse:nurseV,admin:()=>S.aal==='aal2'?`<staff-review></staff-review><div class="card"><h2>${S.lang==='ar'?'إحصائيات أُنس':'UNS statistics'}</h2><p>${S.lang==='ar'?'عدد الزيارات الإجمالي، من دون معلومات تعريفية.':'Aggregate visits, without identifying information.'}</p><a href="analytics.html" class="analytics-entry">${S.lang==='ar'?'فتح لوحة الزيارات':'Open visit dashboard'}</a></div>`:mfaV(),child:childAccountView}[S.prof.role]||careV)());if(!S.user)capInit()}
@@ -114,7 +114,68 @@ async function signUp(){const n=$('#nm').value.trim(),e=$('#em').value.trim(),p=
  if(data.session){S.user=data.user;await loadAll();say()}else{S.mode='in';say(t(S.want==='nurse'?'chk_n':'chk'))}}
 async function signIn(){const{data,error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value,options:{captchaToken:capTok||undefined}});capReset();
  if(error)return say('',am(error));S.user=data.user;S.nok=false;await loadAll();say()}
-async function out(){await sb.auth.signOut();S.user=S.prof=null;S.nok=false;S.nc=null;S.kids=[];S.aal=null;S.mf=null;S.logged=new Set();say()}
+function clearAccount(){
+ Object.assign(S,{user:null,prof:null,nok:false,nc:null,kids:[],aal:null,next:null,mf:null,logged:new Set(),cons:{},codes:{},rels:{},mode:'in',msg:'',err:''});
+}
+let retryLogout=null;
+async function accountLogoutRequest(url,opts){
+ for(;;){
+  try{
+   const r=await fetch(url,{...opts,keepalive:true,signal:AbortSignal.timeout(15000)});
+   if(r.ok||[401,403,404].includes(r.status))return r;
+  }catch{}
+  // Let the SDK finish signOut only after the server has answered.
+  await new Promise(resolve=>{
+   retryLogout=resolve;
+   const btn=$('#so');
+   btn.disabled=false;
+   btn.hidden=false;
+   btn.textContent=S.lang==='ar'?'إعادة تسجيل الخروج':'Retry sign out';
+   const p=document.createElement('p');
+   p.setAttribute('role','alert');p.className='card err';
+   p.textContent=S.lang==='ar'?'لم نتأكد من إنهاء الجلسة. تحقّق من الاتصال وأعد تسجيل الخروج.':'Sign-out not confirmed. Check your connection and retry.';
+   $('#app').replaceChildren(p);
+  });
+ }
+}
+async function out(){
+ if(retryLogout){
+  const resume=retryLogout;retryLogout=null;$('#so').disabled=true;
+  $('#so').textContent=S.lang==='ar'?'جارٍ تسجيل الخروج…':'Signing out…';
+  $('#app').replaceChildren();resume();return;
+ }
+ if(S.signingOut)return;
+ S.signingOut=true;
+ S.logoutPending=true;
+ try{sessionStorage.setItem('uns-logout-pending','1')}catch{}
+ const button=$('#so');
+ button.disabled=true;
+ button.textContent=S.lang==='ar'?'جارٍ تسجيل الخروج…':'Signing out…';
+ $('#app').replaceChildren();
+ clearAccount();
+ try{
+  const result=await sb.auth.signOut();
+  if(result.error)throw result.error;
+  const check=await sb.auth.getSession();
+  if(check.error||check.data.session)throw Error('session');
+ }catch{
+  S.signingOut=false;
+  button.hidden=false;button.disabled=false;
+  button.textContent=S.lang==='ar'?'إعادة تسجيل الخروج':'Retry sign out';
+  const message=document.createElement('p');
+  message.setAttribute('role','alert');
+  message.className='card err';
+  message.textContent=S.lang==='ar'?'لم نتأكد من إنهاء الجلسة. تحقّق من الاتصال وأعد تسجيل الخروج.':'Sign-out not confirmed. Check your connection and retry.';
+  $('#app').replaceChildren(message);
+  return;
+ }
+ try{sessionStorage.removeItem('uns-logout-pending')}catch{}
+ S.logoutPending=false;S.signingOut=false;button.disabled=false;clearAccount();R();
+}
+if(sb)sb.auth.onAuthStateChange(event=>{
+ if(event==='SIGNED_OUT'&&!S.signingOut){S.logoutPending=false;clearAccount();R()}
+});
+window.addEventListener('pageshow',e=>{if(e.persisted&&S.user)location.reload()});
 async function loadAll(){try{const{data,error}=await sb.from('profiles').select('role,display_name,nurse_code').eq('id',S.user.id).single();if(error)throw error;S.prof=data;
  if(data.role==='caregiver'&&S.user.user_metadata?.requested_role==='child')return;
  if(data.role==='caregiver'&&S.user.user_metadata?.requested_role==='nurse'){
@@ -164,5 +225,5 @@ async function enrollMfa(){const{data,error}=await sb.auth.mfa.enroll({factorTyp
 async function verifyMfa(){let fid=S.mf&&S.mf.id;if(!fid){const f=await sb.auth.mfa.listFactors();fid=f.data&&f.data.totp&&f.data.totp[0]&&f.data.totp[0].id}if(!fid)return say('',t('err'));
  const{error}=await sb.auth.mfa.challengeAndVerify({factorId:fid,code:($('#mc').value||'').trim()});if(error)return say('',t('mfa_bad'));S.mf=null;await loadAll();say()}
 // ---- start
-(async()=>{if(!sb)return R();try{const{data}=await sb.auth.getSession();if(data.session){S.user=data.session.user;await loadAll()}}catch(e){}R()})();
+(async()=>{if(!sb)return R();try{if(sessionStorage.getItem('uns-logout-pending'))return out()}catch{}try{const{data}=await sb.auth.getSession();if(data.session){S.user=data.session.user;await loadAll()}}catch(e){}R()})();
 </script><link rel="stylesheet" href="shared-bar.css"><link rel="stylesheet" href="accounts39.css"><script src="page-return.js?v=1"></script><script src="wordmark.js?v=42"></script><script src="shared-bar.js?v=42"></script><script>document.addEventListener("uns-language",()=>{S.lang=document.documentElement.lang;R()});</script><script src="visit-counter.js?v=39"></script></body></html>

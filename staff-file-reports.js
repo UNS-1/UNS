@@ -14,9 +14,80 @@
   quiet:['هدوء','Quiet'],nurse:['الكادر','Nurse'],parent:['الأهل','Family'],help:['مساعدة','Help'],rest:['راحة','Rest']
  };
  const labels=values=>values.map(key=>hints[key]?w(...hints[key]):'').filter(Boolean).join('، ');
+ const weekPanels=new Set();
+ const weekNames={...hints,dont_know:['مش متأكد','Unsure'],breathing:hints.breath,tiredness:hints.tired,dizziness:hints.dizzy};
+ const weekLabel=k=>Object.hasOwn(weekNames,k)?w(...weekNames[k]):w('غير محدد','Unspecified');
+ function weekView(child){
+  return '<details class="weekly-care" style="margin-top:14px;padding:12px;border:1px solid #bdd6ce;border-radius:14px;background:#f2f9f5" data-week-child="'+esc(child)+'" ontoggle="UNSStaffReports.toggleWeek(this)"><summary style="cursor:pointer;font-weight:bold;margin-bottom:8px">'+w('ملخّص آخر ٧ أيام','Last 7 days')+'</summary>'+
+  '<button type="button" onclick="UNSStaffReports.loadWeek(this.closest(\'details\'))">'+w('تحديث الملخّص','Refresh summary')+'</button><p role="status"></p><div class="week-data"></div></details>';
+ }
+ function toggleWeek(panel){
+  if(panel.open){weekPanels.add(panel);loadWeek(panel)}
+  else{weekPanels.delete(panel);panel.querySelector('.week-data').replaceChildren()}
+ }
+ async function weekRows(child,kind,from,to){
+  const feel=kind==='feel', results=[];
+  for(let offset=0;;){
+   const response=await sb.from(feel?'emotional_checkins':'symptom_reports')
+    .select(feel?'id,created_at,feelings':'id,created_at,symptoms,quality,pain_score,pain_unable',{count:'exact'})
+    .eq('child_id',child).gte('created_at',from).lte('created_at',to)
+    .order('created_at').order('id').range(offset,offset+199);
+   if(response.error||response.count==null)throw Error('summary');
+   results.push(...response.data.map(row=>({...row,kind,date:new Date(row.created_at)})));
+   offset+=response.data.length;
+   if(offset>=response.count)return results;
+   if(!response.data.length)throw Error('incomplete');
+  }
+ }
+ function renderWeek(box,start,end,feel,sym){
+  const fragment=document.createDocumentFragment();
+  const fmt=(date,time=false)=>date.toLocaleString(S.lang==='ar'?'ar-JO':'en-GB',{day:'numeric',month:'short',...(time?{hour:'2-digit',minute:'2-digit'}:{})});
+  append(fragment,'p',fmt(start)+' – '+fmt(end));
+  const rows=[...feel,...sym].sort((a,b)=>b.date-a.date);
+  const totals=append(fragment,'strong',w('بلاغات المشاعر','Feelings reports')+' '+feel.length+'  ·  '+w('بلاغات الأعراض','Symptom reports')+' '+sym.length);
+  totals.dataset.counts=[feel.length,sym.length].join(',');
+  const pain=sym.filter(r=>!r.pain_unable&&typeof r.pain_score==='number');
+  if(pain.length>1)append(fragment,'p',w('أول قياس للألم','First pain score')+' '+pain[0].pain_score+'/10 · '+w('آخر قياس','Latest')+' '+pain.at(-1).pain_score+'/10');
+  if(!rows.length)append(fragment,'p',w('لا توجد بلاغات مسجّلة لهذا الطفل خلال هذه الفترة.','No reports for this child during this period.'));
+  const list=append(fragment,'div','');
+  list.style.cssText='max-height:22rem;overflow:auto;margin-block:10px';
+  for(const r of rows){
+   const line=append(list,'div','');
+   line.style.cssText='padding:10px 4px;border-top:1px solid #cbded9;overflow-wrap:anywhere';
+   const feeling=r.kind==='feel';
+   append(line,'small',fmt(r.date,true)+' · '+(feeling?w('المشاعر','Feelings'):w('الأعراض','Symptoms')));
+   const parts=feeling?(r.feelings||[]).map(weekLabel):[
+    r.pain_unable?w('تعذّر تحديد الألم','Unable to rate pain'):typeof r.pain_score==='number'?w('الألم','Pain')+' '+r.pain_score+'/10':w('لا يوجد قياس للألم','No pain rating'),
+    r.quality?weekLabel(r.quality):'',...(r.symptoms||[]).map(weekLabel)];
+   append(line,'div',parts.filter(Boolean).join(w('، ', ', ')));
+  }
+  append(fragment,'small',w('غياب البلاغ لا يعني غياب الأعراض.','A day without a report does not mean there were no symptoms.'));
+  box.replaceChildren(fragment);
+ }
+ async function loadWeek(panel){
+  const child=panel.dataset.weekChild;
+  const active=()=>panel.open&&panel.isConnected&&assigned(child)&&child===panel.dataset.weekChild;
+  if(panel.loading||!active())return;
+  const end=new Date(),start=new Date(end.getFullYear(),end.getMonth(),end.getDate()-6);
+  const status=panel.querySelector('[role=status]'),box=panel.querySelector('.week-data'),button=panel.querySelector('button');
+  panel.loading=button.disabled=true;
+  if(!box.firstChild)status.textContent=w('جارٍ تحميل الملخّص…','Loading summary…');
+  try{
+   const [feel,sym]=await Promise.all(['feel','sym'].map(k=>weekRows(child,k,start.toISOString(),end.toISOString())));
+   if(active()){renderWeek(box,start,end,feel,sym);status.textContent=''}
+  }catch{
+   if(active()){box.replaceChildren();status.textContent=w('تعذّر تحميل الملخّص. حاول تحديثه.','Unable to load the summary. Please refresh.')}
+  }finally{panel.loading=button.disabled=false}
+ }
+ setInterval(()=>{
+  for(const panel of weekPanels){
+   if(!panel.isConnected||!panel.open||!assigned(panel.dataset.weekChild)){weekPanels.delete(panel);continue}
+   if(!document.hidden&&!panel.querySelector('.week-data>div')?.scrollTop)loadWeek(panel);
+  }
+ },60000);
  function view(child){
   if(!assigned(child))return '';
-  return `<details class="staff-file-reports" data-file-reports="${esc(child)}" ontoggle="UNSStaffReports.toggle(this)">
+  return `${weekView(child)}<details class="staff-file-reports" data-file-reports="${esc(child)}" ontoggle="UNSStaffReports.toggle(this)">
    <summary>${w('بلاغات الطفل','Child reports')}</summary>
    <button type="button" onclick="UNSStaffReports.load(this.closest('details'))">${w('تحديث','Refresh')}</button>
    <p role="status"></p><div class="staff-report-rows"></div>
@@ -109,5 +180,5 @@
    if(!document.hidden&&panel.open)load(panel);
   }
  },15000);
- window.UNSStaffReports={view,toggle,load};
+ window.UNSStaffReports={view,toggle,load,toggleWeek,loadWeek};
 })();
