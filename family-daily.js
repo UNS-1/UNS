@@ -172,7 +172,7 @@ const DAILY_ROUTES={
   ['mem','ذاكرة البطاقات','Memory cards','جرّب تلاقي زوج بطاقات. كمّل إذا بتحب.','Find a matching pair. Keep playing if you like.'],
   ['five-line','خمسة على خط','Five in a row','إذا في حدا جنبك وحاب يلعب، جرّبوا جولة سوا.','If someone is with you and wants to play, try a round together.'],
   ['chess','شطرنج أُنس','UNS chess','جرّب كم نقلة مع شخص بتحبه.','Try a few moves with someone you like.'],
-  ['star-together','نوصل النجمة لبيتها','Bring the star home','إذا في حدا حاب يلعب معك، جرّبوا توصلوا النجمة سوا.','If someone wants to play with you, try bringing the star home together.'],
+  ['puzzle','ركّب كم قطعة','Fit a few puzzle pieces','اختَر صورة بتحبها وركّب منها كم قطعة على راحتك.','Pick a picture you like and fit a few pieces at your own pace.'],
   ['story','حكاية جديدة','A new story','اختَر حكاية وكمل منها قد ما بتحب.','Pick a story and read as much as you like.']
  ],
  ch_talk:[
@@ -203,7 +203,7 @@ function dailyRotatingActivity(id){
 }
 function dailyChallengeDetails(id,context=dailyCareContext()){
  const saved=D.dt.versions[id];
- if(D.dt.d.includes(id)&&saved&&typeof saved==='object')return saved;
+ if(D.dt.d.includes(id)&&saved&&typeof saved==='object'&&saved.route!=='star-together')return saved;
  const option=dailyEnergyDetails(id,context)||dailyTaskVariant(id,context)||dailyRotatingActivity(id);
  if(option)return option;
  const challenge=CH[id],age=challenge.q[ageNow()]?ageNow():'9-10',level=D.dt.energy===2&&['guided','choose'].includes(context.movement)?Math.min(3,(D.dt.lv[id]||chLvl(id))+1):D.dt.lv[id]||chLvl(id);
