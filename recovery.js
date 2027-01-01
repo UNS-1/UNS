@@ -27,10 +27,8 @@ function start(){
 el('again').onclick=start;
 const unavailable=()=>state('', ['تعذّر فتح الاستعادة','Recovery unavailable'],['افتح الصفحة في المتصفح العادي، واسمح بتخزين بيانات الموقع وتأكد من الاتصال.','Use a regular browser, allow site storage and check your connection.']);
 try{localStorage.setItem(key+'-test','1');localStorage.removeItem(key+'-test')}catch{return unavailable()}
-if(code&&!failed&&!localStorage.getItem(validFlow?key+'-flow-'+flow+'-code-verifier':verifier)){
- state('',['افتح الرابط في المتصفّح الأصلي','Open in the original browser'],['من تطبيق البريد، اختر «فتح في المتصفّح» وحدّد المتصفّح اللي طلبت منه الرابط. لا تشاركه مع أحد.','In your mail app, open this link in the browser where you requested it. Keep it private.'],true);return;
-}
-clean();
+const needsOriginalBrowser=code&&!failed&&!localStorage.getItem(validFlow?key+'-flow-'+flow+'-code-verifier':verifier);
+if(!needsOriginalBrowser)clean();
 const config=window.UNS_MAIL_CONFIG, memory=new Map();
 if(!config||!window.supabase)return unavailable();
 const auth=supabase.createClient(config.url,config.key,{auth:{storageKey:key,flowType:'pkce',detectSessionInUrl:false,autoRefreshToken:false,
@@ -98,7 +96,9 @@ window.addEventListener('storage',e=>{
  }
 });
 const expired=()=>state('',['لم يكتمل التحقّق من الرابط','Link verification failed'],['افتح أحدث رابط مرّة واحدة في المتصفّح الأصلي. إذا انتهت صلاحيته أو استُخدم، اطلب رابطًا جديدًا.','Open the latest link once in the original browser. Request a new link if expired or used.'],true);
-if(failed)expired();
+if(needsOriginalBrowser){
+ state('',['افتح الرابط في المتصفّح الأصلي','Open in the original browser'],['من تطبيق البريد، اختر «فتح في المتصفّح» وحدّد المتصفّح اللي طلبت منه الرابط. لا تشاركه مع أحد.','In your mail app, open this link in the browser where you requested it. Keep it private.'],true);
+}else if(failed)expired();
 else if(code){
  state('',['نتحقّق من الرابط','Checking your link'],['اترك الصفحة مفتوحة للحظات…','Keep this page open…']);
  try{await enter(await auth.exchangeCodeForSession(code,validFlow?{flowId:flow}:undefined))}catch{expired()}
