@@ -246,16 +246,11 @@ const parentSources={
   "https://www.sidra.org/health-wellness/education-resources/emergency-department-education-material-2/how-to-care-for-your-child-with-anxiety-disorder/"
  ],
  "306": [
-  "التوتر بعد تجربة مخيفة",
-  "Stress after trauma",
-  "https://www.sidra.org/ar/health-wellness-2/education-resources/womens-educational-material/acute-stress-disorder-post-traumatic-stress-disorder-ptsd/",
-  "https://www.sidra.org/health-wellness/education-resources/womens-educational-material/acute-stress-disorder-post-traumatic-stress-disorder-ptsd/"
- ],
- "309": [
-  "تحضير الطفل الصغير للجراحة",
-  "Preparing for surgery at ages 3–5",
-  "https://www.sidra.org/ar/health-wellness-2/education-resources/pediatric-educational-material/preparing-your-child-for-surgery-preschoolers-3-5-years/",
-  "https://www.sidra.org/health-wellness/education-resources/pediatric-educational-material/preparing-your-child-for-surgery-preschoolers-3-5-years/"
+  "آثار التجارب الطبية المجهدة على الأطفال",
+  "Effects of pediatric medical trauma",
+  "",
+  "https://www.nctsn.org/what-is-child-trauma/trauma-types/medical-trauma/effects",
+  "NCTSN"
  ]
 };
 const parentTopics=[
@@ -544,7 +539,6 @@ const parentTopics=[
   "img": "health-art/nurse.webp",
   "refs": [
    "300",
-   "309",
    "164"
   ],
   "keywords": "جراحة بنج عملية anesthesia",
@@ -1492,7 +1486,9 @@ function familyHandbook(){
  const art=item?item.img:group?group[2]+'.webp':'daily-art/book.webp';
  const lead=`<div class="family-page-head"><img src="${art}" alt=""><div>${item?`<small>${w(...group)}</small>`:''}<h1 tabindex="-1" id="work-title">${title}</h1></div></div>`;
  const link=(id,loc)=>{
-  const source=parentSources[id],by=id>=300?w('سدرة للطب','Sidra Medicine'):w('سانت جود','St. Jude');
+  const source=parentSources[id];
+  if(!source[2+loc])return '';
+  const by=source[4]||(id>=300?w('سدرة للطب','Sidra Medicine'):w('سانت جود','St. Jude'));
   return `<a lang="${loc?'en':'ar'}" dir="${loc?'ltr':'rtl'}" target="_blank" rel="noopener noreferrer" href="${source[2+loc]}">${source[loc]} <small>${by} · ${loc?'English':'العربية'} ↗</small></a>`;
  };
  const sources=ids=>[lang,1-lang].map(loc=>ids.map(id=>link(id,loc)).join('')).join('');
@@ -1506,13 +1502,40 @@ function familyHandbook(){
   content=supportList(parentTopics.flatMap((row,i)=>row.group===ST.supportGroup?[i]:[]));
  }else{
   const query=ST.supportQuery||'';
-  content=`<input type="search" maxlength="70" autocomplete="off" id="care-find" aria-label="${w('بحث في كل المواقف','Search situations')}" placeholder="${w('ابحثوا عن موقف، مثل إبرة أو غضب','Search for a situation, like needles or anger')}" value="${esc(query)}" oninput="supportSearch(this)">
+  content=`${familyCriticalFirstAid()}<input type="search" maxlength="70" autocomplete="off" id="care-find" aria-label="${w('بحث في كل المواقف','Search situations')}" placeholder="${w('ابحثوا عن موقف، مثل إبرة أو غضب','Search for a situation, like needles or anger')}" value="${esc(query)}" oninput="supportSearch(this)">
   <div id="support-results">${supportChoices(query)}</div>
-  <p class="care-alert">${w('عند صعوبة التنفّس، ازرقاق الشفتين أو صعوبة إيقاظ الطفل، نادوا الطاقم فورًا أو اتصلوا بالطوارئ المحلية.','For breathing trouble, blue lips or difficulty waking, alert hospital staff or call local emergency services immediately.')}</p>
   <details><summary>${w('مراجع الدليل','Handbook sources')}</summary>
   <p>${w('اختاروا عنوانًا لقراءة شرح موجّه للأهل. بعض الأمثلة من رعاية أطفال السرطان، فاسألوا فريقكم عمّا ينطبق على طفلكم.','Choose a family resource. Some examples come from cancer care. Ask your team what applies to your child.')}</p>
   ${Object.entries(supportGroups).map(([key,[a,b]])=>`<details><summary>${w(a,b)}</summary>${sources([...new Set(parentTopics.filter(i=>i.group===key).flatMap(i=>i.refs))])}</details>`).join('')}
   <details><summary>${w('مصادر إضافية بالإنجليزية','Additional English resources')}</summary>${Object.values(parentExtra).map(([org,ar,en,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${w(ar,en)} <small>${org} · English ↗</small></a>`).join('')}</details></details>`;
  }
  return `<section class="family-garden family-page care-reader" aria-labelledby="work-title">${back}${lead}<div class="family-sheet care-sheet">${content}</div><small>${w('هذه إرشادات عامة. اتّبعوا خطة طفلكم وتعليمات فريق الرعاية.','General guidance. Follow your child’s care plan and the team’s instructions.')}</small></section>`;
+}
+
+function familyCriticalFirstAid(){
+ const w=studioWords;
+ const ar=ST.lang==='ar';
+ const links=ar?[
+  ['مايو كلينك | الإسعافات الأولية والإنعاش القلبي الرئوي للأطفال', 'https://www.mayoclinic.org/ar/first-aid/first-aid-cpr/basics/art-20056600'],
+  ['سدرة للطب | علامات الطوارئ لدى الطفل المصاب بالحمّى', 'https://www.sidra.org/ar/health-wellness-2/education-resources/emergency-department-education-material/how-to-care-for-your-child-with-fever/'],
+  ['وزارة الصحة السعودية | الإنعاش القلبي الرئوي', 'https://www.moh.gov.sa/healthawareness/educationalcontent/firstaid/pages/pulmonaryheart.aspx']
+ ]:[
+  ['NHS | Shortness of breath and emergency signs', 'https://www.nhs.uk/symptoms/shortness-of-breath/'],
+  ['NHS | How to resuscitate a child (reviewed May 2026)', 'https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/']
+ ];
+ return `<details class="critical-first-aid">
+  <summary>${w('حالات بالغة الأهمية • إسعافات أولية','Critical situations · First aid')}</summary>
+  <div class="urgent-aid-body">
+   <p><strong>${w('صعوبة التنفّس، ازرقاق الشفتين أو صعوبة إيقاظ الطفل','Difficulty breathing, blue lips or trouble waking the child')}</strong></p>
+   <ol>
+    <li>${w('اطلبوا المساعدة فورًا. في المستشفى اضغطوا زر النداء ونادوا الطاقم. في البيت اتصلوا بالطوارئ المحلية واضبطوا الهاتف على مكبّر الصوت. ابقوا مع الطفل واتّبعوا التعليمات.','Get help immediately. In hospital, press the call button and call out for staff. At home, call local emergency services on speaker. Stay with the child and follow instructions.')}</li>
+    <li>${w('إذا كان صاحيًا ويتنفّس بصعوبة، خلوه بالوضعية اللي بتسهّل عليه التنفّس. لا تطلبوا منه يحبس نفسه أو يعمل تمرين تنفّس.','If awake and struggling to breathe, let them stay in the position that makes breathing easiest. Avoid breath-holding or breathing exercises.')}</li>
+    <li>${w('إذا ما استجاب، افحصوا التنفّس بسرعة. إذا كان يتنفّس طبيعيًا، ضعوه على جنبه وراقبوا تنفّسه. إذا شكّيتوا بإصابة الرقبة أو الظهر، اتّبعوا توجيهات الطوارئ قبل تحريكه.','If unresponsive, quickly check breathing. If breathing normally, place them on their side and keep checking their breathing. If you suspect a neck or back injury, follow the dispatcher’s guidance before moving them.')}</li>
+    <li>${w('إذا ما كان يتنفّس طبيعيًا أو كان يلهث على فترات فقط، ابدؤوا الإنعاش القلبي الرئوي فورًا واتّبعوا تعليمات الطوارئ. إذا في شخص ثاني معكم، خلوه يجيب جهاز الصدمات (AED) إن وُجد.','If they are not breathing normally or are only gasping, start CPR immediately and follow the dispatcher’s instructions. If someone else is there, ask them to bring an AED if available.')}</li>
+   </ol>
+   <p>${w('لا تعطوا الطفل أكلًا أو شرابًا إذا كان غير مستجيب. لا تنتظروا ردًّا على بلاغ أُنس.','Do not give food or drink to an unresponsive child. Do not wait for a reply to an UNS report.')}</p>
+   <strong>${w('المراجع الطبية','Medical sources')}</strong>
+   ${links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`).join('')}
+  </div>
+ </details>`;
 }

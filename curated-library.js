@@ -4,6 +4,161 @@ const UNS_CORE_BY_ID=new Map();
 const currentLibrary=window.UNS_POLISH_CATALOG;
 const UNS_APPROVED_FEELINGS=currentLibrary.filter(m=>m.group==='feelings');
 const UNS_APPROVED_FEELINGS_BY_ID=new Map(UNS_APPROVED_FEELINGS.map(m=>[m.id,m]));
+const unsEnglishVoice = {
+ "brain": {
+  "duration": 58.0,
+  "chapters": [
+   [
+    0,
+    "رأيت تفّاحة!",
+    "I see an apple!"
+   ],
+   [
+    6,
+    "العين",
+    "My eye"
+   ],
+   [
+    13,
+    "العَصَب البصريّ",
+    "Optic nerve"
+   ],
+   [
+    21,
+    "الدماغ",
+    "My brain"
+   ],
+   [
+    28,
+    "بدي آخذ التفاحة",
+    "I want that apple"
+   ],
+   [
+    35,
+    "من دماغي إلى يدي",
+    "From brain to hand"
+   ],
+   [
+    44,
+    "العضلات",
+    "Muscles"
+   ],
+   [
+    52,
+    "أمسكتُ بها!",
+    "Got it!"
+   ]
+  ],
+  "src": "english-voice/brain-en.mp4",
+  "download": "english-voice/brain-en.mp4",
+  "captions": "english-voice/brain-en.vtt"
+ },
+ "sleep": {
+  "duration": 38.0,
+  "chapters": [
+   [
+    0,
+    "الليلة بالمستشفى",
+    "A night in hospital"
+   ],
+   [
+    7,
+    "أودّع الشاشة",
+    "Goodnight, screen"
+   ],
+   [
+    14,
+    "قصّة قصيرة",
+    "A short story"
+   ],
+   [
+    22,
+    "ضوء أهدأ",
+    "Softer light"
+   ],
+   [
+    30,
+    "إذا ما قدرت أنام",
+    "Still awake?"
+   ]
+  ],
+  "src": "english-voice/sleep-en.mp4",
+  "download": "english-voice/sleep-en.mp4",
+  "captions": "english-voice/sleep-en.vtt"
+ },
+ "water": {
+  "duration": 38.0,
+  "chapters": [
+   [
+    0,
+    "لماذا نحتاج الماء؟",
+    "Why water?"
+   ],
+   [
+    7,
+    "شو بناسبني اليوم؟",
+    "How much is right for me?"
+   ],
+   [
+    15,
+    "نتذكّر سوا",
+    "A reminder"
+   ],
+   [
+    22,
+    "رشفة صغيرة",
+    "A small sip"
+   ],
+   [
+    30,
+    "إذا شعرت بالعطش",
+    "Feeling thirsty?"
+   ]
+  ],
+  "src": "english-voice/water-en.mp4",
+  "download": "english-voice/water-en.mp4",
+  "captions": "english-voice/water-en.vtt"
+ },
+ "when": {
+  "duration": 42.0,
+  "chapters": [
+   [
+    0,
+    "وين نوقف لنغسل إيدينا؟",
+    "When should we stop to wash?"
+   ],
+   [
+    7,
+    "قبل الأكل",
+    "Before I eat"
+   ],
+   [
+    14,
+    "بعد الحمّام",
+    "After the toilet"
+   ],
+   [
+    21,
+    "بعد العطس",
+    "After sneezing"
+   ],
+   [
+    28,
+    "بعد اللعب مع حيواني",
+    "After playing with my pet"
+   ],
+   [
+    35,
+    "الماء والصابون",
+    "Soap and water"
+   ]
+  ],
+  "src": "english-voice/when-en.mp4",
+  "download": "english-voice/when-en.mp4",
+  "captions": "english-voice/when-en.vtt"
+ }
+};
+
 const unsHealthPaths={};
 for (const movie of currentLibrary) {
  const dir='video-review/comfort/';
@@ -11,17 +166,41 @@ for (const movie of currentLibrary) {
  const cached=hospitalMovie(id);
  const entry={id,title,chapters,seconds,group,minAge,ask:movie.ask,poster:dir+movie.poster};
  if(cached)Object.assign(cached,entry);else HOSPITAL_MOVIES.push(entry);
- unsHealthPaths[id]={ar:dir+movie.new.ar,en:dir+movie.new.en};
+ unsHealthPaths[id]={ar:dir+movie.new.ar,en:unsEnglishVoice[id]?.src||dir+movie.new.en};
  hospitalSeconds[id]=seconds;
  quickScenes[id]=chapters;
  hospitalCues[id]=chapters.map(([t,ar,en])=>[t,[ar,'',en,'']]);
 }
 hospitalFilmPath=movie=>unsHealthPaths[movie.id]?.[ST.lang==='en'?'en':'ar']||'';
 const unsOriginalHospitalVideo=hospitalVideo;
+const unsOriginalHospitalTile=hospitalTile;
+hospitalTile=function(movie){
+ const take=ST.lang==='en'&&unsEnglishVoice[movie.id];
+ if(!take)return unsOriginalHospitalTile(movie);
+ const previous=hospitalSeconds[movie.id];
+ hospitalSeconds[movie.id]=take.duration;
+ try{return unsOriginalHospitalTile(movie)}
+ finally{hospitalSeconds[movie.id]=previous}
+};
 hospitalVideo=function(movie){
  const question=movie.ask?`<details class="film-guide film-reflect"><summary>${studioWords('سؤال من أُنس إن أحببت','An optional question from Uns')}</summary><p style="padding:0 16px 16px">${esc(studioWords(...movie.ask))}</p></details>`:'';
  if(!UNS_APPROVED_FEELINGS_BY_ID.has(movie.id)){
- const film=unsOriginalHospitalVideo(movie).replace('المكتبة العلمية','مكتبة أُنس').replace('Science Library','UNS Library').replace(/<details class="film-guide film-reflect">[\s\S]*?<\/details>/,question);
+ const take=ST.lang==='en'&&unsEnglishVoice[movie.id];
+ const originalChapters=quickScenes[movie.id];
+ const originalCues=hospitalCues[movie.id];
+ let output;
+ try{
+  if(take){
+   quickScenes[movie.id]=take.chapters;
+   hospitalCues[movie.id]=take.chapters.map(([time,ar,en])=>[time,[ar,'',en,'']]);
+  }
+  output=unsOriginalHospitalVideo(take?{...movie,chapters:take.chapters,seconds:take.duration}:movie);
+ }finally{
+  quickScenes[movie.id]=originalChapters;
+  hospitalCues[movie.id]=originalCues;
+ }
+ if(take)output=output.replace('</video>',`<track kind="captions" label="English" srclang="en" src="${take.captions}"></video>`);
+ const film=output.replace('المكتبة العلمية','مكتبة أُنس').replace('Science Library','UNS Library').replace(/<details class="film-guide film-reflect">[\s\S]*?<\/details>/,question);
  return movie.id==='xray'?film.replace('<nav class="scan-links"',unsScanPicker()+'<nav class="scan-links"'):film;
  }
  const w=studioWords,title=esc(w(...movie.title));

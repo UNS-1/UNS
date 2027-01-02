@@ -38,3 +38,16 @@
 
  #app #care-find{font-size:16px}
 }
+
+.care-reader .critical-first-aid > summary {
+ background:#a5212e; color:#fff; border:1px solid #8b1d28;
+ border-radius:12px; min-height:44px; padding:8px 14px; font-weight:750;
+}
+.care-reader .critical-first-aid > summary:hover { background:#811923; color:#fff; }
+.care-reader .critical-first-aid { margin-block:0 16px; padding:0; }
+.care-reader .critical-first-aid > summary { display:flex; gap:.45rem; align-items:center; }
+.care-reader .critical-first-aid > summary::after { content:'+'; margin-inline-start:auto; }
+.care-reader .critical-first-aid[open] > summary::after { content:'−'; }
+.care-reader .critical-first-aid .urgent-aid-body { padding:10px 14px; }
+.care-reader .urgent-aid-body ol { margin:8px 0; }
+.care-reader .urgent-aid-body a { display:block; }
