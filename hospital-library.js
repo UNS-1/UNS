@@ -1230,7 +1230,15 @@ function hospitalStart(light=hospitalPrefersLight(),seek=null){
  };
  player.ontimeupdate=highlight;
  player.onseeked=highlight;
- const path=light?player.dataset.light:player.dataset.full;
+ const originalPath=light?player.dataset.light:player.dataset.full;
+ const foodVideo=player.dataset.movie==='tummy'&&player.dataset.movieLang==='en';
+ const retryFood=foodVideo&&(player.error||player.dataset.retryFood==='1');
+ let path=originalPath;
+ if(retryFood){
+  const retryUrl=new URL(originalPath,document.baseURI);
+  retryUrl.searchParams.set('retry',String(Date.now()));
+  path=retryUrl.href;
+ }
  if(player.getAttribute('src')===path&&!player.error){
   start.hidden=true;
   player.play().catch(()=>{});
@@ -1240,12 +1248,14 @@ function hospitalStart(light=hospitalPrefersLight(),seek=null){
  const fail=()=>{
   clearTimeout(hospitalMediaTimer);
   if(!player.isConnected)return;
-  if(!light){hospitalStart(true,player.currentTime||resumeAt);return}
+  if(!light&&!foodVideo){hospitalStart(true,player.currentTime||resumeAt);return}
+  if(foodVideo)player.dataset.retryFood='1';
   start.hidden=false;
   show(words('تعذّر التشغيل. اضغط زر التشغيل للمحاولة مجددًا.','Could not play. Press play to try again.'));
  };
  const loaded=()=>{
   clearTimeout(hospitalMediaTimer);
+  if(foodVideo)delete player.dataset.retryFood;
   show('');
  };
  start.hidden=true;
@@ -1271,16 +1281,17 @@ function hospitalStart(light=hospitalPrefersLight(),seek=null){
   if(resumeAt>0&&resumeAt<player.duration)player.currentTime=resumeAt;
  };
  player.onwaiting=()=>{
-  if(light||player.paused||player.currentTime===0)return;
+  if(light||foodVideo||player.paused||player.currentTime===0)return;
   clearTimeout(hospitalMediaTimer);
   hospitalMediaTimer=setTimeout(()=>{
    if(player.isConnected&&!player.paused&&player.readyState<3)hospitalStart(true);
   },3000);
  };
  hospitalMediaTimer=setTimeout(()=>{
-  if(player.isConnected&&!player.paused&&player.readyState<3)fail();
+  if(player.isConnected&&player.readyState<3&&(!player.paused||foodVideo))fail();
  },7500);
  player.src=path;
+ if(retryFood)player.load();
  player.play().catch(error=>{
   if(!player.isConnected||error.name==='AbortError')return;
   if(error.name==='NotAllowedError'){
