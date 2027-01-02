@@ -21,3 +21,15 @@
 .child-report-history ul {list-style:none;margin:8px 0 0;padding:0}
 .child-report-history li {display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;padding:6px 0;border-top:1px solid #e8dde8}
 .child-report-history small {color:#625676}
+
+.breath-family { margin-block:16px; }
+.breath-family-alert { display:grid; gap:4px; padding:12px; border:1px solid #dbbeaa; border-inline-start:4px solid #965c3d; border-radius:12px; background:#fff7ed; color:#503324; }
+.breath-family-alert + .breath-family-alert { margin-block-start:8px; }
+.breath-family-alert time,.nurse-record time { font-size:.9rem; }
+.breath-family[hidden] { display:none !important; }
+
+.staff-critical-reports { margin-block:12px; }
+.staff-critical-reports > summary { background:#a5212e; color:#fff; border:1px solid #8b1d28; border-radius:12px; font-weight:750; padding:11px 15px; cursor:pointer; }
+.staff-critical-reports > summary:focus-visible { outline:2px solid #851c27; outline-offset:3px; }
+.staff-critical-reports > summary:hover { background:#861e29; }
+.staff-critical-reports .staff-report-rows article { border-inline-start:4px solid #a5212e; }

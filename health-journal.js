@@ -36,7 +36,14 @@ function hjSafetyNow(){
  hjText('نادِ شخصًا كبيرًا أو الممرّض الآن','Call an adult or nurse now')+'</strong><div>'+
  hjText('احكِ لهم أو فرجيهم الشاشة. لا تنتظر ردّ التطبيق.','Tell them or show them this screen. Don’t wait for the app.')+'</div><b>«'+hjUrgentText()+'»</b><div>'+
  hjText('في المستشفى، اضغط زرّ النداء.','In hospital, press the call button.')+' '+
- (ST.s?.includes('breath')?hjText('في البيت، اتصلوا بالطوارئ الآن.','At home, call emergency services now.'):hjText('في البيت، تواصلوا مع فريق الرعاية الآن.','At home, contact your care team now.'))+'</div></div>';
+ (ST.s?.includes('breath')?hjText('في البيت، اتصلوا بالطوارئ الآن.','At home, call emergency services now.'):hjText('في البيت، تواصلوا مع فريق الرعاية الآن.','At home, contact your care team now.'))+'</div>'+
+ (ST.s?.includes('breath')?'<div data-urgent-delivery="health" aria-live="polite"></div>':'')+'</div>';
+}
+function hjSymptom(key){
+ tg(ST.s,key);
+ if(key==='breath'&&ST.s.includes(key)&&!ST.healthBreathAlert){
+  ST.healthBreathAlert=UNSBreathAlert.start('health');
+ }
 }
 function hjRefresh(key){
  R();
@@ -51,7 +58,7 @@ function hjRefresh(key){
 function hjJump(step){
  if(ST.step===6){
   if(!confirm(hjText('هل تريد بدء بلاغ جديد؟','Start a new report?')))return;
-  ST.a=[];ST.pain=null;ST.q=null;ST.s=[];ST.h=[];ST.bm=newBm();
+  ST.healthBreathAlert=null;ST.a=[];ST.pain=null;ST.q=null;ST.s=[];ST.h=[];ST.bm=newBm();
  }
  hjGo(step);
 }
@@ -265,7 +272,7 @@ function healthJournalView(){
    actions=forward()+skip();
    break;
   case 4:
-   content=hjChoices('s',E.s,key=>ST.s.includes(key),key=>"tg(ST.s,'"+key+"')",key=>hjArt(key==='other'?'ns':key));
+   content=hjChoices('s',E.s,key=>ST.s.includes(key),key=>"hjSymptom('"+key+"')",key=>hjArt(key==='other'?'ns':key));
    actions=forward()+skip();
    break;
   case 5:

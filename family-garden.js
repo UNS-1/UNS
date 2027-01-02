@@ -188,6 +188,7 @@ function familyGardenView(){
     <button type="button" onclick="window.unsFamilyDemo?clearFamilySession():GA.logout()">${x('تسجيل الخروج','Sign out')}</button></div></div>
    <img src="family-art/window.webp" width="900" height="600" alt="" fetchpriority="high">
   </div>
+  ${window.guardianMode?UNSBreathAlert.familyCard():''}
   <nav class="family-action-grid" aria-label="${x('أقسام منطقة الأهل','Parents area sections')}">${FAMILY_GROUPS.map(familyGroupCard).join('')}</nav>
  </section>`;
  const {label,image}=FAMILY_ACTIONS[tab];

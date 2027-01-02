@@ -19,10 +19,15 @@ const GA=(()=>{
   return res;
  }
  function fail(e){if(el('ga-error'))el('ga-error').textContent=x(...(errors[e]||errors.network))}
+ let autoPrompted=false;
  function gate(){
   if(window.guardianMode)return '<p role="status">'+x('نتحقق من صلاحية الدخول…','Checking access…')+'</p>';
-  if(window.guardianCode||new URLSearchParams(location.search).get('ended')==='1'){
-   setTimeout(()=>{const dialog=el('ga-login');if(dialog&&!dialog.open)dialog.showModal()},0);
+  if(!autoPrompted&&(window.guardianCode||new URLSearchParams(location.search).get('ended')==='1')){
+   setTimeout(()=>{
+    if(autoPrompted||!el('ga-login'))return;
+    autoPrompted=true;
+    prompt();
+   },0);
   }
   return `<section class="family-garden ga-entry" aria-labelledby="work-title">
    <div class="parents-intro">
@@ -32,7 +37,7 @@ const GA=(()=>{
      <p>${x('تابعوا يوم طفلكم، واختاروا معًا أنشطة تناسب طاقته.','Follow your child’s day and choose activities together at their pace.')}</p>
      ${guideCard('family')}
      <div class="parents-actions">
-      <button type="button" class="family-primary" aria-haspopup="dialog" aria-controls="ga-login" onclick="document.getElementById('ga-login').showModal()">
+      <button type="button" class="family-primary" aria-haspopup="dialog" aria-controls="ga-login" onclick="GA.prompt()">
        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v3"/></svg>
        ${x('فتح ملف طفلي','Open my child’s file')}</button>
       <button type="button" onclick="familyDemoSignIn()">${x('جرّب اللوحة','Try the dashboard')}</button>
@@ -57,6 +62,23 @@ const GA=(()=>{
     </form>
    </dialog>
   </section>`;
+ }
+ function prompt(){
+  const dialog=el('ga-login');
+  if(!dialog||dialog.open)return;
+  autoPrompted=true;
+  dialog.addEventListener('close',()=>{
+   window.guardianCode=null;
+   dialog.querySelector('form')?.reset();
+   const field=dialog.querySelector('#fcode');
+   if(field){field.defaultValue='';field.value=''}
+   const url=new URL(location.href);
+   if(url.searchParams.get('ended')==='1'){
+    url.searchParams.delete('ended');
+    history.replaceState(history.state,'',url);
+   }
+  },{once:true});
+  dialog.showModal();
  }
  function open(r){
   if(!r.key)throw 'invalid';
@@ -119,5 +141,5 @@ const GA=(()=>{
    if(!document.hidden)document.body.style.visibility='';
   }catch(e){logout(true)}
  }
- return {gate,enter,pass,check,logout,sessionPanel};
+ return {gate,prompt,enter,pass,check,logout,sessionPanel};
 })();

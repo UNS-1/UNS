@@ -20,17 +20,19 @@
  const uuid=id=>typeof id==='string'&&/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id);
  const reversed=map=>Object.fromEntries(Object.entries(map).map(([key,value])=>[value,key]));
  function decode(kind,row,reviewed){
-  return {kind,id:row.id,when:row.created_at,reviewed:reviewed.has(row.id),
+  return {kind,id:row.id,when:row.critical_reported_at||row.created_at,criticalSource:row.critical_source,reviewed:reviewed.has(row.id),
    feelings:(row.feelings||[]).map(key=>key==='dont_know'?'dk':key),
    places:row.body_areas||[],symptoms:remap(reversed(symptoms),row.symptoms),
    support:kind==='feel'?(row.wanted_support||[]):remap(reversed(help),row.wants),
    quality:row.quality,pain:row.pain_score,unable:row.pain_unable,note:row.free_text};
  }
- async function get(db,child){
+ async function get(db,child,criticalOnly=false){
   if(!uuid(child))throw Error('child');
+  let symptomsQuery=db.from(kinds.sym).select('id,created_at,body_areas,quality,pain_score,pain_unable,symptoms,wants,critical_source,critical_reported_at').eq('child_id',child);
+  if(criticalOnly)symptomsQuery=symptomsQuery.contains('symptoms',['breathing']);
   const requests=[
-   db.from(kinds.feel).select('id,created_at,feelings,free_text,wanted_support').eq('child_id',child).order('created_at',{ascending:false}).limit(30),
-   db.from(kinds.sym).select('id,created_at,body_areas,quality,pain_score,pain_unable,symptoms,wants').eq('child_id',child).order('created_at',{ascending:false}).limit(30)
+   criticalOnly?Promise.resolve({data:[]}):db.from(kinds.feel).select('id,created_at,feelings,free_text,wanted_support').eq('child_id',child).order('created_at',{ascending:false}).limit(30),
+   symptomsQuery.order('created_at',{ascending:false}).limit(30)
   ];
   const [feel,sym]=await Promise.all(requests);
   if(feel.error||sym.error)throw feel.error||sym.error;
@@ -85,7 +87,16 @@
   const text=(ar,en)=>box().replaceChildren(document.createTextNode(studioWords(ar,en)));
   text('جارٍ إرسال البلاغ إلى ملفك…','Sending your report to your file…');
   try{
+   await report.breathAlert?.done;
+   if(activeChild()!==child)return;
    const payload={id:report.fileReportId,...encode(child,report)};
+   if(report.breathAlert?.status==='saved'){
+    payload.symptoms=payload.symptoms.filter(value=>value!=='breathing');
+    if(!payload.symptoms.length&&!payload.body_areas.length&&!payload.wants.length&&!payload.quality&&payload.pain_score===null&&!payload.pain_unable){
+     text('انحفظ بلاغ صعوبة التنفّس في ملفك.','Your breathing difficulty report was saved.');
+     return;
+    }
+   }
    const result=await (window.guardianMode?familyReport(kinds[report.k],payload):SBC.from(kinds[report.k]).insert(payload));
    if(result.error?.message==='consent_required'){
     text('لم يُحفظ البلاغ. اطلبوا من الممرض توثيق موافقة ولي الأمر.','Report not saved. Ask the nurse to document guardian consent.');

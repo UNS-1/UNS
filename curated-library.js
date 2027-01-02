@@ -173,6 +173,14 @@ for (const movie of currentLibrary) {
 }
 hospitalFilmPath=movie=>unsHealthPaths[movie.id]?.[ST.lang==='en'?'en':'ar']||'';
 const unsOriginalHospitalVideo=hospitalVideo;
+const unsOriginalMovieDownloads=unsMovieDownloads;
+unsMovieDownloads=function(movie){
+ const take=unsEnglishVoice[movie.id];
+ const film=currentLibrary.find(item=>item.id===movie.id);
+ if(!take||!film)return unsOriginalMovieDownloads(movie);
+ return UNSVideo.link(movie.id,'ar','video-review/comfort/'+film.new.ar,studioWords('تحميل العربي','Download Arabic'))+
+   UNSVideo.link(movie.id,'en',take.download,studioWords('تحميل الإنجليزي','Download English'));
+};
 const unsOriginalHospitalTile=hospitalTile;
 hospitalTile=function(movie){
  const take=ST.lang==='en'&&unsEnglishVoice[movie.id];
@@ -216,7 +224,7 @@ hospitalShelf=function(parent=false){
  const w=studioWords;
  const groups=[['feelings','مشاعري ومساندتي','My feelings and support'],['body','كيف يعمل جسمي؟','How my body works'],['hospital','رحلتي في المستشفى','My hospital journey'],['habits','عاداتي كل يوم','Everyday habits']];
  return `<section class="hospital-shelf core-library" aria-labelledby="hospital-title">
- <header class="core-library-intro"><div><span class="core-eyebrow">${w('مكتبة أُنس','UNS Video Library')}</span><h2 id="hospital-title">${w('نكتشف ونعبّر مع أُنس','Explore and express with UNS')}</h2><p>${w('نفهم أجسامنا، نتعرّف إلى المستشفى ونعبّر عن مشاعرنا. اختاروا مع طفلكم ما يناسب رغبته وطاقته.','Understand our bodies, get to know the hospital and express our feelings. Choose together, following your child’s interests and energy.')}</p></div><img src="buddy-art/star.webp" alt="" width="150" height="150"></header>
+ <div class="core-library-intro"><div><span class="core-eyebrow">${w('مكتبة أُنس','UNS Video Library')}</span><h2 id="hospital-title">${w('نكتشف ونعبّر مع أُنس','Explore and express with UNS')}</h2><p>${w('نفهم أجسامنا، نتعرّف إلى المستشفى ونعبّر عن مشاعرنا. اختاروا مع طفلكم ما يناسب رغبته وطاقته.','Understand our bodies, get to know the hospital and express our feelings. Choose together, following your child’s interests and energy.')}</p></div><img src="buddy-art/star.webp" alt="" width="150" height="150"></div>
  ${groups.map(([group,ar,en])=>`<section class="hospital-collection" data-group="${group}"><h3>${w(ar,en)}</h3><div class="hospital-grid">${HOSPITAL_MOVIES.filter(m=>m.group===group).map(unsCoreCard).join('')}</div></section>`).join('')}
  </section>`;
 };

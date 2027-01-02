@@ -92,6 +92,7 @@ function openQuickNeeds(trigger){
  function render(choice){
   const selected=Number.isInteger(choice);
   const card=selected?quickNeeds[choice]:null;
+  const breathing=card?.[0]==='health-art/breath.webp';
   dialog.innerHTML=`
    <header class="quick-needs-header">
     <h2 id="quick-needs-title">${say('بطاقات المساعدة','Help cards')}</h2>
@@ -102,12 +103,14 @@ function openQuickNeeds(trigger){
      <img src="${card[0]}" width="144" height="144" alt="">
      <h3 tabindex="-1">${say(card[1],card[2])}</h3>
      ${card[3]?`<p>${say('نادِ شخصًا كبيرًا قريبًا أو استخدم زر النداء إذا كان متاحًا.','Call a nearby grown-up or use the call button if one is available.')}</p>`:''}
+     ${breathing?'<div data-urgent-delivery="help-card" aria-live="polite"></div>':''}
     </div>
     <button type="button" data-back>${say('كل البطاقات','All cards')}</button>`:
     `<p>${say('اختَر البطاقة اللي بتعبّر عن اللي بتحتاجه.','Pick a card and show it to someone near you.')}</p>
     <div class="quick-needs-grid">${quickNeeds.map(([art,ar,en,urgent],i)=>`
     <button type="button" data-need="${i}" data-urgent="${Boolean(urgent)}"><img src="${art}" width="64" height="64" alt=""><span>${say(ar,en)}</span></button>`).join('')}</div>`}
-    <p class="quick-needs-note">${say('البطاقات للعرض، وما بتبعت إشعار.','Cards are for showing in person. No alert is sent.')}</p>`;
+    <p class="quick-needs-note">${say('ورّي البطاقة للي جنبك. إذا اخترت «نفسي صعب» وكان ملفك مربوط، بنحفظ بلاغ وبيشوفه الكادر. لا تستنّى الرد.','Show your card to someone nearby. On a linked file, choosing “I’m having trouble breathing” also saves a report for your care team. Don’t wait for a reply.')}</p>`;
+  if(breathing){UNSBreathAlert.start('help-card');UNSBreathAlert.renderStatuses()}
   if(selected)dialog.querySelector('h3').focus();
  }
  dialog.addEventListener('click',event=>{

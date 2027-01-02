@@ -37,3 +37,21 @@
 .uns-scans{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
 .uns-scans button{background:#fffdf8;color:var(--garden-accent,#285750);font:inherit;border:1px solid #adcac2;padding:9px 13px;border-radius:15px;min-height:44px}
 .uns-scans button[aria-pressed=true]{background:#246553;color:white}
+
+.family-page .core-library { margin-block-start:12px; }
+.core-library .core-library-intro {
+ position:static;
+ z-index:auto;
+ margin-block:0 clamp(18px,3vw,30px);
+ border-radius:clamp(18px,2.5vw,26px);
+ padding:clamp(16px,2.7vw,32px);
+}
+#app .core-library .core-library-intro h2 {
+ font-size:clamp(1.55rem,3.1vw,2.45rem);
+ line-height:1.25;
+ margin-block:5px 8px;
+}
+.core-library .core-library-intro p { font-size:clamp(1rem,1.5vw,1.2rem); line-height:1.6; }
+.core-library .hospital-collection + .hospital-collection { margin-block-start:clamp(24px,3.8vw,42px); }
+.core-library .hospital-collection > h3 { font-size:clamp(1.2rem,2vw,1.55rem); margin-block:0 12px; }
+.core-library .hospital-collection .hospital-grid { gap:clamp(12px,1.6vw,20px); }

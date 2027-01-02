@@ -85,17 +85,22 @@
    if(!document.hidden&&!panel.querySelector('.week-data>div')?.scrollTop)loadWeek(panel);
   }
  },60000);
- function view(child){
-  if(!assigned(child))return '';
-  return `${weekView(child)}<details class="staff-file-reports" data-file-reports="${esc(child)}" ontoggle="UNSStaffReports.toggle(this)">
-   <summary>${w('بلاغات الطفل','Child reports')}</summary>
-   <button type="button" onclick="UNSStaffReports.load(this.closest('details'))">${w('تحديث','Refresh')}</button>
+ function reportPanel(child,critical){
+  const title=critical?w('بلاغات بالغة الأهمية','Critical reports'):w('بلاغات الطفل','Child reports');
+  return `<details class="staff-file-reports${critical?' staff-critical-reports':''}" data-file-reports="${esc(child)}" data-critical="${critical}" ontoggle="UNSStaffReports.toggle(this)">
+   <summary>${title}</summary>
+   ${critical?`<p>${w('بلاغات صعوبة التنفّس لهذا الطفل. يعرض أُنس البلاغات داخل الملف.','Breathing difficulty reports for this child, recorded in their file.')}</p>`:''}
+   <button type="button" onclick="UNSStaffReports.load(this.closest('details'))">${w('تحديث البلاغات','Refresh reports')}</button>
    <p role="status"></p><div class="staff-report-rows"></div>
   </details>`;
  }
+ function view(child){
+  if(!assigned(child))return '';
+  return reportPanel(child,true)+weekView(child)+reportPanel(child,false);
+ }
  function toggle(panel){
-  if(panel.open){panels.set(panel.dataset.fileReports,panel);load(panel)}
-  else panels.delete(panel.dataset.fileReports);
+  if(panel.open){panels.set(panel,panel.dataset.fileReports);load(panel)}
+  else panels.delete(panel);
  }
  function append(parent,tag,text){
   const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;
@@ -103,12 +108,22 @@
  function render(panel,reports){
   const rows=panel.querySelector('.staff-report-rows');
   rows.replaceChildren();
-  panel.querySelector('[role=status]').textContent=reports.length?'':w('ما في بلاغات في هذا الملف.','No reports in this file.');
+  panel.querySelector('[role=status]').textContent=reports.length?'':panel.dataset.critical==='true'
+   ?w('ما في بلاغات بالغة الأهمية في هذا الملف.','No critical reports in this file.')
+   :w('ما في بلاغات في هذا الملف.','No reports in this file.');
   for(const report of reports){
    const card=append(rows,'article','');
    card.dataset.reportId=report.id;
-   append(card,'h4',report.kind==='feel'?w('بلاغ مشاعر','Feelings report'):w('بلاغ أعراض','Symptoms report'));
-   append(card,'small',new Date(report.when).toLocaleString(S.lang==='ar'?'ar-JO':'en-GB'));
+   const critical=report.symptoms.includes('breath');
+   append(card,'h4',critical?w('بلاغ صعوبة التنفّس','Breathing difficulty report'):report.kind==='feel'?w('بلاغ مشاعر','Feelings report'):w('بلاغ أعراض','Symptoms report'));
+   const date=new Date(report.when);
+   const time=append(card,'time',date.toLocaleString(S.lang==='ar'?'ar-JO':'en-GB',{
+    year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'
+   }));
+   time.dateTime=date.toISOString();
+   const origin={exercise:w('تمرين التنفّس','Breathing exercise'),health:w('صحتي','My Health'),'help-card':w('بطاقات المساعدة','Help cards')}[report.criticalSource];
+   if(origin)append(card,'p',w('مكان البلاغ','Reported from')+' · '+origin);
+   if(critical&&!report.reviewed)append(card,'strong',w('بالغ الأهمية','Critical'));
    const details=labels(report.kind==='feel'?report.feelings:[...report.places,...report.symptoms]);
    if(details)append(card,'p',details);
    if(report.kind==='sym'&&(report.pain!==null||report.unable)){
@@ -141,7 +156,7 @@
   const buttons=[...panel.querySelectorAll('.staff-report-rows button')];
   buttons.forEach(button=>button.disabled=true);
   try{
-   const data=await UNSChildFileReports.get(sb,child);
+   const data=await UNSChildFileReports.get(sb,child,panel.dataset.critical==='true');
    if(panel.isConnected&&panel.open&&assigned(child))render(panel,data);
   }catch{
    if(panel.isConnected)panel.querySelector('[role=status]').textContent=w('تعذّر تحميل البلاغات.','Could not load reports.');
@@ -175,8 +190,8 @@
   buttons.forEach(item=>item.disabled=false);
  }
  setInterval(()=>{
-  for(const [child,panel] of panels){
-   if(!panel.isConnected||!assigned(child)){panels.delete(child);continue}
+  for(const [panel,child] of panels){
+   if(!panel.isConnected||!assigned(child)){panels.delete(panel);continue}
    if(!document.hidden&&panel.open)load(panel);
   }
  },15000);

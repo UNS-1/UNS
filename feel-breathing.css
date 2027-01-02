@@ -344,3 +344,32 @@
   border-color:#d3bbaa;
   background:#fff9f1;
 }
+
+/* Guided breathing phase and safety controls. */
+.feel-breathe [hidden] { display:none !important; }
+.feel-breathe .feel-breath-steps { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.feel-breath-safety button { background:#fff9f2; color:#69432d; border-color:#dbbeaa; }
+.feel-breathe .feel-breath-stop-message { min-height:0; padding:8px 10px; border-radius:10px; background:#f5edf7; }
+.feel-breathe .feel-breath-stop-message[data-urgent=true] { background:#fff1e5; color:#6e372a; font-weight:800; }
+.feel-breathe [data-breath-phase-detail]:empty { display:none; }
+.feel-breath-count {
+ position:absolute; z-index:2; inset-inline:0; bottom:12px;
+ width:max-content; margin-inline:auto; padding:2px 12px;
+ border-radius:20px; background:#fffbf6; color:#573c6e;
+ font:800 1.2rem/1.35 Tajawal,sans-serif; font-variant-numeric:tabular-nums;
+}
+.feel-breathe[data-phase=hold]:not([data-paused=true]) .feel-breath-uns { transform:scale(1.16); }
+.feel-breathe[data-phase=hold]:not([data-paused=true]) .feel-lungs-image { transform:scale(1.1,1.045); }
+.feel-breathe[data-phase=hold]:not([data-paused=true]) .feel-breath-stage-label { color:#604f22; background:#fff2cb; }
+.feel-breathe .feel-breath-steps li[data-breath-step=hold][aria-current=step] { background:#785d2a; border-color:#785d2a; }
+.feel-breathe[data-paused=true] .feel-breath-uns,
+.feel-breathe[data-paused=true] .feel-lungs-image { animation:none !important; }
+.feel-breathe[data-paused=true] .feel-breath-wind,
+.feel-breathe[data-paused=true] .feel-breath-seed,
+.feel-breathe[data-paused=true] .feel-lungs-air { opacity:0; }
+.feel-breathe[data-paused=true] .feel-breath-mouth { width:11%; height:6%; background:none; border-bottom:3px solid #74411f; box-shadow:none; }
+@media(max-width:720px) {
+ .feel-breath-steps li { flex-wrap:wrap; gap:3px; }
+}
+
+.breath-delivery p { margin:0 0 8px; }
